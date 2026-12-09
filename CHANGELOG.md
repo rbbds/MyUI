@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- **Product site**: the eyes of the MyUI logo follow the pointer, in the header and the footer. Only with a mouse or trackpad, and not with reduced motion. The logo component itself does not change.
 - **Product site**: the product video (77 seconds, 1920×1080) is on the page, with a poster image. It replaces the "coming soon" frame. The files are `site/public/myui-product-video.mp4` and `.jpg`. The end frame shows `myui.nl`.
 
 ### Added
