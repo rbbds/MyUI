@@ -1,6 +1,22 @@
 # myui-brand skill
 
-Turns a brand guide (PDF) or moodboard into MyUI brand tokens: CSS for code and values for Figma.
+Turns a brand guide (PDF), screenshots or a moodboard into MyUI brand tokens: CSS for code and values for Figma.
+
+## Where is this folder?
+
+It comes with the npm package. After `npm install @rbbds/ui` you find it here:
+
+```
+node_modules/@rbbds/ui/skills/myui-brand
+```
+
+## Not sure how to install it? Ask your AI assistant
+
+Give this folder to your AI assistant, or point it to the path above, and send:
+
+> This folder is the myui-brand skill for MyUI. Read README.md and SKILL.md. Set the skill up for the tool I am using now, and tell me each step you take. If this tool does not support skills, follow PROMPT.md instead.
+
+Not every AI tool can install a skill by itself. If yours can not, it can still tell you what to do, or you follow the steps below.
 
 ## Install
 
@@ -10,7 +26,7 @@ Turns a brand guide (PDF) or moodboard into MyUI brand tokens: CSS for code and 
 
 ## Use
 
-Ask: "Apply my brand to MyUI" and attach your brand guide or screenshots. The skill shows what it found, asks you to confirm, and then builds:
+Ask: "Apply my brand to MyUI" and attach your brand guide, screenshots or a moodboard. One good source is enough. The skill shows what it found, asks you to confirm, and then builds:
 
 - `brand.json`: all values, 12-step color scales and contrast checks
 - `brand-<name>.css`: load it after `@rbbds/ui/styles.css`
