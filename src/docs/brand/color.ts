@@ -98,6 +98,56 @@ export function accentButtonColors(hex: string, override: Partial<AccentButton> 
 }
 
 /**
+ * Primary button in its own color, for example black next to a colored brand. Sets --brand-color-primary-solid-*.
+ * Hover and pressed go lighter on a dark color and darker on a light one. Dark gets its own set: a color that does
+ * not stand out on the dark background becomes a white button with dark text. Copy in skills/myui-brand/scripts/build-brand.mjs.
+ */
+export const DARK_SURFACE = '#0b0f17';
+export type SolidSet = { surface: string; hover: string; pressed: string; foreground: string };
+export type PrimaryButton = SolidSet & { dark: SolidSet };
+export type PrimaryButtonInput = Partial<SolidSet> & { dark?: Partial<SolidSet> };
+const shade = (hex: string, d: number) => { const [l, c, h] = rgbToOklch(hexToRgb(hex)!); return rgbToHex(fit(Math.max(0, Math.min(1, l + d)), c, h)); };
+function solidSet(surfaceIn: string, o: Partial<SolidSet> = {}): SolidSet {
+  const surface = surfaceIn.toLowerCase();
+  const dir = rgbToOklch(hexToRgb(surface)!)[0] < 0.4 ? 1 : -1;
+  const hover = (o.hover || shade(surface, dir * 0.07)).toLowerCase(), pressed = (o.pressed || shade(surface, dir * 0.13)).toLowerCase();
+  const min = (fg: string) => Math.min(...[surface, hover, pressed].map((bg) => contrast(fg, bg)));
+  const foreground = (o.foreground || (min(WHITE) >= min(GRAY_900) ? WHITE : GRAY_900)).toLowerCase();
+  return { surface, hover, pressed, foreground };
+}
+export function primaryButtonColors(primaryHex: string, o: PrimaryButtonInput = {}): PrimaryButton | null {
+  if (!hexToRgb(o.surface || primaryHex)) return null;
+  const light = solidSet(o.surface || primaryHex, o);
+  const d = o.dark || {};
+  const dark = d.surface || contrast(light.surface, DARK_SURFACE) >= 3 ? solidSet(d.surface || light.surface, d.surface ? d : { ...light, ...d }) : solidSet(WHITE, { hover: '#e3e7ed', pressed: '#cbd2dc', foreground: contrast(light.surface, WHITE) >= 7 ? light.surface : GRAY_900, ...d });
+  return { ...light, dark };
+}
+
+/**
+ * Corner sizes on the MyUI radius steps. MyUI builds on a 4 px grid; the half steps 2, 6 and 10 px exist as primitives.
+ * Every other size goes to the nearest step, the smaller one on a tie. Copy in skills/myui-brand/scripts/build-brand.mjs.
+ */
+const RADIUS_STEPS: [number, string][] = [[0, '0'], [2, '0,5'], [4, '1'], [6, '1,5'], [8, '2'], [10, '2,5'], [12, '3'], [16, '4'], [20, '5'], [24, '6'], [28, '7'], [32, '8'], [36, '9'], [40, '10']];
+const snapRadius = (px: number) => RADIUS_STEPS.reduce((best, s) => (Math.abs(s[0] - px) < Math.abs(best[0] - px) ? s : best));
+const RADIUS_BASE = { control: { xxs: 2, xs: 4, sm: 6, md: 8, lg: 10 }, containers: { xxs: 2, xs: 4, sm: 8, md: 12, lg: 16 }, overlays: { xs: 4, sm: 8, md: 12, lg: 16 } } as const;
+export type RadiusGroup = { input: number | 'full'; px: number | 'full'; steps: Record<string, string> };
+export type RadiusInput = { control?: number | 'full'; container?: number };
+function radiusGroup(group: keyof typeof RADIUS_BASE, input: number | 'full'): RadiusGroup {
+  if (input === 'full') return { input, px: 'full', steps: { sm: 'full', md: 'full', lg: 'full' } };
+  const [px] = snapRadius(input);
+  const base = RADIUS_BASE[group] as Record<string, number>;
+  return { input, px, steps: Object.fromEntries(Object.keys(base).map((k) => [k, snapRadius((base[k] * px) / base.md)[1]])) };
+}
+export function radiusFor(input: RadiusInput): Record<string, RadiusGroup> | null {
+  const out: Record<string, RadiusGroup> = {};
+  if (input.control !== undefined) out.control = radiusGroup('control', input.control);
+  if (input.container !== undefined) { out.containers = radiusGroup('containers', input.container); out.overlays = radiusGroup('overlays', input.container); }
+  return Object.keys(out).length ? out : null;
+}
+/** [group, size, radius step] for every corner token, for example ['control', 'md', '2,5']. */
+export const radiusEntries = (radius: Record<string, RadiusGroup> | null) => Object.entries(radius || {}).flatMap(([group, g]) => Object.entries(g.steps).map(([size, step]) => [group, size, step] as [string, string, string]));
+
+/**
  * Grays with the hue of your color: same lightness and amount of color as the MyUI grays, so contrast stays the same.
  * A color with (almost) no hue gives pure grays. Copy in skills/myui-brand/scripts/build-brand.mjs.
  */

@@ -10,7 +10,7 @@ import { Alert } from '../../components/Overlay/Alert';
 import { Card } from '../../components/Content/Content';
 import { Badge } from '../../components/Display/Display';
 import { Header } from '../../components/Navigation/AppShell';
-import { accentButtonColors, brandScale, contrast, neutralScale, STATUS, STATUS_TEXT, STEPS, type AccentButton, type Step } from './color';
+import { accentButtonColors, brandScale, contrast, DARK_SURFACE, neutralScale, primaryButtonColors, radiusEntries, radiusFor, STATUS, STATUS_TEXT, STEPS, type AccentButton, type PrimaryButtonInput, type Step } from './color';
 
 /* Optional colors: empty = keep the MyUI default. */
 const EXTRA = ['heading', 'neutral', ...STATUS] as const;
@@ -57,6 +57,12 @@ export function BrandBuilder() {
   const [accentText, setAccentText] = useState(STYLE_ACCENT.iris);
   const [accentExact, setAccentExact] = useState(false);
   const [accentOverride, setAccentOverride] = useState<Partial<AccentButton>>({});
+  const [buttonOwn, setButtonOwn] = useState(false);
+  const [buttonColor, setButtonColor] = useState('#111111');
+  const [buttonText, setButtonText] = useState('#111111');
+  const [buttonOverride, setButtonOverride] = useState<PrimaryButtonInput>({});
+  const [cornerControl, setCornerControl] = useState('');
+  const [cornerContainer, setCornerContainer] = useState('');
   const [extra, setExtra] = useState<Record<Extra, string>>({ heading: '', neutral: '', success: '', warning: '', error: '', info: '' });
   const [body, setBody] = useState('Inter');
   const [title, setTitle] = useState('Inter');
@@ -76,6 +82,14 @@ export function BrandBuilder() {
   /* Exact accent color on buttons: sets --brand-color-accent-solid-*. Off = accent 400 with dark text (the default). */
   const accentBtn = useMemo(() => (accentExact ? accentButtonColors(accent, accentOverride) : null), [accentExact, accent, accentOverride]);
 
+  /* Primary button in its own color: sets --brand-color-primary-solid-* (Light) and -dark-* (Dark). Off = primary 600 with white text. */
+  const primaryBtn = useMemo(() => (buttonOwn ? primaryButtonColors(color, { ...buttonOverride, surface: buttonColor }) : null), [buttonOwn, color, buttonColor, buttonOverride]);
+  /* Corners: a number of px from 0 to 40, or "full" for buttons and fields. Empty = the corners of the style. */
+  const px = (v: string) => (/^\d{1,2}$/.test(v.trim()) && Number(v) <= 40 ? Number(v) : undefined);
+  const cornerControlValue = cornerControl.trim().toLowerCase() === 'full' ? 'full' as const : px(cornerControl);
+  const radius = useMemo(() => radiusFor({ control: cornerControlValue, container: px(cornerContainer) }), [cornerControlValue, cornerContainer]);
+  const corners = useMemo(() => radiusEntries(radius), [radius]);
+
   /* Grays and status colors: only the ones that are filled in. They set --brand-color-<name>-*. */
   const heading = isHex6(extra.heading.trim()) ? extra.heading.trim().toLowerCase() : null;
   const extraScales = useMemo(() => EXTRA.flatMap((k) => { const v = extra[k].trim().toLowerCase(); if (k === 'heading' || !isHex6(v)) return []; const sc = k === 'neutral' ? neutralScale(v) : brandScale(v)?.scale; return sc ? [[k, sc] as [Exclude<Extra, 'heading'>, Record<Step, string>]] : []; }), [extra]);
@@ -89,6 +103,8 @@ export function BrandBuilder() {
     if (scale) STEPS.forEach((s) => props.push([`--brand-color-primary-${s}`, scale[s]]));
     if (accentScale) STEPS.forEach((s) => props.push([`--brand-color-accent-${s}`, accentScale[s]]));
     if (accentBtn) props.push(['--brand-color-accent-solid-surface', accentBtn.surface], ['--brand-color-accent-solid-surface-hover', accentBtn.hover], ['--brand-color-accent-solid-surface-pressed', accentBtn.pressed], ['--brand-color-accent-solid-foreground', accentBtn.foreground]);
+    if (primaryBtn) ([['', primaryBtn], ['-dark', primaryBtn.dark]] as const).forEach(([d, s]) => props.push([`--brand-color-primary-solid${d}-surface`, s.surface], [`--brand-color-primary-solid${d}-surface-hover`, s.hover], [`--brand-color-primary-solid${d}-surface-pressed`, s.pressed], [`--brand-color-primary-solid${d}-foreground`, s.foreground]));
+    corners.forEach(([g, size, step]) => props.push([`--brand-radius-${g}-${size}`, `var(--radius-${step.replace(',', '-')})`]));
     if (heading) props.push(['--brand-color-heading', heading]);
     extraScales.forEach(([k, sc]) => STEPS.forEach((s) => props.push([`--brand-color-${k}-${s}`, sc[s]])));
     props.forEach(([k, v]) => root.style.setProperty(k, v));
@@ -98,7 +114,7 @@ export function BrandBuilder() {
       props.forEach(([k]) => root.style.removeProperty(k));
       if (prevBrand) root.setAttribute('data-brand', prevBrand); else root.removeAttribute('data-brand');
     };
-  }, [style, scale, accentScale, accentBtn, heading, extraScales, body, title]);
+  }, [style, scale, accentScale, accentBtn, primaryBtn, corners, heading, extraScales, body, title]);
 
   useEffect(() => () => { if (logo) URL.revokeObjectURL(logo); }, [logo]);
 
@@ -120,7 +136,7 @@ export function BrandBuilder() {
   };
   /* brand.json from the myui-brand skill: the input file or the full output (both have name, style, colors and fonts). */
   const applyBrandJson = (text: string) => {
-    let data: { name?: unknown; style?: unknown; colors?: { primary?: unknown; accent?: unknown; accentButton?: unknown }; fonts?: { body?: unknown; title?: unknown } };
+    let data: { name?: unknown; style?: unknown; colors?: { primary?: unknown; accent?: unknown; accentButton?: unknown; primaryButton?: unknown }; radius?: unknown; fonts?: { body?: unknown; title?: unknown } };
     try { data = JSON.parse(text); } catch { setImportError('This is not valid JSON. Paste the whole brand.json or brand-input.json.'); return; }
     const hex = (v: unknown) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
     const styleId = STYLES.find((st) => st.id === data.style)?.id;
@@ -144,6 +160,18 @@ export function BrandBuilder() {
       for (const k of ['surface', 'hover', 'pressed', 'foreground'] as const) { const v = (ab as Record<string, unknown>)[k]; if (hex(v)) o[k] = (v as string).toLowerCase(); }
       setAccentExact(true); setAccentOverride(o);
     } else { setAccentExact(false); setAccentOverride({}); }
+    const pb = data.colors!.primaryButton;
+    if (pb && typeof pb === 'object' && !Array.isArray(pb)) {
+      const KEYS = ['surface', 'hover', 'pressed', 'foreground'] as const;
+      const read = (src: unknown) => { const o: Partial<Record<(typeof KEYS)[number], string>> = {}; if (src && typeof src === 'object') for (const k of KEYS) { const v = (src as Record<string, unknown>)[k]; if (hex(v)) o[k] = (v as string).toLowerCase(); } return o; };
+      const o = read(pb), dark = read((pb as Record<string, unknown>).dark);
+      const surface = o.surface || primary;
+      setButtonOwn(true); setButtonColor(surface); setButtonText(surface);
+      setButtonOverride({ hover: o.hover, pressed: o.pressed, foreground: o.foreground, ...(Object.keys(dark).length ? { dark } : {}) });
+    } else { setButtonOwn(false); setButtonOverride({}); }
+    const rad = data.radius && typeof data.radius === 'object' ? data.radius as Record<string, unknown> : {};
+    const corner = (v: unknown) => (v === 'full' ? 'full' : typeof v === 'number' && v >= 0 && v <= 40 ? String(v) : typeof v === 'object' && v && 'input' in v ? String((v as { input: unknown }).input) : '');
+    setCornerControl(corner(rad.control)); setCornerContainer(corner(rad.container ?? rad.containers).replace('full', ''));
     setBody(fb); setTitle(ft);
     setImportError(undefined);
     setImported(typeof data.name === 'string' ? data.name : 'brand');
@@ -164,7 +192,12 @@ export function BrandBuilder() {
 
   /* Checks: button text on 600 (Light), links 600 on white, links 400 on dark surface. */
   const checks = scale ? [
-    { label: 'White text on a button (primary 600)', ratio: contrast('#ffffff', scale['600']) },
+    ...(primaryBtn
+      ? ([['', primaryBtn, '#ffffff'], [' in Dark', primaryBtn.dark, DARK_SURFACE]] as const).flatMap(([where, s, page]) => [
+        ...(['surface', 'hover', 'pressed'] as const).map((k) => ({ label: `Text on a primary button${where}${k === 'surface' ? '' : `, ${k}`} (${s.foreground} on ${s[k]})`, ratio: contrast(s.foreground, s[k]) })),
+        { label: `Primary button against the page${where} (${s.surface})`, ratio: contrast(s.surface, page), min: 3 },
+      ])
+      : [{ label: 'White text on a button (primary 600)', ratio: contrast('#ffffff', scale['600']) }]),
     { label: 'Link on white (primary 600)', ratio: contrast(scale['600'], '#ffffff') },
     { label: 'Link in Dark (primary 400 on dark)', ratio: contrast(scale['400'], '#0b0f17') },
     ...(accentScale && accentBtn ? (['surface', 'hover', 'pressed'] as const).map((k) => ({ label: `Text on an accent button${k === 'surface' ? '' : `, ${k}`} (${accentBtn.foreground} on ${accentBtn[k]})`, ratio: contrast(accentBtn.foreground, accentBtn[k]) })) : accentScale ? [{ label: 'Dark text on an accent button (gray 900 on accent 400)', ratio: contrast('#101828', accentScale['400']) }] : []),
@@ -184,8 +217,8 @@ export function BrandBuilder() {
 ${style === 'iris' ? '   2. You do not need data-brand: Iris is the default.' : `   2. Put data-brand="${style}" on <html>.`}
 ${fontPkgs.length ? `   3. Host the fonts yourself: npm i ${fontPkgs.join(' ')} and import the weights 400, 500, 600 and 700.` : '   3. Inter: npm i @fontsource-variable/inter'} */
 ${selector} {
-${STEPS.map((s) => `  --brand-color-primary-${s}: ${scale[s]};`).join('\n')}
-${accentScale ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accentScale[s]};`).join('\n') : ''}${accentBtn ? `\n  --brand-color-accent-solid-surface: ${accentBtn.surface};\n  --brand-color-accent-solid-surface-hover: ${accentBtn.hover};\n  --brand-color-accent-solid-surface-pressed: ${accentBtn.pressed};\n  --brand-color-accent-solid-foreground: ${accentBtn.foreground};` : ''}${heading ? `\n  --brand-color-heading: ${heading};` : ''}${extraScales.map(([k, sc]) => '\n' + STEPS.map((s) => `  --brand-color-${k}-${s}: ${sc[s]};`).join('\n')).join('')}
+${STEPS.map((s) => `  --brand-color-primary-${s}: ${scale[s]};`).join('\n')}${primaryBtn ? '\n' + ([['', primaryBtn], ['-dark', primaryBtn.dark]] as const).map(([d, s]) => `  --brand-color-primary-solid${d}-surface: ${s.surface};\n  --brand-color-primary-solid${d}-surface-hover: ${s.hover};\n  --brand-color-primary-solid${d}-surface-pressed: ${s.pressed};\n  --brand-color-primary-solid${d}-foreground: ${s.foreground};`).join('\n') : ''}
+${accentScale ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accentScale[s]};`).join('\n') : ''}${accentBtn ? `\n  --brand-color-accent-solid-surface: ${accentBtn.surface};\n  --brand-color-accent-solid-surface-hover: ${accentBtn.hover};\n  --brand-color-accent-solid-surface-pressed: ${accentBtn.pressed};\n  --brand-color-accent-solid-foreground: ${accentBtn.foreground};` : ''}${heading ? `\n  --brand-color-heading: ${heading};` : ''}${extraScales.map(([k, sc]) => '\n' + STEPS.map((s) => `  --brand-color-${k}-${s}: ${sc[s]};`).join('\n')).join('')}${corners.map(([g, size, step]) => `\n  --brand-radius-${g}-${size}: var(--radius-${step.replace(',', '-')});`).join('')}
   --brand-font-body: ${stack(body)};
   --brand-font-title: ${stack(title)};
 }
@@ -194,7 +227,7 @@ ${accentScale ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accentScale[s]}
     collection: '↳ brand',
     mode: name,
     basedOn: STYLES.find((s) => s.id === style)!.name,
-    values: { ...Object.fromEntries(STEPS.map((s) => [`brand/color/primary/${s}`, scale[s]])), ...(accentScale ? Object.fromEntries(STEPS.map((s) => [`brand/color/accent/${s}`, accentScale[s]])) : {}), ...(accentBtn ? { 'brand/color/accent-solid/surface': accentBtn.surface, 'brand/color/accent-solid/surface-hover': accentBtn.hover, 'brand/color/accent-solid/surface-pressed': accentBtn.pressed, 'brand/color/accent-solid/foreground': accentBtn.foreground } : {}), ...(heading ? { 'brand/color/heading': heading } : {}), ...Object.fromEntries(extraScales.flatMap(([k, sc]) => STEPS.map((s) => [`brand/color/${k}/${s}`, sc[s]]))), 'brand/font/body': body, 'brand/font/title': title },
+    values: { ...Object.fromEntries(STEPS.map((s) => [`brand/color/primary/${s}`, scale[s]])), ...(accentScale ? Object.fromEntries(STEPS.map((s) => [`brand/color/accent/${s}`, accentScale[s]])) : {}), ...(accentBtn ? { 'brand/color/accent-solid/surface': accentBtn.surface, 'brand/color/accent-solid/surface-hover': accentBtn.hover, 'brand/color/accent-solid/surface-pressed': accentBtn.pressed, 'brand/color/accent-solid/foreground': accentBtn.foreground } : {}), ...(primaryBtn ? Object.fromEntries(([['', primaryBtn], ['-dark', primaryBtn.dark]] as const).flatMap(([d, s]) => [['surface', s.surface], ['surface-hover', s.hover], ['surface-pressed', s.pressed], ['foreground', s.foreground]].map(([k, v]) => [`brand/color/primary-solid${d}/${k}`, v]))) : {}), ...(heading ? { 'brand/color/heading': heading } : {}), ...Object.fromEntries(extraScales.flatMap(([k, sc]) => STEPS.map((s) => [`brand/color/${k}/${s}`, sc[s]]))), ...Object.fromEntries(corners.map(([g, size, step]) => [`brand/radius/${g}/${size}`, { alias: `radius/${step}`, collection: '∙ border' }])), 'brand/font/body': body, 'brand/font/title': title },
   }, null, 2) : '';
 
   const copy = async (what: string, text: string) => {
@@ -284,6 +317,14 @@ ${accentScale ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accentScale[s]}
               </ol>
             )}
             <p className="bb-note">Your color is step {result?.anchor}. The other steps are calculated. Buttons use 600. Links in Dark use 400.</p>
+            <Toggle label="Give the primary button its own color" checked={buttonOwn} onChange={(e) => { setButtonOwn(e.target.checked); if (!e.target.checked) setButtonOverride({}); }} />
+            {buttonOwn && (
+              <div className="bb-color">
+                <input type="color" aria-label="Pick the primary button color" value={buttonColor} onChange={(e) => { setButtonColor(e.target.value); setButtonText(e.target.value); setButtonOverride({}); }} />
+                <Input label="Primary button hex code" hideLabel value={buttonText} onChange={(e) => { const v = e.target.value; setButtonText(v); const h = v.startsWith('#') ? v : `#${v}`; if (/^#[0-9a-f]{6}$/i.test(h)) { setButtonColor(h.toLowerCase()); setButtonOverride({}); } }} error={buttonText && !/^#?[0-9a-f]{6}$/i.test(buttonText) ? 'Use 6 characters, for example #111111.' : undefined} />
+              </div>
+            )}
+            <p className="bb-note">{primaryBtn ? `The primary button is ${primaryBtn.surface} with ${primaryBtn.foreground === '#ffffff' ? 'white' : 'dark'} text. In Dark it is ${primaryBtn.dark.surface} with ${primaryBtn.dark.foreground === '#ffffff' ? 'white' : 'dark'} text. Check boxes, toggles and progress bars follow. Links and tints keep your primary color.` : 'Off: the primary button uses your primary color. Turn this on for a black or neutral button next to a colored brand, for example when your brand color is a red that looks like the delete button.'}</p>
             {failing.length > 0 && (
               <Alert color="warning" title="Contrast too low">
                 {failing.map((f) => `${f.label}: ${f.ratio.toFixed(1)}:1 (at least ${f.min ?? 4.5}:1)`).join('. ')}. Pick a darker color, or fix it in the token mapping.
@@ -310,6 +351,14 @@ ${accentScale ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accentScale[s]}
             <p className="bb-note">A second brand color for highlights, badges, tags and illustrations, and for the accent button.</p>
             <Toggle label="Use my exact accent color on buttons" checked={accentExact} onChange={(e) => { setAccentExact(e.target.checked); if (!e.target.checked) setAccentOverride({}); }} />
             <p className="bb-note">{accentBtn ? `The accent button is ${accentBtn.surface}, ${accentBtn.hover} on hover and ${accentBtn.pressed} while pressed, with ${accentBtn.foreground === '#ffffff' ? 'white' : accentBtn.foreground === '#141a24' ? 'dark' : accentBtn.foreground} text.` : 'Off: the accent button uses step 400 with dark text. Turn this on for a dark accent color that needs white text.'}</p>
+          </fieldset>
+
+          <fieldset className="bb-fieldset">
+            <legend className="bb-legend">Corners</legend>
+            <p className="bb-note">Optional. Leave a field empty to keep the corners of the style.</p>
+            <Input label="Buttons and fields" hint="A number of pixels from 0 to 40, or full for pill shapes." value={cornerControl} onChange={(e) => setCornerControl(e.target.value)} error={cornerControl.trim() && cornerControlValue === undefined ? 'Use a number from 0 to 40, or full.' : undefined} />
+            <Input label="Cards and panels" hint="A number of pixels from 0 to 40. Dialogs and menus follow." value={cornerContainer} onChange={(e) => setCornerContainer(e.target.value)} error={cornerContainer.trim() && px(cornerContainer) === undefined ? 'Use a number from 0 to 40.' : undefined} />
+            {radius && <p className="bb-note">{[radius.control && `Buttons and fields: ${radius.control.px === 'full' ? 'pill shape' : `${radius.control.px} px`}`, radius.containers && `Cards and panels: ${radius.containers.px} px`].filter(Boolean).join('. ')}. MyUI builds on a 4 px grid, so a size goes to the nearest radius step. The smaller and larger sizes follow.</p>}
           </fieldset>
 
           <fieldset className="bb-fieldset">
