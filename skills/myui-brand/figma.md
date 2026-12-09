@@ -150,7 +150,8 @@ After "only my brand", parts of the file still talk about the example brands. Of
 
 - **Page "Foundations", frame "Brand preview".** It has three columns with the labels Iris, Forest and Berry. They now all show the same brand. Propose: keep one column, change its label to the brand name, remove the other two. The label is longer than the name, for example "Iris (default): soft": look for text that starts with the name of the example brand, not for an exact match, and replace the whole label.
 - **Page "How to use".** Find the text layers that name Iris, Forest or Berry. Show each one with your new text. Do **not** change text about code, such as `data-brand="forest"`: the React library still has those styles, so that text is still right.
-- **Texts you are not sure about.** Some text is partly about code and partly about the file, such as a line that says which fonts the styles use. Do not rewrite it yourself. Show it, say what no longer fits, and let the user choose the new text.
+- **The text about fonts.** One line under "For developers" says which fonts the styles use: "All styles use Inter. Forest also uses Source Serif 4 for titles." After "only my brand" that is no longer true for this file. Propose this text, with the fonts from `figma-brand.json`: "Load the fonts yourself. Your brand uses <body font> for text and <title font> for titles. The brand CSS sets --brand-font-body and --brand-font-title." Are both fonts the same? Then: "Your brand uses <font>." Change it after the user says yes, like the other texts.
+- **Other texts you are not sure about.** Some text is partly about code and partly about the file. Do not rewrite it yourself. Show it, say what no longer fits, and let the user choose the new text.
 
 Never search and replace across the file. Load the fonts of a text layer before you change it.
 
