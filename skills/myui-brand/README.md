@@ -32,6 +32,8 @@ Ask: "Apply my brand to MyUI" and attach your brand guide, screenshots or a mood
 - `brand-<name>.css`: load it after `@rbbds/ui/styles.css`
 - `figma-brand.json`: values for the `↳ brand` collection in Figma
 
+Several brands at once? Put them in one file as `{ "brands": [ ... ] }`. You then also get `brands.css` with all brands side by side: pick one with `data-brand="<name>"` on `<html>`.
+
 ## Want Figma too? Connect Figma to your AI tool first
 
 The skill can also put your brand in your MyUI Figma file. Your AI assistant then changes the `↳ brand` variables for you: your brand as the only brand in the file, or next to the examples Iris, Forest and Berry.

@@ -1,0 +1,96 @@
+{
+  "$schema": "../brand.schema.json",
+  "brands": [
+    {
+      "name": "Harbor Coffee",
+      "style": "forest",
+      "colors": {
+        "primary": "#0e5e6f",
+        "accent": "#e07a2f"
+      },
+      "fonts": {
+        "body": "Work Sans",
+        "title": "Fraunces",
+        "serif": [
+          "Fraunces"
+        ]
+      },
+      "sources": [
+        {
+          "field": "colors.primary",
+          "from": "Brand guide p. 4, 'Harbor Teal'",
+          "confidence": "stated"
+        },
+        {
+          "field": "colors.accent",
+          "from": "Brand guide p. 4, 'Roast Orange'",
+          "confidence": "stated"
+        },
+        {
+          "field": "fonts.title",
+          "from": "Brand guide p. 7",
+          "confidence": "stated"
+        },
+        {
+          "field": "style",
+          "from": "Moodboard: square photo crops and straight buttons",
+          "confidence": "estimated"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "name": "Red Door",
+      "style": "iris",
+      "colors": {
+        "primary": "#c8102e",
+        "primaryButton": {
+          "surface": "#111111"
+        }
+      },
+      "fonts": {
+        "body": "Work Sans",
+        "title": "Fraunces",
+        "serif": [
+          "Fraunces"
+        ]
+      },
+      "sources": [
+        {
+          "field": "colors.primary",
+          "from": "Brand guide p. 4",
+          "confidence": "stated"
+        },
+        {
+          "field": "colors.primaryButton",
+          "from": "Advice: a red button looks like the destructive button",
+          "confidence": "estimated"
+        }
+      ]
+    },
+    {
+      "name": "Northwind Print",
+      "style": "berry",
+      "colors": {
+        "primary": "#b4236f",
+        "accent": "#2f7d5b",
+        "accentButton": {}
+      },
+      "fonts": {
+        "body": "Inter",
+        "title": "Inter"
+      },
+      "sources": [
+        {
+          "field": "colors.accent",
+          "from": "Example: a dark accent that needs white text on buttons",
+          "confidence": "stated"
+        }
+      ],
+      "notes": [],
+      "radius": {
+        "container": 15
+      }
+    }
+  ]
+}
