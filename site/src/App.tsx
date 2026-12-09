@@ -437,6 +437,7 @@ function Pricing() {
           ))}
         </ul>
         <p className="site-note" data-reveal>{PRICING.note}</p>
+        <p className="site-note" data-reveal>{PRICING.support.text} <a href={LINKS.sponsor}>{PRICING.support.action}</a>.</p>
       </div>
     </section>
   );

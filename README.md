@@ -156,6 +156,10 @@ MyUI follows semantic versioning (see Getting started / Versioning in Storybook)
 
 Trusted publishing is set up once on npmjs.com (package settings > Trusted publisher: GitHub Actions, `rbbds/MyUI`, `publish.yml`). Version 1.0.0 was published by hand, because npm can only add a trusted publisher to a package that exists.
 
+## Support MyUI
+
+The React library is free and open source. If it saves you time, you can [sponsor the work on GitHub Sponsors](https://github.com/sponsors/rbbds). It is a thank you: sponsors do not get extra features or support.
+
 ## License
 
 The React package is MIT licensed, see [LICENSE](LICENSE). The Figma file is sold separately under its own license.

@@ -5,6 +5,8 @@
 ### Added
 - **LinkButton**: a link that looks like a button, for going to another page ("Get started", "View pricing"). It is a real `<a href>` with `hierarchy`, `size`, `iconLeading`, `iconTrailing` and `fullWidth`, and it uses the LinkProvider of your router. A link can not be disabled or loading: use Button for actions. New story "As a link (LinkButton)". The product site now uses it and no longer has its own copy.
 
+- **Sponsor button**: `.github/FUNDING.yml` adds the Sponsor button to the repository (GitHub Sponsors, account `rbbds`). The product site has a line under the pricing, a link in the footer and a question in the FAQ. The README has a section "Support MyUI".
+
 ### Fixed
 - **Accordion**: with more than 6 items the panels have no `region` role, and now also no `aria-labelledby`. A name on an element without a role is not allowed (axe: aria-prohibited-attr). The button still names the panel through `aria-controls`.
 
