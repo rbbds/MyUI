@@ -1,6 +1,6 @@
 # MyUI (@rbbds/ui): projectoverzicht
 
-Stand: 23 november 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
+Stand: 9 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
 
 Eigen white-label design system van Robert Trimp: een Figma-library plus een React-library met Storybook, om te hergebruiken in eigen projecten en voor klanten. Los van PGGM.
 
@@ -300,6 +300,17 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #75 | File upload: bestanden als slot in het component. File upload item: slots `media`, `actions`, `children`, status `processing`, verwijderen na complete. Patroon "artwork check" als story |
 | #76 | Release 1.10.0 |
 | #77 | Releasestappen gecorrigeerd (Robert publiceert de GitHub Release), namen van stories in de zijbalk |
+| #78–#84, #87, #88 | Productsite in `site/` (www.myui.nl): onepager met MyUI-componenten, productvideo's (breed en rechtop), ogen in het logo, vijf redenen, demovideo van de brand-skill, verschil solo en team |
+| #85 | README van de brand-skill: laat je AI-assistent de skill instellen |
+| #86 | Fix: het mobiele menu van Header sluit na een druk op een link |
+| #89, #90 | Storybook op `www.myui.nl/docs`, oude adres `my-ui-two.vercel.app` stuurt door |
+| #91 | Brand-skill schrijft het merk in het MyUI Figma-bestand via de Figma-koppeling (MCP): `skills/myui-brand/figma.md` |
+| #92 | Brand-skill: adviesstap voor de bevestigtabel |
+| #93 | Brand-skill: hoeken uit de brandguide op de radius-stappen (`radius` in het schema) |
+| #94 | Eigen kleur voor de primaire knop: `brand/color/primary-solid` en `primary-solid-dark`, `color/foreground/on-brand`, `toggle/knob-on`, `colors.primaryButton` in de skill |
+| #95 | Brand builder: knopkleur en hoeken, import van `primaryButton` en `radius` |
+| #96 | Brand-skill: label van de Brand preview in de opruimstap |
+| #97 | Release 1.11.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |

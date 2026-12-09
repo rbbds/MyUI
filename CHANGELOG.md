@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.11.0 (9 December 2026)
 
 ### Changed
 - **myui-brand skill: advice before you confirm.** The skill now looks at a brand guide as a designer, not only as a copier. Before the confirm table it names up to three points: a red primary color that looks like the destructive button, sizes that are not on the 4 px grid, things outside the brand layer that are not taken over, and choices that are weak on screens. The user decides. In Figma the skill no longer rewrites texts it is not sure about: it shows them and asks.
