@@ -178,7 +178,7 @@ export const PRICING = {
   title: 'React is free. Figma is a small one-time price.',
   text: 'No subscription. Pay once for the Figma file and use it for as long as you want. Solo and team are the same file: the license is the difference.',
   soon: 'Coming soon',
-  note: 'Prices are one-time and in euros. Both licenses are for unlimited projects, also for clients. You may not resell or share the file as a UI kit. The Figma file comes without support. Updates arrive when they are ready.',
+  note: 'Prices are one-time and in euros. Both licenses are for unlimited projects, also for clients. You may not resell or share the file as a UI kit. The Figma file needs a paid Figma plan (Professional or higher) and comes without support. Updates arrive when they are ready.',
   plans: [
     {
       id: 'react', name: 'React library', price: 0, period: 'Free, forever', text: 'Open source with an MIT license.',
@@ -208,8 +208,9 @@ export const FAQ = {
     { id: 'when', q: 'When can I buy the Figma file?', a: 'Soon. We are finishing the last steps. The React library is ready now, so you can already start building.' },
     { id: 'license', q: 'What is the difference between solo and team?', a: 'The file is the same. The license is different. Solo is for one person. Team is for everyone in one company, and lets you publish MyUI as a shared library for your colleagues. We can not check how many people use the file. We trust you to pick the license that fits.' },
     { id: 'deliver', q: 'How do I get the Figma file?', a: 'After you pay, you get a .fig file to download. You open it in your own Figma account and it is yours to change.' },
+    { id: 'figma-plan', q: 'Does the Figma file work on a free Figma account?', a: 'No. MyUI uses variable modes: for light and dark, for the styles, for sizes and for screen sizes. Figma only gives modes on a paid plan, so you need Professional or higher. The React library has no such limit.' },
     { id: 'brand', q: 'How do I add my own brand?', a: 'Change the brand tokens: colors, fonts, corners, border width and the color of the primary button. Use the Brand builder in Storybook, or let the brand skill read your brand guide. You do not change the components.' },
-    { id: 'figma-brand', q: 'Can the brand skill update my Figma file?', a: 'Yes, when your AI tool is connected to Figma. Figma calls this the Figma MCP server. The skill shows a plan first and waits for your yes. It only changes the brand variables. You choose: only your brand, or your brand next to the examples. How many brands fit in one file depends on your Figma plan. No connection? Then you get the values to type in by hand.' },
+    { id: 'figma-brand', q: 'Can the brand skill update my Figma file?', a: 'Yes, when your AI tool is connected to Figma. Figma calls this the Figma MCP server. The skill shows a plan first and waits for your yes. It only changes the brand variables. You choose: only your brand, or your brand next to the examples. How many brands fit in one file depends on your paid Figma plan. No connection? Then you get the values to type in by hand.' },
     { id: 'red', q: 'My brand color is red. Will my buttons look like delete buttons?', a: 'They do not have to. The primary button can have its own color, for example black. Your red stays the brand color in links and accents. The brand skill gives this advice when it sees a red brand color, and you decide.' },
     { id: 'grid', q: 'My brand guide uses sizes like 15 px. Does that work?', a: 'MyUI builds on a 4 px grid, so components line up. Corners from your brand guide go to the nearest step: 15 px becomes 16 px. The skill tells you what it changed. Spacing and component sizes stay the same for every brand.' },
     { id: 'dark', q: 'Does it have a dark mode?', a: 'Yes. Every style has a light and a dark theme. You switch with one attribute, for the whole page or for one section.' },
