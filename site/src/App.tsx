@@ -1,4 +1,4 @@
-import { useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import {
   Accessibility, ArrowRight, Check, Clock, Code, FileUp, ListChecks, Moon, Palette, Pause, PenTool, Play, RotateCcw,
   Sparkles, Sun, WandSparkles,
@@ -139,14 +139,39 @@ function WhyCard({ icon, title, text, index }: { icon: string; title: string; te
   );
 }
 
+const PHONE = '(max-width: 599px)';
+
+/**
+ * Phones get the upright video (4:5), wider screens the wide one (16:9). The choice follows the screen width,
+ * but never while the video is playing or paused halfway: turning a phone must not restart the video.
+ */
+function useUpright(player: RefObject<HTMLVideoElement | null>) {
+  const [upright, setUpright] = useState(() => Boolean(VIDEO.mobile.src) && window.matchMedia(PHONE).matches);
+  useEffect(() => {
+    if (!VIDEO.mobile.src) return;
+    const query = window.matchMedia(PHONE);
+    const onChange = () => {
+      const video = player.current;
+      if (video && (!video.paused || video.currentTime > 0)) return;
+      setUpright(query.matches);
+    };
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, [player]);
+  return upright;
+}
+
 function Video() {
+  const player = useRef<HTMLVideoElement>(null);
+  const upright = useUpright(player);
+  const file = upright ? VIDEO.mobile : VIDEO;
   return (
     <section id="video" className="site-section site-container" aria-labelledby="video-title">
       <SectionHead id="video-title" eyebrow={VIDEO_SECTION.eyebrow} title={VIDEO_SECTION.title} text={VIDEO_SECTION.text} />
-      <div className="site-video" data-reveal>
+      <div className={cx('site-video', upright && 'site-video--upright')} data-reveal>
         {VIDEO.src ? (
-          <video className="site-video__player" controls playsInline preload="metadata" poster={VIDEO.poster || undefined} aria-label={VIDEO.title}>
-            <source src={VIDEO.src} type="video/mp4" />
+          <video key={file.src} ref={player} className="site-video__player" controls playsInline preload="metadata" poster={file.poster || undefined} aria-label={VIDEO.title}>
+            <source src={file.src} type="video/mp4" />
           </video>
         ) : (
           <div className="site-video__soon">
