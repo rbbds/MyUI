@@ -293,6 +293,16 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.11.0',
+    items: [
+      'New brand variables brand/color/primary-solid and brand/color/primary-solid-dark (surface, surface-hover, surface-pressed and foreground): a brand can give the primary button its own color, such as black next to a colored brand, with its own values for Dark. Iris, Forest and Berry keep primary 600, 700 and 800 with white text.',
+      'Every full brand surface follows these variables: the primary button, the checked checkbox and radio, the toggle, progress, slider, stepper and the selected day in the calendar. Links, focus and light tints keep brand/color/primary.',
+      'New variable color/foreground/on-brand in ↳ theme, and base-tokens/color/foreground/on-brand: text and icons on a full brand surface. Eight component tokens use it instead of on-solid. on-solid stays white, for the destructive button and the notification count.',
+      'Toggle: new token toggle/knob-on. The knob follows on-brand when the toggle is on, so it stays visible on a light track.',
+      'Nothing changes in how the file looks until you change the new variables.',
+    ],
+  },
+  {
     version: '1.10.0',
     items: [
       'Selection card has a native Badge slot next to the title (Show badge), a Meta text below the explanation (Show meta) and a native Content slot below the option (Show content). All off by default.',
