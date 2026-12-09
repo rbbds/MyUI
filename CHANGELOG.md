@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- **myui-brand skill: several brands in one run.** Give `{ "brands": [ ... ] }` and the script writes `brands.css` with all brands side by side: pick one with `data-brand="<name>"` on `<html>`. Each brand block also holds the shape of its style (corners, border width, title weight), so a brand based on Forest or Berry needs no second attribute. You also get one CSS file per brand, `brands.json` and `figma-brands.json`. The skill writes each brand into its own mode in Figma, in an order that keeps the example modes until they are no longer needed. New example `brands-input.json`.
+- **myui-brand skill**: the Figma values now always hold the shape of the style and links back to the MyUI default for the button and heading colors. A brand then looks right in a file where the example modes are gone, and values of another brand do not come along. `npm run check:brand` checks that the shape in the script matches `tokens.css`.
 - **LinkButton**: a link that looks like a button, for going to another page ("Get started", "View pricing"). It is a real `<a href>` with `hierarchy`, `size`, `iconLeading`, `iconTrailing` and `fullWidth`, and it uses the LinkProvider of your router. A link can not be disabled or loading: use Button for actions. New story "As a link (LinkButton)". The product site now uses it and no longer has its own copy.
 
 ### Fixed

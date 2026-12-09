@@ -149,6 +149,35 @@ function radiusFor(input) {
 }
 const radiusEntries = (radius) => Object.entries(radius || {}).flatMap(([group, g]) => Object.entries(g.steps).map(([size, step]) => [group, size, step]));
 
+/* ---------- shape of a style ---------- */
+/* What makes Iris, Forest and Berry differ in shape: corners, one border width and two title weights.
+   [group, size, primitive collection in Figma, prefix of the primitive, Iris, Forest, Berry]. Copy of the ↳ brand modes in Figma
+   and of tokens.css; `npm run check:brand` fails when they drift apart. Used for the Figma values (so a brand does not depend on
+   the example modes still being in the file) and for brands.css (several brands side by side). */
+const SHAPE = [
+  ...[['control', 'xxs', '0,5', '0', '0,5'], ['control', 'xs', '1', '0', '1'], ['control', 'sm', '1,5', '0', 'full'], ['control', 'md', '2', '0', 'full'], ['control', 'lg', '2,5', '0', 'full'],
+    ['containers', 'xxs', '0,5', '0', '0,5'], ['containers', 'xs', '1', '0', '1'], ['containers', 'sm', '2', '0', '4'], ['containers', 'md', '3', '0', '5'], ['containers', 'lg', '4', '0', '6'],
+    ['overlays', 'xs', '1', '0', '1'], ['overlays', 'sm', '2', '0', '4'], ['overlays', 'md', '3', '0', '5'], ['overlays', 'lg', '4', '0', '6']].map(([g, s, ...v]) => [`radius/${g}/${s}`, '∙ border', 'radius', ...v]),
+  ['border-width/control/default', '∙ border', 'width', '1', '1', '2'],
+  ['font-weight/titles/semibold', '∙ typography', 'font-weight', '600', '600', '800'],
+  ['font-weight/titles/bold', '∙ typography', 'font-weight', '700', '700', '800'],
+];
+const STYLE_INDEX = { iris: 3, forest: 4, berry: 5 };
+/* { 'radius/control/md': { collection, alias: 'radius/2', css: 'var(--radius-2)' }, … } for a style, with your own corners on top. */
+function shapeFor(style, radius) {
+  const out = Object.fromEntries(SHAPE.map((row) => [row[0], { collection: row[1], alias: `${row[2]}/${row[STYLE_INDEX[style]]}` }]));
+  for (const [g, size, step] of radiusEntries(radius)) out[`radius/${g}/${size}`] = { collection: '∙ border', alias: `radius/${step}` };
+  for (const v of Object.values(out)) v.css = `var(--${v.alias.replace(/[\/,]/g, '-')})`;
+  return out;
+}
+/* The default links of the button and heading variables in ↳ brand (the same in Iris, Forest and Berry). */
+const FIGMA_DEFAULTS = {
+  ...Object.fromEntries(['', '-dark'].flatMap((d) => [[`primary-solid${d}/surface`, 'brand/color/primary/600'], [`primary-solid${d}/surface-hover`, 'brand/color/primary/700'], [`primary-solid${d}/surface-pressed`, 'brand/color/primary/800'], [`primary-solid${d}/foreground`, 'base/white']])),
+  'accent-solid/surface': 'brand/color/accent/400', 'accent-solid/surface-hover': 'brand/color/accent/500', 'accent-solid/surface-pressed': 'brand/color/accent/600', 'accent-solid/foreground': 'brand/color/neutral/900',
+  heading: 'brand/color/neutral/900',
+};
+export const STYLE_SHAPE = Object.fromEntries(Object.keys(STYLE_INDEX).map((s) => [s, shapeFor(s, null)]));
+
 /* ---------- brand ---------- */
 const DARK_SURFACE = '#0b0f17';
 const STYLES = { iris: 'Iris', forest: 'Forest', berry: 'Berry' };
@@ -271,6 +300,7 @@ export function buildBrand(input) {
   if (otherFails.length) warnings.push(`Contrast too low: ${otherFails.map((f) => `${f.label} ${f.ratio}:1 (need ${f.min || 4.5}:1)`).join(', ')}. Pick a darker color for that field, or leave it out to keep the MyUI default.`);
   const extra = [...(neutral ? [['neutral', neutral]] : []), ...STATUS.filter((k) => status[k]).map((k) => [k, status[k]])];
   const radius = radiusFor(input.radius);
+  const shape = shapeFor(input.style, radius);
   for (const [group, g] of Object.entries(radius || {})) if (group !== 'overlays' && g.px !== 'full' && g.px !== g.input) warnings.push(`Corners of ${group === 'control' ? 'buttons and fields' : 'cards and panels'}: ${g.input} px is not a MyUI radius step. Used ${g.px} px, the nearest step on the 4 px grid.`);
   const brandSlug = slug(input.name);
   const name = STYLES[input.style];
@@ -291,13 +321,15 @@ ${pButton ? [['', pButton], ['-dark', pButton.dark]].map(([d, s]) => `  --brand-
     mode: input.name,
     basedOn: name,
     values: {
+      /* Links back to the MyUI default, for what this brand does not set. They undo values that were copied from another mode. */
+      ...Object.fromEntries(Object.entries(FIGMA_DEFAULTS).map(([k, alias]) => [`brand/color/${k}`, { alias, collection: alias.startsWith('base/') ? '∙ color' : '↳ brand', default: true }])),
       ...Object.fromEntries(STEPS.map((s) => [`brand/color/primary/${s}`, primary.scale[s]])),
       ...(accent ? Object.fromEntries(STEPS.map((s) => [`brand/color/accent/${s}`, accent.scale[s]])) : {}),
       ...(pButton ? Object.fromEntries([['', pButton], ['-dark', pButton.dark]].flatMap(([d, s]) => [['surface', s.surface], ['surface-hover', s.hover], ['surface-pressed', s.pressed], ['foreground', s.foreground]].map(([k, v]) => [`brand/color/primary-solid${d}/${k}`, v]))) : {}),
       ...(button ? { 'brand/color/accent-solid/surface': button.surface, 'brand/color/accent-solid/surface-hover': button.hover, 'brand/color/accent-solid/surface-pressed': button.pressed, 'brand/color/accent-solid/foreground': button.foreground } : {}),
       ...(heading ? { 'brand/color/heading': heading } : {}),
       ...Object.fromEntries(extra.flatMap(([k, sc]) => STEPS.map((s) => [`brand/color/${k}/${s}`, sc[s]]))),
-      ...Object.fromEntries(radiusEntries(radius).map(([g, size, step]) => [`brand/radius/${g}/${size}`, { alias: `radius/${step}`, collection: '∙ border' }])),
+      ...Object.fromEntries(Object.entries(shape).map(([k, v]) => [`brand/${k}`, { alias: v.alias, collection: v.collection }])),
       'brand/font/body': input.fonts.body,
       'brand/font/title': input.fonts.title,
     },
@@ -314,7 +346,31 @@ ${pButton ? [['', pButton], ['-dark', pButton.dark]].map(([d, s]) => `  --brand-
     checks,
     warnings: [...(input.notes || []), ...warnings],
   };
-  return { brand, css, figma, slug: brandSlug };
+  /* The declarations only, and the shape of the style: for brands.css, where the brand has its own data-brand value. */
+  const declarations = css.slice(css.indexOf('{\n') + 2, css.lastIndexOf('}'));
+  const shapeCss = Object.entries(shape).filter(([k]) => !(radius && k.startsWith('radius/') && declarations.includes(`--brand-${k.replace(/\//g, '-')}:`))).map(([k, v]) => `  --brand-${k.replace(/\//g, '-')}: ${v.css};\n`).join('');
+  return { brand, css, figma, slug: brandSlug, block: `:root[data-brand="${brandSlug}"] {\n${shapeCss}${declarations}}\n` };
+}
+
+/* Several brands in one run: { "brands": [ … ] }. Every brand gets its own data-brand value in brands.css. */
+export function buildBrands(list) {
+  if (!Array.isArray(list) || !list.length) return { errors: ['brands must be a list with at least one brand.'] };
+  const results = list.map((b) => buildBrand(b));
+  const errors = results.flatMap((r, i) => (r.errors || []).map((e) => `Brand ${i + 1}${list[i]?.name ? ` (${list[i].name})` : ''}: ${e}`));
+  if (errors.length) return { errors };
+  const slugs = results.map((r) => r.slug);
+  for (const s of slugs) {
+    if (STYLES[s]) errors.push(`The brand name "${s}" is the name of a MyUI style. Pick another name.`);
+    if (slugs.indexOf(s) !== slugs.lastIndexOf(s) && !errors.some((e) => e.includes(`"${s}" is used`))) errors.push(`The brand name "${s}" is used more than once.`);
+  }
+  if (errors.length) return { errors };
+  const css = `/* ${results.map((r) => r.brand.name).join(', ')}: brands side by side. Generated by the MyUI brand skill.
+   1. Load this file after @rbbds/ui/styles.css.
+   2. Pick a brand with data-brand on <html>: ${slugs.map((s) => `"${s}"`).join(', ')}.
+      Each block also holds the shape of its style, so you do not set "forest" or "berry".
+   3. Host the fonts yourself (check the font license first). */
+${results.map((r) => r.block).join('\n')}`;
+  return { results, css, figma: results.map((r) => r.figma) };
 }
 
 /* ---------- CLI ---------- */
@@ -324,6 +380,22 @@ if (isMain) {
   if (!file) { console.error('Usage: node build-brand.mjs <brand-input.json> [output folder]'); process.exit(1); }
   let input;
   try { input = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { console.error(`Cannot read ${file}: ${e.message}`); process.exit(1); }
+  if (Array.isArray(input.brands)) {
+    const m = buildBrands(input.brands);
+    if (m.errors) { console.error('The brand input is not valid:\n- ' + m.errors.join('\n- ')); process.exit(1); }
+    mkdirSync(out, { recursive: true });
+    writeFileSync(join(out, 'brands.json'), JSON.stringify(m.results.map((r) => r.brand), null, 2) + '\n');
+    writeFileSync(join(out, 'brands.css'), m.css);
+    writeFileSync(join(out, 'figma-brands.json'), JSON.stringify(m.figma, null, 2) + '\n');
+    for (const r of m.results) {
+      writeFileSync(join(out, `brand-${r.slug}.css`), r.css);
+      console.log(`Brand "${r.brand.name}" (style ${STYLES[r.brand.style]}), data-brand="${r.slug}"`);
+      for (const c of r.brand.checks) console.log(`${c.pass ? 'PASS' : 'FAIL'}  ${c.label}: ${c.ratio}:1`);
+      for (const w of r.brand.warnings) console.log(`NOTE  ${w}`);
+    }
+    console.log(`Files in ${out}/: brands.css (all brands, pick one with data-brand), ${m.results.map((r) => `brand-${r.slug}.css`).join(', ')}, brands.json, figma-brands.json`);
+    process.exit(0);
+  }
   const r = buildBrand(input);
   if (r.errors) { console.error('The brand input is not valid:\n- ' + r.errors.join('\n- ')); process.exit(1); }
   mkdirSync(out, { recursive: true });

@@ -23,7 +23,7 @@ Do not pretend you updated Figma. Stop here.
    - **My brand next to the examples.** Iris, Forest and Berry stay. Their brand is added as a new mode. Good for trying it out.
 3. **Which Figma plan do they have?** Starter (free), Professional, Organization, Enterprise, or not sure.
 
-Do they want several brands of their own in one file? Run this for each brand with "next to the examples". Tell them that the CSS for several brands side by side is not built by this skill yet.
+Do they have several brands of their own? Then the script wrote `figma-brands.json`: a list with one entry per brand. See "Several brands" in step 5.
 
 ### Advice per plan
 
@@ -67,6 +67,8 @@ Add: how many values you will write, that you only touch `↳ brand`, and that r
 - The base is the mode named in `basedOn` in `figma-brand.json` (Iris, Forest or Berry). It gives the shape: corner radius, border width and font weights.
 - Colors in Figma go from 0 to 1, not 0 to 255.
 - A value in `figma-brand.json` can be an object: `{ "alias": "radius/2,5", "collection": "∙ border" }`. That is a link, not a number. Find the variable with that name in that collection and set an alias to it. Never write the pixel value: the link to the primitive must stay. Is the variable not there? Stop and say so.
+- Some links have `"default": true`. They point back to the MyUI default, for what this brand does not set (the button colors and the heading color), and undo values that came along from another mode. Is the variable of such a link missing in an older copy of the file? Skip it.
+- The values always hold the shape of the style: corners, one border width and two title weights. So the brand looks right even when the example modes are gone.
 - Work in small steps: colors first, then corners, then fonts, then removing modes. Check the result after each step.
 - Did a step fail and you do not know if it ran? Read the file first. Never repeat a write blindly.
 
@@ -85,6 +87,16 @@ Frames that pointed to a removed mode fall back to the default mode. That is fin
 1. Add a mode with the brand name.
 2. **Copy every value of the base mode into the new mode.** A new mode does not start as a copy of the base. If you skip this, corners and borders are silently wrong.
 3. Write the values from `figma-brand.json` into it.
+
+### Several brands
+
+`figma-brands.json` is a list. Work through it in this order, so the example modes are still there when you copy from them:
+
+1. **Only my brands:** the first brand goes into the default mode, as in "Only my brand", but do not remove the other modes yet. Every next brand gets a new mode, as in "next to the examples". Remove the example modes that are left at the very end.
+2. **Next to the examples:** every brand gets a new mode.
+3. Count first: the number of modes after you are done must fit the Figma plan (see step 2). Say so before you start when it does not fit.
+
+Is the base mode of a brand gone, because the examples were removed in an earlier run? Copy from the default mode. The shape and the default links in the values then put the brand right. Tell the user one thing: grays, status colors and the accent of the brand in the default mode come along, unless this brand sets its own.
 
 ### Fonts
 
@@ -141,7 +153,7 @@ Read back and report:
 - A few values in the new mode, next to `figma-brand.json`.
 - With corners: `component-tokens/action/button/radius` and `component-tokens/content/card/radius`, resolved the same way, must be the sizes the script printed.
 - One component token through the whole chain: `component-tokens/action/button/primary/surface-default`, resolved on a frame in the new mode, must be the `brand/color/primary/600` you wrote. With a primary button color it must be `brand/color/primary-solid/surface`.
-- Older copies of the MyUI file do not have `brand/color/primary-solid/*`. The check in step 3 then stops you. Tell the user to get the newest MyUI Figma file, or go on without the button color after they agree.
+- Older copies of the MyUI file do not have `brand/color/primary-solid/*`. Links with `"default": true` to them can be skipped. Does the brand set its own primary button color? Then stop: tell the user to get the newest MyUI Figma file, or go on without the button color after they agree.
 - If your tool can take a screenshot, show one template or component in the new mode.
 
 ## 7. Offer to tidy up the file
@@ -168,5 +180,4 @@ Tell the user in a few lines:
 
 - A different primary button color per brand mode is supported, a preview of the dark theme is not: check Dark yourself by switching the `↳ theme` mode on a frame.
 
-- Several brands of your own in one run, with CSS for all of them.
 - Tuning the dark theme per brand.

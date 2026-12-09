@@ -2,93 +2,279 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/rbbds/MyUI/skills/myui-brand/brand.schema.json",
   "title": "MyUI brand input",
-  "description": "The brand choices that the myui-brand skill takes from a brand guide or moodboard. build-brand.mjs turns this into color scales, CSS and Figma values.",
-  "type": "object",
-  "required": ["name", "style", "colors", "fonts"],
-  "additionalProperties": false,
-  "properties": {
-    "$schema": { "type": "string" },
-    "name": { "type": "string", "minLength": 1, "description": "Brand name. Becomes the file name brand-<slug>.css and the mode name in Figma." },
-    "style": {
-      "enum": ["iris", "forest", "berry"],
-      "description": "Base style. Sets the shape: iris = soft corners, forest = square corners, berry = round (pill) corners, heavier titles and 2 px borders."
+  "description": "The brand choices that the myui-brand skill takes from a brand guide or moodboard. build-brand.mjs turns this into color scales, CSS and Figma values. Give one brand, or several brands side by side as { \"brands\": [ ... ] }.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/brand"
     },
-    "colors": {
+    {
       "type": "object",
-      "required": ["primary"],
+      "required": [
+        "brands"
+      ],
       "additionalProperties": false,
       "properties": {
-        "primary": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Main brand color: buttons, links, focus, active states." },
-        "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Optional second brand color: highlights, badges, tags, illustrations." },
-        "heading": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Optional. Color of titles and headings in Light, when it differs from the body text. In Dark titles keep the light text color. Leave it out to use the text color." },
-        "neutral": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Optional. Tints the grays (text, borders, backgrounds) with the hue of this color. A color without hue gives pure grays. Leave it out to keep the MyUI grays." },
-        "success": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Optional. Your own color for success. Leave it out to keep the MyUI green." },
-        "warning": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Optional. Your own color for warnings. Leave it out to keep the MyUI orange." },
-        "error": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Optional. Your own color for errors and destructive buttons. Leave it out to keep the MyUI red." },
-        "info": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Optional. Your own color for information. Leave it out to keep the MyUI blue." },
-        "primaryButton": {
+        "$schema": {
+          "type": "string"
+        },
+        "brands": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Several brands in one run. Each brand gets its own data-brand value in brands.css and its own mode in Figma. A brand name can not be iris, forest or berry.",
+          "items": {
+            "$ref": "#/$defs/brand"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "brand": {
+      "type": "object",
+      "required": [
+        "name",
+        "style",
+        "colors",
+        "fonts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Brand name. Becomes the file name brand-<slug>.css and the mode name in Figma."
+        },
+        "style": {
+          "enum": [
+            "iris",
+            "forest",
+            "berry"
+          ],
+          "description": "Base style. Sets the shape: iris = soft corners, forest = square corners, berry = round (pill) corners, heavier titles and 2 px borders."
+        },
+        "colors": {
           "type": "object",
+          "required": [
+            "primary"
+          ],
           "additionalProperties": false,
-          "description": "Optional. Gives the primary button its own color, apart from the brand scale. Use it for a black or neutral button next to a colored brand. Every full brand surface follows: primary button, checked checkbox and radio, toggle, progress and slider. Links, focus and light tints keep colors.primary. Use {} for the exact primary color.",
           "properties": {
-            "surface": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Button color. Default: colors.primary." },
-            "hover": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Button color on hover. Default: a step lighter on a dark color, a step darker on a light one." },
-            "pressed": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Button color while pressed. Default: one more step." },
-            "foreground": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Text and icon color. Default: white or gray 900, whichever has the most contrast." },
-            "dark": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Main brand color: buttons, links, focus, active states."
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Optional second brand color: highlights, badges, tags, illustrations."
+            },
+            "heading": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Optional. Color of titles and headings in Light, when it differs from the body text. In Dark titles keep the light text color. Leave it out to use the text color."
+            },
+            "neutral": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Optional. Tints the grays (text, borders, backgrounds) with the hue of this color. A color without hue gives pure grays. Leave it out to keep the MyUI grays."
+            },
+            "success": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Optional. Your own color for success. Leave it out to keep the MyUI green."
+            },
+            "warning": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Optional. Your own color for warnings. Leave it out to keep the MyUI orange."
+            },
+            "error": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Optional. Your own color for errors and destructive buttons. Leave it out to keep the MyUI red."
+            },
+            "info": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$",
+              "description": "Optional. Your own color for information. Leave it out to keep the MyUI blue."
+            },
+            "primaryButton": {
               "type": "object",
               "additionalProperties": false,
-              "description": "The same four fields for the dark theme. Default: the same colors when they stand out on the dark background, else a white button with dark text.",
-              "properties": { "surface": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Button color in Dark." }, "hover": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Hover in Dark." }, "pressed": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Pressed in Dark." }, "foreground": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Text and icon color in Dark." } }
+              "description": "Optional. Gives the primary button its own color, apart from the brand scale. Use it for a black or neutral button next to a colored brand. Every full brand surface follows: primary button, checked checkbox and radio, toggle, progress and slider. Links, focus and light tints keep colors.primary. Use {} for the exact primary color.",
+              "properties": {
+                "surface": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Button color. Default: colors.primary."
+                },
+                "hover": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Button color on hover. Default: a step lighter on a dark color, a step darker on a light one."
+                },
+                "pressed": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Button color while pressed. Default: one more step."
+                },
+                "foreground": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Text and icon color. Default: white or gray 900, whichever has the most contrast."
+                },
+                "dark": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "description": "The same four fields for the dark theme. Default: the same colors when they stand out on the dark background, else a white button with dark text.",
+                  "properties": {
+                    "surface": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "description": "Button color in Dark."
+                    },
+                    "hover": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "description": "Hover in Dark."
+                    },
+                    "pressed": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "description": "Pressed in Dark."
+                    },
+                    "foreground": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$",
+                      "description": "Text and icon color in Dark."
+                    }
+                  }
+                }
+              }
+            },
+            "accentButton": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "Optional. Makes the accent button use your exact accent color instead of accent 400 with dark text. Use {} to let the script pick hover, pressed and the text color. Needs colors.accent.",
+              "properties": {
+                "surface": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Button color. Default: colors.accent."
+                },
+                "hover": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Button color on hover. Default: one step darker."
+                },
+                "pressed": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Button color while pressed. Default: two steps darker."
+                },
+                "foreground": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$",
+                  "description": "Text and icon color. Default: white or gray 900, whichever has the most contrast."
+                }
+              }
             }
           }
         },
-        "accentButton": {
+        "radius": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Optional. Makes the accent button use your exact accent color instead of accent 400 with dark text. Use {} to let the script pick hover, pressed and the text color. Needs colors.accent.",
+          "description": "Optional. Corner sizes from the brand guide. Leave it out to keep the corners of the style. Sizes go to the nearest MyUI radius step (0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36 or 40 px). The other sizes of the group follow in proportion.",
           "properties": {
-            "surface": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Button color. Default: colors.accent." },
-            "hover": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Button color on hover. Default: one step darker." },
-            "pressed": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Button color while pressed. Default: two steps darker." },
-            "foreground": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Text and icon color. Default: white or gray 900, whichever has the most contrast." }
+            "control": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 40
+                },
+                {
+                  "const": "full"
+                }
+              ],
+              "description": "Corner of a button or field in the default size, in px. \"full\" gives pill shapes."
+            },
+            "container": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 40,
+              "description": "Corner of a card or panel in the default size, in px. Dialogs and menus follow."
+            }
           }
+        },
+        "fonts": {
+          "type": "object",
+          "required": [
+            "body",
+            "title"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "type": "string",
+              "description": "Font family for text, for example \"Inter\"."
+            },
+            "title": {
+              "type": "string",
+              "description": "Font family for titles."
+            },
+            "serif": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Names of the fonts above that are serif fonts. Used for the fallback stack."
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "description": "Where each choice comes from, so the user can check it.",
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "from",
+              "confidence"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "type": "string",
+                "description": "For example colors.primary or style."
+              },
+              "from": {
+                "type": "string",
+                "description": "For example \"Brand guide p. 12\" or \"Screenshot 2, buttons\"."
+              },
+              "confidence": {
+                "enum": [
+                  "stated",
+                  "measured",
+                  "estimated"
+                ],
+                "description": "stated = written in the guide, measured = sampled from an image, estimated = your interpretation."
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Warnings for the user, for example a font that needs a license."
         }
       }
-    },
-    "radius": {
-      "type": "object",
-      "additionalProperties": false,
-      "description": "Optional. Corner sizes from the brand guide. Leave it out to keep the corners of the style. Sizes go to the nearest MyUI radius step (0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36 or 40 px). The other sizes of the group follow in proportion.",
-      "properties": {
-        "control": { "oneOf": [{ "type": "number", "minimum": 0, "maximum": 40 }, { "const": "full" }], "description": "Corner of a button or field in the default size, in px. \"full\" gives pill shapes." },
-        "container": { "type": "number", "minimum": 0, "maximum": 40, "description": "Corner of a card or panel in the default size, in px. Dialogs and menus follow." }
-      }
-    },
-    "fonts": {
-      "type": "object",
-      "required": ["body", "title"],
-      "additionalProperties": false,
-      "properties": {
-        "body": { "type": "string", "description": "Font family for text, for example \"Inter\"." },
-        "title": { "type": "string", "description": "Font family for titles." },
-        "serif": { "type": "array", "items": { "type": "string" }, "description": "Names of the fonts above that are serif fonts. Used for the fallback stack." }
-      }
-    },
-    "sources": {
-      "type": "array",
-      "description": "Where each choice comes from, so the user can check it.",
-      "items": {
-        "type": "object",
-        "required": ["field", "from", "confidence"],
-        "additionalProperties": false,
-        "properties": {
-          "field": { "type": "string", "description": "For example colors.primary or style." },
-          "from": { "type": "string", "description": "For example \"Brand guide p. 12\" or \"Screenshot 2, buttons\"." },
-          "confidence": { "enum": ["stated", "measured", "estimated"], "description": "stated = written in the guide, measured = sampled from an image, estimated = your interpretation." }
-        }
-      }
-    },
-    "notes": { "type": "array", "items": { "type": "string" }, "description": "Warnings for the user, for example a font that needs a license." }
+    }
   }
 }

@@ -14,6 +14,7 @@ You help a designer or developer put their brand into MyUI. MyUI has one layer t
    - `brand.json`: all values, 12-step color scales and contrast checks
    - `brand-<name>.css`: CSS for the project
    - `figma-brand.json`: values for the `↳ brand` collection in Figma
+   With several brands: `brands.css`, a CSS file per brand, `brands.json` and `figma-brands.json` (see "Several brands").
 3. A short summary with the contrast results and what to do next.
 4. If the user wants it: their brand written into their MyUI Figma file (see `figma.md`).
 
@@ -71,6 +72,16 @@ Then show a small table before you build anything:
 | Corners | Buttons 10 px, cards 16 px | Brand guide p. 9 (15 px, rounded to the grid) | stated |
 
 Ask: "Shall I build the brand with these values, or do you want to change something?" Wait for the answer. Change what they ask.
+
+### Several brands
+
+Does the user have more than one brand, for example a house brand and two labels? Do steps 1 to 3 for each brand, with one confirm table per brand. Then write one input file: `{ "brands": [ { ... }, { ... } ] }`, each brand in the normal format. The script writes:
+
+- `brands.css`: all brands side by side. Pick one with `data-brand="<name>"` on `<html>`, for example `data-brand="red-door"`. Each brand block also holds the shape of its style, so you do not set `forest` or `berry`.
+- `brand-<name>.css` per brand, for a project that only needs one.
+- `brands.json` and `figma-brands.json`.
+
+A brand can not be called iris, forest or berry, and two brands can not have the same name.
 
 ### 4. Build
 
