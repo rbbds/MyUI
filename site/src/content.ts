@@ -12,6 +12,7 @@ export const LINKS = {
   license: 'https://github.com/rbbds/MyUI/blob/main/LICENSE',
   issues: 'https://github.com/rbbds/MyUI/issues',
   brandSkill: 'https://github.com/rbbds/MyUI/tree/main/skills/myui-brand',
+  sponsor: 'https://github.com/sponsors/rbbds',
 };
 
 export const INSTALL = 'npm install @rbbds/ui lucide-react';
@@ -178,6 +179,7 @@ export const PRICING = {
   title: 'React is free. Figma is a small one-time price.',
   text: 'No subscription. Pay once for the Figma file and use it for as long as you want. Solo and team are the same file: the license is the difference.',
   soon: 'Coming soon',
+  support: { text: 'The React library is free and stays free. Do you like MyUI?', action: 'Support the work on GitHub Sponsors' },
   note: 'Prices are one-time and in euros. Both licenses are for unlimited projects, also for clients. You may not resell or share the file as a UI kit. The Figma file needs a paid Figma plan (Professional or higher) and comes without support. Updates arrive when they are ready.',
   plans: [
     {
@@ -216,6 +218,7 @@ export const FAQ = {
     { id: 'dark', q: 'Does it have a dark mode?', a: 'Yes. Every style has a light and a dark theme. You switch with one attribute, for the whole page or for one section.' },
     { id: 'stack', q: 'What do I need to use the React library?', a: 'React 18 or newer. The components are written in TypeScript and styled with CSS variables. There is no CSS-in-JS and you do not need Tailwind. It also works with the Next.js App Router.' },
     { id: 'a11y', q: 'Is MyUI accessible?', a: 'Accessibility is part of every component: keyboard use, focus, screen reader names and contrast. We test every component with axe, in light and dark and in all three styles. A test can not find everything, so always check your own pages too.' },
+    { id: 'sponsor', q: 'Can I support MyUI?', a: 'Yes, and thank you. The React library is free and open source. If it saves you time, you can sponsor the work on GitHub Sponsors, once or every month. It is a thank you: sponsors do not get extra features or support.' },
     { id: 'support', q: 'Do I get support and updates?', a: 'Updates arrive when they are ready, and the changelog shows what changed. There is no personal support. Did you find a bug in the React library? Report it on GitHub.' },
   ],
 };
@@ -231,7 +234,7 @@ export const FOOTER = {
   tagline: 'Eyes on every detail',
   groups: [
     { title: 'Product', links: [{ label: 'Why MyUI', href: '#why' }, { label: 'Features', href: '#features' }, { label: 'Components', href: '#components' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }] },
-    { title: 'Developers', links: [{ label: 'Storybook', href: LINKS.storybook }, { label: 'GitHub', href: LINKS.github }, { label: 'npm', href: LINKS.npm }, { label: 'Changelog', href: LINKS.changelog }] },
+    { title: 'Developers', links: [{ label: 'Storybook', href: LINKS.storybook }, { label: 'GitHub', href: LINKS.github }, { label: 'npm', href: LINKS.npm }, { label: 'Changelog', href: LINKS.changelog }, { label: 'Sponsor MyUI', href: LINKS.sponsor }] },
     { title: 'Legal', links: [{ label: 'MIT license', href: LINKS.license }, { label: 'Report a bug', href: LINKS.issues }] },
   ],
   credits: 'Icons by Lucide. Fonts: Inter and Source Serif 4.',

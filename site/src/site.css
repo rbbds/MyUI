@@ -30,6 +30,7 @@ main:focus { outline: none; }
 .site-hint, .site-note { font-size: var(--text-body-sub-text-font-size); line-height: var(--text-body-sub-text-line-height); }
 .site-hint { min-height: var(--text-body-sub-text-line-height); }
 .site-note { margin-top: var(--base-spacing-8); text-align: center; }
+.site-note a { color: var(--base-color-foreground-brand); text-decoration: underline; text-underline-offset: 2px; border-radius: var(--base-radius-control-xs); }
 .site-eyebrow, .site-label { margin: 0; font-family: var(--text-body-sub-text-semibold-font-family); font-size: var(--text-body-sub-text-semibold-font-size); line-height: var(--text-body-sub-text-semibold-line-height); font-weight: var(--text-body-sub-text-semibold-font-weight); }
 .site-eyebrow { color: var(--base-color-foreground-brand); }
 .site-label { display: block; color: var(--base-color-foreground-primary); }
