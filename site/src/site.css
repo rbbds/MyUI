@@ -169,8 +169,10 @@ main:focus { outline: none; }
 .site-demo__list dd { margin: 0; }
 
 /* ---------- Brand skill ---------- */
-.site-flow { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--base-spacing-6); margin: 0; padding: 0; list-style: none; counter-reset: flow; }
-.site-flow__item { display: flex; flex-direction: column; align-items: center; gap: var(--base-spacing-3); padding: var(--base-spacing-8); text-align: center; }
+.site-skill-video { margin-bottom: var(--base-spacing-10); }
+.site-skill-video__controls { position: absolute; right: var(--base-spacing-4); bottom: var(--base-spacing-4); display: flex; gap: var(--base-spacing-2); }
+.site-flow { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--base-spacing-6); margin: 0; padding: 0; list-style: none; counter-reset: flow; }
+.site-flow__item { display: flex; flex-direction: column; align-items: center; gap: var(--base-spacing-3); padding: var(--base-spacing-6) var(--base-spacing-4); text-align: center; }
 .site-flow__item .site-body { max-width: 34ch; }
 
 /* ---------- Pricing ---------- */
@@ -208,6 +210,9 @@ main:focus { outline: none; }
   .site-hero__inner { gap: var(--base-spacing-10); }
   .site-float--a { right: -1%; }
   .site-float--b { left: -2%; }
+}
+@media (max-width: 1199px) {
+  .site-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) {
   .site-section { padding-block: var(--base-spacing-15); }

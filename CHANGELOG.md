@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- **Product site**: the brand skill section has a demo video (27.5 seconds). It starts by itself without sound when it scrolls into view, plays in a loop and stops when it leaves the screen. There is a pause button and a sound button. With reduced motion it only plays after a press on play. Phones get the upright version (4:5). The steps are now four: add the skill, share your brand (PDF, screenshots or a moodboard), check, get your tokens. New link "How to add the skill".
 - **Product site**: a new block right under the hero says in five lines why companies use MyUI. The six cards below it are now called "What you get" (`#features`), with their own link in the menu.
 - **Product site**: phones (screens up to 599 px wide) get an upright version of the product video (4:5, 1080×1350). Wider screens keep the wide video. Files: `site/public/myui-product-video-mobile.mp4` and `.jpg`; paths in `VIDEO.mobile` in `site/src/content.ts`.
 - **Product site**: the eyes of the MyUI logo follow the pointer, in the header and the footer. Only with a mouse or trackpad, and not with reduced motion. The logo component itself does not change.

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import {
-  Accessibility, ArrowRight, Check, Clock, Code, FileUp, ListChecks, Moon, Palette, Pause, PenTool, Play, RotateCcw,
+  Accessibility, ArrowRight, Check, Clock, Code, FileUp, ListChecks, Moon, Package, Volume2, VolumeX, Palette, Pause, PenTool, Play, RotateCcw,
   Sparkles, Sun, WandSparkles,
 } from 'lucide-react';
 import {
@@ -9,8 +9,8 @@ import {
 } from '@rbbds/ui';
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
-import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, PRICING, REASONS, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
-import { useCountUp, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, type BrandStyle } from './hooks';
+import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, PRICING, REASONS, SKILL_VIDEO, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
+import { reducedMotion, useCountUp, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, type BrandStyle } from './hooks';
 import { ComponentTabs, HeroShowcase, MiniPreview } from './Showcase';
 
 type Look = ReturnType<typeof useLook>;
@@ -166,10 +166,10 @@ const PHONE = '(max-width: 599px)';
  * Phones get the upright video (4:5), wider screens the wide one (16:9). The choice follows the screen width,
  * but never while the video is playing or paused halfway: turning a phone must not restart the video.
  */
-function useUpright(player: RefObject<HTMLVideoElement | null>) {
-  const [upright, setUpright] = useState(() => Boolean(VIDEO.mobile.src) && window.matchMedia(PHONE).matches);
+function useUpright(player: RefObject<HTMLVideoElement | null>, hasUpright: boolean) {
+  const [upright, setUpright] = useState(() => hasUpright && window.matchMedia(PHONE).matches);
   useEffect(() => {
-    if (!VIDEO.mobile.src) return;
+    if (!hasUpright) return;
     const query = window.matchMedia(PHONE);
     const onChange = () => {
       const video = player.current;
@@ -178,13 +178,13 @@ function useUpright(player: RefObject<HTMLVideoElement | null>) {
     };
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
-  }, [player]);
+  }, [player, hasUpright]);
   return upright;
 }
 
 function Video() {
   const player = useRef<HTMLVideoElement>(null);
-  const upright = useUpright(player);
+  const upright = useUpright(player, Boolean(VIDEO.mobile.src));
   const file = upright ? VIDEO.mobile : VIDEO;
   return (
     <section id="video" className="site-section site-container" aria-labelledby="video-title">
@@ -330,12 +330,69 @@ function Components() {
   );
 }
 
-const SKILL_ICONS = [<FileUp key="a" />, <ListChecks key="b" />, <WandSparkles key="c" />];
+const SKILL_ICONS = [<Package key="a" />, <FileUp key="b" />, <ListChecks key="c" />, <WandSparkles key="d" />];
+
+/**
+ * The brand skill demo. It starts by itself when it scrolls into view, without sound and in a loop, and stops
+ * when it leaves the screen. It does not start by itself with reduced motion or after the visitor pressed pause.
+ * The pause button is always there (WCAG 2.2.2); the sound button turns the music and effects on.
+ */
+function SkillVideo() {
+  const player = useRef<HTMLVideoElement>(null);
+  const stopped = useRef(false);
+  const upright = useUpright(player, Boolean(SKILL_VIDEO.mobile.src));
+  const file = upright ? SKILL_VIDEO.mobile : SKILL_VIDEO;
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+
+  useEffect(() => {
+    const video = player.current;
+    if (!video || reducedMotion() || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+      else if (!stopped.current) video.play().catch(() => { /* the browser said no: the play button still works */ });
+    }, { threshold: 0.5 });
+    io.observe(video);
+    return () => io.disconnect();
+  }, [file.src]);
+
+  const toggle = () => {
+    const video = player.current;
+    if (!video) return;
+    stopped.current = !video.paused;
+    if (video.paused) video.play().catch(() => {}); else video.pause();
+  };
+
+  return (
+    <div className={cx('site-video site-skill-video', upright && 'site-video--upright')} data-reveal>
+      <video
+        key={file.src}
+        ref={player}
+        className="site-video__player"
+        muted={muted}
+        loop
+        playsInline
+        preload="metadata"
+        poster={file.poster || undefined}
+        aria-label={SKILL_VIDEO.title}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      >
+        <source src={file.src} type="video/mp4" />
+      </video>
+      <div className="site-skill-video__controls">
+        <ButtonIcon hierarchy="secondary" icon={playing ? <Pause /> : <Play />} aria-label={playing ? SKILL_VIDEO.pause : SKILL_VIDEO.play} onClick={toggle} />
+        <ButtonIcon hierarchy="secondary" icon={muted ? <VolumeX /> : <Volume2 />} aria-label={muted ? SKILL_VIDEO.soundOn : SKILL_VIDEO.soundOff} onClick={() => setMuted(!muted)} />
+      </div>
+    </div>
+  );
+}
 
 function BrandSkill() {
   return (
-    <section className="site-section site-container" aria-labelledby="skill-title">
+    <section id="brand-skill" className="site-section site-container" aria-labelledby="skill-title">
       <SectionHead id="skill-title" eyebrow={BRAND_SKILL.eyebrow} title={BRAND_SKILL.title} text={BRAND_SKILL.text} />
+      {SKILL_VIDEO.src && <SkillVideo />}
       <ol className="site-flow">
         {BRAND_SKILL.items.map((item, i) => (
           <li key={item.title} className="site-flow__item" data-reveal style={{ '--i': i } as CSSProperties}>
@@ -345,6 +402,9 @@ function BrandSkill() {
           </li>
         ))}
       </ol>
+      <div className="site-center" data-reveal>
+        <LinkButton href={LINKS.brandSkill} hierarchy="secondary" iconTrailing={<ArrowRight aria-hidden="true" />}>{BRAND_SKILL.action}</LinkButton>
+      </div>
       <p className="site-note" data-reveal>{BRAND_SKILL.note}</p>
     </section>
   );
