@@ -27,6 +27,8 @@ npm run site:preview  # look at the build
 
 With an empty `src` the page shows the "coming soon" frame.
 
+The upright version for phones (4:5) goes in `VIDEO.mobile`. Screens up to 599 px wide show that one. With an empty `VIDEO.mobile.src` every screen gets the wide video.
+
 ## Deploy (Vercel, free)
 
 Make a second Vercel project for the same GitHub repo:

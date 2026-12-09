@@ -16,12 +16,13 @@ export const INSTALL = 'npm install @rbbds/ui lucide-react';
 
 /**
  * The product video. Leave `src` empty to show the "coming soon" frame.
- * Put the MP4 and a poster image in site/public and fill in the paths, for example:
- *   src: '/myui-product-video.mp4', poster: '/myui-product-video.jpg'
+ * Put the MP4 and a poster image in site/public and fill in the paths.
  */
 export const VIDEO = {
   src: '/myui-product-video.mp4',
   poster: '/myui-product-video.jpg',
+  /** Upright version (4:5) for phones. Shown on screens up to 599 px wide. Leave `src` empty to use the wide video everywhere. */
+  mobile: { src: '/myui-product-video-mobile.mp4', poster: '/myui-product-video-mobile.jpg' },
   title: 'MyUI product video',
 };
 
