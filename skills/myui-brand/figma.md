@@ -148,7 +148,7 @@ Read back and report:
 
 After "only my brand", parts of the file still talk about the example brands. Offer to fix them. List what you found and wait for a yes.
 
-- **Page "Foundations", frame "Brand preview".** It has three columns with the labels Iris, Forest and Berry. They now all show the same brand. Propose: keep one column, change its label to the brand name, remove the other two.
+- **Page "Foundations", frame "Brand preview".** It has three columns with the labels Iris, Forest and Berry. They now all show the same brand. Propose: keep one column, change its label to the brand name, remove the other two. The label is longer than the name, for example "Iris (default): soft": look for text that starts with the name of the example brand, not for an exact match, and replace the whole label.
 - **Page "How to use".** Find the text layers that name Iris, Forest or Berry. Show each one with your new text. Do **not** change text about code, such as `data-brand="forest"`: the React library still has those styles, so that text is still right.
 - **Texts you are not sure about.** Some text is partly about code and partly about the file, such as a line that says which fonts the styles use. Do not rewrite it yourself. Show it, say what no longer fits, and let the user choose the new text.
 
