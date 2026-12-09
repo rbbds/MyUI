@@ -149,7 +149,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
                 <span>{it.title}</span>{isOpen ? <Minus aria-hidden="true" /> : <Plus aria-hidden="true" />}
               </button>
             </H>
-            <div id={`${base}-${it.id}`} role={items.length <= 6 ? 'region' : undefined} aria-labelledby={`${base}-${it.id}-btn`} hidden={!isOpen} className="rb-accordion__panel">{it.content}</div>
+            <div id={`${base}-${it.id}`} role={items.length <= 6 ? 'region' : undefined} aria-labelledby={items.length <= 6 ? `${base}-${it.id}-btn` : undefined} hidden={!isOpen} className="rb-accordion__panel">{it.content}</div>
           </div>
         );
       })}

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+- **LinkButton**: a link that looks like a button, for going to another page ("Get started", "View pricing"). It is a real `<a href>` with `hierarchy`, `size`, `iconLeading`, `iconTrailing` and `fullWidth`, and it uses the LinkProvider of your router. A link can not be disabled or loading: use Button for actions. New story "As a link (LinkButton)". The product site now uses it and no longer has its own copy.
+
+### Fixed
+- **Accordion**: with more than 6 items the panels have no `region` role, and now also no `aria-labelledby`. A name on an element without a role is not allowed (axe: aria-prohibited-attr). The button still names the panel through `aria-controls`.
+
 ### Changed
 - **Product site**: a new demo video of the brand skill (37 seconds, wide and upright). It now also shows the advice step (a corner of 15 px becomes 16 px) and the skill updating the variables in the MyUI Figma file. New poster images.
 - **Product site**: the brand skill section says that the skill can also update your MyUI Figma file, and that you get advice before it builds. Three new questions in the FAQ: can the skill update my Figma file, what if my brand color is red, and what about sizes that are not on the 4 px grid. The solo price card names the brand skill.

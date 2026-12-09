@@ -1,6 +1,7 @@
-import { forwardRef, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { cx } from '../../utils/cx';
+import { Link } from '../../utils/link';
 import './Button.css';
 
 /** accent: the action that sells, for example Add to cart or Buy now. Use it once per screen. */
@@ -54,6 +55,37 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {children}
       {iconTrailing}
     </button>
+  );
+});
+
+export interface LinkButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  /** Where the link goes. Required: without a destination, use Button. */
+  href: string;
+  /** Visual weight. Use one Primary per view. */
+  hierarchy?: ButtonHierarchy;
+  size?: ButtonSize;
+  /** Icon before the label, e.g. `<Download />` from lucide-react. */
+  iconLeading?: ReactNode;
+  /** Icon after the label, e.g. an arrow for "next". */
+  iconTrailing?: ReactNode;
+  fullWidth?: boolean;
+}
+
+/**
+ * A link that looks like a button, for going to another page with the weight of a button ("Get started", "View pricing").
+ * It is a real `<a href>`: it opens in a new tab on request, shows the address and works with the LinkProvider of your router.
+ * For an action on the page, use Button. A link can not be disabled or loading.
+ */
+export const LinkButton = forwardRef<HTMLAnchorElement, LinkButtonProps>(function LinkButton(
+  { hierarchy = 'primary', size = 'md', iconLeading, iconTrailing, fullWidth, className, children, ...rest },
+  ref,
+) {
+  return (
+    <Link ref={ref} data-size={size} className={cx('rb-button', `rb-button--${hierarchy}`, `rb-button--${size}`, fullWidth && 'rb-button--full', className)} {...rest}>
+      {iconLeading}
+      {children}
+      {iconTrailing}
+    </Link>
   );
 });
 
