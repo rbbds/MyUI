@@ -20,8 +20,8 @@ export const INSTALL = 'npm install @rbbds/ui lucide-react';
  *   src: '/myui-product-video.mp4', poster: '/myui-product-video.jpg'
  */
 export const VIDEO = {
-  src: '',
-  poster: '',
+  src: '/myui-product-video.mp4',
+  poster: '/myui-product-video.jpg',
   title: 'MyUI product video',
 };
 
