@@ -152,7 +152,7 @@ export const SKILL_VIDEO = {
   src: '/myui-brand-skill.mp4',
   poster: '/myui-brand-skill.jpg',
   mobile: { src: '/myui-brand-skill-mobile.mp4', poster: '/myui-brand-skill-mobile.jpg' },
-  title: 'Demo: an AI assistant with the myui-brand skill reads a brand guide, a moodboard and a screenshot, shows the colors and fonts it found, checks the contrast and writes the brand files.',
+  title: 'Demo: an AI assistant with the myui-brand skill reads a brand guide, a moodboard and a screenshot, puts a corner of 15 px on the 4 px grid, shows the colors, fonts and corners it found, checks the contrast, writes the brand files and updates the variables in the MyUI Figma file.',
   play: 'Play the demo',
   pause: 'Pause the demo',
   soundOn: 'Turn the sound on',
