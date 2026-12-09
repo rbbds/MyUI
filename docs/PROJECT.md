@@ -159,6 +159,7 @@ Full plan and rules: `docs/TOKEN-ARCHITECTURE.md`.
 - `brand/color/heading`: color of titles in Light (default neutral 900; in Dark titles use neutral 50)
 - `brand/color/neutral/*`, `success/*`, `warning/*`, `error/*`, `info/*` (12 steps each, default an alias to `∙ color`): own grays and status colors per brand
 - `brand/color/accent-solid/*`: color, hover, pressed and text color of the accent button (default accent 400, 500, 600 and gray 900)
+- `brand/color/primary-solid/*` and `primary-solid-dark/*`: color, hover, pressed and text color of the primary button and every other full brand surface, in Light and in Dark (default primary 600, 700, 800 and white). `↳ theme` picks the set: `color/surface/brand-solid*` and `color/foreground/on-brand`. `on-solid` stays white, for the destructive button
 - `brand/font/body`, `brand/font/title`, `brand/font-weight/*`
 - `brand/radius/control|containers|overlays/*`
 - `brand/border-width/*`

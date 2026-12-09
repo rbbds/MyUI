@@ -214,6 +214,14 @@
 --brand-color-neutral-800:var(--gray-800);
 --brand-color-neutral-900:var(--gray-900);
 --brand-color-neutral-950:var(--gray-950);
+--brand-color-primary-solid-dark-foreground:var(--base-white);
+--brand-color-primary-solid-dark-surface:var(--brand-color-primary-600);
+--brand-color-primary-solid-dark-surface-hover:var(--brand-color-primary-700);
+--brand-color-primary-solid-dark-surface-pressed:var(--brand-color-primary-800);
+--brand-color-primary-solid-foreground:var(--base-white);
+--brand-color-primary-solid-surface:var(--brand-color-primary-600);
+--brand-color-primary-solid-surface-hover:var(--brand-color-primary-700);
+--brand-color-primary-solid-surface-pressed:var(--brand-color-primary-800);
 --brand-color-primary-100:#e0e4ff;
 --brand-color-primary-200:#c6ccff;
 --brand-color-primary-25:#f7f7ff;
@@ -508,6 +516,7 @@
 --color-foreground-inverted:var(--base-white);
 --color-foreground-inverted-secondary:var(--brand-color-neutral-300);
 --color-foreground-on-accent:var(--brand-color-accent-solid-foreground);
+--color-foreground-on-brand:var(--brand-color-primary-solid-foreground);
 --color-foreground-on-solid:var(--base-white);
 --color-foreground-primary:var(--brand-color-neutral-900);
 --color-foreground-quaternary:var(--brand-color-neutral-500);
@@ -521,9 +530,9 @@
 --color-surface-accent-solid-hover:var(--brand-color-accent-solid-surface-hover);
 --color-surface-accent-solid-pressed:var(--brand-color-accent-solid-surface-pressed);
 --color-surface-active:var(--brand-color-neutral-100);
---color-surface-brand-solid:var(--brand-color-primary-600);
---color-surface-brand-solid-hover:var(--brand-color-primary-700);
---color-surface-brand-solid-pressed:var(--brand-color-primary-800);
+--color-surface-brand-solid:var(--brand-color-primary-solid-surface);
+--color-surface-brand-solid-hover:var(--brand-color-primary-solid-surface-hover);
+--color-surface-brand-solid-pressed:var(--brand-color-primary-solid-surface-pressed);
 --color-surface-brand-subtle:var(--brand-color-primary-50);
 --color-surface-brand-subtle-hover:var(--brand-color-primary-100);
 --color-surface-disabled:var(--brand-color-neutral-100);
@@ -584,6 +593,7 @@
 --color-foreground-info:var(--brand-color-info-400);
 --color-foreground-inverted:var(--brand-color-neutral-950);
 --color-foreground-inverted-secondary:var(--brand-color-neutral-600);
+--color-foreground-on-brand:var(--brand-color-primary-solid-dark-foreground);
 --color-foreground-primary:var(--brand-color-neutral-50);
 --color-foreground-quaternary:var(--brand-color-neutral-400);
 --color-foreground-secondary:var(--brand-color-neutral-200);
@@ -591,6 +601,9 @@
 --color-foreground-tertiary:var(--brand-color-neutral-300);
 --color-foreground-warning:var(--brand-color-warning-400);
 --color-surface-active:var(--brand-color-neutral-700);
+--color-surface-brand-solid:var(--brand-color-primary-solid-dark-surface);
+--color-surface-brand-solid-hover:var(--brand-color-primary-solid-dark-surface-hover);
+--color-surface-brand-solid-pressed:var(--brand-color-primary-solid-dark-surface-pressed);
 --color-surface-brand-subtle:var(--brand-color-primary-950);
 --color-surface-brand-subtle-hover:var(--brand-color-primary-900);
 --color-surface-disabled:var(--brand-color-neutral-800);
@@ -639,6 +652,7 @@
 --base-color-foreground-error:var(--color-foreground-error);
 --base-color-foreground-heading:var(--color-foreground-heading);
 --base-color-foreground-info:var(--color-foreground-info);
+--base-color-foreground-on-brand:var(--color-foreground-on-brand);
 --base-color-foreground-on-solid:var(--color-foreground-on-solid);
 --base-color-foreground-primary:var(--color-foreground-primary);
 --base-color-foreground-secondary:var(--color-foreground-secondary);
@@ -757,10 +771,10 @@
 --button-primary-border-disabled:var(--color-border-disabled);
 --button-primary-border-hover:var(--color-surface-brand-solid-hover);
 --button-primary-border-pressed:var(--color-surface-brand-solid-pressed);
---button-primary-foreground-default:var(--color-foreground-on-solid);
+--button-primary-foreground-default:var(--color-foreground-on-brand);
 --button-primary-foreground-disabled:var(--color-foreground-disabled);
---button-primary-foreground-hover:var(--color-foreground-on-solid);
---button-primary-foreground-pressed:var(--color-foreground-on-solid);
+--button-primary-foreground-hover:var(--color-foreground-on-brand);
+--button-primary-foreground-pressed:var(--color-foreground-on-brand);
 --button-primary-surface-default:var(--color-surface-brand-solid);
 --button-primary-surface-disabled:var(--color-surface-disabled);
 --button-primary-surface-hover:var(--color-surface-brand-solid-hover);
@@ -1111,7 +1125,7 @@
 --cart-button-count-padding-horizontal:var(--spacing-1);
 --cart-button-count-radius:var(--border-radius-full);
 --cart-button-count-size:18px;
---cart-button-foreground-count:var(--color-foreground-on-solid);
+--cart-button-foreground-count:var(--color-foreground-on-brand);
 --cart-button-surface-count:var(--color-surface-brand-solid);
 --cart-item-actions-gap:var(--spacing-2);
 --cart-item-foreground-options:var(--color-foreground-tertiary);
@@ -1340,7 +1354,7 @@
 --calendar-day-foreground-muted:var(--color-foreground-disabled);
 --calendar-day-foreground-outside:var(--color-foreground-tertiary);
 --calendar-day-foreground-range:var(--color-foreground-brand-strong);
---calendar-day-foreground-selected:var(--color-foreground-on-solid);
+--calendar-day-foreground-selected:var(--color-foreground-on-brand);
 --calendar-day-radius:var(--border-radius-full);
 --calendar-day-size:36px;
 --calendar-day-surface-hover:var(--color-surface-hover);
@@ -1512,7 +1526,7 @@
 --bottom-nav-item-indicator-surface-active:var(--color-surface-brand-subtle);
 --bottom-nav-item-padding-vertical:var(--spacing-2);
 --bottom-nav-item-radius:var(--border-radius-full);
---bottom-nav-action-foreground:var(--color-foreground-on-solid);
+--bottom-nav-action-foreground:var(--color-foreground-on-brand);
 --bottom-nav-action-icon-size:var(--icon-size-lg);
 --bottom-nav-action-radius:var(--border-radius-full);
 --bottom-nav-action-size:var(--spacing-12);
@@ -1678,7 +1692,7 @@
 --stepper-connector-radius:var(--border-radius-full);
 --stepper-foreground-complete:var(--color-foreground-secondary);
 --stepper-foreground-current:var(--color-foreground-brand);
---stepper-foreground-indicator:var(--color-foreground-on-solid);
+--stepper-foreground-indicator:var(--color-foreground-on-brand);
 --stepper-foreground-text:var(--color-foreground-tertiary);
 --stepper-foreground-title:var(--color-foreground-heading);
 --stepper-foreground-upcoming:var(--color-foreground-tertiary);
@@ -1885,7 +1899,7 @@
 --selection-control-size:var(--size-selection-control);
 --selection-foreground-disabled:var(--color-foreground-disabled);
 --selection-foreground-hint:var(--color-foreground-tertiary);
---selection-foreground-indicator:var(--color-foreground-on-solid);
+--selection-foreground-indicator:var(--color-foreground-on-brand);
 --selection-foreground-indicator-disabled:var(--color-foreground-disabled);
 --selection-foreground-label:var(--color-foreground-secondary);
 --selection-md-gap:var(--spacing-3);
@@ -1899,6 +1913,7 @@
 --selection-text-gap:var(--spacing-0-5);
 --toggle-knob:var(--color-foreground-on-solid);
 --toggle-knob-disabled:var(--color-surface-secondary);
+--toggle-knob-on:var(--color-foreground-on-brand);
 --toggle-knob-size:var(--size-toggle-knob);
 --toggle-padding:var(--spacing-0-5);
 --toggle-radius:var(--border-radius-full);

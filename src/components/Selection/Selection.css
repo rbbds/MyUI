@@ -32,8 +32,8 @@
 .rb-check:hover .rb-toggle__track{background:var(--toggle-track-off-hover)}
 .rb-toggle__track:has(.rb-check__input:checked){background:var(--toggle-track-on)}
 .rb-check:hover .rb-toggle__track:has(.rb-check__input:checked){background:var(--toggle-track-on-hover)}
-.rb-toggle__track:has(.rb-check__input:checked) .rb-toggle__knob{transform:translateX(calc(var(--toggle-track-width) - var(--toggle-knob-size) - 2 * var(--toggle-padding)))}
+.rb-toggle__track:has(.rb-check__input:checked) .rb-toggle__knob{background:var(--toggle-knob-on);transform:translateX(calc(var(--toggle-track-width) - var(--toggle-knob-size) - 2 * var(--toggle-padding)))}
 .rb-check--md .rb-toggle__track:has(.rb-check__input:checked) .rb-toggle__knob{transform:translateX(20px)}
 .rb-toggle__track:has(.rb-check__input:focus-visible){box-shadow:var(--focus-ring)}
 .rb-check--disabled .rb-toggle__track,.rb-check--disabled:hover .rb-toggle__track{background:var(--toggle-track-disabled)}
-.rb-check--disabled .rb-toggle__knob{background:var(--toggle-knob-disabled);box-shadow:none}
+.rb-check--disabled .rb-toggle__knob,.rb-check--disabled .rb-toggle__track:has(.rb-check__input:checked) .rb-toggle__knob{background:var(--toggle-knob-disabled);box-shadow:none}

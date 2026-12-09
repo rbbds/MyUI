@@ -140,7 +140,8 @@ Read back and report:
 - The modes of `↳ brand` now.
 - A few values in the new mode, next to `figma-brand.json`.
 - With corners: `component-tokens/action/button/radius` and `component-tokens/content/card/radius`, resolved the same way, must be the sizes the script printed.
-- One component token through the whole chain: `component-tokens/action/button/primary/surface-default`, resolved on a frame in the new mode, must be the `brand/color/primary/600` you wrote.
+- One component token through the whole chain: `component-tokens/action/button/primary/surface-default`, resolved on a frame in the new mode, must be the `brand/color/primary/600` you wrote. With a primary button color it must be `brand/color/primary-solid/surface`.
+- Older copies of the MyUI file do not have `brand/color/primary-solid/*`. The check in step 3 then stops you. Tell the user to get the newest MyUI Figma file, or go on without the button color after they agree.
 - If your tool can take a screenshot, show one template or component in the new mode.
 
 ## 7. Offer to tidy up the file
@@ -163,6 +164,8 @@ Tell the user in a few lines:
 - That the code and Figma now use the same values, both from `brand.json`.
 
 ## Not supported yet
+
+- A different primary button color per brand mode is supported, a preview of the dark theme is not: check Dark yourself by switching the `↳ theme` mode on a frame.
 
 - Several brands of your own in one run, with CSS for all of them.
 - Tuning the dark theme per brand.
