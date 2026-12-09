@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { ArrowRight, Plus, Trash2, Pencil } from 'lucide-react';
-import { Button, ButtonIcon } from './Button';
+import { Button, ButtonIcon, LinkButton } from './Button';
 import { ButtonGroup } from './ButtonGroup';
 
 const meta: Meta<typeof Button> = {
@@ -32,6 +32,18 @@ export const Hierarchies: Story = {
           <Button {...args} size={size} hierarchy="link">Link</Button>
         </div>
       ))}
+    </div>
+  ),
+};
+
+/** A link that looks like a button: for going to another page. It is a real <a href>. */
+export const AsLink: Story = {
+  name: 'As a link (LinkButton)',
+  render: () => (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+      <LinkButton href="#pricing" iconTrailing={<ArrowRight aria-hidden />}>View pricing</LinkButton>
+      <LinkButton href="#docs" hierarchy="secondary">Read the docs</LinkButton>
+      <LinkButton href="#changelog" hierarchy="tertiary" size="sm">Changelog</LinkButton>
     </div>
   ),
 };

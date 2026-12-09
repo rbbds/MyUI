@@ -8,7 +8,7 @@ export default [
     page: 'Buttons',
     figma: { node: '16946:473', base: '_Button' },
     react: 'Button',
-    stories: { file: 'Button/Button.stories', items: ['Playground', 'Hierarchies', 'WithIcons', 'Loading', 'Disabled'] },
+    stories: { file: 'Button/Button.stories', items: ['Playground', 'Hierarchies', 'WithIcons', 'Loading', 'Disabled', 'AsLink'] },
     summary:
       'Starts an action: send a form, confirm a choice or go to the next step. All variants come from one base component (_Button). Change spacing, radius or typography there, and all 75 variants follow.',
     use: [
@@ -16,7 +16,7 @@ export default [
       'Choose Hierarchy by importance, and Size by space and density.',
     ],
     avoid: [
-      'Going to another page: use a link (<a>). Hierarchy=Link is a button that looks like a link, not a real link.',
+      'Going to another page: use a link. In React, LinkButton is a real link (<a href>) that looks like a button. Hierarchy=Link is the opposite: a button that looks like a link.',
       'Actions you cannot undo, like delete: use Button destructive.',
       'On/off settings that stay on: use Toggle.',
     ],
@@ -43,6 +43,7 @@ export default [
       ['destructive', 'boolean', 'Destructive colors. See Button destructive.'],
       ['fullWidth', 'boolean', 'Takes the full width of the container.'],
       ['type', "'button' | 'submit' | 'reset'", "Default 'button'. Use 'submit' in forms."],
+      ['LinkButton: href', 'string', 'LinkButton is a link that looks like a button, for going to another page. It takes href, hierarchy, size, iconLeading, iconTrailing and fullWidth, and uses the LinkProvider of your router. A link can not be disabled or loading.'],
     ],
     behaviour: [
       'Hover: the color moves one step. Link gets an underline.',
@@ -52,6 +53,7 @@ export default [
     ],
     a11y: [
       'Native <button> that works with Enter and Space. No div with onClick.',
+      'LinkButton is a native <a href>: it works with Enter, shows the address and can open in a new tab. Do not use a button to go to another page.',
       'Native disabled takes the button out of the tab order. A button that switches itself off (Loading, Next on the last page) uses aria-disabled instead, so focus does not drop to the page. Button blocks the click for you.',
       'Loading sets aria-busy="true". Announce the result (success or failure) with a Toast or Alert in a live region.',
       'Icons next to a label are decorative: aria-hidden.',

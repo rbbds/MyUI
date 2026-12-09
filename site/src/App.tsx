@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import {
   Accessibility, ArrowRight, Check, Clock, Code, FileUp, ListChecks, Moon, Package, Volume2, VolumeX, Palette, Pause, PenTool, Play, RotateCcw,
   Smartphone, Sparkles, Sun, WandSparkles,
 } from 'lucide-react';
 import {
-  Accordion, Badge, Button, ButtonGroup, ButtonIcon, Card, CopyInput, FeaturedIcon, Header, Tag, cx,
-  type ButtonHierarchy, type ButtonSize,
+  Accordion, Badge, Button, ButtonGroup, ButtonIcon, Card, LinkButton, CopyInput, FeaturedIcon, Header, Tag, cx,
 } from '@rbbds/ui';
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
@@ -16,16 +15,6 @@ import { ComponentTabs, HeroShowcase, MiniPreview } from './Showcase';
 type Look = ReturnType<typeof useLook>;
 
 /** A link that looks like a MyUI Button. MyUI's Button is always a <button>; a link that navigates must be an <a>. */
-function LinkButton({ hierarchy = 'primary', size = 'md', iconTrailing, iconLeading, className, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { hierarchy?: ButtonHierarchy; size?: ButtonSize; iconLeading?: ReactNode; iconTrailing?: ReactNode }) {
-  return (
-    <a data-size={size} className={cx('rb-button', `rb-button--${hierarchy}`, `rb-button--${size}`, 'site-link-button', className)} {...rest}>
-      {iconLeading}
-      {children}
-      {iconTrailing}
-    </a>
-  );
-}
-
 function SectionHead({ eyebrow, title, text, id }: { eyebrow: string; title: string; text?: string; id: string }) {
   return (
     <div className="site-head" data-reveal>

@@ -16,7 +16,6 @@ body { margin: 0; background: var(--base-color-surface-primary); }
 main:focus { outline: none; }
 
 .site a:focus-visible, .site-swatch:focus-visible, .site-swatch:focus-within, .site-code:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.site-link-button { text-decoration: none; }
 
 .site-skip { position: absolute; left: var(--base-spacing-4); top: var(--base-spacing-4); z-index: 100; padding: var(--base-spacing-2) var(--base-spacing-4); border-radius: var(--base-radius-control-md); background: var(--base-color-surface-brand-solid); color: var(--base-color-foreground-on-solid); font-family: var(--text-body-sub-text-semibold-font-family); font-size: var(--text-body-sub-text-semibold-font-size); font-weight: var(--text-body-sub-text-semibold-font-weight); transform: translateY(-200%); }
 .site-skip:focus { transform: none; }
@@ -236,7 +235,7 @@ main:focus { outline: none; }
   .site-window__body, .site-try__controls, .site-try__result, .site-demo__panel, .site-spot, .site-step { padding: var(--base-spacing-5); }
   .site-demo__panel--plain { padding: 0; }
   .site-hero__actions { width: 100%; }
-  .site-hero__actions .site-link-button { flex: 1 1 auto; }
+  .site-hero__actions a.rb-button { flex: 1 1 auto; }
   .site-hero__install .rb-copy__row, .site-cta__install .rb-copy__row { flex-wrap: wrap; }
   .site-hero__install .rb-control, .site-cta__install .rb-control { flex: 1 1 100%; }
   .site-video__soon .site-body { display: none; }
