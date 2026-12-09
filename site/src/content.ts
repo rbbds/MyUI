@@ -10,6 +10,7 @@ export const LINKS = {
   changelog: 'https://github.com/rbbds/MyUI/blob/main/CHANGELOG.md',
   license: 'https://github.com/rbbds/MyUI/blob/main/LICENSE',
   issues: 'https://github.com/rbbds/MyUI/issues',
+  brandSkill: 'https://github.com/rbbds/MyUI/tree/main/skills/myui-brand',
 };
 
 export const INSTALL = 'npm install @rbbds/ui lucide-react';
@@ -142,16 +143,33 @@ export const COMPONENTS = {
   tabs: { forms: 'Forms', dashboard: 'Dashboard', shop: 'Shop' },
 };
 
+/**
+ * The demo video of the brand skill. It plays by itself without sound, in a loop.
+ * Leave `src` empty to hide the video. `mobile` is the upright version (4:5) for phones.
+ */
+export const SKILL_VIDEO = {
+  src: '/myui-brand-skill.mp4',
+  poster: '/myui-brand-skill.jpg',
+  mobile: { src: '/myui-brand-skill-mobile.mp4', poster: '/myui-brand-skill-mobile.jpg' },
+  title: 'Demo: an AI assistant with the myui-brand skill reads a brand guide, a moodboard and a screenshot, shows the colors and fonts it found, checks the contrast and writes the brand files.',
+  play: 'Play the demo',
+  pause: 'Pause the demo',
+  soundOn: 'Turn the sound on',
+  soundOff: 'Turn the sound off',
+};
+
 export const BRAND_SKILL = {
   eyebrow: 'Brand skill',
   title: 'Have a brand guide? Let AI do the setup.',
-  text: 'MyUI comes with a skill for AI tools. It reads your brand guide and writes the brand tokens for you.',
+  text: 'MyUI comes with a skill for AI tools. Your AI assistant reads your brand guide, screenshots or moodboard and writes the brand tokens for you.',
   items: [
-    { title: 'Add your brand guide', text: 'Put a PDF or a few screenshots in your own AI tool.' },
+    { title: 'Add the skill', text: 'Add the myui-brand skill to your AI tool. It comes with the npm package.' },
+    { title: 'Share your brand', text: 'Give it a brand guide (PDF), screenshots or a moodboard. One good source is enough.' },
     { title: 'Check what it found', text: 'You get a table with the colors and fonts. Nothing is built before you say yes.' },
     { title: 'Get your tokens', text: 'You get the CSS for React and the values for Figma, with a contrast check.' },
   ],
   note: 'The skill runs in your own AI tool. Your brand guide is not sent to us.',
+  action: 'How to add the skill',
 };
 
 export const PRICING = {
