@@ -32,6 +32,18 @@ Ask: "Apply my brand to MyUI" and attach your brand guide, screenshots or a mood
 - `brand-<name>.css`: load it after `@rbbds/ui/styles.css`
 - `figma-brand.json`: values for the `↳ brand` collection in Figma
 
+## Want Figma too? Connect Figma to your AI tool first
+
+The skill can also put your brand in your MyUI Figma file. Your AI assistant then changes the `↳ brand` variables for you: your brand as the only brand in the file, or next to the examples Iris, Forest and Berry.
+
+For this, your AI tool must be able to write to Figma. Figma calls that the Figma MCP server. Search the Figma help center for "Figma MCP server" and follow the steps for your tool. The skill tells you when the connection is missing, and then gives you the values to type in by hand.
+
+Good to know:
+
+- Work in a copy of the file. The skill shows what it will change and waits for your yes.
+- Figma limits the number of modes per plan. The skill asks which plan you have.
+- Figma does not have every font. If your brand font is missing in Figma, install it on your computer or ask your Figma admin to upload it.
+
 You can also run the script yourself (Node 18 or newer, no install needed):
 
 ```
@@ -43,6 +55,7 @@ node scripts/build-brand.mjs examples/brand-input.json brand-output
 | File | What |
 | --- | --- |
 | `SKILL.md` | Instructions for the AI |
+| `figma.md` | Extra instructions for the AI: how to write the brand into the MyUI Figma file |
 | `brand.schema.json` | Format of `brand-input.json` |
 | `scripts/build-brand.mjs` | Builds the scales, CSS and Figma values. Same math as the Brand builder in Storybook. |
 | `examples/brand-input.json` | Example input |
@@ -50,6 +63,7 @@ node scripts/build-brand.mjs examples/brand-input.json brand-output
 
 ## What it does not do
 
-- It does not change spacing or components. Only the brand layer: colors, fonts and the base style.
+- It does not change spacing or components. Only the brand layer: colors, fonts and the base style. In Figma: only the `↳ brand` collection.
+- It does not build several brands of your own in one run yet.
 - It does not check font licenses for you. It tells you when a font may need one.
 - Colors taken from screenshots are estimates. Check them against the real brand colors.
