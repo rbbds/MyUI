@@ -32,6 +32,8 @@ jobs:
           name: token-lint
           path: reports/
       - run: npm run build
+      # The product site (site/) uses the library from source: a breaking change in a component shows up here.
+      - run: npm run site:build
       - run: npm run build-storybook
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:browser

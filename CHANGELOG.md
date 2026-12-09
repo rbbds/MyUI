@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+- **Product site** in `site/`: a one page website for MyUI, built with MyUI components and tokens. Sections: hero with a live example screen, numbers, why MyUI, product video (a "coming soon" frame until the MP4 is added), a live "Try it" block (style, theme and brand color change the whole page), how it works, components, brand skill, pricing (React free, Figma file €19 solo and €49 team, "coming soon"), FAQ and footer. Dark mode switch in the header; the choice is saved. All copy lives in `site/src/content.ts`.
+- Scripts `site:dev`, `site:build` and `site:preview`, and `vite.site.config.ts`. `site/vercel.json` for a second Vercel project with Root Directory `site`.
+- CI builds the site on every pull request.
+
+The npm package does not change: `site/` is not part of it.
+
 ### Fixed
 - Storybook: the stories for Tier pricing table, Add to cart (bulk order) and File upload show their full name in the sidebar, for example "Pattern: artwork check, in Dutch" instead of "Artwork Check Pattern Dutch". The links to the stories do not change.
 

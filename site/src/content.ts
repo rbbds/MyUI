@@ -1,0 +1,206 @@
+/**
+ * All text and links of the product site live in this file.
+ * Change copy here, not in the components. Language: B1 English.
+ */
+
+export const LINKS = {
+  storybook: 'https://my-ui-two.vercel.app',
+  github: 'https://github.com/rbbds/MyUI',
+  npm: 'https://www.npmjs.com/package/@rbbds/ui',
+  changelog: 'https://github.com/rbbds/MyUI/blob/main/CHANGELOG.md',
+  license: 'https://github.com/rbbds/MyUI/blob/main/LICENSE',
+  issues: 'https://github.com/rbbds/MyUI/issues',
+};
+
+export const INSTALL = 'npm install @rbbds/ui lucide-react';
+
+/**
+ * The product video. Leave `src` empty to show the "coming soon" frame.
+ * Put the MP4 and a poster image in site/public and fill in the paths, for example:
+ *   src: '/myui-product-video.mp4', poster: '/myui-product-video.jpg'
+ */
+export const VIDEO = {
+  src: '',
+  poster: '',
+  title: 'MyUI product video',
+};
+
+export const NAV = [
+  { label: 'Why MyUI', href: '#why' },
+  { label: 'Video', href: '#video' },
+  { label: 'Try it', href: '#try' },
+  { label: 'Components', href: '#components' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'FAQ', href: '#faq' },
+];
+
+export const HERO = {
+  badge: 'The React library is free and open source',
+  titleStart: 'One system,',
+  titleAccent: 'many faces.',
+  text: 'MyUI is a white label design system for Figma and React. Pick a style, add your brand colors, fonts and logo, and start building.',
+  primary: 'Get started for free',
+  secondary: 'Watch the video',
+  installLabel: 'Install with npm',
+};
+
+export const STATS = [
+  { value: 80, suffix: '+', label: 'components' },
+  { value: 3, suffix: '', label: 'styles to start from' },
+  { value: 2, suffix: '', label: 'themes: light and dark' },
+  { value: 0, prefix: '€', suffix: '', label: 'for the React library' },
+];
+
+export const WHY = {
+  eyebrow: 'Why MyUI',
+  title: 'Build the product. Not the buttons.',
+  text: 'Most teams build the same components again for every client. MyUI gives you one base that takes on any brand.',
+  items: [
+    { icon: 'code', title: 'Free and open source in React', text: '80+ components in React and TypeScript, with an MIT license. Install from npm and use it in any project, also for clients.' },
+    { icon: 'palette', title: 'One brand layer', text: 'Change colors, fonts, corner radius and border width in one place. Every component follows.' },
+    { icon: 'figma', title: 'Figma and code match', text: 'The same components, the same names and the same tokens. What you design is what you build.' },
+    { icon: 'accessibility', title: 'Accessible from the start', text: 'Keyboard use, focus and screen reader names are built in. Every component is checked with axe, in light and in dark.' },
+    { icon: 'moon', title: 'Light and dark', text: 'Every style has a dark mode. You switch with one attribute. Try the switch at the top of this page.' },
+    { icon: 'sparkles', title: 'Ready for AI tools', text: 'MyUI comes with llms.txt, tokens.json and a brand skill, so your AI tool knows the components and the tokens.' },
+  ],
+};
+
+export const VIDEO_SECTION = {
+  eyebrow: 'Video',
+  title: 'See how it works',
+  text: 'From install to your own brand: how designers and developers use MyUI.',
+  soonTitle: 'The product video is almost ready',
+  soonText: 'We are finishing the last details. In the meantime, try MyUI yourself below.',
+  soonAction: 'Try it now',
+};
+
+export const TRY = {
+  eyebrow: 'Try it',
+  title: 'Change the brand. Keep the components.',
+  text: 'This whole page is built with MyUI. Pick a style, a theme and a color, and see everything change. This is the code you need.',
+  styleLabel: 'Style',
+  themeLabel: 'Theme',
+  colorLabel: 'Brand color',
+  customColor: 'Pick your own color',
+  reset: 'Reset',
+  codeLabel: 'Your code',
+  contrastOk: (ratio: string) => `White text on this color: ${ratio}:1. Good to read.`,
+  contrastLow: (ratio: string) => `White text on this color: ${ratio}:1. The Brand builder helps you pick a color that is easy to read.`,
+  styles: [
+    { value: 'iris', label: 'Iris', text: 'Soft corners, indigo' },
+    { value: 'forest', label: 'Forest', text: 'Square, green, serif titles' },
+    { value: 'berry', label: 'Berry', text: 'Round, pink' },
+  ],
+  swatches: [
+    { name: 'Sky blue', hex: '#0284c7' },
+    { name: 'Teal', hex: '#0f766e' },
+    { name: 'Orange', hex: '#c2410c' },
+    { name: 'Purple', hex: '#7e22ce' },
+    { name: 'Red', hex: '#be123c' },
+  ],
+};
+
+export const STEPS = {
+  eyebrow: 'How it works',
+  title: 'From install to your own brand in three steps',
+  items: [
+    { title: 'Install', text: 'Add the package and import the styles. Every component works right away.', code: "npm install @rbbds/ui lucide-react\n\nimport '@rbbds/ui/styles.css';\nimport { Button } from '@rbbds/ui';" },
+    { title: 'Pick a style', text: 'Start from Iris, Forest or Berry. Add dark mode with one more attribute.', code: '<html data-brand="forest" data-theme="dark">' },
+    { title: 'Add your brand', text: 'Set your own colors and fonts in the brand layer. The Brand builder writes the CSS for you.', code: ':root {\n  --brand-color-primary-600: #0284c7;\n  --brand-font-body: "Manrope", sans-serif;\n}' },
+  ],
+};
+
+export const COMPONENTS = {
+  eyebrow: 'Components',
+  title: 'Everything for apps, portals and shops',
+  text: 'Forms, navigation, tables, overlays, dashboards and e-commerce. All with the same tokens and the same care.',
+  action: 'See all components in Storybook',
+  pause: 'Pause the moving list',
+  play: 'Play the moving list',
+  names: [
+    'Button', 'Input', 'Select', 'Combobox', 'Date picker', 'Checkbox', 'Radio', 'Toggle', 'Slider', 'Tabs', 'Modal', 'Slideout',
+    'Command menu', 'Dropdown menu', 'Tooltip', 'Toast', 'Alert', 'Table', 'Pagination', 'Sidebar', 'Header', 'Mega menu',
+    'Breadcrumbs', 'Stepper', 'Card', 'Accordion', 'File upload', 'Avatar', 'Badge', 'Metric card', 'Activity feed', 'Checklist',
+    'Product card', 'Cart summary', 'Price', 'Rating', 'Quantity stepper', 'Tier pricing table', 'Verification code', 'Empty state',
+  ],
+  tabs: { forms: 'Forms', dashboard: 'Dashboard', shop: 'Shop' },
+};
+
+export const BRAND_SKILL = {
+  eyebrow: 'Brand skill',
+  title: 'Have a brand guide? Let AI do the setup.',
+  text: 'MyUI comes with a skill for AI tools. It reads your brand guide and writes the brand tokens for you.',
+  items: [
+    { title: 'Add your brand guide', text: 'Put a PDF or a few screenshots in your own AI tool.' },
+    { title: 'Check what it found', text: 'You get a table with the colors and fonts. Nothing is built before you say yes.' },
+    { title: 'Get your tokens', text: 'You get the CSS for React and the values for Figma, with a contrast check.' },
+  ],
+  note: 'The skill runs in your own AI tool. Your brand guide is not sent to us.',
+};
+
+export const PRICING = {
+  eyebrow: 'Pricing',
+  title: 'React is free. Figma is a small one-time price.',
+  text: 'No subscription. Pay once for the Figma file and use it for as long as you want.',
+  soon: 'Coming soon',
+  note: 'Prices are one-time and in euros. The Figma file comes without support. Updates arrive when they are ready.',
+  plans: [
+    {
+      id: 'react', name: 'React library', price: 0, period: 'Free, forever', text: 'Open source with an MIT license.',
+      features: ['80+ components in React and TypeScript', 'Iris, Forest and Berry, in light and dark', 'Storybook with docs for every component', 'Brand builder and brand skill', 'Updates through npm'],
+      action: 'Install from npm', available: true, featured: true,
+    },
+    {
+      id: 'solo', name: 'Figma file, solo', price: 19, period: 'One-time payment', text: 'For one designer.',
+      features: ['The full MyUI Figma library', 'Every component with all its states', 'Variables for brand, theme and size', 'The same names as in React', 'Updates included'],
+      action: 'Coming soon', available: false, featured: false,
+    },
+    {
+      id: 'team', name: 'Figma file, team', price: 49, period: 'One-time payment', text: 'For your team.',
+      features: ['Everything in solo', 'Use it with your whole team', 'For client work and your own products', 'The same names as in React', 'Updates included'],
+      action: 'Coming soon', available: false, featured: false,
+    },
+  ],
+};
+
+export const FAQ = {
+  eyebrow: 'FAQ',
+  title: 'Questions and answers',
+  items: [
+    { id: 'what', q: 'What is MyUI?', a: 'MyUI is a white label design system. It has a Figma library for designers and a React library for developers. Both use the same components, names and tokens. You pick a style and add your own brand.' },
+    { id: 'free', q: 'Is the React library really free?', a: 'Yes. The React library is open source with an MIT license. You can use it in your own projects and in projects for clients, without paying.' },
+    { id: 'pay', q: 'What do I pay for?', a: 'Only for the Figma file. It is a small one-time price. There is no subscription.' },
+    { id: 'when', q: 'When can I buy the Figma file?', a: 'Soon. We are finishing the last steps. The React library is ready now, so you can already start building.' },
+    { id: 'brand', q: 'How do I add my own brand?', a: 'Change the brand tokens: colors, fonts, corner radius and border width. Use the Brand builder in Storybook, or let the brand skill read your brand guide. You do not change the components.' },
+    { id: 'dark', q: 'Does it have a dark mode?', a: 'Yes. Every style has a light and a dark theme. You switch with one attribute, for the whole page or for one section.' },
+    { id: 'stack', q: 'What do I need to use the React library?', a: 'React 18 or newer. The components are written in TypeScript and styled with CSS variables. There is no CSS-in-JS and you do not need Tailwind. It also works with the Next.js App Router.' },
+    { id: 'a11y', q: 'Is MyUI accessible?', a: 'Accessibility is part of every component: keyboard use, focus, screen reader names and contrast. We test every component with axe, in light and dark and in all three styles. A test can not find everything, so always check your own pages too.' },
+    { id: 'support', q: 'Do I get support and updates?', a: 'Updates arrive when they are ready, and the changelog shows what changed. There is no personal support. Did you find a bug in the React library? Report it on GitHub.' },
+  ],
+};
+
+export const CTA = {
+  title: 'Start with the free React library',
+  text: 'Install MyUI, pick a style and build your first page today.',
+  primary: 'Open the docs',
+  secondary: 'View on GitHub',
+};
+
+export const FOOTER = {
+  tagline: 'Eyes on every detail',
+  groups: [
+    { title: 'Product', links: [{ label: 'Why MyUI', href: '#why' }, { label: 'Components', href: '#components' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }] },
+    { title: 'Developers', links: [{ label: 'Storybook', href: LINKS.storybook }, { label: 'GitHub', href: LINKS.github }, { label: 'npm', href: LINKS.npm }, { label: 'Changelog', href: LINKS.changelog }] },
+    { title: 'Legal', links: [{ label: 'MIT license', href: LINKS.license }, { label: 'Report a bug', href: LINKS.issues }] },
+  ],
+  credits: 'Icons by Lucide. Fonts: Inter and Source Serif 4.',
+  copyright: '© 2026 Robert Trimp',
+};
+
+export const UI = {
+  skip: 'Skip to main content',
+  toDark: 'Switch to dark mode',
+  toLight: 'Switch to light mode',
+  github: 'MyUI on GitHub',
+  home: 'MyUI, to the top of the page',
+};

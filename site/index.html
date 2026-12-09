@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MyUI: white label design system for Figma and React</title>
+    <meta name="description" content="MyUI is a white label design system for Figma and React. Pick a style, add your brand and start building. The React library is free and open source." />
+    <meta property="og:title" content="MyUI: one system, many faces" />
+    <meta property="og:description" content="A white label design system for Figma and React. The React library is free and open source." />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Set theme and style before the first paint, so the page does not flash.
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var t = localStorage.getItem('myui-theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          d.setAttribute('data-theme', t);
+          var b = localStorage.getItem('myui-brand');
+          if (b === 'forest' || b === 'berry') d.setAttribute('data-brand', b);
+        } catch (e) {
+          d.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
