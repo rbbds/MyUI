@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- **Old Storybook address**: `my-ui-two.vercel.app` now redirects to `https://www.myui.nl/docs/`, with the same page and query. The Vercel project `myui-storybook` no longer builds Storybook: the root `vercel.json` only holds the redirect. Storybook is built once, in the project `myui-site`.
 - **Docs on myui.nl**: Storybook is now also on `https://www.myui.nl/docs/`. Vercel builds it together with the product site (`npm run site:build:all`). The buttons on the site, the README, `llms.txt` and `homepage` in `package.json` point to myui.nl. The old address `my-ui-two.vercel.app` keeps working. The logo in the Storybook sidebar goes to myui.nl.
 - **Product site**: the pricing says what the difference between solo and team is. It is the same Figma file with a different license: solo is for one person, team is for everyone in one company and allows a shared team library. Two new questions in the FAQ: the difference between solo and team, and how you get the file.
 - **Product site**: on phones and tablets the example screen in the hero now moves too. It tilts a little while you scroll, and it follows the tilt of the device when the browser gives that. iPhone and iPad (and browsers that ask first) show a button "Move it with your phone" under the screen: the system question may only come after a press. If the visitor says no, the scroll effect stays. Nothing moves with reduced motion. Desktop does not change.

@@ -1,7 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm ci",
-  "buildCommand": "npm run build-storybook",
-  "outputDirectory": "storybook-static"
+  "installCommand": "echo \"Nothing to install: this project only redirects\"",
+  "buildCommand": "mkdir -p redirect-only && echo \"Moved to https://www.myui.nl/docs/\" > redirect-only/index.html",
+  "outputDirectory": "redirect-only",
+  "redirects": [
+    { "source": "/(.*)", "destination": "https://www.myui.nl/docs/$1", "permanent": false }
+  ]
 }
