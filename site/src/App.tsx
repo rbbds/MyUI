@@ -9,7 +9,7 @@ import {
 } from '@rbbds/ui';
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
-import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, PRICING, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
+import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, PRICING, REASONS, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
 import { useCountUp, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, type BrandStyle } from './hooks';
 import { ComponentTabs, HeroShowcase, MiniPreview } from './Showcase';
 
@@ -117,9 +117,30 @@ function Stats() {
   );
 }
 
+/** Why companies need this: five short lines, right under the hero. */
+function Reasons() {
+  return (
+    <section id="why" className="site-container site-reasons" aria-labelledby="reasons-title">
+      <div className="site-reasons__intro" data-reveal>
+        <p className="site-eyebrow">{REASONS.eyebrow}</p>
+        <h2 id="reasons-title" className="site-h2 site-h2--sm">{REASONS.title}</h2>
+        <p className="site-body">{REASONS.text}</p>
+      </div>
+      <ul className="site-reasons__list">
+        {REASONS.items.map((item, i) => (
+          <li key={item.lead} data-reveal style={{ '--i': i } as CSSProperties}>
+            <Check aria-hidden="true" />
+            <span><strong>{item.lead}</strong> {item.text}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Why() {
   return (
-    <section id="why" className="site-section site-container" aria-labelledby="why-title">
+    <section id="features" className="site-section site-container" aria-labelledby="why-title">
       <SectionHead id="why-title" {...WHY} />
       <ul className="site-bento">
         {WHY.items.map((item, i) => <WhyCard key={item.title} index={i} {...item} />)}
@@ -433,6 +454,7 @@ export function App() {
       <SiteHeader look={look} />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <Reasons />
         <Stats />
         <Why />
         <Video />
