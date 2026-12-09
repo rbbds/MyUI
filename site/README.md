@@ -31,6 +31,10 @@ The upright version for phones (4:5) goes in `VIDEO.mobile`. Screens up to 599 p
 
 The demo of the brand skill works the same way, with `SKILL_VIDEO` in `src/content.ts`. That video starts by itself without sound and plays in a loop.
 
+## Motion on phones
+
+With a mouse the hero follows the pointer (`usePointerVars`). Phones and tablets have no pointer, so `useDeviceMotionVars` in `src/hooks.ts` sets the same `--px` and `--py` from the scroll position, and from the tilt of the device when the browser gives it. iOS only gives the tilt after a press and a system question; the button text is `UI.tilt` in `src/content.ts`. You can only test the tilt on a real device over HTTPS, for example a Vercel preview.
+
 ## Deploy (Vercel, free)
 
 Make a second Vercel project for the same GitHub repo:

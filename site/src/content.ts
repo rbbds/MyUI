@@ -237,4 +237,6 @@ export const UI = {
   toLight: 'Switch to light mode',
   github: 'MyUI on GitHub',
   home: 'MyUI, to the top of the page',
+  /** Button under the example screen on iPhone and iPad. iOS only gives the tilt of the device after a press and a system question. */
+  tilt: 'Move it with your phone',
 };
