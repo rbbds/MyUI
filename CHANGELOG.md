@@ -31,6 +31,7 @@
 The npm package does not change: `site/` is not part of it.
 
 ### Fixed
+- **myui-brand skill**: the tidy step in Figma now finds the label of the Brand preview column. The label is "Iris (default): soft", so a search for the exact word "Iris" missed it.
 - **myui-brand skill**: `SKILL.md` gave a fixed number of contrast checks. The number depends on the input (a heading color or your own grays add checks), so the skill now lists every check the script prints. It also names the 3:1 rule for a field border.
 - **Header**: the mobile menu closes after a press on a link. Before, the panel stayed open over the page, so an in-page link (`#section`) or a route change looked like it did nothing. A press on an item with subpages still only opens that item. This also fixes the menu of the product site on phones.
 - Storybook: the stories for Tier pricing table, Add to cart (bulk order) and File upload show their full name in the sidebar, for example "Pattern: artwork check, in Dutch" instead of "Artwork Check Pattern Dutch". The links to the stories do not change.
