@@ -42,13 +42,15 @@ Work through these in order. For each choice, write down where it came from and 
 
 Base it on buttons, cards and photo crops in the material. This is always `estimated` unless the guide gives corner sizes.
 
+**Corners (optional).** Does the guide give corner sizes in pixels? Add `radius`: `control` for buttons and fields, `container` for cards and panels, both for the default size. Use `"control": "full"` for pill shapes. The script puts each size on a MyUI radius step: 0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36 or 40 px. So 10 px stays 10 and 15 px becomes 16. Smaller and larger sizes of the same group follow in proportion, and dialogs and menus follow the cards. Still pick a style: it also sets border width and title weight. No sizes in the guide? Leave `radius` out, do not measure corners from an image.
+
 ### 3. Give advice, then let the user confirm
 
 A brand guide is often made for print and marketing, not for screens. Do not only copy it: look at it as a designer. Check these points. Put what you find in a short list above the table, three points at most, each with what you would do and why. The user decides.
 
 - **The primary color is a red.** MyUI uses red (#dc2626) for the destructive button and for errors. A red primary button looks like a delete button. Say so. Does the guide have another color that can carry the main actions? Propose that one as primary. If not, the user can keep the red: name the risk once. Do not move the error color away from red to make room. Be clear about the limit: MyUI can not give the primary button its own color yet, such as black next to a colored brand. Do not promise that.
 - **The same problem with orange (warning), green (success) and blue (info).** It matters less than red, because those are messages and not buttons. Name it only when the colors are almost the same.
-- **Sizes that are not on the grid.** MyUI builds on a 4 px grid. Does the guide give corners or sizes like 15 px or 7 px? Say that they are rounded to the grid. Exact corner sizes are not taken over yet: the style (forest, iris or berry) sets the shape. Pick the closest one and name what you left out.
+- **Sizes that are not on the grid.** MyUI builds on a 4 px grid. Does the guide give corners or sizes like 15 px or 7 px? Say what they become: corners go to the nearest radius step (see Corners above), so 15 px becomes 16 px. Other sizes, such as spacing, are not taken over.
 - **Things outside the brand layer.** Spacing, shadows, grids and component sizes from the guide are not taken over. Say which ones you skipped, in one line.
 - **Weak choices for screens.** Light text colors, text on photos, or many colors with the same weight. Name what will not pass contrast, and wait for the script before you give numbers.
 
@@ -63,6 +65,7 @@ Then show a small table before you build anything:
 | Text font | Work Sans | Brand guide p. 7 | stated |
 | Title font | Fraunces | Brand guide p. 7 | stated |
 | Style | forest | Moodboard, straight buttons | estimated |
+| Corners | Buttons 10 px, cards 16 px | Brand guide p. 9 (15 px, rounded to the grid) | stated |
 
 Ask: "Shall I build the brand with these values, or do you want to change something?" Wait for the answer. Change what they ask.
 
@@ -74,7 +77,7 @@ Write `brand-input.json` (see `examples/brand-input.json`). Then:
 node scripts/build-brand.mjs brand-input.json brand-output
 ```
 
-If you cannot run code, give the user `brand-input.json` and tell them to paste it into the Brand builder in Storybook (page "Brand builder", button "Import brand.json"). It does the same calculation and shows a preview.
+If you cannot run code, give the user `brand-input.json` and tell them to paste it into the Brand builder in Storybook (page "Brand builder", button "Import brand.json"). It does the same calculation and shows a preview. The Brand builder does not read `radius` yet: corners then follow the style.
 
 ### 5. Report
 

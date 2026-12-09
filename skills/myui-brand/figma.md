@@ -66,7 +66,8 @@ Add: how many values you will write, that you only touch `↳ brand`, and that r
 - Write only to `↳ brand`. Never to another collection, a component or a style.
 - The base is the mode named in `basedOn` in `figma-brand.json` (Iris, Forest or Berry). It gives the shape: corner radius, border width and font weights.
 - Colors in Figma go from 0 to 1, not 0 to 255.
-- Work in small steps: colors first, then fonts, then removing modes. Check the result after each step.
+- A value in `figma-brand.json` can be an object: `{ "alias": "radius/2,5", "collection": "∙ border" }`. That is a link, not a number. Find the variable with that name in that collection and set an alias to it. Never write the pixel value: the link to the primitive must stay. Is the variable not there? Stop and say so.
+- Work in small steps: colors first, then corners, then fonts, then removing modes. Check the result after each step.
 - Did a step fail and you do not know if it ran? Read the file first. Never repeat a write blindly.
 
 ### Only my brand
@@ -118,6 +119,17 @@ for (const v of vars) v.setValueForMode(target, v.valuesByMode[base.modeId]);
 for (const v of vars) {
   if (v.resolvedType === 'COLOR' && values[v.name]) v.setValueForMode(target, toRgb(values[v.name]));
 }
+
+// Corners: values that are a link to a primitive.
+const all = await figma.variables.getLocalVariablesAsync();
+for (const v of vars) {
+  const link = values[v.name];
+  if (!link || typeof link !== 'object') continue;
+  const col = collections.find((c) => c.name === link.collection);
+  const to = col && all.find((p) => p.variableCollectionId === col.id && p.name === link.alias);
+  if (!to) throw new Error('Missing primitive: ' + link.alias);
+  v.setValueForMode(target, figma.variables.createVariableAlias(to));
+}
 return { modes: brand.modes.map((m) => m.name) };
 ```
 
@@ -127,6 +139,7 @@ Read back and report:
 
 - The modes of `↳ brand` now.
 - A few values in the new mode, next to `figma-brand.json`.
+- With corners: `component-tokens/action/button/radius` and `component-tokens/content/card/radius`, resolved the same way, must be the sizes the script printed.
 - One component token through the whole chain: `component-tokens/action/button/primary/surface-default`, resolved on a frame in the new mode, must be the `brand/color/primary/600` you wrote.
 - If your tool can take a screenshot, show one template or component in the new mode.
 

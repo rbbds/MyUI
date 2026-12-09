@@ -28,7 +28,7 @@ Not every AI tool can install a skill by itself. If yours can not, it can still 
 
 Ask: "Apply my brand to MyUI" and attach your brand guide, screenshots or a moodboard. One good source is enough. The skill shows what it found, asks you to confirm, and then builds:
 
-- `brand.json`: all values, 12-step color scales and contrast checks
+- `brand.json`: all values, 12-step color scales, corners and contrast checks
 - `brand-<name>.css`: load it after `@rbbds/ui/styles.css`
 - `figma-brand.json`: values for the `↳ brand` collection in Figma
 
