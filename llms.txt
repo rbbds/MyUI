@@ -45,6 +45,6 @@ This file is for AI assistants and tools. It says how MyUI is built and how to u
 
 ## Docs
 
-- Storybook (props, states, accessibility notes per component): https://my-ui-two.vercel.app
+- Storybook (props, states, accessibility notes per component): https://www.myui.nl/docs/
 - Guides in Storybook under Getting started: For designers, For developers, Building components (build rules), Versioning.
 - Changelog: `CHANGELOG.md` in the package.

@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/rbbds/MyUI.git"
   },
-  "homepage": "https://my-ui-two.vercel.app",
+  "homepage": "https://www.myui.nl",
   "bugs": "https://github.com/rbbds/MyUI/issues",
   "keywords": [
     "react",
@@ -70,6 +70,7 @@
     "report:figma-bindings": "node scripts/figma-binding-report.mjs",
     "site:dev": "vite --config vite.site.config.ts",
     "site:build": "vite build --config vite.site.config.ts",
+    "site:build:all": "npm run site:build && storybook build -o site/dist/docs",
     "site:preview": "vite preview --config vite.site.config.ts"
   },
   "peerDependencies": {

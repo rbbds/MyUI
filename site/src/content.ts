@@ -4,7 +4,8 @@
  */
 
 export const LINKS = {
-  storybook: 'https://my-ui-two.vercel.app',
+  /** Storybook is built into the site, in the folder /docs (see site:build:all). Keep the slash at the end. */
+  storybook: '/docs/',
   github: 'https://github.com/rbbds/MyUI',
   npm: 'https://www.npmjs.com/package/@rbbds/ui',
   changelog: 'https://github.com/rbbds/MyUI/blob/main/CHANGELOG.md',
