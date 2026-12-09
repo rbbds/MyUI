@@ -81,7 +81,7 @@
   ],
   "behaviour": [
     "Desktop: links in the bar. A link with a menu opens its Mega menu on click (or Enter/Space). Escape, a click outside, focus leaving the navigation or a click on a link closes it. One menu is open at a time.",
-    "Mobile: the menu button opens a Slideout \"Menu\" with the search and Mobile nav."
+    "Mobile: the menu button opens a Slideout \"Menu\" with the search and Mobile nav. A press on a link closes the menu, and so do Escape and a press next to the panel. A press on an item with subpages only opens that item."
   ],
   "a11y": [
     "<header> with a <nav aria-label>. Current page with aria-current=\"page\".",
