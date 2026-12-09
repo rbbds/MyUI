@@ -91,6 +91,16 @@ main:focus { outline: none; }
 .site-float__text { display: flex; flex-direction: column; font-family: var(--text-body-sub-text-font-family); font-size: var(--text-body-sub-text-font-size); line-height: var(--text-body-sub-text-line-height); color: var(--base-color-foreground-secondary); }
 .site-float__text strong { color: var(--base-color-foreground-primary); font-weight: var(--text-body-sub-text-semibold-font-weight); }
 
+/* ---------- Why companies use it: five lines under the hero ---------- */
+.site-reasons { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--base-spacing-10) var(--base-spacing-15); padding-block: var(--base-spacing-10) var(--base-spacing-15); }
+.site-reasons__intro { display: flex; flex-direction: column; gap: var(--base-spacing-3); }
+.site-reasons__list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.site-reasons__list li { display: flex; gap: var(--base-spacing-3); padding-block: var(--base-spacing-4); border-bottom: var(--base-border-width-containers-default) solid var(--base-color-border-secondary); color: var(--base-color-foreground-secondary); font-family: var(--text-body-paragraph-font-family); font-size: var(--text-body-paragraph-font-size); line-height: var(--text-body-paragraph-line-height); }
+.site-reasons__list li:first-child { padding-top: 0; }
+.site-reasons__list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.site-reasons__list strong { color: var(--base-color-foreground-primary); font-weight: var(--text-body-paragraph-semibold-font-weight); }
+.site-reasons__list svg { flex: none; width: var(--base-spacing-6); height: var(--base-spacing-6); color: var(--base-color-foreground-brand); }
+
 /* ---------- Numbers ---------- */
 .site-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--base-spacing-6); margin: 0; padding: var(--base-spacing-8); border: var(--base-border-width-containers-default) solid var(--base-color-border-secondary); border-radius: var(--base-radius-containers-lg); background: color-mix(in srgb, var(--base-color-surface-primary) 70%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--shadow-sm); }
 .site-stat { display: flex; flex-direction: column-reverse; align-items: center; gap: var(--base-spacing-1); text-align: center; }
@@ -202,7 +212,7 @@ main:focus { outline: none; }
 @media (max-width: 899px) {
   .site-section { padding-block: var(--base-spacing-15); }
   .site-hero { padding-block: var(--base-spacing-12); }
-  .site-hero__inner, .site-try, .site-demo { grid-template-columns: minmax(0, 1fr); }
+  .site-hero__inner, .site-try, .site-demo, .site-reasons { grid-template-columns: minmax(0, 1fr); }
   .site-stage__tilt { transform: none; }
   .site-float { display: none; }
   .site-bento, .site-steps, .site-flow, .site-plans { grid-template-columns: minmax(0, 1fr); }

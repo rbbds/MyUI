@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- **Product site**: a new block right under the hero says in five lines why companies use MyUI. The six cards below it are now called "What you get" (`#features`), with their own link in the menu.
 - **Product site**: phones (screens up to 599 px wide) get an upright version of the product video (4:5, 1080×1350). Wider screens keep the wide video. Files: `site/public/myui-product-video-mobile.mp4` and `.jpg`; paths in `VIDEO.mobile` in `site/src/content.ts`.
 - **Product site**: the eyes of the MyUI logo follow the pointer, in the header and the footer. Only with a mouse or trackpad, and not with reduced motion. The logo component itself does not change.
 - **Product site**: the product video (77 seconds, 1920×1080) is on the page, with a poster image. It replaces the "coming soon" frame. The files are `site/public/myui-product-video.mp4` and `.jpg`. The end frame shows `myui.nl`.

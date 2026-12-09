@@ -28,6 +28,7 @@ export const VIDEO = {
 
 export const NAV = [
   { label: 'Why MyUI', href: '#why' },
+  { label: 'Features', href: '#features' },
   { label: 'Video', href: '#video' },
   { label: 'Try it', href: '#try' },
   { label: 'Components', href: '#components' },
@@ -52,8 +53,22 @@ export const STATS = [
   { value: 0, prefix: '€', suffix: '', label: 'for the React library' },
 ];
 
+/** The short "why" for companies, right under the hero. Keep it to five lines. */
+export const REASONS = {
+  eyebrow: 'Why companies use MyUI',
+  title: 'One design system for every brand you build for',
+  text: 'A design system of your own takes months to build and never stops asking for upkeep. MyUI gives you that base on day one.',
+  items: [
+    { lead: 'Stop building the same thing twice.', text: 'Buttons, forms and tables are ready, for every client and every product.' },
+    { lead: 'One system, many brands.', text: 'Each brand gets its own colors, fonts and dark mode. The components stay the same.' },
+    { lead: 'Design and code stay in sync.', text: 'Designers and developers use the same components, names and tokens.' },
+    { lead: 'Accessible from the start.', text: 'Keyboard, focus and contrast are built in, so you fix less afterwards.' },
+    { lead: 'No license costs, no lock-in.', text: 'The React library is free and open source. The code is yours to use.' },
+  ],
+};
+
 export const WHY = {
-  eyebrow: 'Why MyUI',
+  eyebrow: 'What you get',
   title: 'Build the product. Not the buttons.',
   text: 'Most teams build the same components again for every client. MyUI gives you one base that takes on any brand.',
   items: [
@@ -190,7 +205,7 @@ export const CTA = {
 export const FOOTER = {
   tagline: 'Eyes on every detail',
   groups: [
-    { title: 'Product', links: [{ label: 'Why MyUI', href: '#why' }, { label: 'Components', href: '#components' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }] },
+    { title: 'Product', links: [{ label: 'Why MyUI', href: '#why' }, { label: 'Features', href: '#features' }, { label: 'Components', href: '#components' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }] },
     { title: 'Developers', links: [{ label: 'Storybook', href: LINKS.storybook }, { label: 'GitHub', href: LINKS.github }, { label: 'npm', href: LINKS.npm }, { label: 'Changelog', href: LINKS.changelog }] },
     { title: 'Legal', links: [{ label: 'MIT license', href: LINKS.license }, { label: 'Report a bug', href: LINKS.issues }] },
   ],
