@@ -4,8 +4,8 @@
 
 ### Changed
 - **Product site**: the brand skill section says that the skill can also update your MyUI Figma file, and that you get advice before it builds. Three new questions in the FAQ: can the skill update my Figma file, what if my brand color is red, and what about sizes that are not on the 4 px grid. The solo price card names the brand skill.
-
-The npm package does not change.
+- **Product site**: the FAQ and the pricing note say that the Figma file needs a paid Figma plan (Professional or higher). MyUI uses variable modes, and Figma has no extra modes on the free plan.
+- **myui-brand skill**: on a free Figma plan the skill stops the Figma step and says why. Before, it said that one of the two choices might work.
 
 ## 1.11.0 (9 December 2026)
 

@@ -31,7 +31,7 @@ Figma limits the number of modes in a collection per plan. These numbers were ch
 
 | Plan | Modes per collection | Advice |
 | --- | --- | --- |
-| Starter (free) | No extra modes | Only "only my brand" can work. Say that MyUI also uses modes for Light and Dark, that you have not seen this step work on Starter, and offer the by-hand route. |
+| Starter (free) | No extra modes | Stop. The MyUI Figma file needs modes for Light and Dark, styles, sizes and screen sizes, so it needs a paid plan (Professional or higher). Say so. The CSS for code is done and works without Figma. |
 | Professional | Up to 10 | Both choices work. |
 | Organization | Up to 20 | Both choices work. |
 | Enterprise | More | Both choices work. |
