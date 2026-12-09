@@ -7,6 +7,7 @@ The one page website for MyUI. It is built with MyUI itself: the components come
 ```bash
 npm run site:dev      # local, with live reload
 npm run site:build    # output in site/dist
+npm run site:build:all  # the site plus Storybook in site/dist/docs (this is what Vercel runs)
 npm run site:preview  # look at the build
 ```
 
@@ -19,6 +20,12 @@ npm run site:preview  # look at the build
 | `src/Showcase.tsx` | The live component examples. |
 | `src/hooks.ts` | Theme, style, brand color and the motion helpers. |
 | `src/site.css` | Layout and effects. Only MyUI tokens for color, radius, space and text. |
+
+## Storybook on /docs
+
+Vercel builds Storybook into `site/dist/docs`, so it lives on `www.myui.nl/docs/`. The links on the site point there (`LINKS.storybook` in `src/content.ts`). With `npm run site:dev` the folder `/docs` does not exist: run `npm run site:build:all` and `npm run site:preview` to see both.
+
+`trailingSlash` in `vercel.json` sends `/docs` to `/docs/`. Storybook needs that slash to find its files.
 
 ## Add the product video
 

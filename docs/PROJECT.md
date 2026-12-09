@@ -23,7 +23,7 @@ Je bent mijn sparringpartner en bouwer voor MyUI, mijn eigen white label design 
 Bronnen
 - Figma: MyUI Design System, file key gV7OuQywH2cOUVfQagW6nC. Alleen in dit bestand werken.
 - Repo: github.com/rbbds/MyUI (koppel hem aan de sessie). npm: @rbbds/ui.
-- Storybook live: https://my-ui-two.vercel.app (build van main via Vercel).
+- Storybook live: https://www.myui.nl/docs/ (build van main via Vercel). Oud adres: https://my-ui-two.vercel.app.
 - MyUI-projectoverdracht.md in dit project: architectuur, conventies en open punten. Lees die eerst.
 
 Werkwijze
@@ -77,7 +77,7 @@ Niet nodig: code en tokens. Die staan in de repo en in Figma, en een kopie raakt
 | Figma-bestand | MyUI Design System, `gV7OuQywH2cOUVfQagW6nC`. Staat in een aparte map in het PGGM Figma-account (geen extra betaalde seat). |
 | Repo | https://github.com/rbbds/MyUI (GitHub-gebruiker `rbbds`) |
 | npm-pakket | `@rbbds/ui`, MIT. Versie in package.json en CHANGELOG.md (semver, zie Getting started / Versioning in Storybook). Een GitHub Release met tag `vX.Y.Z` start `publish.yml`, dat via npm trusted publishing (OIDC, geen token) publiceert |
-| Storybook live | https://my-ui-two.vercel.app (main) |
+| Storybook live | https://www.myui.nl/docs/ (gebouwd in het Vercel-project `myui-site`, samen met de site). Het oude adres https://my-ui-two.vercel.app (Vercel-project `myui-storybook`) blijft bestaan voor oude links |
 | Storybook previews | Per branch via Vercel, link staat in de PR |
 | Productsite | Map `site/` (onepager, gebouwd met MyUI vanuit `src/`). `npm run site:dev` en `site:build`. Eigen Vercel-project met Root Directory `site` (instellingen in `site/vercel.json`). Tekst, prijzen en video in `site/src/content.ts`. Zie `site/README.md`. |
 
