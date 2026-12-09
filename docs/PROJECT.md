@@ -79,6 +79,7 @@ Niet nodig: code en tokens. Die staan in de repo en in Figma, en een kopie raakt
 | npm-pakket | `@rbbds/ui`, MIT. Versie in package.json en CHANGELOG.md (semver, zie Getting started / Versioning in Storybook). Een GitHub Release met tag `vX.Y.Z` start `publish.yml`, dat via npm trusted publishing (OIDC, geen token) publiceert |
 | Storybook live | https://my-ui-two.vercel.app (main) |
 | Storybook previews | Per branch via Vercel, link staat in de PR |
+| Productsite | Map `site/` (onepager, gebouwd met MyUI vanuit `src/`). `npm run site:dev` en `site:build`. Eigen Vercel-project met Root Directory `site` (instellingen in `site/vercel.json`). Tekst, prijzen en video in `site/src/content.ts`. Zie `site/README.md`. |
 
 ### Uitgangspunten (besluiten)
 

@@ -67,7 +67,10 @@
     "check:brand": "node scripts/check-brand-examples.mjs",
     "check:strings": "node scripts/check-literal-strings.mjs",
     "lint:tokens": "node scripts/lint-tokens.mjs --md reports/token-lint.md --json reports/token-lint.json",
-    "report:figma-bindings": "node scripts/figma-binding-report.mjs"
+    "report:figma-bindings": "node scripts/figma-binding-report.mjs",
+    "site:dev": "vite --config vite.site.config.ts",
+    "site:build": "vite build --config vite.site.config.ts",
+    "site:preview": "vite preview --config vite.site.config.ts"
   },
   "peerDependencies": {
     "react": ">=18",
