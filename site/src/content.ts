@@ -162,12 +162,12 @@ export const SKILL_VIDEO = {
 export const BRAND_SKILL = {
   eyebrow: 'Brand skill',
   title: 'Have a brand guide? Let AI do the setup.',
-  text: 'MyUI comes with a skill for AI tools. Your AI assistant reads your brand guide, screenshots or moodboard and writes the brand tokens for you.',
+  text: 'MyUI comes with a skill for AI tools. Your AI assistant reads your brand guide, screenshots or moodboard and writes the brand tokens for you. For your code, and for your Figma file too.',
   items: [
     { title: 'Add the skill', text: 'Add the myui-brand skill to your AI tool. It comes with the npm package.' },
     { title: 'Share your brand', text: 'Give it a brand guide (PDF), screenshots or a moodboard. One good source is enough.' },
-    { title: 'Check what it found', text: 'You get a table with the colors and fonts. Nothing is built before you say yes.' },
-    { title: 'Get your tokens', text: 'You get the CSS for React and the values for Figma, with a contrast check.' },
+    { title: 'Check what it found', text: 'You get advice and a table with the colors, fonts and corners. Nothing is built before you say yes.' },
+    { title: 'Get your brand', text: 'You get the CSS for React, with a contrast check. Is Figma connected to your AI tool? Then it updates your MyUI Figma file too.' },
   ],
   note: 'The skill runs in your own AI tool. Your brand guide is not sent to us.',
   action: 'How to add the skill',
@@ -187,7 +187,7 @@ export const PRICING = {
     },
     {
       id: 'solo', name: 'Figma file, solo', price: 19, period: 'One-time payment', text: 'A license for one person.',
-      features: ['For one designer or freelancer', 'The full MyUI Figma library', 'Every component with all its states', 'Variables for brand, theme and size', 'Updates included'],
+      features: ['For one designer or freelancer', 'The full MyUI Figma library', 'Every component with all its states', 'Add your brand by hand or with the brand skill', 'Updates included'],
       action: 'Coming soon', available: false, featured: false,
     },
     {
@@ -208,7 +208,10 @@ export const FAQ = {
     { id: 'when', q: 'When can I buy the Figma file?', a: 'Soon. We are finishing the last steps. The React library is ready now, so you can already start building.' },
     { id: 'license', q: 'What is the difference between solo and team?', a: 'The file is the same. The license is different. Solo is for one person. Team is for everyone in one company, and lets you publish MyUI as a shared library for your colleagues. We can not check how many people use the file. We trust you to pick the license that fits.' },
     { id: 'deliver', q: 'How do I get the Figma file?', a: 'After you pay, you get a .fig file to download. You open it in your own Figma account and it is yours to change.' },
-    { id: 'brand', q: 'How do I add my own brand?', a: 'Change the brand tokens: colors, fonts, corner radius and border width. Use the Brand builder in Storybook, or let the brand skill read your brand guide. You do not change the components.' },
+    { id: 'brand', q: 'How do I add my own brand?', a: 'Change the brand tokens: colors, fonts, corners, border width and the color of the primary button. Use the Brand builder in Storybook, or let the brand skill read your brand guide. You do not change the components.' },
+    { id: 'figma-brand', q: 'Can the brand skill update my Figma file?', a: 'Yes, when your AI tool is connected to Figma. Figma calls this the Figma MCP server. The skill shows a plan first and waits for your yes. It only changes the brand variables. You choose: only your brand, or your brand next to the examples. How many brands fit in one file depends on your Figma plan. No connection? Then you get the values to type in by hand.' },
+    { id: 'red', q: 'My brand color is red. Will my buttons look like delete buttons?', a: 'They do not have to. The primary button can have its own color, for example black. Your red stays the brand color in links and accents. The brand skill gives this advice when it sees a red brand color, and you decide.' },
+    { id: 'grid', q: 'My brand guide uses sizes like 15 px. Does that work?', a: 'MyUI builds on a 4 px grid, so components line up. Corners from your brand guide go to the nearest step: 15 px becomes 16 px. The skill tells you what it changed. Spacing and component sizes stay the same for every brand.' },
     { id: 'dark', q: 'Does it have a dark mode?', a: 'Yes. Every style has a light and a dark theme. You switch with one attribute, for the whole page or for one section.' },
     { id: 'stack', q: 'What do I need to use the React library?', a: 'React 18 or newer. The components are written in TypeScript and styled with CSS variables. There is no CSS-in-JS and you do not need Tailwind. It also works with the Next.js App Router.' },
     { id: 'a11y', q: 'Is MyUI accessible?', a: 'Accessibility is part of every component: keyboard use, focus, screen reader names and contrast. We test every component with axe, in light and dark and in all three styles. A test can not find everything, so always check your own pages too.' },

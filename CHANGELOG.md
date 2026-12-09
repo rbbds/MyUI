@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **Product site**: the brand skill section says that the skill can also update your MyUI Figma file, and that you get advice before it builds. Three new questions in the FAQ: can the skill update my Figma file, what if my brand color is red, and what about sizes that are not on the 4 px grid. The solo price card names the brand skill.
+
+The npm package does not change.
+
 ## 1.11.0 (9 December 2026)
 
 ### Changed
