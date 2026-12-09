@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Changed
-- **Product site**: the product video (77 seconds, 1920×1080) is on the page, with a poster image. It replaces the "coming soon" frame. The files are `site/public/myui-product-video.mp4` and `.jpg`.
+- **Product site**: the product video (77 seconds, 1920×1080) is on the page, with a poster image. It replaces the "coming soon" frame. The files are `site/public/myui-product-video.mp4` and `.jpg`. The end frame shows `myui.nl`.
 
 ### Added
 - **Product site** in `site/`: a one page website for MyUI, built with MyUI components and tokens. Sections: hero with a live example screen, numbers, why MyUI, product video (a "coming soon" frame until the MP4 is added), a live "Try it" block (style, theme and brand color change the whole page), how it works, components, brand skill, pricing (React free, Figma file €19 solo and €49 team, "coming soon"), FAQ and footer. Dark mode switch in the header; the choice is saved. All copy lives in `site/src/content.ts`.
