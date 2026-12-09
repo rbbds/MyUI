@@ -50,6 +50,9 @@ main:focus { outline: none; }
 .site-header.is-scrolled { box-shadow: var(--shadow-md); }
 .site-logo-link { display: inline-flex; border-radius: var(--base-radius-control-sm); text-decoration: none; }
 
+/* The eyes of the logo follow the pointer (see useLogoEyes in hooks.ts). */
+.site .myui-logo__pupil { transition: transform .14s ease-out; }
+
 /* ---------- Hero ---------- */
 .site-hero { position: relative; padding-block: var(--base-spacing-20) var(--base-spacing-15); }
 .site-hero__inner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--base-spacing-15); }
@@ -227,7 +230,7 @@ main:focus { outline: none; }
   html { scroll-behavior: auto; }
   .js .site-rise, .js .site-video.is-visible .site-video__play::after { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .site-stage__tilt, .site-float, .site-aurora i { transition: none; }
+  .site-stage__tilt, .site-float, .site-aurora i, .site .myui-logo__pupil { transition: none; }
   .site-spot:hover, .site-plan:hover, .site-swatch:hover { transform: none; }
   .site-marquee__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; padding-inline: var(--base-spacing-4); }
   .site-marquee__track > :nth-child(n + 21) { display: none; }

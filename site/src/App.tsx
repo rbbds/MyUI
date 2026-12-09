@@ -10,7 +10,7 @@ import {
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
 import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, PRICING, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
-import { useCountUp, useLook, usePointerVars, useReveal, useScrolled, type BrandStyle } from './hooks';
+import { useCountUp, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, type BrandStyle } from './hooks';
 import { ComponentTabs, HeroShowcase, MiniPreview } from './Showcase';
 
 type Look = ReturnType<typeof useLook>;
@@ -401,6 +401,7 @@ function Footer() {
 export function App() {
   const look = useLook();
   useReveal();
+  useLogoEyes();
   return (
     <div className="rb-root site" id="top">
       <a className="site-skip" href="#main">{UI.skip}</a>

@@ -151,3 +151,62 @@ export function useScrolled(offset = 8) {
   }, [offset]);
   return scrolled;
 }
+
+/**
+ * The eyes of the MyUI logo follow the pointer. Each pupil moves inside its own eye, toward the pointer.
+ * Only on devices with a mouse or trackpad, and not with reduced motion. Without a pointer the eyes rest
+ * in their normal position (the same as in Figma and the favicon).
+ */
+export function useLogoEyes() {
+  useEffect(() => {
+    if (reducedMotion() || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    // Geometry of the mark, in viewBox units (32 x 32): see LogoMark in src/docs/brand/Logo.tsx.
+    const EYE_Y = 13;
+    const EYES = [9.5, 22.5];
+    const REST = { x: -1.5, y: -1.5 }; // where the pupil sits in rest, from the eye center
+    const MAX = 3; // eye radius 6.5 minus pupil radius 3, with a little room
+    let frame = 0;
+    let last: PointerEvent | null = null;
+
+    const look = () => {
+      frame = 0;
+      if (!last) return;
+      for (const mark of document.querySelectorAll<SVGSVGElement>('.myui-logo__mark')) {
+        const box = mark.getBoundingClientRect();
+        if (box.width === 0) continue;
+        const unit = box.width / 32;
+        mark.querySelectorAll<SVGCircleElement>('.myui-logo__pupil').forEach((pupil, i) => {
+          const dx = (last!.clientX - (box.left + EYES[i] * unit)) / unit;
+          const dy = (last!.clientY - (box.top + EYE_Y * unit)) / unit;
+          const distance = Math.hypot(dx, dy) || 1;
+          // Close by, the pupil is right under the pointer; far away, it rests against the edge of the eye.
+          const reach = Math.min(MAX, distance);
+          const x = (dx / distance) * reach - REST.x;
+          const y = (dy / distance) * reach - REST.y;
+          pupil.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+        });
+      }
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      last = e;
+      if (!frame) frame = requestAnimationFrame(look);
+    };
+    const rest = () => {
+      last = null;
+      document.querySelectorAll<SVGCircleElement>('.myui-logo__pupil').forEach((pupil) => pupil.style.removeProperty('transform'));
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('scroll', look, { passive: true });
+    document.documentElement.addEventListener('pointerleave', rest);
+    window.addEventListener('blur', rest);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('scroll', look);
+      document.documentElement.removeEventListener('pointerleave', rest);
+      window.removeEventListener('blur', rest);
+      cancelAnimationFrame(frame);
+      rest();
+    };
+  }, []);
+}
