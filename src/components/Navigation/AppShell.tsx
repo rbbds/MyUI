@@ -55,7 +55,7 @@ const menuHasCurrent = (m?: MegaMenuData) => Boolean(m?.columns.some((c) => c.li
 
 /**
  * Top bar. Links with a `menu` open a Mega menu on click (disclosure: a button with aria-expanded and plain links).
- * Below 900px the links and the search move into a Slideout behind a menu button.
+ * Below 900px the links and the search move into a Slideout behind a menu button. A press on a link in it closes the menu.
  */
 export function Header({ logo, links = [], search, actions, label, labels, navLabel, menuLabel, menuTitle, className, ...rest }: HeaderProps) {
   const l = useLabels('header', DEFAULT_HEADER_LABELS, labels, { label: label ?? navLabel, menu: menuLabel, menuTitle });
@@ -122,7 +122,15 @@ export function Header({ logo, links = [], search, actions, label, labels, navLa
       {hasMobileMenu && (
         <Slideout open={open} onClose={() => setOpen(false)} title={l.menuTitle} size="sm">
           {search && <div role="search" className="rb-header__menu-search">{search}</div>}
-          {links.length > 0 && <MobileNav label={l.label} items={links} />}
+          {links.length > 0 && (
+            <MobileNav
+              label={l.label}
+              items={links}
+              /* A press on a link closes the menu, like the Mega menu on desktop. Without this the panel stays
+                 over the page after an in-page link (#section) or a route change, and the menu seems broken. */
+              onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); }}
+            />
+          )}
         </Slideout>
       )}
     </header>

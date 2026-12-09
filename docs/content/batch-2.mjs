@@ -255,7 +255,7 @@ export default [
       ['label', 'string', "Name of the navigation. Default 'Main menu'. navLabel is deprecated."],
       ['labels', '{ menu, menuTitle }', "Default 'Open menu', 'Menu'. menuLabel and menuTitle are deprecated."],
     ],
-    behaviour: ['Desktop: links in the bar. A link with a menu opens its Mega menu on click (or Enter/Space). Escape, a click outside, focus leaving the navigation or a click on a link closes it. One menu is open at a time.', 'Mobile: the menu button opens a Slideout "Menu" with the search and Mobile nav.'],
+    behaviour: ['Desktop: links in the bar. A link with a menu opens its Mega menu on click (or Enter/Space). Escape, a click outside, focus leaving the navigation or a click on a link closes it. One menu is open at a time.', 'Mobile: the menu button opens a Slideout "Menu" with the search and Mobile nav. A press on a link closes the menu, and so do Escape and a press next to the panel. A press on an item with subpages only opens that item.'],
     a11y: ['<header> with a <nav aria-label>. Current page with aria-current="page".', 'An item with a menu is a <button aria-expanded aria-controls>. The panel follows it in the tab order and holds plain links (a disclosure, not an ARIA menu): Tab works as usual, no arrow keys needed.', 'Escape moves focus back to the button.', 'The search is a separate role="search" landmark, next to the navigation.', 'The menu button has aria-expanded and aria-haspopup="dialog".'],
     content: ['5 to 6 links at most, with short names.'],
     do: ['Keep the same order on desktop and mobile.'],

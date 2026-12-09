@@ -18,6 +18,7 @@
 The npm package does not change: `site/` is not part of it.
 
 ### Fixed
+- **Header**: the mobile menu closes after a press on a link. Before, the panel stayed open over the page, so an in-page link (`#section`) or a route change looked like it did nothing. A press on an item with subpages still only opens that item. This also fixes the menu of the product site on phones.
 - Storybook: the stories for Tier pricing table, Add to cart (bulk order) and File upload show their full name in the sidebar, for example "Pattern: artwork check, in Dutch" instead of "Artwork Check Pattern Dutch". The links to the stories do not change.
 
 ## 1.10.0 (23 November 2026)
