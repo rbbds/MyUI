@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type AnchorHTMLAttributes, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import {
   Accessibility, ArrowRight, Check, Clock, Code, FileUp, ListChecks, Moon, Package, Volume2, VolumeX, Palette, Pause, PenTool, Play, RotateCcw,
-  Sparkles, Sun, WandSparkles,
+  Smartphone, Sparkles, Sun, WandSparkles,
 } from 'lucide-react';
 import {
   Accordion, Badge, Button, ButtonGroup, ButtonIcon, Card, CopyInput, FeaturedIcon, Header, Tag, cx,
@@ -10,7 +10,7 @@ import {
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
 import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, PRICING, REASONS, SKILL_VIDEO, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
-import { reducedMotion, useCountUp, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, type BrandStyle } from './hooks';
+import { reducedMotion, useCountUp, useDeviceMotionVars, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, type BrandStyle } from './hooks';
 import { ComponentTabs, HeroShowcase, MiniPreview } from './Showcase';
 
 type Look = ReturnType<typeof useLook>;
@@ -80,6 +80,7 @@ function SiteHeader({ look }: { look: Look }) {
 
 function Hero() {
   const ref = usePointerVars<HTMLElement>();
+  const motion = useDeviceMotionVars(ref);
   return (
     <section ref={ref} className="site-hero" aria-labelledby="hero-title">
       <div className="site-aurora" aria-hidden="true"><i /><i /><i /></div>
@@ -101,6 +102,11 @@ function Hero() {
         </div>
         <div className="site-hero__visual site-rise" style={{ '--i': 3 } as CSSProperties}>
           <HeroShowcase />
+          {motion.ask && (
+            <div className="site-hero__motion">
+              <Button size="sm" hierarchy="secondary" iconLeading={<Smartphone aria-hidden="true" />} onClick={motion.start}>{UI.tilt}</Button>
+            </div>
+          )}
         </div>
       </div>
     </section>

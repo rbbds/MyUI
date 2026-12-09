@@ -88,6 +88,7 @@ main:focus { outline: none; }
 .site-float--a { top: -12%; right: -8%; transform: translateZ(70px) translate(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 14px)); }
 .site-float--b { bottom: -9%; left: -8%; transform: translateZ(90px) translate(calc(var(--px, 0) * 22px), calc(var(--py, 0) * 22px)); }
 .site-float--c { bottom: -7%; right: 4%; transform: translateZ(50px) translate(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 10px)); }
+.site-hero__motion { display: flex; justify-content: center; margin-top: var(--base-spacing-5); }
 .site-float__text { display: flex; flex-direction: column; font-family: var(--text-body-sub-text-font-family); font-size: var(--text-body-sub-text-font-size); line-height: var(--text-body-sub-text-line-height); color: var(--base-color-foreground-secondary); }
 .site-float__text strong { color: var(--base-color-foreground-primary); font-weight: var(--text-body-sub-text-semibold-font-weight); }
 
@@ -220,6 +221,8 @@ main:focus { outline: none; }
   .site-hero__inner, .site-try, .site-demo, .site-reasons { grid-template-columns: minmax(0, 1fr); }
   .site-stage__tilt { transform: none; }
   .site-float { display: none; }
+  /* Phones and tablets: the screen moves with the scroll position or the tilt of the device (useDeviceMotionVars). */
+  .site-hero[data-motion] .site-stage__tilt { transform: rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -6deg)); transition-duration: .25s; }
   .site-bento, .site-steps, .site-flow, .site-plans { grid-template-columns: minmax(0, 1fr); }
   .site-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }

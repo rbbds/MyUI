@@ -140,6 +140,96 @@ export function usePointerVars<T extends HTMLElement>() {
   return ref;
 }
 
+type TiltPermission = { requestPermission?: () => Promise<'granted' | 'denied'> };
+
+/**
+ * Phones and tablets have no pointer to follow. This sets the same --px and --py (from -1 to 1) on the element from:
+ * 1. the scroll position: always, it needs no permission;
+ * 2. the tilt of the device, when the browser gives it. Android gives it right away. iOS only gives it after the
+ *    visitor says yes to a system question, and that question may only be asked after a press. So on iOS `ask`
+ *    is true until then, and the page shows a button that calls `start`.
+ * The element gets data-motion="scroll" or "tilt", so the CSS can switch the effect on for small screens.
+ * Nothing happens with a mouse or trackpad (usePointerVars does that) or with reduced motion.
+ */
+export function useDeviceMotionVars<T extends HTMLElement>(ref: RefObject<T | null>) {
+  const [ask, setAsk] = useState(false);
+  const starter = useRef<() => void>(() => {});
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion() || window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const clamp = (v: number) => Math.max(-1, Math.min(1, v));
+    let px = 0;
+    let py = 0;
+    let frame = 0;
+    let visible = true;
+    let tilting = false;
+    const paint = () => {
+      frame = 0;
+      el.style.setProperty('--px', px.toFixed(3));
+      el.style.setProperty('--py', py.toFixed(3));
+    };
+    const queue = () => { if (!frame && visible) frame = requestAnimationFrame(paint); };
+
+    el.setAttribute('data-motion', 'scroll');
+    const onScroll = () => {
+      if (tilting) return;
+      const box = el.getBoundingClientRect();
+      // 0 with the element at the top of the screen, 1 when it has scrolled out of view.
+      const gone = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height)));
+      py = gone;
+      px = Math.sin(gone * Math.PI) * 0.6;
+      queue();
+    };
+
+    // Rest position: how the visitor holds the device. It follows slowly, so a new way of holding becomes the new rest.
+    let rest: { beta: number; gamma: number } | null = null;
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (e.beta == null || e.gamma == null) return;
+      if (!rest) rest = { beta: e.beta, gamma: e.gamma };
+      if (!tilting) { tilting = true; el.setAttribute('data-motion', 'tilt'); }
+      px = clamp((e.gamma - rest.gamma) / 18);
+      py = clamp((e.beta - rest.beta) / 18);
+      rest.beta += (e.beta - rest.beta) * 0.01;
+      rest.gamma += (e.gamma - rest.gamma) * 0.01;
+      queue();
+    };
+    const listen = () => window.addEventListener('deviceorientation', onTilt);
+
+    const Orientation = (window as Window & { DeviceOrientationEvent?: TiltPermission }).DeviceOrientationEvent;
+    let alive = true;
+    if (Orientation && typeof Orientation.requestPermission === 'function') {
+      starter.current = () => {
+        Orientation.requestPermission!()
+          .then((answer) => { if (answer === 'granted') listen(); })
+          .catch(() => { /* no answer: the scroll effect stays */ })
+          .finally(() => { if (alive) setAsk(false); });
+      };
+      // First try without a press. A browser that needs no question says yes right away;
+      // iOS refuses a request that does not come from a press, and then the button is shown.
+      Orientation.requestPermission()
+        .then((answer) => { if (answer === 'granted') listen(); else if (alive) setAsk(true); })
+        .catch(() => { if (alive) setAsk(true); });
+    } else if (Orientation) {
+      listen();
+    }
+
+    const seen = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
+    seen.observe(el);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => {
+      alive = false;
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('deviceorientation', onTilt);
+      seen.disconnect();
+      cancelAnimationFrame(frame);
+      el.removeAttribute('data-motion');
+    };
+  }, [ref]);
+  const start = useCallback(() => starter.current(), []);
+  return { ask, start };
+}
+
 /** True when the page is scrolled down, for the header shadow. */
 export function useScrolled(offset = 8) {
   const [scrolled, setScrolled] = useState(false);
