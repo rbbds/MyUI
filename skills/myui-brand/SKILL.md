@@ -29,7 +29,9 @@ Work through these in order. For each choice, write down where it came from and 
 `stated` (written in the guide), `measured` (sampled from an image), or `estimated` (your interpretation).
 
 **Primary color.** The color used for the main actions: buttons, links, the logo color. Prefer a hex code written in the guide. If the guide gives RGB or CMYK only, convert to hex and say so. If you sample from an image, say it is measured and may be off because of compression and lighting.
-- Do not pick black, white, a gray or a pure status color (red for errors, green for success) as primary, unless the guide clearly makes it the brand color.
+- Do not pick black, white, a gray or a pure status color (red for errors, green for success) as primary, unless the guide clearly makes it the brand color. Black buttons with a colored brand? Keep the color as primary and use `primaryButton` for the black.
+
+**Primary button (optional).** The primary button normally uses the primary color. Add `"primaryButton"` to `colors` when the button needs its own color: `{ "surface": "#111111" }` gives a black button next to a colored brand. Every full brand surface follows: primary button, checked checkbox and radio, toggle, progress and slider. Links, the focus ring and light tints keep the primary color. The script picks hover, pressed and the text color, and makes a set for the dark theme: a color that does not stand out on a dark background becomes a white button with dark text. Set `hover`, `pressed`, `foreground` or `dark` yourself when the guide gives them. Use this when the guide shows black or neutral buttons, or when the primary is a red (see step 3).
 
 **Accent color (optional).** The color of the action that sells, like Add to cart (Button hierarchy Accent). MyUI uses bright yellow (#facc15) by default. The accent button is accent 400 with dark text (gray 900), so the accent must be a light, bright color: dark text on accent 400 needs at least 4.5:1. Only use a brand color here if the guide gives a light, bright second color with a clearly different hue from the primary. Do not use an accent that looks like an error (red) or like orange warning colors, and say why if you skip one. Leave it out to keep the yellow. Is the second brand color dark and does the user want exactly that color on the button (for example a green Add to cart button with white text)? Then add `"accentButton": {}` to `colors`: the button uses the exact accent color, hover and pressed are one and two steps darker, and the text is white or dark, whichever has the most contrast. You can set `surface`, `hover`, `pressed` and `foreground` yourself when the brand guide gives them. Does the brand have its own grays or its own red, green, orange or blue for messages? Add `neutral` (tints the grays with the hue of that color) or `success`, `warning`, `error`, `info`. Does the brand guide give titles their own color? Add `heading`. Leave these out when the brand guide says nothing about them: the MyUI defaults are tested for contrast.
 
@@ -48,7 +50,7 @@ Base it on buttons, cards and photo crops in the material. This is always `estim
 
 A brand guide is often made for print and marketing, not for screens. Do not only copy it: look at it as a designer. Check these points. Put what you find in a short list above the table, three points at most, each with what you would do and why. The user decides.
 
-- **The primary color is a red.** MyUI uses red (#dc2626) for the destructive button and for errors. A red primary button looks like a delete button. Say so. Does the guide have another color that can carry the main actions? Propose that one as primary. If not, the user can keep the red: name the risk once. Do not move the error color away from red to make room. Be clear about the limit: MyUI can not give the primary button its own color yet, such as black next to a colored brand. Do not promise that.
+- **The primary color is a red.** MyUI uses red (#dc2626) for the destructive button and for errors. A red primary button looks like a delete button. Say so, and advise a black or dark neutral primary button with `primaryButton`: the red stays the brand color in links and accents, and the buttons no longer look like delete buttons. The user can also keep the red button: name the risk once. Do not move the error color away from red to make room. Red links next to red error messages can still confuse: name that too when the product has many forms.
 - **The same problem with orange (warning), green (success) and blue (info).** It matters less than red, because those are messages and not buttons. Name it only when the colors are almost the same.
 - **Sizes that are not on the grid.** MyUI builds on a 4 px grid. Does the guide give corners or sizes like 15 px or 7 px? Say what they become: corners go to the nearest radius step (see Corners above), so 15 px becomes 16 px. Other sizes, such as spacing, are not taken over.
 - **Things outside the brand layer.** Spacing, shadows, grids and component sizes from the guide are not taken over. Say which ones you skipped, in one line.
@@ -62,6 +64,7 @@ Then show a small table before you build anything:
 | --- | --- | --- | --- |
 | Primary | #0e5e6f | Brand guide p. 4 | stated |
 | Accent | #e07a2f | Brand guide p. 4 | stated |
+| Primary button | #111111 (black) | Advice: the red looks like a delete button | estimated |
 | Text font | Work Sans | Brand guide p. 7 | stated |
 | Title font | Fraunces | Brand guide p. 7 | stated |
 | Style | forest | Moodboard, straight buttons | estimated |
@@ -77,7 +80,7 @@ Write `brand-input.json` (see `examples/brand-input.json`). Then:
 node scripts/build-brand.mjs brand-input.json brand-output
 ```
 
-If you cannot run code, give the user `brand-input.json` and tell them to paste it into the Brand builder in Storybook (page "Brand builder", button "Import brand.json"). It does the same calculation and shows a preview. The Brand builder does not read `radius` yet: corners then follow the style.
+If you cannot run code, give the user `brand-input.json` and tell them to paste it into the Brand builder in Storybook (page "Brand builder", button "Import brand.json"). It does the same calculation and shows a preview. The Brand builder does not read `radius` and `primaryButton` yet: corners then follow the style and the button uses the primary color.
 
 ### 5. Report
 

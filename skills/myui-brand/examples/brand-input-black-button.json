@@ -1,0 +1,30 @@
+{
+  "$schema": "../brand.schema.json",
+  "name": "Red Door",
+  "style": "iris",
+  "colors": {
+    "primary": "#c8102e",
+    "primaryButton": {
+      "surface": "#111111"
+    }
+  },
+  "fonts": {
+    "body": "Work Sans",
+    "title": "Fraunces",
+    "serif": [
+      "Fraunces"
+    ]
+  },
+  "sources": [
+    {
+      "field": "colors.primary",
+      "from": "Brand guide p. 4",
+      "confidence": "stated"
+    },
+    {
+      "field": "colors.primaryButton",
+      "from": "Advice: a red button looks like the destructive button",
+      "confidence": "estimated"
+    }
+  ]
+}

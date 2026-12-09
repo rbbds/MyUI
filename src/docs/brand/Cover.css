@@ -11,14 +11,14 @@
   margin-block-end: var(--spacings-12);
   border-radius: var(--border-radius-containers-lg);
   background: var(--color-surface-brand-solid);
-  color: var(--color-foreground-on-solid);
+  color: var(--color-foreground-on-brand);
   font-family: var(--brand-font-body);
 }
 .myui-cover__circle {
   position: absolute;
   z-index: -1;
   border-radius: 50%;
-  background: var(--color-foreground-on-solid);
+  background: var(--color-foreground-on-brand);
 }
 .myui-cover__circle--1 { inline-size: 60%; aspect-ratio: 1; inset-block-start: -45%; inset-inline-end: -12%; opacity: 0.08; }
 .myui-cover__circle--2 { inline-size: 45%; aspect-ratio: 1; inset-block-end: -50%; inset-inline-end: -8%; opacity: 0.06; }
@@ -71,9 +71,9 @@
   font-weight: var(--font-weight-600);
   text-decoration: none;
 }
-.myui-cover .myui-cover__chip[aria-current] { box-shadow: 0 0 0 2px var(--color-surface-brand-solid), 0 0 0 4px var(--color-foreground-on-solid); }
+.myui-cover .myui-cover__chip[aria-current] { box-shadow: 0 0 0 2px var(--color-surface-brand-solid), 0 0 0 4px var(--color-foreground-on-brand); }
 .myui-cover .myui-cover__chip:hover { background: var(--color-surface-secondary); }
-.myui-cover .myui-cover__chip:focus-visible { outline: 2px solid var(--color-foreground-on-solid); outline-offset: 2px; }
+.myui-cover .myui-cover__chip:focus-visible { outline: 2px solid var(--color-foreground-on-brand); outline-offset: 2px; }
 .myui-cover__dot { inline-size: var(--spacings-4); block-size: var(--spacings-4); border-radius: 50%; }
 
 .myui-cover__showcase {

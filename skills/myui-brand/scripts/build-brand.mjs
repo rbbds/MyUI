@@ -107,6 +107,26 @@ const STATUS = ['success', 'warning', 'error', 'info'];
 /* The step each status color uses for text in Light (see ↳ theme). */
 const STATUS_TEXT = { success: '700', warning: '700', error: '600', info: '600' };
 
+/* Primary button in its own color, for example black next to a colored brand. Sets --brand-color-primary-solid-*,
+   which every full brand surface uses: primary button, checked checkbox and radio, toggle, progress, slider.
+   Hover and pressed go lighter on a dark color and darker on a light one. Dark gets its own set: when the color
+   does not stand out on the dark background, the button turns light with dark text. */
+const shade = (hex, d) => { const [l, c, h] = rgbToOklch(hexToRgb(hex)); return rgbToHex(fit(Math.max(0, Math.min(1, l + d)), c, h)); };
+function solidSet(surfaceIn, o = {}) {
+  const surface = surfaceIn.toLowerCase();
+  const dir = rgbToOklch(hexToRgb(surface))[0] < 0.4 ? 1 : -1;
+  const hover = (o.hover || shade(surface, dir * 0.07)).toLowerCase(), pressed = (o.pressed || shade(surface, dir * 0.13)).toLowerCase();
+  const min = (fg) => Math.min(...[surface, hover, pressed].map((bg) => contrast(fg, bg)));
+  const foreground = (o.foreground || (min(WHITE) >= min(GRAY_900) ? WHITE : GRAY_900)).toLowerCase();
+  return { surface, hover, pressed, foreground };
+}
+function primaryButtonColors(primaryHex, o = {}) {
+  const light = solidSet(o.surface || primaryHex, o);
+  const d = o.dark || {};
+  const dark = d.surface || contrast(light.surface, DARK_SURFACE) >= 3 ? solidSet(d.surface || light.surface, d.surface ? d : { ...light, ...d }) : solidSet(WHITE, { hover: '#e3e7ed', pressed: '#cbd2dc', foreground: contrast(light.surface, WHITE) >= 7 ? light.surface : GRAY_900, ...d });
+  return { ...light, dark };
+}
+
 /* ---------- corners ---------- */
 /* Corner sizes from a brand guide, on the MyUI radius steps. MyUI builds on a 4 px grid; the half steps 2, 6 and 10 px
    exist as primitives, so they may be used. Every other size goes to the nearest step, the smaller one on a tie. */
@@ -130,8 +150,8 @@ function radiusFor(input) {
 const radiusEntries = (radius) => Object.entries(radius || {}).flatMap(([group, g]) => Object.entries(g.steps).map(([size, step]) => [group, size, step]));
 
 /* ---------- brand ---------- */
-const STYLES = { iris: 'Iris', forest: 'Forest', berry: 'Berry' };
 const DARK_SURFACE = '#0b0f17';
+const STYLES = { iris: 'Iris', forest: 'Forest', berry: 'Berry' };
 const KNOWN_SERIF = ['Source Serif 4', 'Merriweather', 'Lora', 'Playfair Display', 'Fraunces', 'DM Serif Display', 'Libre Baskerville', 'EB Garamond', 'Crimson Pro', 'Noto Serif', 'PT Serif', 'Roboto Serif'];
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-brand';
 const isHex = (v) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
@@ -150,6 +170,16 @@ function validate(input) {
     else {
       if (!isHex(input.colors.accent)) errors.push('colors.accentButton needs colors.accent.');
       for (const k of Object.keys(ab)) { if (!['surface', 'hover', 'pressed', 'foreground'].includes(k)) errors.push(`colors.accentButton.${k} is not a known field.`); else if (!isHex(ab[k])) errors.push(`colors.accentButton.${k} must be a hex color like #388055.`); }
+    }
+  }
+  if (input.colors?.primaryButton !== undefined) {
+    const pb = input.colors.primaryButton;
+    const KEYS = ['surface', 'hover', 'pressed', 'foreground'];
+    if (!pb || typeof pb !== 'object' || Array.isArray(pb)) errors.push('colors.primaryButton must be an object, for example {} or { "surface": "#111111" }.');
+    else for (const k of Object.keys(pb)) {
+      if (k === 'dark') { const d = pb.dark; if (!d || typeof d !== 'object' || Array.isArray(d)) errors.push('colors.primaryButton.dark must be an object.'); else for (const dk of Object.keys(d)) { if (!KEYS.includes(dk)) errors.push(`colors.primaryButton.dark.${dk} is not a known field.`); else if (!isHex(d[dk])) errors.push(`colors.primaryButton.dark.${dk} must be a hex color like #ffffff.`); } }
+      else if (!KEYS.includes(k)) errors.push(`colors.primaryButton.${k} is not a known field.`);
+      else if (!isHex(pb[k])) errors.push(`colors.primaryButton.${k} must be a hex color like #111111.`);
     }
   }
   if (input.radius !== undefined) {
@@ -211,15 +241,26 @@ export function buildBrand(input) {
   const neutral = input.colors.neutral ? neutralScale(input.colors.neutral) : null;
   const status = Object.fromEntries(STATUS.filter((k) => input.colors[k]).map((k) => [k, brandScale(input.colors[k]).scale]));
   const heading = input.colors.heading ? input.colors.heading.toLowerCase() : null;
-  const checks = checksFor(primary.scale, accent?.scale, button, neutral, status, heading);
+  const pButton = input.colors.primaryButton ? primaryButtonColors(input.colors.primary, input.colors.primaryButton) : null;
+  let checks = checksFor(primary.scale, accent?.scale, button, neutral, status, heading);
+  if (pButton) {
+    const set = (id, where, s, page) => [
+      ...['surface', 'hover', 'pressed'].map((k) => ({ id: `primary-button-${id}-${k}`, label: `Text on a primary button${where}${k === 'surface' ? '' : `, ${k}`} (${s.foreground} on ${s[k]})`, ratio: contrast(s.foreground, s[k]) })),
+      { id: `primary-button-${id}-edge`, label: `Primary button against the page${where} (${s.surface})`, ratio: contrast(s.surface, page), min: 3 },
+    ];
+    const own = [...set('light', '', pButton, WHITE), ...set('dark', ' in Dark', pButton.dark, DARK_SURFACE)].map((c) => ({ ...c, ratio: Math.round(c.ratio * 100) / 100, pass: c.ratio >= (c.min || 4.5) }));
+    checks = [...own, ...checks.filter((c) => c.id !== 'button-text')];
+  }
   const warnings = [];
   const failing = checks.filter((c) => !c.pass);
-  const other = /^(accent|heading|neutral|success|warning|error|info)-/;
+  const other = /^(accent|heading|neutral|success|warning|error|info|primary-button)-/;
   const primaryFails = failing.filter((c) => !other.test(c.id));
   if (primaryFails.length) {
     const s = suggestPrimary(input.colors.primary);
     warnings.push(`Contrast too low: ${primaryFails.map((f) => `${f.label} ${f.ratio}:1`).join(', ')}. Need 4.5:1.${s ? ` A close color that passes: ${s}.` : ''}`);
   }
+  const pButtonFails = failing.filter((c) => c.id.startsWith('primary-button-'));
+  if (pButtonFails.length) warnings.push(`The primary button is too low in contrast: ${pButtonFails.map((f) => `${f.label} ${f.ratio}:1 (need ${f.min || 4.5}:1)`).join(', ')}. Change colors.primaryButton (foreground, or dark.surface for Dark).`);
   const accentButton = failing.find((c) => c.id === 'accent-button');
   if (accentButton) warnings.push(`Dark text on the accent button is ${accentButton.ratio}:1. Pick a lighter, brighter accent, or leave it out to keep the default yellow (#facc15).`);
   const buttonFails = failing.filter((c) => c.id.startsWith('accent-button-'));
@@ -241,7 +282,7 @@ ${input.style === 'iris' ? '   2. You do not need data-brand: Iris is the defaul
 ${fontPkgs.length ? `   3. Host the fonts yourself, for example: npm i ${fontPkgs.join(' ')} (check the font license first).` : '   3. Inter: npm i @fontsource-variable/inter'} */
 ${selector} {
 ${STEPS.map((s) => `  --brand-color-primary-${s}: ${primary.scale[s]};`).join('\n')}
-${accent ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accent.scale[s]};`).join('\n') + '\n' : ''}${button ? `  --brand-color-accent-solid-surface: ${button.surface};\n  --brand-color-accent-solid-surface-hover: ${button.hover};\n  --brand-color-accent-solid-surface-pressed: ${button.pressed};\n  --brand-color-accent-solid-foreground: ${button.foreground};\n` : ''}${heading ? `  --brand-color-heading: ${heading};\n` : ''}${extra.map(([k, sc]) => STEPS.map((s) => `  --brand-color-${k}-${s}: ${sc[s]};`).join('\n') + '\n').join('')}${radiusEntries(radius).map(([g, size, step]) => `  --brand-radius-${g}-${size}: var(--radius-${step.replace(',', '-')});\n`).join('')}  --brand-font-body: ${stack(input.fonts.body)};
+${pButton ? [['', pButton], ['-dark', pButton.dark]].map(([d, s]) => `  --brand-color-primary-solid${d}-surface: ${s.surface};\n  --brand-color-primary-solid${d}-surface-hover: ${s.hover};\n  --brand-color-primary-solid${d}-surface-pressed: ${s.pressed};\n  --brand-color-primary-solid${d}-foreground: ${s.foreground};\n`).join('') : ''}${accent ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accent.scale[s]};`).join('\n') + '\n' : ''}${button ? `  --brand-color-accent-solid-surface: ${button.surface};\n  --brand-color-accent-solid-surface-hover: ${button.hover};\n  --brand-color-accent-solid-surface-pressed: ${button.pressed};\n  --brand-color-accent-solid-foreground: ${button.foreground};\n` : ''}${heading ? `  --brand-color-heading: ${heading};\n` : ''}${extra.map(([k, sc]) => STEPS.map((s) => `  --brand-color-${k}-${s}: ${sc[s]};`).join('\n') + '\n').join('')}${radiusEntries(radius).map(([g, size, step]) => `  --brand-radius-${g}-${size}: var(--radius-${step.replace(',', '-')});\n`).join('')}  --brand-font-body: ${stack(input.fonts.body)};
   --brand-font-title: ${stack(input.fonts.title)};
 }
 `;
@@ -252,6 +293,7 @@ ${accent ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accent.scale[s]};`).
     values: {
       ...Object.fromEntries(STEPS.map((s) => [`brand/color/primary/${s}`, primary.scale[s]])),
       ...(accent ? Object.fromEntries(STEPS.map((s) => [`brand/color/accent/${s}`, accent.scale[s]])) : {}),
+      ...(pButton ? Object.fromEntries([['', pButton], ['-dark', pButton.dark]].flatMap(([d, s]) => [['surface', s.surface], ['surface-hover', s.hover], ['surface-pressed', s.pressed], ['foreground', s.foreground]].map(([k, v]) => [`brand/color/primary-solid${d}/${k}`, v]))) : {}),
       ...(button ? { 'brand/color/accent-solid/surface': button.surface, 'brand/color/accent-solid/surface-hover': button.hover, 'brand/color/accent-solid/surface-pressed': button.pressed, 'brand/color/accent-solid/foreground': button.foreground } : {}),
       ...(heading ? { 'brand/color/heading': heading } : {}),
       ...Object.fromEntries(extra.flatMap(([k, sc]) => STEPS.map((s) => [`brand/color/${k}/${s}`, sc[s]]))),
@@ -263,7 +305,7 @@ ${accent ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accent.scale[s]};`).
   const brand = {
     ...input,
     generator: 'myui-brand 1.0',
-    primary: { input: input.colors.primary, anchor: primary.anchor, scale: primary.scale },
+    primary: { input: input.colors.primary, anchor: primary.anchor, scale: primary.scale, ...(pButton ? { button: pButton } : {}) },
     accent: accent ? { input: input.colors.accent, anchor: accent.anchor, scale: accent.scale, ...(button ? { button } : {}) } : null,
     ...(heading ? { heading } : {}),
     ...Object.fromEntries(extra.map(([k, sc]) => [k, { input: input.colors[k], scale: sc }])),
@@ -290,6 +332,7 @@ if (isMain) {
   writeFileSync(join(out, 'figma-brand.json'), JSON.stringify(r.figma, null, 2) + '\n');
   console.log(`Brand "${input.name}" (style ${STYLES[input.style]})`);
   console.log(`Primary ${input.colors.primary} is step ${r.brand.primary.anchor}.${r.brand.accent ? ` Accent ${input.colors.accent} is step ${r.brand.accent.anchor}.` : ''}`);
+  if (r.brand.primary.button) console.log(`Primary button ${r.brand.primary.button.surface} with ${r.brand.primary.button.foreground} text. In Dark ${r.brand.primary.button.dark.surface} with ${r.brand.primary.button.dark.foreground} text.`);
   if (r.brand.radius) console.log(`Corners: ${Object.entries(r.brand.radius).filter(([g]) => g !== 'overlays').map(([g, v]) => `${g === 'control' ? 'buttons and fields' : 'cards and panels'} ${v.px === 'full' ? 'pill' : v.px + ' px'}`).join(', ')}.`);
   for (const c of r.brand.checks) console.log(`${c.pass ? 'PASS' : 'FAIL'}  ${c.label}: ${c.ratio}:1`);
   for (const w of r.brand.warnings) console.log(`NOTE  ${w}`);
