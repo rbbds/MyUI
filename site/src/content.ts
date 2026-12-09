@@ -175,9 +175,9 @@ export const BRAND_SKILL = {
 export const PRICING = {
   eyebrow: 'Pricing',
   title: 'React is free. Figma is a small one-time price.',
-  text: 'No subscription. Pay once for the Figma file and use it for as long as you want.',
+  text: 'No subscription. Pay once for the Figma file and use it for as long as you want. Solo and team are the same file: the license is the difference.',
   soon: 'Coming soon',
-  note: 'Prices are one-time and in euros. The Figma file comes without support. Updates arrive when they are ready.',
+  note: 'Prices are one-time and in euros. Both licenses are for unlimited projects, also for clients. You may not resell or share the file as a UI kit. The Figma file comes without support. Updates arrive when they are ready.',
   plans: [
     {
       id: 'react', name: 'React library', price: 0, period: 'Free, forever', text: 'Open source with an MIT license.',
@@ -185,13 +185,13 @@ export const PRICING = {
       action: 'Install from npm', available: true, featured: true,
     },
     {
-      id: 'solo', name: 'Figma file, solo', price: 19, period: 'One-time payment', text: 'For one designer.',
-      features: ['The full MyUI Figma library', 'Every component with all its states', 'Variables for brand, theme and size', 'The same names as in React', 'Updates included'],
+      id: 'solo', name: 'Figma file, solo', price: 19, period: 'One-time payment', text: 'A license for one person.',
+      features: ['For one designer or freelancer', 'The full MyUI Figma library', 'Every component with all its states', 'Variables for brand, theme and size', 'Updates included'],
       action: 'Coming soon', available: false, featured: false,
     },
     {
-      id: 'team', name: 'Figma file, team', price: 49, period: 'One-time payment', text: 'For your team.',
-      features: ['Everything in solo', 'Use it with your whole team', 'For client work and your own products', 'The same names as in React', 'Updates included'],
+      id: 'team', name: 'Figma file, team', price: 49, period: 'One-time payment', text: 'A license for one company.',
+      features: ['For everyone in your company', 'The same file as solo', 'Publish it as a shared library for your team', 'No counting of seats', 'Updates included'],
       action: 'Coming soon', available: false, featured: false,
     },
   ],
@@ -205,6 +205,8 @@ export const FAQ = {
     { id: 'free', q: 'Is the React library really free?', a: 'Yes. The React library is open source with an MIT license. You can use it in your own projects and in projects for clients, without paying.' },
     { id: 'pay', q: 'What do I pay for?', a: 'Only for the Figma file. It is a small one-time price. There is no subscription.' },
     { id: 'when', q: 'When can I buy the Figma file?', a: 'Soon. We are finishing the last steps. The React library is ready now, so you can already start building.' },
+    { id: 'license', q: 'What is the difference between solo and team?', a: 'The file is the same. The license is different. Solo is for one person. Team is for everyone in one company, and lets you publish MyUI as a shared library for your colleagues. We can not check how many people use the file. We trust you to pick the license that fits.' },
+    { id: 'deliver', q: 'How do I get the Figma file?', a: 'After you pay, you get a .fig file to download. You open it in your own Figma account and it is yours to change.' },
     { id: 'brand', q: 'How do I add my own brand?', a: 'Change the brand tokens: colors, fonts, corner radius and border width. Use the Brand builder in Storybook, or let the brand skill read your brand guide. You do not change the components.' },
     { id: 'dark', q: 'Does it have a dark mode?', a: 'Yes. Every style has a light and a dark theme. You switch with one attribute, for the whole page or for one section.' },
     { id: 'stack', q: 'What do I need to use the React library?', a: 'React 18 or newer. The components are written in TypeScript and styled with CSS variables. There is no CSS-in-JS and you do not need Tailwind. It also works with the Next.js App Router.' },

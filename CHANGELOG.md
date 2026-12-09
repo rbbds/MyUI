@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- **Product site**: the pricing says what the difference between solo and team is. It is the same Figma file with a different license: solo is for one person, team is for everyone in one company and allows a shared team library. Two new questions in the FAQ: the difference between solo and team, and how you get the file.
 - **Product site**: on phones and tablets the example screen in the hero now moves too. It tilts a little while you scroll, and it follows the tilt of the device when the browser gives that. iPhone and iPad (and browsers that ask first) show a button "Move it with your phone" under the screen: the system question may only come after a press. If the visitor says no, the scroll effect stays. Nothing moves with reduced motion. Desktop does not change.
 - **myui-brand skill**: the README says where the folder is after `npm install`, and has a ready message to let your AI assistant set the skill up for you. It also names screenshots and moodboards as input.
 - **Product site**: the brand skill section has a demo video (27.5 seconds). It starts by itself without sound when it scrolls into view, plays in a loop and stops when it leaves the screen. There is a pause button and a sound button. With reduced motion it only plays after a press on play. Phones get the upright version (4:5). The steps are now four: add the skill, share your brand (PDF, screenshots or a moodboard), check, get your tokens. New link "How to add the skill".
