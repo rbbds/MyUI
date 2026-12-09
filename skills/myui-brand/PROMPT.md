@@ -3,7 +3,7 @@
 Some AI tools do not support skills. You can still use the same instructions.
 
 1. Start a new chat in your AI tool.
-2. Attach these files from this folder: `SKILL.md`, `brand.schema.json` and `examples/brand-input.json`.
+2. Attach these files from this folder: `SKILL.md`, `brand.schema.json` and `examples/brand-input.json`. Do you want your brand in Figma too, and is Figma connected to your AI tool? Attach `figma.md` as well.
 3. Attach your brand material: a brand guide (PDF), screenshots or a moodboard.
 4. Send this message:
 

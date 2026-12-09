@@ -15,6 +15,7 @@
 - **Product site**: the product video (77 seconds, 1920×1080) is on the page, with a poster image. It replaces the "coming soon" frame. The files are `site/public/myui-product-video.mp4` and `.jpg`. The end frame shows `myui.nl`.
 
 ### Added
+- **myui-brand skill: your brand in Figma.** After building the CSS, the skill offers to write the brand into your MyUI Figma file, through the Figma connection (MCP) of your AI tool. You choose: only your brand (the examples Iris, Forest and Berry go away) or your brand next to the examples. The skill only writes to the `↳ brand` collection, shows the plan first and waits for a yes. It asks for your Figma plan (mode limits), checks that Figma has your fonts, and offers to tidy up the Brand preview and the texts that name the example brands. Without a Figma connection it explains how to connect, and gives the values to type in by hand. New file: `skills/myui-brand/figma.md`.
 - **Product site** in `site/`: a one page website for MyUI, built with MyUI components and tokens. Sections: hero with a live example screen, numbers, why MyUI, product video (a "coming soon" frame until the MP4 is added), a live "Try it" block (style, theme and brand color change the whole page), how it works, components, brand skill, pricing (React free, Figma file €19 solo and €49 team, "coming soon"), FAQ and footer. Dark mode switch in the header; the choice is saved. All copy lives in `site/src/content.ts`.
 - Scripts `site:dev`, `site:build` and `site:preview`, and `vite.site.config.ts`. `site/vercel.json` for a second Vercel project with Root Directory `site`.
 - CI builds the site on every pull request.
@@ -22,6 +23,7 @@
 The npm package does not change: `site/` is not part of it.
 
 ### Fixed
+- **myui-brand skill**: `SKILL.md` said the script prints four contrast checks. It prints five with an accent color and three without.
 - **Header**: the mobile menu closes after a press on a link. Before, the panel stayed open over the page, so an in-page link (`#section`) or a route change looked like it did nothing. A press on an item with subpages still only opens that item. This also fixes the menu of the product site on phones.
 - Storybook: the stories for Tier pricing table, Add to cart (bulk order) and File upload show their full name in the sidebar, for example "Pattern: artwork check, in Dutch" instead of "Artwork Check Pattern Dutch". The links to the stories do not change.
 

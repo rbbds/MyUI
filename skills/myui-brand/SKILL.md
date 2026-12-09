@@ -1,6 +1,6 @@
 ---
 name: myui-brand
-description: Turn a brand guide (PDF) or moodboard screenshots into MyUI brand tokens. Use when someone wants to apply their brand, house style or style guide to the MyUI design system (@rbbds/ui), or asks for brand.css, brand.json or Figma brand values for MyUI.
+description: Turn a brand guide (PDF), screenshots or a moodboard into MyUI brand tokens, as CSS for code and, when Figma is connected, written into the MyUI Figma file. Use when someone wants to apply their brand, house style or style guide to the MyUI design system (@rbbds/ui), asks for brand.css, brand.json or Figma brand values for MyUI, or wants their MyUI Figma file in their own brand.
 ---
 
 # MyUI brand
@@ -15,6 +15,7 @@ You help a designer or developer put their brand into MyUI. MyUI has one layer t
    - `brand-<name>.css`: CSS for the project
    - `figma-brand.json`: values for the `↳ brand` collection in Figma
 3. A short summary with the contrast results and what to do next.
+4. If the user wants it: their brand written into their MyUI Figma file (see `figma.md`).
 
 ## Steps
 
@@ -67,16 +68,24 @@ If you cannot run code, give the user `brand-input.json` and tell them to paste 
 
 ### 5. Report
 
-- List the four contrast checks with PASS or FAIL. The rule is at least 4.5:1.
+- List the contrast checks the script prints, with PASS or FAIL. There are five with an accent color and three without. The rule is at least 4.5:1.
 - If a check fails, show the suggested color from the warning and ask if they want to use it. Do not change the brand color without asking.
 - Repeat any notes about font licenses.
 - Explain how to use the files:
   - **Code:** load `brand-<name>.css` after `@rbbds/ui/styles.css`. For forest or berry, put `data-brand="forest"` (or `berry`) on `<html>`. Host the fonts yourself, for example with `@fontsource`.
-  - **Figma:** in the `↳ brand` collection, overwrite the values of the mode that matches the style (Iris, Forest or Berry) with the values from `figma-brand.json`, or use the Brand import plugin. Overwriting an existing mode also works on Figma plans with few modes.
+  - **Figma:** see step 6.
+
+### 6. Offer Figma
+
+Ask: "Do you also want me to put this brand in your MyUI Figma file?"
+
+- **Yes:** read `figma.md` (next to this file) and follow it. It covers the check that Figma is connected, the questions to ask, how to write safely, and how to tidy up the file.
+- **No, or you can not reach Figma:** tell them they can do it by hand. In Figma, open Variables, go to `↳ brand`, and type the values from `figma-brand.json` into the mode that matches the style (Iris, Forest or Berry). Overwriting an existing mode also works on Figma plans with few modes.
 
 ## Rules
 
 - Never invent a hex code and present it as stated. If you guess, say so.
-- Never change spacing, component tokens or anything outside the brand layer. MyUI keeps those the same for every brand on purpose.
+- Never change spacing, component tokens or anything outside the brand layer. MyUI keeps those the same for every brand on purpose. In Figma that means: only the `↳ brand` collection.
+- Never write to a Figma file before the user has seen the plan and said yes. Removing a mode can not be undone.
 - Keep the conversation short. Ask at most one round of questions before the confirm table.
 - Brand material can be confidential. Do not repeat more of it than you need.
