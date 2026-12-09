@@ -107,6 +107,28 @@ const STATUS = ['success', 'warning', 'error', 'info'];
 /* The step each status color uses for text in Light (see ↳ theme). */
 const STATUS_TEXT = { success: '700', warning: '700', error: '600', info: '600' };
 
+/* ---------- corners ---------- */
+/* Corner sizes from a brand guide, on the MyUI radius steps. MyUI builds on a 4 px grid; the half steps 2, 6 and 10 px
+   exist as primitives, so they may be used. Every other size goes to the nearest step, the smaller one on a tie. */
+const RADIUS_STEPS = [[0, '0'], [2, '0,5'], [4, '1'], [6, '1,5'], [8, '2'], [10, '2,5'], [12, '3'], [16, '4'], [20, '5'], [24, '6'], [28, '7'], [32, '8'], [36, '9'], [40, '10']];
+const snapRadius = (px) => RADIUS_STEPS.reduce((best, s) => (Math.abs(s[0] - px) < Math.abs(best[0] - px) ? s : best));
+/* The Iris sizes. You give the md size; the other sizes keep the same proportion to it. */
+const RADIUS_BASE = { control: { xxs: 2, xs: 4, sm: 6, md: 8, lg: 10 }, containers: { xxs: 2, xs: 4, sm: 8, md: 12, lg: 16 }, overlays: { xs: 4, sm: 8, md: 12, lg: 16 } };
+function radiusGroup(group, input) {
+  if (input === 'full') return { input, px: 'full', steps: { sm: 'full', md: 'full', lg: 'full' } };
+  const [px] = snapRadius(input);
+  const base = RADIUS_BASE[group];
+  return { input, px, steps: Object.fromEntries(Object.keys(base).map((k) => [k, snapRadius((base[k] * px) / base.md)[1]])) };
+}
+function radiusFor(input) {
+  if (!input) return null;
+  const out = {};
+  if (input.control !== undefined) out.control = radiusGroup('control', input.control);
+  if (input.container !== undefined) { out.containers = radiusGroup('containers', input.container); out.overlays = radiusGroup('overlays', input.container); }
+  return Object.keys(out).length ? out : null;
+}
+const radiusEntries = (radius) => Object.entries(radius || {}).flatMap(([group, g]) => Object.entries(g.steps).map(([size, step]) => [group, size, step]));
+
 /* ---------- brand ---------- */
 const STYLES = { iris: 'Iris', forest: 'Forest', berry: 'Berry' };
 const DARK_SURFACE = '#0b0f17';
@@ -128,6 +150,16 @@ function validate(input) {
     else {
       if (!isHex(input.colors.accent)) errors.push('colors.accentButton needs colors.accent.');
       for (const k of Object.keys(ab)) { if (!['surface', 'hover', 'pressed', 'foreground'].includes(k)) errors.push(`colors.accentButton.${k} is not a known field.`); else if (!isHex(ab[k])) errors.push(`colors.accentButton.${k} must be a hex color like #388055.`); }
+    }
+  }
+  if (input.radius !== undefined) {
+    const r = input.radius;
+    const px = (v) => typeof v === 'number' && v >= 0 && v <= 40;
+    if (!r || typeof r !== 'object' || Array.isArray(r)) errors.push('radius must be an object, for example { "control": 10, "container": 16 }.');
+    else {
+      for (const k of Object.keys(r)) if (!['control', 'container'].includes(k)) errors.push(`radius.${k} is not a known field.`);
+      if (r.control !== undefined && r.control !== 'full' && !px(r.control)) errors.push('radius.control must be a number of pixels from 0 to 40, or "full" for pill shapes.');
+      if (r.container !== undefined && !px(r.container)) errors.push('radius.container must be a number of pixels from 0 to 40.');
     }
   }
   if (!input.fonts || typeof input.fonts.body !== 'string' || typeof input.fonts.title !== 'string') errors.push('fonts.body and fonts.title are required.');
@@ -197,6 +229,8 @@ export function buildBrand(input) {
   const otherFails = failing.filter((c) => /^(heading|neutral|success|warning|error|info)-/.test(c.id));
   if (otherFails.length) warnings.push(`Contrast too low: ${otherFails.map((f) => `${f.label} ${f.ratio}:1 (need ${f.min || 4.5}:1)`).join(', ')}. Pick a darker color for that field, or leave it out to keep the MyUI default.`);
   const extra = [...(neutral ? [['neutral', neutral]] : []), ...STATUS.filter((k) => status[k]).map((k) => [k, status[k]])];
+  const radius = radiusFor(input.radius);
+  for (const [group, g] of Object.entries(radius || {})) if (group !== 'overlays' && g.px !== 'full' && g.px !== g.input) warnings.push(`Corners of ${group === 'control' ? 'buttons and fields' : 'cards and panels'}: ${g.input} px is not a MyUI radius step. Used ${g.px} px, the nearest step on the 4 px grid.`);
   const brandSlug = slug(input.name);
   const name = STYLES[input.style];
   const selector = input.style === 'iris' ? ':root' : `:root[data-brand="${input.style}"]`;
@@ -207,7 +241,7 @@ ${input.style === 'iris' ? '   2. You do not need data-brand: Iris is the defaul
 ${fontPkgs.length ? `   3. Host the fonts yourself, for example: npm i ${fontPkgs.join(' ')} (check the font license first).` : '   3. Inter: npm i @fontsource-variable/inter'} */
 ${selector} {
 ${STEPS.map((s) => `  --brand-color-primary-${s}: ${primary.scale[s]};`).join('\n')}
-${accent ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accent.scale[s]};`).join('\n') + '\n' : ''}${button ? `  --brand-color-accent-solid-surface: ${button.surface};\n  --brand-color-accent-solid-surface-hover: ${button.hover};\n  --brand-color-accent-solid-surface-pressed: ${button.pressed};\n  --brand-color-accent-solid-foreground: ${button.foreground};\n` : ''}${heading ? `  --brand-color-heading: ${heading};\n` : ''}${extra.map(([k, sc]) => STEPS.map((s) => `  --brand-color-${k}-${s}: ${sc[s]};`).join('\n') + '\n').join('')}  --brand-font-body: ${stack(input.fonts.body)};
+${accent ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accent.scale[s]};`).join('\n') + '\n' : ''}${button ? `  --brand-color-accent-solid-surface: ${button.surface};\n  --brand-color-accent-solid-surface-hover: ${button.hover};\n  --brand-color-accent-solid-surface-pressed: ${button.pressed};\n  --brand-color-accent-solid-foreground: ${button.foreground};\n` : ''}${heading ? `  --brand-color-heading: ${heading};\n` : ''}${extra.map(([k, sc]) => STEPS.map((s) => `  --brand-color-${k}-${s}: ${sc[s]};`).join('\n') + '\n').join('')}${radiusEntries(radius).map(([g, size, step]) => `  --brand-radius-${g}-${size}: var(--radius-${step.replace(',', '-')});\n`).join('')}  --brand-font-body: ${stack(input.fonts.body)};
   --brand-font-title: ${stack(input.fonts.title)};
 }
 `;
@@ -221,6 +255,7 @@ ${accent ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accent.scale[s]};`).
       ...(button ? { 'brand/color/accent-solid/surface': button.surface, 'brand/color/accent-solid/surface-hover': button.hover, 'brand/color/accent-solid/surface-pressed': button.pressed, 'brand/color/accent-solid/foreground': button.foreground } : {}),
       ...(heading ? { 'brand/color/heading': heading } : {}),
       ...Object.fromEntries(extra.flatMap(([k, sc]) => STEPS.map((s) => [`brand/color/${k}/${s}`, sc[s]]))),
+      ...Object.fromEntries(radiusEntries(radius).map(([g, size, step]) => [`brand/radius/${g}/${size}`, { alias: `radius/${step}`, collection: '∙ border' }])),
       'brand/font/body': input.fonts.body,
       'brand/font/title': input.fonts.title,
     },
@@ -232,6 +267,7 @@ ${accent ? STEPS.map((s) => `  --brand-color-accent-${s}: ${accent.scale[s]};`).
     accent: accent ? { input: input.colors.accent, anchor: accent.anchor, scale: accent.scale, ...(button ? { button } : {}) } : null,
     ...(heading ? { heading } : {}),
     ...Object.fromEntries(extra.map(([k, sc]) => [k, { input: input.colors[k], scale: sc }])),
+    ...(radius ? { radius } : {}),
     fontStacks: { body: stack(input.fonts.body), title: stack(input.fonts.title) },
     checks,
     warnings: [...(input.notes || []), ...warnings],
@@ -254,6 +290,7 @@ if (isMain) {
   writeFileSync(join(out, 'figma-brand.json'), JSON.stringify(r.figma, null, 2) + '\n');
   console.log(`Brand "${input.name}" (style ${STYLES[input.style]})`);
   console.log(`Primary ${input.colors.primary} is step ${r.brand.primary.anchor}.${r.brand.accent ? ` Accent ${input.colors.accent} is step ${r.brand.accent.anchor}.` : ''}`);
+  if (r.brand.radius) console.log(`Corners: ${Object.entries(r.brand.radius).filter(([g]) => g !== 'overlays').map(([g, v]) => `${g === 'control' ? 'buttons and fields' : 'cards and panels'} ${v.px === 'full' ? 'pill' : v.px + ' px'}`).join(', ')}.`);
   for (const c of r.brand.checks) console.log(`${c.pass ? 'PASS' : 'FAIL'}  ${c.label}: ${c.ratio}:1`);
   for (const w of r.brand.warnings) console.log(`NOTE  ${w}`);
   console.log(`Files in ${out}/: brand.json, brand-${r.slug}.css, figma-brand.json`);

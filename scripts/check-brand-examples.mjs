@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { buildBrand } from '../skills/myui-brand/scripts/build-brand.mjs';
 
 const dir = 'skills/myui-brand/examples';
+const tokens = readFileSync('src/styles/tokens.css', 'utf8');
 const problems = [];
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   const input = JSON.parse(readFileSync(join(dir, file), 'utf8'));
@@ -15,6 +16,9 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   const hasTokens = r.css.includes('--brand-color-accent-solid-');
   const wants = Boolean(input.colors.accentButton);
   if (hasTokens !== wants) problems.push(`${file}: accent button tokens ${hasTokens ? 'written without' : 'missing with'} colors.accentButton`);
-  console.log(`${file}: ${r.brand.checks.length} checks${wants ? `, accent button ${r.brand.accent.button.surface} with ${r.brand.accent.button.foreground} text` : ''}`);
+  const corners = r.css.match(/--brand-radius-[a-z-]+: var\(--radius-[0-9a-z-]+\);/g) || [];
+  if (Boolean(input.radius) !== corners.length > 0) problems.push(`${file}: corner tokens ${corners.length ? 'written without' : 'missing with'} radius`);
+  for (const line of corners) { const step = line.match(/var\((--radius-[0-9a-z-]+)\)/)[1]; if (!tokens.includes(`${step}:`)) problems.push(`${file}: ${step} is not a MyUI primitive`); }
+  console.log(`${file}: ${r.brand.checks.length} checks${corners.length ? `, ${corners.length} corner tokens` : ''}${wants ? `, accent button ${r.brand.accent.button.surface} with ${r.brand.accent.button.foreground} text` : ''}`);
 }
 if (problems.length) { console.error(`\n${problems.length} problem(s):\n  ${problems.join('\n  ')}`); process.exit(1); }

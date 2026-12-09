@@ -39,6 +39,15 @@
         }
       }
     },
+    "radius": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional. Corner sizes from the brand guide. Leave it out to keep the corners of the style. Sizes go to the nearest MyUI radius step (0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36 or 40 px). The other sizes of the group follow in proportion.",
+      "properties": {
+        "control": { "oneOf": [{ "type": "number", "minimum": 0, "maximum": 40 }, { "const": "full" }], "description": "Corner of a button or field in the default size, in px. \"full\" gives pill shapes." },
+        "container": { "type": "number", "minimum": 0, "maximum": 40, "description": "Corner of a card or panel in the default size, in px. Dialogs and menus follow." }
+      }
+    },
     "fonts": {
       "type": "object",
       "required": ["body", "title"],
