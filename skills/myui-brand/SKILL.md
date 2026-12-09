@@ -80,7 +80,7 @@ Write `brand-input.json` (see `examples/brand-input.json`). Then:
 node scripts/build-brand.mjs brand-input.json brand-output
 ```
 
-If you cannot run code, give the user `brand-input.json` and tell them to paste it into the Brand builder in Storybook (page "Brand builder", button "Import brand.json"). It does the same calculation and shows a preview. The Brand builder does not read `radius` and `primaryButton` yet: corners then follow the style and the button uses the primary color.
+If you cannot run code, give the user `brand-input.json` and tell them to paste it into the Brand builder in Storybook (page "Brand builder", button "Import brand.json"). It does the same calculation and shows a preview.
 
 ### 5. Report
 
