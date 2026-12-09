@@ -136,6 +136,7 @@ After "only my brand", parts of the file still talk about the example brands. Of
 
 - **Page "Foundations", frame "Brand preview".** It has three columns with the labels Iris, Forest and Berry. They now all show the same brand. Propose: keep one column, change its label to the brand name, remove the other two.
 - **Page "How to use".** Find the text layers that name Iris, Forest or Berry. Show each one with your new text. Do **not** change text about code, such as `data-brand="forest"`: the React library still has those styles, so that text is still right.
+- **Texts you are not sure about.** Some text is partly about code and partly about the file, such as a line that says which fonts the styles use. Do not rewrite it yourself. Show it, say what no longer fits, and let the user choose the new text.
 
 Never search and replace across the file. Load the fonts of a text layer before you change it.
 

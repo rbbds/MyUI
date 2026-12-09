@@ -42,9 +42,19 @@ Work through these in order. For each choice, write down where it came from and 
 
 Base it on buttons, cards and photo crops in the material. This is always `estimated` unless the guide gives corner sizes.
 
-### 3. Let the user confirm
+### 3. Give advice, then let the user confirm
 
-Show a small table before you build anything:
+A brand guide is often made for print and marketing, not for screens. Do not only copy it: look at it as a designer. Check these points. Put what you find in a short list above the table, three points at most, each with what you would do and why. The user decides.
+
+- **The primary color is a red.** MyUI uses red (#dc2626) for the destructive button and for errors. A red primary button looks like a delete button. Say so. Does the guide have another color that can carry the main actions? Propose that one as primary. If not, the user can keep the red: name the risk once. Do not move the error color away from red to make room. Be clear about the limit: MyUI can not give the primary button its own color yet, such as black next to a colored brand. Do not promise that.
+- **The same problem with orange (warning), green (success) and blue (info).** It matters less than red, because those are messages and not buttons. Name it only when the colors are almost the same.
+- **Sizes that are not on the grid.** MyUI builds on a 4 px grid. Does the guide give corners or sizes like 15 px or 7 px? Say that they are rounded to the grid. Exact corner sizes are not taken over yet: the style (forest, iris or berry) sets the shape. Pick the closest one and name what you left out.
+- **Things outside the brand layer.** Spacing, shadows, grids and component sizes from the guide are not taken over. Say which ones you skipped, in one line.
+- **Weak choices for screens.** Light text colors, text on photos, or many colors with the same weight. Name what will not pass contrast, and wait for the script before you give numbers.
+
+Nothing to say? Then say nothing and go to the table.
+
+Then show a small table before you build anything:
 
 | Choice | Value | From | Sure? |
 | --- | --- | --- | --- |
@@ -68,7 +78,7 @@ If you cannot run code, give the user `brand-input.json` and tell them to paste 
 
 ### 5. Report
 
-- List the contrast checks the script prints, with PASS or FAIL. There are five with an accent color and three without. The rule is at least 4.5:1.
+- List the contrast checks the script prints, with PASS or FAIL. List all of them: how many there are depends on the input. The rule is at least 4.5:1 for text and 3:1 for a field border.
 - If a check fails, show the suggested color from the warning and ask if they want to use it. Do not change the brand color without asking.
 - Repeat any notes about font licenses.
 - Explain how to use the files:
@@ -88,4 +98,5 @@ Ask: "Do you also want me to put this brand in your MyUI Figma file?"
 - Never change spacing, component tokens or anything outside the brand layer. MyUI keeps those the same for every brand on purpose. In Figma that means: only the `↳ brand` collection.
 - Never write to a Figma file before the user has seen the plan and said yes. Removing a mode can not be undone.
 - Keep the conversation short. Ask at most one round of questions before the confirm table.
+- Give advice, do not decide. When the user wants the guide as it is, build that and name the risk once.
 - Brand material can be confidential. Do not repeat more of it than you need.

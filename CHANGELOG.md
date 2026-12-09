@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changed
+- **myui-brand skill: advice before you confirm.** The skill now looks at a brand guide as a designer, not only as a copier. Before the confirm table it names up to three points: a red primary color that looks like the destructive button, sizes that are not on the 4 px grid, things outside the brand layer that are not taken over, and choices that are weak on screens. The user decides. In Figma the skill no longer rewrites texts it is not sure about: it shows them and asks.
 - **Old Storybook address**: `my-ui-two.vercel.app` now redirects to `https://www.myui.nl/docs/`, with the same page and query. The Vercel project `myui-storybook` no longer builds Storybook: the root `vercel.json` only holds the redirect. Storybook is built once, in the project `myui-site`.
 - **Docs on myui.nl**: Storybook is now also on `https://www.myui.nl/docs/`. Vercel builds it together with the product site (`npm run site:build:all`). The buttons on the site, the README, `llms.txt` and `homepage` in `package.json` point to myui.nl. The old address `my-ui-two.vercel.app` keeps working. The logo in the Storybook sidebar goes to myui.nl.
 - **Product site**: the pricing says what the difference between solo and team is. It is the same Figma file with a different license: solo is for one person, team is for everyone in one company and allows a shared team library. Two new questions in the FAQ: the difference between solo and team, and how you get the file.
@@ -23,7 +24,7 @@
 The npm package does not change: `site/` is not part of it.
 
 ### Fixed
-- **myui-brand skill**: `SKILL.md` said the script prints four contrast checks. It prints five with an accent color and three without.
+- **myui-brand skill**: `SKILL.md` gave a fixed number of contrast checks. The number depends on the input (a heading color or your own grays add checks), so the skill now lists every check the script prints. It also names the 3:1 rule for a field border.
 - **Header**: the mobile menu closes after a press on a link. Before, the panel stayed open over the page, so an in-page link (`#section`) or a route change looked like it did nothing. A press on an item with subpages still only opens that item. This also fixes the menu of the product site on phones.
 - Storybook: the stories for Tier pricing table, Add to cart (bulk order) and File upload show their full name in the sidebar, for example "Pattern: artwork check, in Dutch" instead of "Artwork Check Pattern Dutch". The links to the stories do not change.
 
