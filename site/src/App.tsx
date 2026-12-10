@@ -4,7 +4,7 @@ import {
   Smartphone, Sparkles, Sun, WandSparkles,
 } from 'lucide-react';
 import {
-  Accordion, Badge, Button, ButtonGroup, ButtonIcon, Card, LinkButton, CopyInput, FeaturedIcon, Header, Tag, cx,
+  Accordion, Badge, Button, ButtonGroup, ButtonIcon, Card, LinkButton, CopyInput, FeaturedIcon, Footer, Header, Tag, cx,
 } from '@rbbds/ui';
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
@@ -475,27 +475,15 @@ function FinalCta() {
   );
 }
 
-function Footer() {
+function SiteFooter() {
   return (
-    <footer className="site-footer">
-      <div className="site-container site-footer__inner">
-        <div className="site-footer__brand">
-          <Logo tagline={FOOTER.tagline} />
-        </div>
-        {FOOTER.groups.map((group) => (
-          <nav key={group.title} aria-label={group.title}>
-            <h2 className="site-footer__title">{group.title}</h2>
-            <ul className="site-footer__links">
-              {group.links.map((link) => <li key={link.label}><a href={link.href}>{link.label}</a></li>)}
-            </ul>
-          </nav>
-        ))}
-        <div className="site-footer__bottom">
-          <p>{FOOTER.copyright}</p>
-          <p>{FOOTER.credits}</p>
-        </div>
-      </div>
-    </footer>
+    <Footer
+      className="site-footer"
+      logo={<Logo tagline={FOOTER.tagline} />}
+      columns={FOOTER.groups}
+      legalLinks={FOOTER.legal}
+      copyright={FOOTER.copyright}
+    />
   );
 }
 
@@ -520,7 +508,7 @@ export function App() {
         <Faq />
         <FinalCta />
       </main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }
