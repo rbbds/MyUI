@@ -56,6 +56,7 @@ function Links({ links, row }: { links: FooterLink[]; row?: boolean }) {
 /**
  * Closes every page. With `columns` you get the large footer: logo and tagline, groups of links, and a bottom bar with
  * the copyright line and legal links. Without columns you get one row: logo, links and copyright.
+ * The background runs over the full width; the content stays within `--footer-max-width`, centered.
  */
 export function Footer({ logo, tagline, columns, links, legalLinks, copyright, headingLevel = 2, labels, className, ...rest }: FooterProps) {
   const l = useLabels('footer', DEFAULT_FOOTER_LABELS, labels);
@@ -63,6 +64,7 @@ export function Footer({ logo, tagline, columns, links, legalLinks, copyright, h
   if (columns?.length) {
     return (
       <footer className={cx('rb-footer', className)} {...rest}>
+        <div className="rb-footer__inner">
         <div className="rb-footer__top">
           {(logo || tagline) && (
             <div className="rb-footer__brand">
@@ -85,16 +87,19 @@ export function Footer({ logo, tagline, columns, links, legalLinks, copyright, h
             {legalLinks?.length ? <nav aria-label={l.legal}><Links links={legalLinks} row /></nav> : null}
           </div>
         )}
+        </div>
       </footer>
     );
   }
   const row = [...(links ?? []), ...(legalLinks ?? [])];
   return (
     <footer className={cx('rb-footer', 'rb-footer--simple', className)} {...rest}>
+      <div className="rb-footer__inner">
       <div className="rb-footer__row">
         {logo}
         {row.length > 0 && <nav className="rb-footer__nav" aria-label={l.navigation}><Links links={row} row /></nav>}
         {copyright && <p className="rb-footer__copyright">{copyright}</p>}
+      </div>
       </div>
     </footer>
   );

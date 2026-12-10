@@ -1620,6 +1620,7 @@
 --footer-legal-gap:var(--spacing-6);
 --footer-link-radius:var(--border-radius-control-xs);
 --footer-links-gap:var(--spacing-3);
+--footer-max-width:var(--screen-size-container-size-website-container-max-width);
 --footer-padding-horizontal:var(--spacing-8);
 --footer-padding-horizontal-mobile:var(--spacing-4);
 --footer-padding-vertical:var(--spacing-12);

@@ -196,8 +196,8 @@ main:focus { outline: none; }
 .site-cta__install { width: 100%; max-width: 520px; margin-block: var(--base-spacing-2); }
 
 /* ---------- Footer ---------- */
-/* The MyUI Footer, with its content on the width of the page container. */
-.site-footer.rb-footer { padding-inline: max(var(--base-spacing-6), calc((100% - var(--layout-screen-size-container-size-website-container-max-width)) / 2 + var(--base-spacing-6))); }
+/* The MyUI Footer. Its own max width equals the page container; only the side padding follows the site. */
+.site-footer.rb-footer { --footer-padding-horizontal: var(--base-spacing-6); }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 1199px) {
@@ -222,7 +222,7 @@ main:focus { outline: none; }
 }
 @media (max-width: 599px) {
   .site-container { padding-inline: var(--base-spacing-4); }
-  .site-footer.rb-footer { padding-inline: var(--base-spacing-4); }
+  .site-footer.rb-footer { --footer-padding-horizontal-mobile: var(--base-spacing-4); }
   .site-header__cta { display: none; }
   .site-window__metrics { grid-template-columns: minmax(0, 1fr); }
   .site-window__body, .site-try__controls, .site-try__result, .site-demo__panel, .site-spot, .site-step { padding: var(--base-spacing-5); }
