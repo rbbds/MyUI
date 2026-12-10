@@ -85,7 +85,7 @@
     ],
     [
       "labels",
-      "{ category, item, value, share }",
+      "{ category, item, value, share, total }",
       "Headers of the table for screen readers. Defaults in DEFAULT_CHART_LABELS."
     ]
   ],

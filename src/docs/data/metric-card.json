@@ -108,6 +108,6 @@
     "Button group"
   ],
   "open": [
-    "Small chart (sparkline) in the tile: waits for the choice of a chart solution."
+    "The sparkline has no axis and no values. For those, use Chart."
   ]
 }
