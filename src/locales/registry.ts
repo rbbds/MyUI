@@ -24,6 +24,7 @@ import type { DEFAULT_COMMAND_MENU_LABELS } from '../components/Overlay/CommandM
 import type { DEFAULT_MODAL_LABELS } from '../components/Overlay/Modal';
 import type { DEFAULT_SLIDEOUT_LABELS } from '../components/Overlay/Slideout';
 import type { DEFAULT_BANNER_LABELS } from '../components/Portal/Banner';
+import type { DEFAULT_CHART_LABELS } from '../components/Portal/Chart';
 import type { DEFAULT_CHECKLIST_ITEM_LABELS, DEFAULT_CHECKLIST_LABELS } from '../components/Portal/Checklist';
 import type { DEFAULT_COPY_INPUT_LABELS } from '../components/Portal/CopyInput';
 import type { DEFAULT_DATE_RANGE_PICKER_LABELS, DEFAULT_DATE_RANGE_PRESET_LABELS } from '../components/Portal/DateRangePicker';
@@ -46,6 +47,7 @@ export interface LabelSets {
   calendar: typeof DEFAULT_CALENDAR_LABELS;
   carousel: typeof DEFAULT_CAROUSEL_LABELS;
   cartButton: typeof DEFAULT_CART_BUTTON_LABELS;
+  chart: typeof DEFAULT_CHART_LABELS;
   cartItem: typeof DEFAULT_CART_ITEM_LABELS;
   cartSummary: typeof DEFAULT_CART_SUMMARY_LABELS;
   checklist: typeof DEFAULT_CHECKLIST_LABELS;
