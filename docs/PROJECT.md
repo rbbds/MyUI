@@ -350,6 +350,7 @@ Na een deploy kan een open Storybook-tab "Importing a module script failed" geve
 
 **Werkafspraken (vastgelegd in november 2026)**
 - Tekstlagen in Figma krijgen de vier typography-variabelen én de bijbehorende text style (Apply styles). Let op: een style toepassen op een base wist overrides van tekstdecoratie in instances; loop die daarna na (10 december 2026).
+- Bewuste uitzonderingen zonder text style: Price / Compare (doorgehaald) en Tier pricing table / Quantity (onderstreept), omdat de decoratie op de base staat; en de teller op de Cart button, omdat die 12/18 is (regelhoogte gelijk aan het bolletje) en geen text style die maat heeft.
 - Componenten met een andere opbouw krijgen een eigen base, ook als ze als varianten in één set staan.
 - Een tabel: werkbalk en selectiebalk tegelijk zichtbaar; zoeken of filteren wist de selectie. De toevoegen-knop staat in de kop van de tabel of in de Page header, nooit in de werkbalk.
 - Groepen in Figma: vaste maximale aantallen via toggles (Accordion) of vrij via een slot (Table, Description list).
