@@ -7,6 +7,7 @@ import type { DEFAULT_ACTIVE_FILTERS_LABELS, DEFAULT_FILTER_GROUP_LABELS } from 
 import type { DEFAULT_ADD_TO_CART_LABELS, DEFAULT_PRODUCT_GALLERY_LABELS, DEFAULT_VARIANT_PICKER_LABELS } from '../components/Commerce/Product';
 import type { DEFAULT_PRODUCT_CARD_LABELS } from '../components/Commerce/ProductCard';
 import type { DEFAULT_TIER_PRICING_LABELS } from '../components/Commerce/TierPricing';
+import type { DEFAULT_CAROUSEL_LABELS } from '../components/Content/Carousel';
 import type { DEFAULT_FILE_UPLOAD_ITEM_LABELS, DEFAULT_FILE_UPLOAD_LABELS, DEFAULT_TABLE_CARD_LABELS } from '../components/Content/Content';
 import type { DEFAULT_AVATAR_GROUP_LABELS, DEFAULT_AVATAR_LABELS, DEFAULT_TAG_LABELS } from '../components/Display/Display';
 import type { DEFAULT_COMBOBOX_LABELS } from '../components/Form/Combobox';
@@ -42,6 +43,7 @@ export interface LabelSets {
   banner: typeof DEFAULT_BANNER_LABELS;
   breadcrumbs: typeof DEFAULT_BREADCRUMBS_LABELS;
   calendar: typeof DEFAULT_CALENDAR_LABELS;
+  carousel: typeof DEFAULT_CAROUSEL_LABELS;
   cartButton: typeof DEFAULT_CART_BUTTON_LABELS;
   cartItem: typeof DEFAULT_CART_ITEM_LABELS;
   cartSummary: typeof DEFAULT_CART_SUMMARY_LABELS;

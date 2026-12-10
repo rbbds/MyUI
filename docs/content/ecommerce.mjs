@@ -36,7 +36,7 @@ export const docs = [
     dont: ['A second link in the card next to the title.', 'Use only color to show "sale": also use the badge.'],
     tokens: ['--product-card-*', '--price-*', '--rating-*'],
     related: ['Product grid', 'Price', 'Rating', 'Stock indicator'],
-    open: ['A carousel component for rows of products does not exist yet.'],
+    open: [],
   },
   {
     id: 'product-grid', name: 'Product grid', page: P, figma: { node: '17033:767' }, react: 'ProductGrid',

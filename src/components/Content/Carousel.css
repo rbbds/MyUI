@@ -1,0 +1,19 @@
+/* Carousel (Figma: Carousel, _Carousel dot) */
+.rb-carousel{display:flex;flex-direction:column;gap:var(--carousel-controls-gap);min-width:0;font-family:var(--text-body-sub-text-font-family)}
+.rb-carousel__header{display:flex;align-items:center;gap:var(--carousel-header-gap)}
+.rb-carousel__title{flex:1;min-width:0;margin:0;color:var(--carousel-title-foreground);font-family:var(--text-headings-h3-font-family);font-size:var(--text-headings-h3-font-size);line-height:var(--text-headings-h3-line-height);font-weight:var(--text-headings-h3-font-weight)}
+.rb-carousel__track{display:flex;gap:var(--carousel-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px;margin:-4px;scroll-padding-inline:4px}
+.rb-carousel__track::-webkit-scrollbar{display:none}
+.rb-carousel__track:focus-visible{outline:none;box-shadow:var(--focus-ring-inset)}
+.rb-carousel__slide{display:flex;flex:0 0 var(--_slide-w);min-width:0;max-width:100%;scroll-snap-align:start}
+.rb-carousel__slide>*{flex:1;min-width:0}
+.rb-carousel__controls{display:flex;align-items:center;gap:var(--carousel-button-gap)}
+.rb-carousel__buttons{display:flex;gap:var(--carousel-button-gap);margin-inline-start:auto}
+.rb-carousel__dots{display:flex;gap:var(--carousel-dot-gap)}
+.rb-carousel__dot{display:grid;place-items:center;inline-size:var(--carousel-dot-hit-area);block-size:var(--carousel-dot-hit-area);padding:0;border:0;background:none;cursor:pointer}
+.rb-carousel__dot::before{content:"";inline-size:var(--carousel-dot-size);block-size:var(--carousel-dot-size);border-radius:var(--carousel-dot-radius);background:var(--carousel-dot-surface);transition:inline-size .15s,background-color .15s}
+.rb-carousel__dot:hover::before{background:var(--carousel-dot-surface-hover)}
+.rb-carousel__dot[aria-current]::before{inline-size:var(--carousel-dot-width-current);background:var(--carousel-dot-surface-current)}
+.rb-carousel__dot:focus-visible{outline:none}
+.rb-carousel__dot:focus-visible::before{box-shadow:var(--focus-ring)}
+.rb-carousel__counter{margin:0;color:var(--carousel-counter-foreground);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}

@@ -84,6 +84,7 @@ export default {
     { selector: '^\\.rb-stepper--vertical \\.rb-step__connector$', property: '^min-height$', reason: 'Minimum length of the vertical connector when a step has little text. Figma draws a fixed step height.' },
     { selector: '^\\.rb-command$', property: '^margin-top$', reason: 'Position of the command menu on small screens (distance from the top edge), keuze 25.' },
     { selector: '^\\.rb-gallery__thumbs$', property: '^padding$', reason: 'Room for the thumbnail border and focus ring inside the scroll row (overflow clips them). Figma does not scroll (keuze 32).' },
+    { selector: '^\\.rb-carousel__track$', property: '^(padding|scroll-padding-inline)$', reason: 'Room for the focus ring and shadow of a slide inside the scroll row (overflow clips them), with an equal negative margin. Figma does not scroll (keuze 32).' },
     { selector: '^\\.rb-daterange__panel$', property: '^width$', reason: 'Mobile fallback width of the date range panel (one month). Figma shows the desktop panel (keuze 32).' },
     { selector: '^\\.myui-logo__mark$', property: '^(inline|block)-size$', reason: 'Logo artwork drawn on a 32 grid (viewBox 0 0 32 32). Fixed artwork size, not a design value.' },
     { selector: '(\\.rb-accordion__trigger svg|\\.rb-notif__dot)$', property: '^margin-top$', reason: 'Optical alignment of an icon or dot with the first line of text.' },

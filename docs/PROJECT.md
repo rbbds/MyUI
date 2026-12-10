@@ -223,7 +223,7 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 - Navigation: Header (met mobiel menu en `search`), Mega menu, Mobile nav, Sidebar (inklapbaar, twee niveaus, Dual), Nav item, Tabs, Breadcrumbs, Pagination, Stepper, Bottom navigation
 - Routing: `LinkProvider` geeft alle MyUI-links je router-link (Next.js, React Router). Build heeft `'use client'`.
 - Taal: `LocaleProvider` zet de locale (Intl-opmaak) en de teksten voor alle componenten. Componenten lezen ze met `useLocale`, `useLabels('key', DEFAULT_…_LABELS, labels)` en `useText('component.prop', prop)` uit `src/utils/locale.tsx`. Elke tekstset staat in `src/locales/registry.ts`. Nederlands staat in `src/locales/nl-NL.ts` (aparte import `@rbbds/ui/locales/nl-NL`, je-vorm); het type `CompleteLocale` laat de typecheck falen als er een tekst ontbreekt.
-- Data display: Table. Content: Card, Accordion, Empty state, File upload
+- Data display: Table. Content: Card, Carousel, Accordion, Empty state, File upload
 - Utilities: Divider, Featured icon, Spinner, Skeleton, Kbd
 - Flags: 250+ vlaggen en CountrySelect (aparte entry)
 
@@ -323,13 +323,12 @@ Na een deploy kan een open Storybook-tab "Importing a module script failed" geve
 ### Open punten
 
 **Componenten**
-- Carrousel voor productrijen
 - Interactieve rating (zelf beoordelen)
 - Betaallogo's (iDEAL, Visa en dergelijke)
 - Postcode-API voor straat en plaats
 - Filterpaneel als Slideout op mobiel
 - "Mail me als het weer leverbaar is"
-- Inzoomen en vegen in Product gallery
+- Inzoomen en vegen in Product gallery (Carousel bestaat nu; de gallery gebruikt hem nog niet)
 
 **Dashboards en portalen**
 - Grafieken (lijn, staaf, donut, sparkline): on hold. Keuze tussen Recharts of eigen SVG, plus een token-reeks voor grafiekkleuren.
