@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, ShoppingCart, Truck } from 'lucide-react';
 import { cx } from '../../utils/cx';
 import { useLabels, useText } from '../../utils/locale';
@@ -9,9 +9,9 @@ import './Commerce.css';
 
 /* ---------- Product gallery ---------- */
 export interface GalleryImage { src: string; alt: string; thumb?: string }
-export interface ProductGalleryLabels { gallery: (label: string) => string; roleDescription: string; previous: string; next: string; image: (index: number, total: number, alt: string) => string }
+export interface ProductGalleryLabels { gallery: (label: string) => string; roleDescription: string; /** Name of the main image, which is a tab stop: arrow keys change the image. */ stage: string; previous: string; next: string; image: (index: number, total: number, alt: string) => string }
 export const DEFAULT_PRODUCT_GALLERY_LABELS: ProductGalleryLabels = {
-  gallery: (label) => `Images ${label}`, roleDescription: 'carousel', previous: 'Previous image', next: 'Next image',
+  gallery: (label) => `Images ${label}`, roleDescription: 'carousel', stage: 'Main image', previous: 'Previous image', next: 'Next image',
   image: (index, total, alt) => `Image ${index} of ${total}: ${alt}`,
 };
 export interface ProductGalleryProps {
@@ -22,26 +22,78 @@ export interface ProductGalleryProps {
   labels?: Partial<ProductGalleryLabels>;
 }
 
-/** Main image with thumbnails. Arrows and thumbnails both switch; arrow keys work on the thumbnails. */
+/**
+ * Main image with thumbnails. Arrows and thumbnails both switch; arrow keys work on the thumbnails.
+ * The images sit in a row with CSS scroll snap, so you can also swipe the main image on touch and trackpad.
+ */
 export function ProductGallery({ images, label, labels, className }: ProductGalleryProps) {
   const l = useLabels('productGallery', DEFAULT_PRODUCT_GALLERY_LABELS, labels);
   const [i, setI] = useState(0);
   const thumbs = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  // The image a button or thumbnail is scrolling to. Until the row arrives, the images it passes do not count.
+  const aim = useRef<number | null>(null);
+  const current = useRef(0);
+  current.current = i;
   const n = images.length;
+  const scrollToImage = (k: number, smooth: boolean) => {
+    const el = track.current;
+    if (!el) return;
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const left = k * el.clientWidth;
+    el.scrollTo({ left: rtl ? -left : left, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  };
   const go = (k: number, focus = false) => {
     const next = (k + n) % n;
+    aim.current = next;
+    // Glide to the image next to this one; jump when the list loops around or a thumbnail is further away.
+    scrollToImage(next, Math.abs(next - i) === 1);
     setI(next);
     if (focus) thumbs.current?.querySelectorAll<HTMLButtonElement>('button')[next]?.focus();
   };
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    let frame = 0;
+    const read = () => {
+      if (!el.clientWidth) return;
+      const k = Math.min(n - 1, Math.max(0, Math.round(Math.abs(el.scrollLeft) / el.clientWidth)));
+      if (aim.current !== null) { if (k === aim.current) aim.current = null; return; }
+      setI(k);
+    };
+    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(read); };
+    const release = () => { aim.current = null; };
+    const own = ['wheel', 'touchstart', 'pointerdown'];
+    el.addEventListener('scroll', onScroll, { passive: true });
+    own.forEach((e) => el.addEventListener(e, release, { passive: true }));
+    // A new width moves every image: put the current one back in view.
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => { const left = current.current * el.clientWidth; if (Math.abs(Math.abs(el.scrollLeft) - left) > 1) { aim.current = current.current; el.scrollTo({ left: getComputedStyle(el).direction === 'rtl' ? -left : left, behavior: 'auto' }); } });
+    ro?.observe(el);
+    return () => { el.removeEventListener('scroll', onScroll); own.forEach((e) => el.removeEventListener(e, release)); ro?.disconnect(); cancelAnimationFrame(frame); };
+  }, [n]);
   const onKey = (e: KeyboardEvent) => {
     const map: Record<string, number> = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: n - 1 };
     if (e.key in map) { e.preventDefault(); go(map[e.key], true); }
+  };
+  // The main image scrolls, so it is a tab stop. Arrow keys change the image here too; native key scrolling fights with scroll snap in Safari.
+  const onStageKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const el = track.current;
+    if (!el || e.target !== el) return;
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go((e.key === 'ArrowRight') !== rtl ? i + 1 : i - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(n - 1); }
   };
   if (!n) return null;
   return (
     <section className={cx('rb-gallery', className)} aria-label={l.gallery(label)} aria-roledescription={l.roleDescription}>
       <div className="rb-gallery__stage">
-        <img src={images[i].src} alt={images[i].alt} />
+        <div ref={track} className="rb-gallery__track" role="group" aria-label={l.stage} tabIndex={n > 1 ? 0 : undefined} onKeyDown={n > 1 ? onStageKey : undefined}>
+          {images.map((img, k) => (
+            <img key={k} src={img.src} alt={img.alt} aria-hidden={k === i ? undefined : true} loading={k === 0 ? undefined : 'lazy'} draggable={false} />
+          ))}
+        </div>
         {n > 1 && (
           <>
             <ButtonIcon className="rb-gallery__nav rb-gallery__nav--prev" hierarchy="secondary" size="sm" icon={<ChevronLeft />} aria-label={l.previous} onClick={() => go(i - 1)} />

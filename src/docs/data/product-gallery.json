@@ -42,17 +42,21 @@
     ],
     [
       "labels",
-      "{ gallery(label), roleDescription, previous, next, image(i, n, alt) }",
+      "{ gallery(label), roleDescription, stage, previous, next, image(i, n, alt) }",
       "Defaults in DEFAULT_PRODUCT_GALLERY_LABELS."
     ]
   ],
   "behaviour": [
     "Arrows and thumbnails change the image. The list loops around.",
+    "On touch and trackpad you swipe the main image (CSS scroll snap). Counter and thumbnail follow.",
     "On the thumbnails arrow left/right, Home and End work."
   ],
   "a11y": [
     "The counter is announced (aria-live). The current thumbnail has aria-current.",
-    "One tab stop for the row of thumbnails (roving tabindex)."
+    "One tab stop for the row of thumbnails (roving tabindex).",
+    "The main image is a tab stop named \"Main image\", because it scrolls. Arrow left/right, Home and End change the image there too.",
+    "Screen readers get only the image in view; the others are hidden for them.",
+    "With reduced motion the image changes without a glide."
   ],
   "content": [
     "Alt describes what you see: \"Sweater, back\"."
@@ -69,6 +73,6 @@
     "Add to cart"
   ],
   "open": [
-    "Zoom and swipe on touch do not exist yet."
+    "Zoom does not exist yet."
   ]
 }

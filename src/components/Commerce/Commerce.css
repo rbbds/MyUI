@@ -127,7 +127,12 @@
 /* ---------- Gallery ---------- */
 .rb-gallery{display:flex;flex-direction:column;gap:var(--gallery-gap)}
 .rb-gallery__stage{position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--gallery-radius);background:var(--product-card-media)}
-.rb-gallery__stage>img{display:block;width:100%;height:100%;object-fit:cover}
+.rb-gallery__track{display:flex;width:100%;height:100%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rb-gallery__track::-webkit-scrollbar{display:none}
+/* The ring sits on top of the images: an inset shadow on the row itself would be hidden behind them. */
+.rb-gallery__track:focus-visible{outline:none}
+.rb-gallery__stage:has(.rb-gallery__track:focus-visible)::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--focus-ring-inset);pointer-events:none}
+.rb-gallery__track>img{display:block;flex:0 0 100%;min-width:0;height:100%;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
 .rb-gallery__nav{position:absolute;top:50%;transform:translateY(-50%)}
 .rb-gallery__nav--prev{left:var(--spacing-3)}.rb-gallery__nav--next{right:var(--spacing-3)}
 .rb-gallery__counter{position:absolute;right:var(--spacing-3);bottom:var(--spacing-3);margin:0;padding:var(--gallery-counter-padding-vertical) var(--gallery-counter-padding-horizontal);border-radius:var(--gallery-counter-radius);background:var(--gallery-counter-surface);color:var(--gallery-counter-foreground);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}

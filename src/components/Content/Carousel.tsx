@@ -4,6 +4,7 @@ import { cx } from '../../utils/cx';
 import { useLabels } from '../../utils/locale';
 import type { HeadingLevel } from '../../utils/useControlled';
 import { ButtonIcon } from '../Button/Button';
+import { SectionHeader } from '../Portal/SectionHeader';
 import './Carousel.css';
 
 export interface CarouselLabels {
@@ -59,6 +60,7 @@ const START: CarouselState = { page: 0, pages: 1, prev: false, next: false };
 
 /**
  * A row of slides that scrolls sideways (CSS scroll snap, so touch and trackpad work natively; arrow keys move one page).
+ * The title is a Section header, so a carousel lines up with the other blocks on a page.
  * Previous and next move one page. Without overflow there are no buttons and no indicator. It never plays by itself.
  */
 export function Carousel({ children, title, headingLevel = 2, controls, indicator = 'dots', slideWidth = '280px', labels, className, 'aria-label': ariaLabel, ...rest }: CarouselProps) {
@@ -147,7 +149,6 @@ export function Carousel({ children, title, headingLevel = 2, controls, indicato
     else if (e.key === 'End') { e.preventDefault(); scrollTo(points.current[points.current.length - 1]); }
   };
 
-  const H = `h${headingLevel}` as 'h2';
   const scrollable = s.pages > 1;
   const where = controls ?? (title ? 'header' : 'below');
   const buttons = scrollable && (
@@ -171,12 +172,9 @@ export function Carousel({ children, title, headingLevel = 2, controls, indicato
 
   return (
     <section {...rest} className={cx('rb-carousel', className)} aria-roledescription={l.roleDescription} aria-label={title ? undefined : ariaLabel} aria-labelledby={title ? `${id}-t` : undefined}>
-      {(title || inHeader) && (
-        <div className="rb-carousel__header">
-          {title && <H id={`${id}-t`} className="rb-carousel__title">{title}</H>}
-          {inHeader}
-        </div>
-      )}
+      {title
+        ? <SectionHeader className="rb-carousel__header" title={title} titleId={`${id}-t`} headingLevel={headingLevel} actions={inHeader || undefined} />
+        : inHeader && <div className="rb-carousel__header rb-carousel__header--bare">{inHeader}</div>}
       <div ref={track} className="rb-carousel__track" role="group" aria-label={l.slides} tabIndex={scrollable ? 0 : undefined} onKeyDown={onKeyDown} style={{ '--_slide-w': slideWidth } as CSSProperties}>
         {slides.map((child, k) => (
           <div key={k} className="rb-carousel__slide" role="group" aria-roledescription={l.slideRoleDescription} aria-label={l.slide(k + 1, count)}>{child}</div>

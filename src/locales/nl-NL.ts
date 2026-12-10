@@ -54,7 +54,7 @@ export const nlNL: CompleteLocale = {
       remove: (label) => `Verwijder filter ${label}`, clearAll: 'Wis alles',
     },
     productGallery: {
-      gallery: (label) => `Afbeeldingen ${label}`, roleDescription: 'carrousel', previous: 'Vorige afbeelding', next: 'Volgende afbeelding',
+      gallery: (label) => `Afbeeldingen ${label}`, roleDescription: 'carrousel', stage: 'Hoofdafbeelding', previous: 'Vorige afbeelding', next: 'Volgende afbeelding',
       image: (index, total, alt) => `Afbeelding ${index} van ${total}: ${alt}`,
     },
     variantPicker: { unavailable: ', niet beschikbaar' },

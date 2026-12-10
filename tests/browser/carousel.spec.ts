@@ -86,4 +86,14 @@ test.describe('Carousel: buttons, dots, keyboard and names', () => {
     await expect(page.getByRole('button', { name: "Volgende dia's" })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Pagina 1 van 3' })).toHaveAttribute('aria-current', 'true');
   });
+  test('the title is a section header: heading, with the buttons as its actions', async ({ page }) => {
+    await page.goto('/?s=carousel');
+    const carousel = page.getByRole('region', { name: 'Guides' });
+    const header = carousel.locator('.rb-section-header');
+    await expect(header.getByRole('heading', { level: 2, name: 'Guides' })).toBeVisible();
+    await expect(header.locator('.rb-section-header__actions').getByRole('button')).toHaveCount(2);
+    const h = (await header.getByRole('heading').boundingBox())!;
+    const b = (await header.getByRole('button', { name: 'Next slides' }).boundingBox())!;
+    expect(Math.abs((h.y + h.height / 2) - (b.y + b.height / 2))).toBeLessThanOrEqual(2);
+  });
 });
