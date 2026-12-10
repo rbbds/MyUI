@@ -1,0 +1,117 @@
+{
+  "name": "Footer",
+  "page": "Navigation",
+  "figma": {
+    "node": "17611:440",
+    "base": "_Footer"
+  },
+  "react": "Footer",
+  "summary": "Closes every page: links to the main parts of the site, legal links and a copyright line.",
+  "use": [
+    "At the bottom of every page of a site.",
+    "Simple: a small site or an app with a few links."
+  ],
+  "avoid": [
+    "Links that people need to do their task: put those in the Header or on the page."
+  ],
+  "anatomy": [
+    "Brand: logo and one line of text.",
+    "Columns with a title and links (slot in Figma).",
+    "Divider.",
+    "Bottom bar: copyright and legal links.",
+    "_Footer link: Default, Hover, Focus."
+  ],
+  "figmaProps": [
+    [
+      "Type",
+      "Columns, Simple",
+      "Simple is one row: logo, links, copyright."
+    ],
+    [
+      "Breakpoint",
+      "Desktop, Mobile",
+      "Bind to breakpoint/footer (Apply variable)."
+    ],
+    [
+      "Columns",
+      "slot",
+      "Add or remove columns here."
+    ]
+  ],
+  "reactProps": [
+    [
+      "logo",
+      "ReactNode",
+      "Usually a link to the home page."
+    ],
+    [
+      "tagline",
+      "ReactNode",
+      "Only with columns."
+    ],
+    [
+      "columns",
+      "{ title, links }[]",
+      "Gives the large footer."
+    ],
+    [
+      "links",
+      "{ label, href, current? }[]",
+      "One row. Used when there are no columns."
+    ],
+    [
+      "legalLinks",
+      "{ label, href, current? }[]",
+      "With columns: in the bottom bar. Without: in the row of links."
+    ],
+    [
+      "copyright",
+      "ReactNode",
+      ""
+    ],
+    [
+      "headingLevel",
+      "2 | 3 | 4",
+      "Level of the column titles. Default 2."
+    ],
+    [
+      "labels",
+      "{ navigation, legal }",
+      "Defaults in DEFAULT_FOOTER_LABELS."
+    ]
+  ],
+  "behaviour": [
+    "Columns move below each other when there is no room. Below 600 px there is one column.",
+    "On mobile the legal links sit above the copyright line.",
+    "Links use the LinkProvider of your router."
+  ],
+  "a11y": [
+    "A footer element. The links are in a nav named \"Footer\", the legal links in a nav named \"Legal\".",
+    "Column titles are real headings.",
+    "The link of the page you are on has aria-current=\"page\".",
+    "On hover a link gets an underline, so the state does not depend on color alone."
+  ],
+  "content": [
+    "Column titles of one or two words.",
+    "Link text says where you go. The same words as the page title."
+  ],
+  "do": [
+    "Keep the same footer on every page."
+  ],
+  "dont": [
+    "More than 4 or 5 columns.",
+    "Logos of other companies, such as social networks or payment brands: MyUI does not ship them, because of their licenses."
+  ],
+  "tokens": [
+    "--footer-*"
+  ],
+  "related": [
+    "Header",
+    "Mega menu",
+    "Divider"
+  ],
+  "open": [
+    "No newsletter field and no social icons.",
+    "The breakpoint is the width of the screen, not of the footer."
+  ]
+}
