@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Figma binding scan of 10 December 2026: 118 pages, 65,415 layers, 1,356 component tokens, none without a binding. The scan found `chart/point-size` unbound; the points in the line chart now use it.
+- `docs/PROJECT.md` lists the text layers that keep no text style on purpose.
+
 ## 1.12.0 (10 December 2026)
 
 ### Added
