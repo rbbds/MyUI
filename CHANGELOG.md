@@ -20,6 +20,7 @@
 - **Accordion**: with more than 6 items the panels have no `region` role, and now also no `aria-labelledby`. A name on an element without a role is not allowed (axe: aria-prohibited-attr). The button still names the panel through `aria-controls`.
 
 ### Changed
+- **Product site**: the footer is now the MyUI `Footer` component. The legal links moved to the bottom bar. The site keeps its own section headings: they are marketing headings with an eyebrow, not a SectionHeader.
 - **myui-brand skill**: after "only my brand" the tidy step in Figma also proposes a new text for the line about fonts in How to use ("Your brand uses ..."), with the fonts of your brand. Before, the skill only reported that line.
 - **Product site**: a new demo video of the brand skill (37 seconds, wide and upright). It now also shows the advice step (a corner of 15 px becomes 16 px) and the skill updating the variables in the MyUI Figma file. New poster images.
 - **Product site**: the brand skill section says that the skill can also update your MyUI Figma file, and that you get advice before it builds. Three new questions in the FAQ: can the skill update my Figma file, what if my brand color is red, and what about sizes that are not on the 4 px grid. The solo price card names the brand skill.
