@@ -1,5 +1,5 @@
 /* ---------- shared text helpers ---------- */
-.rb-metric,.rb-page-header,.rb-dlist,.rb-banner,.rb-table-toolbar,.rb-table-bulk,.rb-daterange{font-family:var(--text-body-paragraph-font-family)}
+.rb-metric,.rb-page-header,.rb-section-header,.rb-dlist,.rb-banner,.rb-table-toolbar,.rb-table-bulk,.rb-daterange{font-family:var(--text-body-paragraph-font-family)}
 
 /* ---------- Metric card ---------- */
 .rb-metric{display:flex;flex-direction:column;gap:var(--metric-card-gap);padding:var(--metric-card-padding);background:var(--metric-card-surface);border:var(--metric-card-border-width) solid var(--metric-card-border);border-radius:var(--metric-card-radius);box-shadow:var(--shadow-xs);min-width:0}
@@ -24,6 +24,14 @@
 .rb-page-header__title{margin:0;color:var(--page-header-foreground-title);font-family:var(--text-headings-h1-font-family);font-size:var(--text-headings-h1-font-size);line-height:var(--text-headings-h1-line-height);font-weight:var(--text-headings-h1-font-weight);overflow-wrap:break-word}
 .rb-page-header__description{margin:0;max-width:72ch;color:var(--page-header-foreground-description);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
 .rb-page-header__actions{display:flex;flex-wrap:wrap;gap:var(--page-header-actions-gap)}
+
+/* Section header */
+.rb-section-header{display:flex;flex-wrap:wrap;align-items:center;gap:var(--section-header-row-row-gap) var(--section-header-row-gap)}
+.rb-section-header--divider{padding-bottom:var(--section-header-gap);border-bottom:var(--divider-width) solid var(--divider-color)}
+.rb-section-header__text{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:var(--section-header-text-gap)}
+.rb-section-header__title{margin:0;color:var(--section-header-foreground-title);font-family:var(--text-headings-h3-font-family);font-size:var(--text-headings-h3-font-size);line-height:var(--text-headings-h3-line-height);font-weight:var(--text-headings-h3-font-weight);overflow-wrap:break-word}
+.rb-section-header__description{margin:0;max-width:72ch;color:var(--section-header-foreground-description);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
+.rb-section-header__actions{display:flex;flex-wrap:wrap;gap:var(--section-header-actions-gap)}
 
 /* ---------- Description list ---------- */
 .rb-dlist{background:var(--description-list-surface);border:var(--description-list-border-width) solid var(--description-list-border);border-radius:var(--description-list-radius);overflow:hidden}

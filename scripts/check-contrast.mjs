@@ -15,6 +15,8 @@ const PAIRS = [
   ...['button-group', 'pagination'].flatMap((c) => [...SURFACES, `${c}-surface-current`].map((bg) => [`${c}-border-current`, bg])),
   // Carousel dots only show themselves through a color, 3:1 on the page.
   ...['carousel-dot-surface', 'carousel-dot-surface-hover', 'carousel-dot-surface-current'].flatMap((fg) => SURFACES.map((bg) => [fg, bg])),
+  // Footer texts on the footer, 4.5:1.
+  ...['footer-foreground-heading', 'footer-foreground-link', 'footer-foreground-link-hover', 'footer-foreground-text'].map((fg) => [fg, 'footer-surface', TEXT]),
   // The focus ring and the focus border of a field on every surface, 3:1.
   ...['effect-border-focus', 'input-border-focus'].flatMap((fg) => SURFACES.map((bg) => [fg, bg])),
   // Button label on its own fill, 4.5:1. Transparent fills (tertiary, link) fall through to the page.

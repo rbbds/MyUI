@@ -15,6 +15,7 @@ import type { DEFAULT_CALENDAR_LABELS, DEFAULT_DATE_PICKER_LABELS } from '../com
 import type { DEFAULT_INPUT_LABELS } from '../components/Form/Input';
 import type { DEFAULT_RANGE_SLIDER_LABELS } from '../components/Form/RangeSlider';
 import type { DEFAULT_SEARCH_INPUT_LABELS } from '../components/Form/SearchInput';
+import type { DEFAULT_FOOTER_LABELS } from '../components/Navigation/Footer';
 import type { DEFAULT_DUAL_SIDEBAR_LABELS, DEFAULT_HEADER_LABELS, DEFAULT_SIDEBAR_LABELS } from '../components/Navigation/AppShell';
 import type { DEFAULT_BREADCRUMBS_LABELS, DEFAULT_PAGINATION_LABELS } from '../components/Navigation/Navigation';
 import type { DEFAULT_STEPPER_LABELS } from '../components/Navigation/Stepper';
@@ -60,6 +61,7 @@ export interface LabelSets {
   fileUpload: typeof DEFAULT_FILE_UPLOAD_LABELS;
   fileUploadItem: typeof DEFAULT_FILE_UPLOAD_ITEM_LABELS;
   filterGroup: typeof DEFAULT_FILTER_GROUP_LABELS;
+  footer: typeof DEFAULT_FOOTER_LABELS;
   header: typeof DEFAULT_HEADER_LABELS;
   input: typeof DEFAULT_INPUT_LABELS;
   metricCard: typeof DEFAULT_METRIC_CARD_LABELS;

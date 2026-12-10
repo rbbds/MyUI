@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Added
+- **SectionHeader**: title, optional description and optional actions above a block on a page. `divider` adds a line below, `headingLevel` sets the level of the title, `titleId` lets the block below point to the title with `aria-labelledby`. Page header stays for the top of the page.
+- **Footer**: closes every page. With `columns` you get the large footer (logo, tagline, groups of links, a bottom bar with `copyright` and `legalLinks`). Without columns you get one row with `links`. It is a `<footer>` with a nav named "Footer" and a nav named "Legal"; the link of the current page gets `aria-current`. Links use the LinkProvider. Texts in `labels` (`DEFAULT_FOOTER_LABELS`) and in the nl-NL locale.
+- Figma: pages Section header and Footer under Navigation, with the variables `breakpoint/section-header` and `breakpoint/footer`.
+- Tokens: 7 `--section-header-*` and 20 `--footer-*` component tokens.
+- `npm run check:contrast` also checks the footer texts (4.5:1).
 - **Carousel**: a row of slides that scrolls sideways, for a row of products or articles. Every child is a slide. With a `title` the previous and next buttons sit in the header, without one they sit below the slides (`controls`). `indicator` shows dots, a counter or nothing; with more than 6 pages the dots become a counter. `slideWidth` sets the width of a slide (`'100%'` for one at a time). It uses CSS scroll snap, so touch and trackpad work natively, and it has no new dependency. It never plays by itself. Keyboard: the row is a tab stop, arrow keys move one page, Home and End go to the first and last page. The buttons are `aria-disabled` at the start and the end and keep the focus. A screen reader hears the new page after a change. Without overflow there are no buttons and no dots. Texts in `labels` (`DEFAULT_CAROUSEL_LABELS`) and in the nl-NL locale.
 - Figma: page Carousel under Content, with the set Carousel (Controls, Breakpoint, Indicator, Position), `_Carousel dot` and a Slides slot. New variable `breakpoint/carousel`.
 - Tokens: 14 new `--carousel-*` component tokens and the alias `--sizing-2`.

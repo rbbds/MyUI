@@ -65,6 +65,7 @@ export const nlNL: CompleteLocale = {
 
     // Content and data
     tableCard: { region: 'Tabel' },
+    footer: { navigation: 'Voettekst', legal: 'Juridisch' },
     carousel: {
       roleDescription: 'carrousel', slideRoleDescription: 'dia', slides: 'Dia\'s', previous: 'Vorige dia\'s', next: 'Volgende dia\'s',
       slide: (index, total) => `${index} van ${total}`, pages: 'Kies een pagina', page: (index, total) => `Pagina ${index} van ${total}`,

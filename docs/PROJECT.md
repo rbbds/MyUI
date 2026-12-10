@@ -220,7 +220,7 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 - Selection controls: Checkbox, Radio, Toggle, Selection card (met `aside`)
 - Badges & tags, Avatars, Feedback (Alert, Toast, Tooltip, Progress)
 - Overlays: Dropdown menu, Modal, Slideout, Command menu (⌘K)
-- Navigation: Header (met mobiel menu en `search`), Mega menu, Mobile nav, Sidebar (inklapbaar, twee niveaus, Dual), Nav item, Tabs, Breadcrumbs, Pagination, Stepper, Bottom navigation
+- Navigation: Header (met mobiel menu en `search`), Mega menu, Mobile nav, Sidebar (inklapbaar, twee niveaus, Dual), Nav item, Tabs, Breadcrumbs, Pagination, Stepper, Bottom navigation, Section header, Footer
 - Routing: `LinkProvider` geeft alle MyUI-links je router-link (Next.js, React Router). Build heeft `'use client'`.
 - Taal: `LocaleProvider` zet de locale (Intl-opmaak) en de teksten voor alle componenten. Componenten lezen ze met `useLocale`, `useLabels('key', DEFAULT_…_LABELS, labels)` en `useText('component.prop', prop)` uit `src/utils/locale.tsx`. Elke tekstset staat in `src/locales/registry.ts`. Nederlands staat in `src/locales/nl-NL.ts` (aparte import `@rbbds/ui/locales/nl-NL`, je-vorm); het type `CompleteLocale` laat de typecheck falen als er een tekst ontbreekt.
 - Data display: Table. Content: Card, Carousel, Accordion, Empty state, File upload
@@ -345,6 +345,9 @@ Na een deploy kan een open Storybook-tab "Importing a module script failed" geve
 - Componenten met een andere opbouw krijgen een eigen base, ook als ze als varianten in één set staan.
 - Een tabel: werkbalk en selectiebalk tegelijk zichtbaar; zoeken of filteren wist de selectie. De toevoegen-knop staat in de kop van de tabel of in de Page header, nooit in de werkbalk.
 - Groepen in Figma: vaste maximale aantallen via toggles (Accordion) of vrij via een slot (Table, Description list).
+
+**Productsite (myui.nl)**
+- De site gebruikt nog eigen opmaak voor onder meer de footer en de koppen van secties. Vervangen door `Footer`, `SectionHeader` en `Carousel` uit de library, zodat de site de eigen componenten laat zien.
 
 **Proces**
 - E-commerce is code-first gebouwd. Nog een design review in Figma doen en aanpassingen doorzetten naar code.

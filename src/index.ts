@@ -38,6 +38,8 @@ export * from './components/Commerce/Filters';
 export * from './components/Commerce/Checkout';
 export * from './components/Portal/MetricCard';
 export * from './components/Portal/PageHeader';
+export * from './components/Portal/SectionHeader';
+export * from './components/Navigation/Footer';
 export * from './components/Portal/DescriptionList';
 export * from './components/Portal/Banner';
 export * from './components/Portal/TableTools';
