@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Added
+- **Chart**: numbers as a picture, in five types: `line`, `bar`, `stacked-bar`, `donut` and `progress`. Plain HTML, CSS and SVG, so no chart library. Every chart has a required `summary`: screen readers get that text and a table with the same numbers, and the picture is hidden for them. `description` and `source` are the visible lines above and below. Six series colors and a remainder color come from the brand (two tones of primary, two of accent, two neutral), with their own values in Dark. Each has a contrast of at least 3:1 with the page in Iris, Forest and Berry.
+- Figma: page Chart under Data display, with the set Chart (Type) and `_Chart legend item`. New variables `color/chart/series-1` to `series-6` and `color/chart/remainder` in the theme collection.
+- Tokens: 7 `--color-chart-*` aliases and 30 `--chart-*` component tokens.
+- `npm run check:contrast` also checks the chart colors (3:1 on the page).
 - **SectionHeader**: title, optional description and optional actions above a block on a page. `divider` adds a line below, `headingLevel` sets the level of the title, `titleId` lets the block below point to the title with `aria-labelledby`. Page header stays for the top of the page.
 - **Footer**: closes every page. With `columns` you get the large footer (logo, tagline, groups of links, a bottom bar with `copyright` and `legalLinks`). Without columns you get one row with `links`. It is a `<footer>` with a nav named "Footer" and a nav named "Legal"; the link of the current page gets `aria-current`. Links use the LinkProvider. Texts in `labels` (`DEFAULT_FOOTER_LABELS`) and in the nl-NL locale.
 - Figma: pages Section header and Footer under Navigation, with the variables `breakpoint/section-header` and `breakpoint/footer`.

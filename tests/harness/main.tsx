@@ -1,7 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../../src/styles/index.css';
-import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, CartItem, CartSummary, Combobox, CommandMenu, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing } from '../../src';
+import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing } from '../../src';
 import { Info } from 'lucide-react';
 import { nlNL } from '../../src/locales/nl-NL';
 
@@ -94,6 +94,7 @@ function CartMin() {
 }
 
 const scenarios: Record<string, ReactNode> = {
+  'chart': <div style={{ width: 480 }}><div data-testid="bar"><Chart type="bar" categories={['Q1', 'Q2']} series={[{ label: 'Online', values: [60, 80] }, { label: 'In store', values: [40, 20] }]} max={100} description="Orders per quarter." summary="Online grew, stores fell." source="Source: sales" /></div><div data-testid="donut"><Chart type="donut" segments={[{ label: 'Direct', value: 75 }, { label: 'Other', value: 25, remainder: true }]} total="100" summary="Three quarters are direct." /></div><div data-testid="progress"><Chart type="progress" value={34} max={50} summary="Revenue against the target" formatValue={(v) => `€${v}k`} /></div></div>,
   'footer': <Footer logo={<a href="/">Home</a>} tagline="Tagline" columns={[{ title: 'Product', links: [{ label: 'Features', href: '/features' }, { label: 'Pricing', href: '/pricing', current: true }] }, { title: 'Company', links: [{ label: 'About us', href: '/about' }] }]} legalLinks={[{ label: 'Privacy', href: '/privacy' }]} copyright="© 2026 Company" />,
   'footer-simple': <LocaleProvider locale={nlNL}><Footer links={[{ label: 'Contact', href: '/contact' }]} legalLinks={[{ label: 'Privacy', href: '/privacy' }]} copyright="© 2026 Bedrijf" /></LocaleProvider>,
   'section-header': <section aria-labelledby="orders"><SectionHeader titleId="orders" title="Recent orders" description="The last five." headingLevel={3} divider actions={<Button hierarchy="secondary">View all</Button>} /></section>,

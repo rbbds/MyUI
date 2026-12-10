@@ -1,0 +1,44 @@
+/* Chart (Figma: Chart, _Chart legend item) */
+.rb-chart{display:flex;flex-direction:column;gap:var(--chart-gap);margin:0;min-width:0;font-family:var(--text-body-paragraph-font-family)}
+.rb-chart__description{color:var(--chart-foreground-description);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
+.rb-chart__source{margin:0;color:var(--chart-foreground-label);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}
+.rb-chart__s1{--_c:var(--chart-series-1)}.rb-chart__s2{--_c:var(--chart-series-2)}.rb-chart__s3{--_c:var(--chart-series-3)}.rb-chart__s4{--_c:var(--chart-series-4)}.rb-chart__s5{--_c:var(--chart-series-5)}.rb-chart__s6{--_c:var(--chart-series-6)}.rb-chart__sr{--_c:var(--chart-remainder)}
+
+/* Line and bar: y-axis, plot area, x-axis */
+.rb-chart__plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--chart-plot-gap);padding-top:calc(var(--text-body-description-line-height) / 2);color:var(--chart-foreground-label);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}
+.rb-chart__y{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;height:calc(var(--chart-plot-height) + var(--text-body-description-line-height));margin-block:calc(var(--text-body-description-line-height) / -2)}
+.rb-chart__area{position:relative;height:var(--chart-plot-height);border-bottom:var(--divider-width) solid var(--chart-axis-line);background-image:linear-gradient(var(--chart-grid-line) var(--divider-width),transparent var(--divider-width));background-size:100% calc(100% / var(--_ticks))}
+.rb-chart__x{grid-column:2;display:flex}
+.rb-chart__x>span{flex:1;min-width:0;text-align:center;overflow-wrap:break-word}
+.rb-chart__cols{display:flex;height:100%}
+.rb-chart__col{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;gap:var(--chart-bar-gap)}
+.rb-chart__bar{flex:0 1 20px;height:var(--_h);border-radius:var(--chart-bar-radius) var(--chart-bar-radius) 0 0;background:var(--_c)}
+.rb-chart__lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rb-chart__lines polyline{fill:none;stroke:var(--_c);stroke-width:var(--chart-line-width);stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.rb-chart__point{position:absolute;left:var(--_x);top:var(--_y);box-sizing:content-box;width:var(--chart-point-size);height:var(--chart-point-size);border:var(--chart-segment-gap) solid var(--chart-separator);border-radius:50%;background:var(--_c);transform:translate(-50%,-50%)}
+
+/* Stacked bar */
+.rb-chart__stack{display:flex;gap:var(--chart-segment-gap);height:var(--chart-stack-height);border-radius:var(--chart-bar-radius);overflow:hidden}
+.rb-chart__segment{flex:0 0 0;min-width:0;background:var(--_c)}
+
+/* Donut */
+.rb-chart__donut-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--chart-gap)}
+.rb-chart__donut{position:relative;flex:none;width:var(--chart-donut-size);height:var(--chart-donut-size)}
+.rb-chart__donut svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.rb-chart__donut circle{fill:none;stroke:var(--_c);stroke-width:16}
+.rb-chart__gap{stroke:var(--chart-separator);stroke-width:var(--chart-segment-gap);vector-effect:non-scaling-stroke;transform-origin:50% 50%}
+.rb-chart__total{position:absolute;inset:0;display:grid;place-items:center;color:var(--chart-foreground-value);font-family:var(--text-headings-h3-font-family);font-size:var(--text-headings-h3-font-size);line-height:var(--text-headings-h3-line-height);font-weight:var(--text-headings-h3-font-weight)}
+
+/* Progress */
+.rb-chart__progress{display:flex;flex-direction:column;gap:var(--chart-plot-gap);color:var(--chart-foreground-label);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}
+.rb-chart__value-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--chart-legend-item-gap);margin:0}
+.rb-chart__value{color:var(--chart-foreground-value);font-family:var(--text-headings-h3-font-family);font-size:var(--text-headings-h3-font-size);line-height:var(--text-headings-h3-line-height);font-weight:var(--text-headings-h3-font-weight)}
+.rb-chart__track{height:var(--chart-track-height);border-radius:var(--chart-track-radius);background:var(--chart-track-surface);overflow:hidden}
+.rb-chart__fill{display:block;width:var(--_w);height:100%;border-radius:var(--chart-track-radius);background:var(--_c)}
+.rb-chart__range{display:flex;justify-content:space-between;gap:var(--chart-legend-gap);margin:0}
+
+/* Legend */
+.rb-chart__legend{display:flex;flex-wrap:wrap;gap:var(--chart-legend-item-gap) var(--chart-legend-gap);margin:0;padding:0;list-style:none;color:var(--chart-foreground-description);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}
+.rb-chart__legend--vertical{flex-direction:column}
+.rb-chart__legend-item{display:flex;align-items:center;gap:var(--chart-legend-item-gap)}
+.rb-chart__swatch{flex:none;width:var(--chart-swatch-size);height:var(--chart-swatch-size);border-radius:var(--chart-swatch-radius);background:var(--_c)}

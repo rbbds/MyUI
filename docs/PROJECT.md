@@ -331,7 +331,7 @@ Na een deploy kan een open Storybook-tab "Importing a module script failed" geve
 - Inzoomen en vegen in Product gallery (Carousel bestaat nu; de gallery gebruikt hem nog niet)
 
 **Dashboards en portalen**
-- Grafieken (lijn, staaf, donut, sparkline): on hold. Keuze tussen Recharts of eigen SVG, plus een token-reeks voor grafiekkleuren.
+- Grafieken: `Chart` bestaat (line, bar, stacked-bar, donut, progress), eigen HTML, CSS en SVG. Nog niet: area, gestapelde kolommen, pie, sparkline in Metric card, tooltip, arcering voor de restgroep.
 - Notifications: tabs Alle/Ongelezen.
 - Date range picker: begin- en einddatum typen.
 - Table: gestapelde mobiele weergave; variant Empty splitsen in "geen data" en "geen resultaten".
