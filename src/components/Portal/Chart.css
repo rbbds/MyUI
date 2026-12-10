@@ -13,7 +13,10 @@
 .rb-chart__cols{display:flex;height:100%}
 .rb-chart__col{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;gap:var(--chart-bar-gap)}
 .rb-chart__bar{flex:0 1 20px;height:var(--_h);border-radius:var(--chart-bar-radius) var(--chart-bar-radius) 0 0;background:var(--_c)}
+.rb-chart__column{display:flex;flex-direction:column-reverse;gap:var(--chart-segment-gap);flex:0 1 var(--chart-column-width);height:var(--_h);border-radius:var(--chart-bar-radius) var(--chart-bar-radius) 0 0;overflow:hidden}
+.rb-chart__part{flex:0 0 0;min-height:0;background:var(--_c)}
 .rb-chart__lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rb-chart__fill-area{fill:var(--_c);fill-opacity:var(--chart-area-opacity);stroke:none}
 .rb-chart__lines polyline{fill:none;stroke:var(--_c);stroke-width:var(--chart-line-width);stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .rb-chart__point{position:absolute;left:var(--_x);top:var(--_y);box-sizing:content-box;width:var(--chart-point-size);height:var(--chart-point-size);border:var(--chart-segment-gap) solid var(--chart-separator);border-radius:50%;background:var(--_c);transform:translate(-50%,-50%)}
 
@@ -26,7 +29,8 @@
 .rb-chart__donut{position:relative;flex:none;width:var(--chart-donut-size);height:var(--chart-donut-size)}
 .rb-chart__donut svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
 .rb-chart__donut circle{fill:none;stroke:var(--_c);stroke-width:16}
-.rb-chart__gap{stroke:var(--chart-separator);stroke-width:var(--chart-segment-gap);vector-effect:non-scaling-stroke;transform-origin:50% 50%}
+.rb-chart__donut--pie circle{stroke-width:50}
+.rb-chart__gap{stroke:var(--chart-separator);stroke-width:var(--chart-segment-gap);vector-effect:non-scaling-stroke}
 .rb-chart__total{position:absolute;inset:0;display:grid;place-items:center;color:var(--chart-foreground-value);font-family:var(--text-headings-h3-font-family);font-size:var(--text-headings-h3-font-size);line-height:var(--text-headings-h3-line-height);font-weight:var(--text-headings-h3-font-weight)}
 
 /* Progress */

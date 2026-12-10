@@ -1057,9 +1057,11 @@
 --activity-marker-surface:var(--color-surface-secondary);
 --activity-radius:var(--border-radius-full);
 --activity-title-row-gap:var(--spacing-2);
+--chart-area-opacity:0.16;
 --chart-axis-line:var(--color-border-control);
 --chart-bar-gap:var(--spacing-1);
 --chart-bar-radius:var(--border-radius-control-xxs);
+--chart-column-width:var(--sizing-10);
 --chart-donut-size:160px;
 --chart-foreground-description:var(--color-foreground-secondary);
 --chart-foreground-label:var(--color-foreground-tertiary);
@@ -1131,6 +1133,10 @@
 --metric-card-header-gap:var(--spacing-3);
 --metric-card-padding:var(--spacing-6);
 --metric-card-radius:var(--border-radius-containers-md);
+--metric-card-sparkline-fill-opacity:0.16;
+--metric-card-sparkline-height:var(--sizing-10);
+--metric-card-sparkline-stroke:var(--color-chart-series-1);
+--metric-card-sparkline-width:2px;
 --metric-card-surface:var(--color-surface-primary);
 --metric-card-trend-down-foreground:var(--color-foreground-error-hover);
 --metric-card-trend-down-surface:var(--color-surface-error-subtle);

@@ -17,6 +17,8 @@ const PAIRS = [
   ...['carousel-dot-surface', 'carousel-dot-surface-hover', 'carousel-dot-surface-current'].flatMap((fg) => SURFACES.map((bg) => [fg, bg])),
   // Chart series only show themselves through a color, 3:1 on the page.
   ...['chart-series-1', 'chart-series-2', 'chart-series-3', 'chart-series-4', 'chart-series-5', 'chart-series-6', 'chart-remainder'].flatMap((fg) => SURFACES.map((bg) => [fg, bg])),
+  // The sparkline in a Metric card only shows itself through a color, 3:1 on the card.
+  ['metric-card-sparkline-stroke', 'metric-card-surface'],
   // Footer texts on the footer, 4.5:1.
   ...['footer-foreground-heading', 'footer-foreground-link', 'footer-foreground-link-hover', 'footer-foreground-text'].map((fg) => [fg, 'footer-surface', TEXT]),
   // The focus ring and the focus border of a field on every surface, 3:1.

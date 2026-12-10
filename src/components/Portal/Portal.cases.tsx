@@ -26,10 +26,11 @@ const menu = (label: string) => (
 );
 
 /* ---------- Metric card ---------- */
+/** The first card has a sparkline: the last eight weeks. */
 export const MetricCards: Story = {
   render: () => (
     <div className="rb-metric-grid">
-      <MetricCard label="Total revenue" value="€24,580" delta="+12.4%" trend="up" meta="vs last month" icon={<FeaturedIcon size="sm" icon={<Wallet />} />} menu={menu('Total revenue')} />
+      <MetricCard label="Total revenue" value="€24,580" delta="+12.4%" trend="up" meta="vs last month" icon={<FeaturedIcon size="sm" icon={<Wallet />} />} menu={menu('Total revenue')} sparkline={[12, 18, 15, 22, 20, 27, 25, 31]} />
       <MetricCard label="Open requests" value="18" delta="−4.2%" trend="down" meta="vs last month" icon={<FeaturedIcon size="sm" icon={<FileText />} />} menu={menu('Open requests')} />
       <MetricCard label="Active users" value="1.204" delta="0%" trend="neutral" meta="vs last month" icon={<FeaturedIcon size="sm" icon={<Users />} />} footer={<Button hierarchy="link" size="sm">View details</Button>} />
     </div>

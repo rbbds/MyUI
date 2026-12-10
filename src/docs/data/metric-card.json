@@ -11,7 +11,7 @@
     "Key numbers at the top of a dashboard or overview, usually 2 to 4 side by side."
   ],
   "avoid": [
-    "A trend over time: use a chart (coming later).",
+    "A trend with axes and exact values: use Chart. The sparkline only shows the shape.",
     "Long text or lists."
   ],
   "anatomy": [
@@ -20,6 +20,7 @@
     "Menu (optional).",
     "Value.",
     "Trend: arrow and change, with context (\"vs last month\").",
+    "Sparkline (optional): recent values as a small line.",
     "Footer with a link (optional)."
   ],
   "figmaProps": [
@@ -34,9 +35,9 @@
       "via _Metric card"
     ],
     [
-      "Show icon / menu / delta / footer",
+      "Show icon / menu / delta / footer / sparkline",
       "boolean",
-      "Footer is off by default."
+      "Footer and sparkline are off by default."
     ]
   ],
   "reactProps": [
@@ -66,18 +67,26 @@
       ""
     ],
     [
+      "sparkline",
+      "number[]",
+      "Recent values, oldest first. Two or more."
+    ],
+    [
       "labels",
       "{ up, down, neutral }",
       "Screen reader words for the trend. trendLabels is deprecated."
     ]
   ],
   "behaviour": [
-    "Put tiles in a grid with the class rb-metric-grid (auto-fill, at least 240 px)."
+    "Put tiles in a grid with the class rb-metric-grid (auto-fill, at least 240 px).",
+    "The sparkline fills the width. Its lowest and highest values touch the bottom and the top: it shows the shape, not the size."
   ],
   "a11y": [
     "Group with the label as its name (role=\"group\").",
     "The trend is not only color: arrow, sign and hidden text (\"Up: +12.4%\").",
-    "Numbers use tabular-nums, so they line up."
+    "Numbers use tabular-nums, so they line up.",
+    "The sparkline is hidden from screen readers. Say what it shows in meta, for example \"up 8 weeks in a row\".",
+    "The sparkline color has a contrast of at least 3:1 with the card."
   ],
   "content": [
     "Keep the label short, without the unit if the value already has it.",
@@ -99,6 +108,6 @@
     "Button group"
   ],
   "open": [
-    "Small chart (sparkline) in the tile: waits for the choice of a chart solution."
+    "The sparkline has no axis and no values. For those, use Chart."
   ]
 }

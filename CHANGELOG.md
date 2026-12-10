@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Fixed
+- **Chart**: in a donut the white gap lines between the segments were in the wrong place (a CSS `transform-origin` moved them a second time). They now sit on the edges of the segments.
+
+### Added
+- **Chart**: three new types. `area`: one line with a light fill down to the axis, for a total over time. `stacked-column`: the parts of a total per category, series 1 at the bottom; the y-axis runs to the highest total and the table for screen readers gets a total column (new label `total`, also in nl-NL). `pie`: a donut without a hole; use at most 5 parts.
+- **MetricCard**: `sparkline`, a small line of recent values below the change. It is a picture only (hidden from screen readers) in `color/chart/series-1`, with a contrast of at least 3:1 on the card.
+- Figma: Chart types Area, Stacked column and Pie, each with its own base. Metric card has a `Show sparkline` property (off by default).
+- Tokens: `--chart-area-opacity`, `--chart-column-width` and four `--metric-card-sparkline-*` component tokens.
+- `npm run check:contrast` also checks the sparkline (3:1 on the card).
+
 ### Added
 - **Product gallery**: you can swipe the main image on touch and trackpad. The images sit in a row with CSS scroll snap; the counter and the current thumbnail follow. Buttons, thumbnails and arrow keys work as before, and the list still loops around. Screen readers still get one image at a time. Images after the first load lazily. Because the main image now scrolls, it is a tab stop named "Main image" (new label `stage`, also in nl-NL); arrow keys, Home and End change the image there.
 

@@ -40,4 +40,42 @@ test.describe('Chart: the numbers for screen readers and the picture', () => {
     const fill = (await meter.locator('.rb-chart__fill').boundingBox())!;
     expect(fill.width / track.width).toBeCloseTo(0.68, 2);
   });
+  test('area: a filled shape under the line; the picture stays hidden', async ({ page }) => {
+    await page.goto('/?s=chart-2');
+    const area = page.getByTestId('area');
+    await expect(area.locator('polygon.rb-chart__fill-area')).toHaveCount(1);
+    expect(Number(await area.locator('polygon').evaluate((e) => getComputedStyle(e).fillOpacity))).toBeCloseTo(0.16, 2);
+    await expect(area.getByRole('table', { name: 'Visitors peaked in Q2.' }).getByRole('row', { name: 'Q2 60' })).toHaveCount(1);
+    await expect(area.locator('.rb-chart__plot')).toHaveAttribute('aria-hidden', 'true');
+  });
+  test('stacked column: the column has the height of the total, series 1 at the bottom, a total in the table', async ({ page }) => {
+    await page.goto('/?s=chart-2');
+    const st = page.getByTestId('stacked');
+    const cols = st.locator('.rb-chart__column');
+    await expect(cols).toHaveCount(2);
+    const plot = (await st.locator('.rb-chart__cols').boundingBox())!;
+    const q2 = (await cols.nth(1).boundingBox())!;
+    expect(q2.height / plot.height).toBeCloseTo(1, 1);
+    const q1 = (await cols.nth(0).boundingBox())!;
+    expect(q1.height / plot.height).toBeCloseTo(0.4, 1);
+    const parts = cols.nth(1).locator('.rb-chart__part');
+    const p1 = (await parts.nth(0).boundingBox())!, p2 = (await parts.nth(1).boundingBox())!;
+    expect(p1.y).toBeGreaterThan(p2.y);
+    await expect(st.getByRole('table', { name: 'Q2 doubled.' }).getByRole('row', { name: 'Q2 60 40 100' })).toHaveCount(1);
+  });
+  test('pie: no text in the middle, shares in the table', async ({ page }) => {
+    await page.goto('/?s=chart-2');
+    const pie = page.getByTestId('pie');
+    await expect(pie.locator('.rb-chart__total')).toHaveCount(0);
+    await expect(pie.getByRole('table', { name: 'Most orders are direct.' }).getByRole('row', { name: 'Direct 60 60%' })).toHaveCount(1);
+  });
+  test('metric card sparkline is a hidden picture that fills the width', async ({ page }) => {
+    await page.goto('/?s=chart-2');
+    const card = page.getByTestId('metric').getByRole('group', { name: 'Revenue' });
+    const svg = card.locator('.rb-metric__sparkline');
+    await expect(svg).toHaveAttribute('aria-hidden', 'true');
+    const c = (await card.boundingBox())!, s = (await svg.boundingBox())!;
+    expect(s.height).toBe(40);
+    expect(s.width).toBeGreaterThan(c.width - 60);
+  });
 });

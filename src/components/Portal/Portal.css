@@ -14,6 +14,9 @@
 .rb-metric__trend--down{background:var(--metric-card-trend-down-surface);color:var(--metric-card-trend-down-foreground)}
 .rb-metric__trend--neutral{background:var(--metric-card-trend-neutral-surface);color:var(--metric-card-trend-neutral-foreground)}
 .rb-metric__meta{color:var(--metric-card-foreground-meta);font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height)}
+.rb-metric__sparkline{display:block;width:100%;height:var(--metric-card-sparkline-height);overflow:visible}
+.rb-metric__sparkline-fill{fill:var(--metric-card-sparkline-stroke);fill-opacity:var(--metric-card-sparkline-fill-opacity);stroke:none}
+.rb-metric__sparkline-line{fill:none;stroke:var(--metric-card-sparkline-stroke);stroke-width:var(--metric-card-sparkline-width);stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .rb-metric-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--metric-card-grid-gap)}
 
 /* ---------- Page header ---------- */

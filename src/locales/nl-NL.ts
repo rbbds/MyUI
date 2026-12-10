@@ -65,7 +65,7 @@ export const nlNL: CompleteLocale = {
 
     // Content and data
     tableCard: { region: 'Tabel' },
-    chart: { category: 'Categorie', item: 'Onderdeel', value: 'Waarde', share: 'Aandeel' },
+    chart: { category: 'Categorie', item: 'Onderdeel', value: 'Waarde', share: 'Aandeel', total: 'Totaal' },
     footer: { navigation: 'Voettekst', legal: 'Juridisch' },
     carousel: {
       roleDescription: 'carrousel', slideRoleDescription: 'dia', slides: 'Dia\'s', previous: 'Vorige dia\'s', next: 'Volgende dia\'s',

@@ -23,8 +23,10 @@ export interface ChartLabels {
   value: string;
   /** Header of the share column. */
   share: string;
+  /** Header of the total column (stacked column). */
+  total: string;
 }
-export const DEFAULT_CHART_LABELS: ChartLabels = { category: 'Category', item: 'Item', value: 'Value', share: 'Share' };
+export const DEFAULT_CHART_LABELS: ChartLabels = { category: 'Category', item: 'Item', value: 'Value', share: 'Share', total: 'Total' };
 
 interface ChartBaseProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   /** What the chart shows, in one or two sentences. Screen readers get this text with a table of the numbers. Required. */
@@ -40,8 +42,8 @@ interface ChartBaseProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   labels?: Partial<ChartLabels>;
 }
 export type ChartProps = ChartBaseProps & (
-  | { type: 'line' | 'bar'; categories: string[]; series: ChartSeries[]; /** Top of the y-axis. Default: a round number above the highest value. */ max?: number }
-  | { type: 'stacked-bar' | 'donut'; segments: ChartSegment[]; /** Text in the middle of the donut, for example the total. */ total?: ReactNode }
+  | { type: 'line' | 'area' | 'bar' | 'stacked-column'; categories: string[]; series: ChartSeries[]; /** Top of the y-axis. Default: a round number above the highest value (for stacked columns: the highest total). */ max?: number }
+  | { type: 'stacked-bar' | 'donut' | 'pie'; segments: ChartSegment[]; /** Text in the middle of the donut, for example the total. Not used by pie. */ total?: ReactNode }
   | { type: 'progress'; value: number; /** Default 100. */ max?: number; /** Text next to the value, for example "of the yearly target". */ valueLabel?: ReactNode; minLabel?: ReactNode; maxLabel?: ReactNode }
 );
 
@@ -72,7 +74,7 @@ function Legend({ items, vertical }: { items: { label: string; remainder?: boole
 }
 
 /**
- * Numbers as a picture: a line, bars, a stacked bar, a donut or progress toward a target. Plain HTML, CSS and SVG, no chart library.
+ * Numbers as a picture: a line, an area, bars, stacked columns, a stacked bar, a donut, a pie or progress toward a target. Plain HTML, CSS and SVG, no chart library.
  * The picture is hidden from screen readers. They get the `summary` and a table with the same numbers.
  */
 export function Chart(props: ChartProps) {
@@ -82,11 +84,14 @@ export function Chart(props: ChartProps) {
   let table: ReactNode = null;
   let rest: HTMLAttributes<HTMLElement> = {};
 
-  if (props.type === 'line' || props.type === 'bar') {
+  if (props.type === 'line' || props.type === 'area' || props.type === 'bar' || props.type === 'stacked-column') {
     const { type, categories, series, max: maxProp, summary: _s, description: _d, source: _so, legend: _l, formatValue: _f, labels: _la, className: _c, ...other } = props;
     rest = other;
-    const top = maxProp ?? niceMax(Math.max(0, ...series.flatMap((s) => s.values)));
     const n = categories.length;
+    const stacked = type === 'stacked-column';
+    const totals = categories.map((_, i) => series.reduce((a, s) => a + Math.max(0, s.values[i] ?? 0), 0));
+    const top = maxProp ?? niceMax(Math.max(0, ...(stacked ? totals : series.flatMap((s) => s.values))));
+    const x = (i: number) => ((i + 0.5) / n) * 100;
     const ticks = Array.from({ length: TICKS + 1 }, (_, k) => formatValue((top * (TICKS - k)) / TICKS));
     body = (
       <>
@@ -101,15 +106,29 @@ export function Chart(props: ChartProps) {
                   </div>
                 ))}
               </div>
+            ) : stacked ? (
+              <div className="rb-chart__cols">
+                {categories.map((_, i) => (
+                  <div key={i} className="rb-chart__col">
+                    {/* Series 1 at the bottom. Each part is a share of the column, which has the height of the total. */}
+                    <div className="rb-chart__column" style={{ '--_h': `${pct(totals[i], top)}%` } as CSSProperties}>
+                      {series.map((s, k) => <span key={k} className={cx('rb-chart__part', colorClass(k))} style={{ flexGrow: Math.max(0, s.values[i] ?? 0) }} />)}
+                    </div>
+                  </div>
+                ))}
+              </div>
             ) : (
               <>
                 <svg className="rb-chart__lines" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                  {type === 'area' && series.map((s, k) => (
+                    <polygon key={`f${k}`} className={cx('rb-chart__fill-area', colorClass(k))} points={[`${x(0)},100`, ...s.values.slice(0, n).map((v, i) => `${x(i)},${100 - pct(v, top)}`), `${x(Math.min(n, s.values.length) - 1)},100`].join(' ')} />
+                  ))}
                   {series.map((s, k) => (
-                    <polyline key={k} className={colorClass(k)} points={s.values.slice(0, n).map((v, i) => `${((i + 0.5) / n) * 100},${100 - pct(v, top)}`).join(' ')} />
+                    <polyline key={k} className={colorClass(k)} points={s.values.slice(0, n).map((v, i) => `${x(i)},${100 - pct(v, top)}`).join(' ')} />
                   ))}
                 </svg>
                 {series.map((s, k) => s.values.slice(0, n).map((v, i) => (
-                  <span key={`${k}-${i}`} className={cx('rb-chart__point', colorClass(k))} style={{ '--_x': `${((i + 0.5) / n) * 100}%`, '--_y': `${100 - pct(v, top)}%` } as CSSProperties} />
+                  <span key={`${k}-${i}`} className={cx('rb-chart__point', colorClass(k))} style={{ '--_x': `${x(i)}%`, '--_y': `${100 - pct(v, top)}%` } as CSSProperties} />
                 )))}
               </>
             )}
@@ -122,15 +141,15 @@ export function Chart(props: ChartProps) {
     table = (
       <table className="rb-visually-hidden">
         <caption>{summary}</caption>
-        <thead><tr><th scope="col">{l.category}</th>{series.map((s, k) => <th key={k} scope="col">{s.label}</th>)}</tr></thead>
+        <thead><tr><th scope="col">{l.category}</th>{series.map((s, k) => <th key={k} scope="col">{s.label}</th>)}{stacked && <th scope="col">{l.total}</th>}</tr></thead>
         <tbody>
           {categories.map((c, i) => (
-            <tr key={i}><th scope="row">{c}</th>{series.map((s, k) => <td key={k}>{formatValue(s.values[i] ?? 0)}</td>)}</tr>
+            <tr key={i}><th scope="row">{c}</th>{series.map((s, k) => <td key={k}>{formatValue(s.values[i] ?? 0)}</td>)}{stacked && <td>{formatValue(totals[i])}</td>}</tr>
           ))}
         </tbody>
       </table>
     );
-  } else if (props.type === 'stacked-bar' || props.type === 'donut') {
+  } else if (props.type === 'stacked-bar' || props.type === 'donut' || props.type === 'pie') {
     const { type, segments, total, summary: _s, description: _d, source: _so, legend: _l, formatValue: _f, labels: _la, className: _c, ...other } = props;
     rest = other;
     const sum = segments.reduce((a, s) => a + Math.max(0, s.value), 0);
@@ -144,12 +163,14 @@ export function Chart(props: ChartProps) {
         </>
       );
     } else {
-      // Arcs on a circle of radius 40 in a 100 by 100 box. The stroke is the ring; the gap between segments is drawn in CSS.
-      const R = 40, C = 2 * Math.PI * R;
+      // Arcs on a circle in a 100 by 100 box. The stroke is the ring; the gap between segments is drawn on top.
+      // Donut: radius 40 with a stroke of 16. Pie: radius 25 with a stroke of 50, which fills the circle.
+      const pie = type === 'pie';
+      const R = pie ? 25 : 40, C = 2 * Math.PI * R;
       let offset = 0;
       body = (
         <div className="rb-chart__donut-row">
-          <div className="rb-chart__donut" aria-hidden="true">
+          <div className={cx('rb-chart__donut', pie && 'rb-chart__donut--pie')} aria-hidden="true">
             <svg viewBox="0 0 100 100" focusable="false">
               {segments.map((s, k) => {
                 const len = sum > 0 ? (Math.max(0, s.value) / sum) * C : 0;
@@ -160,10 +181,11 @@ export function Chart(props: ChartProps) {
               {segments.length > 1 && segments.map((_, k) => {
                 const before = segments.slice(0, k).reduce((a, s) => a + Math.max(0, s.value), 0);
                 const angle = sum > 0 ? (before / sum) * 360 : 0;
-                return <line key={`g${k}`} className="rb-chart__gap" x1="50" y1="0" x2="50" y2="24" transform={`rotate(${angle} 50 50)`} />;
+                // The arcs start at 3 o'clock (angle 0 of a circle in SVG), so the gap lines point that way too.
+                return <line key={`g${k}`} className="rb-chart__gap" x1={pie ? 50 : 76} y1="50" x2="100" y2="50" transform={`rotate(${angle} 50 50)`} />;
               })}
             </svg>
-            {total != null && <span className="rb-chart__total">{total}</span>}
+            {!pie && total != null && <span className="rb-chart__total">{total}</span>}
           </div>
           {legend && <Legend items={segments} vertical />}
         </div>

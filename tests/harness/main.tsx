@@ -1,3 +1,4 @@
+import { MetricCard } from '../../src/components/Portal/MetricCard';
 import { ProductGallery } from '../../src/components/Commerce/Product';
 import { useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -95,6 +96,7 @@ function CartMin() {
 }
 
 const scenarios: Record<string, ReactNode> = {
+  'chart-2': <div style={{ width: 480 }}><div data-testid="area"><Chart type="area" categories={['Q1', 'Q2', 'Q3']} series={[{ label: 'Visitors', values: [20, 60, 40] }]} max={100} summary="Visitors peaked in Q2." /></div><div data-testid="stacked"><Chart type="stacked-column" categories={['Q1', 'Q2']} series={[{ label: 'Online', values: [30, 60] }, { label: 'In store', values: [10, 40] }]} summary="Q2 doubled." /></div><div data-testid="pie"><Chart type="pie" segments={[{ label: 'Direct', value: 60 }, { label: 'Other', value: 40, remainder: true }]} total="100" summary="Most orders are direct." /></div><div data-testid="metric"><MetricCard label="Revenue" value="€24k" sparkline={[1, 3, 2, 5]} /></div></div>,
   'chart': <div style={{ width: 480 }}><div data-testid="bar"><Chart type="bar" categories={['Q1', 'Q2']} series={[{ label: 'Online', values: [60, 80] }, { label: 'In store', values: [40, 20] }]} max={100} description="Orders per quarter." summary="Online grew, stores fell." source="Source: sales" /></div><div data-testid="donut"><Chart type="donut" segments={[{ label: 'Direct', value: 75 }, { label: 'Other', value: 25, remainder: true }]} total="100" summary="Three quarters are direct." /></div><div data-testid="progress"><Chart type="progress" value={34} max={50} summary="Revenue against the target" formatValue={(v) => `€${v}k`} /></div></div>,
   'footer': <Footer logo={<a href="/">Home</a>} tagline="Tagline" columns={[{ title: 'Product', links: [{ label: 'Features', href: '/features' }, { label: 'Pricing', href: '/pricing', current: true }] }, { title: 'Company', links: [{ label: 'About us', href: '/about' }] }]} legalLinks={[{ label: 'Privacy', href: '/privacy' }]} copyright="© 2026 Company" />,
   'footer-simple': <LocaleProvider locale={nlNL}><Footer links={[{ label: 'Contact', href: '/contact' }]} legalLinks={[{ label: 'Privacy', href: '/privacy' }]} copyright="© 2026 Bedrijf" /></LocaleProvider>,

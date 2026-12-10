@@ -6,11 +6,12 @@
     "base": "_Chart line"
   },
   "react": "Chart",
-  "summary": "Numbers as a picture: a line, bars, a stacked bar, a donut or progress toward a target. With a description, a legend and a source.",
+  "summary": "Numbers as a picture: a line, an area, bars, stacked columns, a stacked bar, a donut, a pie or progress toward a target. With a description, a legend and a source.",
   "use": [
-    "A trend over time: Line.",
+    "A trend over time: Line. One total over time: Area.",
     "Comparing a few groups: Bar.",
-    "Parts of a whole: Stacked bar or Donut.",
+    "Parts of a total per group, and the total itself: Stacked column.",
+    "Parts of a whole: Stacked bar, Donut or Pie.",
     "How far you are toward one target: Progress."
   ],
   "avoid": [
@@ -27,7 +28,7 @@
   "figmaProps": [
     [
       "Type",
-      "Line, Bar, Stacked bar, Donut, Progress",
+      "Line, Area, Bar, Stacked column, Stacked bar, Donut, Pie, Progress",
       "Each type has its own base."
     ],
     [
@@ -44,7 +45,7 @@
   "reactProps": [
     [
       "type",
-      "'line' | 'bar' | 'stacked-bar' | 'donut' | 'progress'",
+      "'line' | 'area' | 'bar' | 'stacked-column' | 'stacked-bar' | 'donut' | 'pie' | 'progress'",
       "Required."
     ],
     [
@@ -60,12 +61,12 @@
     [
       "categories, series, max",
       "string[], { label, values }[], number",
-      "Line and bar."
+      "Line, area, bar and stacked column."
     ],
     [
       "segments, total",
       "{ label, value, remainder? }[], ReactNode",
-      "Stacked bar and donut. total is the text in the middle of the donut."
+      "Stacked bar, donut and pie. total is the text in the middle of the donut."
     ],
     [
       "value, max, valueLabel, minLabel, maxLabel",
@@ -84,13 +85,15 @@
     ],
     [
       "labels",
-      "{ category, item, value, share }",
+      "{ category, item, value, share, total }",
       "Headers of the table for screen readers. Defaults in DEFAULT_CHART_LABELS."
     ]
   ],
   "behaviour": [
     "The chart fills the width it gets. The height of the plot is fixed.",
-    "The y-axis starts at 0 and ends at a round number above the highest value, or at max.",
+    "The y-axis starts at 0 and ends at a round number above the highest value, or at max. For stacked columns: above the highest total.",
+    "Area: one series with a light fill (--chart-area-opacity). Two filled shapes over each other mix into a color you cannot read, so use Line for two or more series.",
+    "Stacked column: series 1 at the bottom. The table for screen readers has a total column.",
     "Series get the colors in order. A seventh series gets the remainder color.",
     "There is no hover and no tooltip: every number you need is in the legend, the description or the table."
   ],
@@ -111,12 +114,14 @@
   ],
   "dont": [
     "Use red and green series to mean bad and good: the series colors have no meaning.",
-    "A donut with more than 5 parts."
+    "A donut or pie with more than 5 parts.",
+    "An area chart with more than one series."
   ],
   "tokens": [
     "--chart-series-1 … --chart-series-6, --chart-remainder",
     "--chart-{gap|plot-gap|bar-gap|segment-gap|legend-gap|legend-item-gap}",
-    "--chart-{plot-height|donut-size|stack-height|track-height|point-size|swatch-size|line-width}",
+    "--chart-{plot-height|donut-size|stack-height|track-height|point-size|swatch-size|line-width|column-width}",
+    "--chart-area-opacity",
     "--chart-foreground-*",
     "--chart-{axis-line|grid-line|separator|track-surface}"
   ],
@@ -127,8 +132,8 @@
     "Progress"
   ],
   "open": [
-    "No area chart, stacked columns or pie yet.",
     "No tooltip on hover.",
+    "No stacked area.",
     "The remainder has its own gray, but no hatch pattern.",
     "Negative values are not supported.",
     "In Figma a chart is a picture with example numbers."
