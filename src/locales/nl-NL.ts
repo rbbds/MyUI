@@ -65,6 +65,11 @@ export const nlNL: CompleteLocale = {
 
     // Content and data
     tableCard: { region: 'Tabel' },
+    carousel: {
+      roleDescription: 'carrousel', slideRoleDescription: 'dia', slides: 'Dia\'s', previous: 'Vorige dia\'s', next: 'Volgende dia\'s',
+      slide: (index, total) => `${index} van ${total}`, pages: 'Kies een pagina', page: (index, total) => `Pagina ${index} van ${total}`,
+      counter: (index, total) => `${index} / ${total}`, status: (index, total) => `Pagina ${index} van ${total}`,
+    },
     tableBulkActions: { count: (n) => `${n} geselecteerd`, clear: 'Wis selectie' },
     fileUpload: { action: 'Klik om te uploaden', drop: 'of sleep een bestand hierheen', files: 'Bestanden' },
     fileUploadItem: {

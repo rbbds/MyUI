@@ -86,7 +86,7 @@ import { nlNL } from '@rbbds/ui/locales/nl-NL';
 
 ### Not in MyUI yet
 
-Charts, a carousel for product rows, a postcode API for street and city, and payment logos. Ask before you build one of these yourself, so it can become part of MyUI.
+Charts, a postcode API for street and city, and payment logos. Ask before you build one of these yourself, so it can become part of MyUI.
 
 ### Questions and bugs
 
@@ -128,7 +128,7 @@ The build also writes `dist/tokens.json` (import `@rbbds/ui/tokens.json`): every
 | Display | `Badge`, `Tag`, `Avatar`, `AvatarGroup`, `Divider`, `FeaturedIcon`, `Spinner`, `Skeleton`, `Kbd`, `ProgressBar`, `Tooltip`, `StatusIndicator` |
 | Feedback and overlays | `Alert`, `Banner`, `Toast`, `ToastRegion`, `Modal`, `Slideout`, `Popover`, `DropdownMenu`, `CommandMenu` |
 | Navigation | `Header`, `MegaMenu`, `MobileNav`, `Sidebar`, `DualSidebar`, `SidebarUser`, `Tabs`, `Breadcrumbs`, `Pagination`, `NavItem`, `Stepper`, `BottomNavigation`, `LinkProvider` |
-| Content | `Card`, `Accordion`, `EmptyState`, `FileUpload`, `FileUploadItem`, `TableCard`, `Table`, `TableHeader`, `PersonCell`, `TableToolbar`, `TableBulkActions` |
+| Content | `Card`, `Carousel`, `Accordion`, `EmptyState`, `FileUpload`, `FileUploadItem`, `TableCard`, `Table`, `TableHeader`, `PersonCell`, `TableToolbar`, `TableBulkActions` |
 | Dashboards and portals | `PageHeader`, `MetricCard`, `DescriptionList`, `DocumentList`, `ActivityFeed`, `NotificationButton`, `NotificationPanel`, `SettingsSection`, `Checklist` |
 | E-commerce | `ProductCard`, `ProductGrid`, `Price`, `Rating`, `QuantityStepper`, `StockIndicator`, `ProductGallery`, `VariantPicker`, `AddToCart`, `TierPricingTable`, `CartItem`, `CartSummary`, `PromoCode`, `CartButton`, `MiniCart`, `AddressFields`, `FilterGroup`, `ActiveFilters` |
 | Flags (`@rbbds/ui/flags`) | `Flag`, `CountrySelect` |
