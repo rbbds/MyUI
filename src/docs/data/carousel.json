@@ -17,7 +17,7 @@
     "Photos of one product: use Product gallery."
   ],
   "anatomy": [
-    "Header with a title and the buttons (Controls: Header).",
+    "Header with a title and the buttons (Controls: Header). In React this is a Section header.",
     "Slides (slot). The last slide in view is cut off, so you see that there is more.",
     "Indicator: dots (_Carousel dot: Default, Hover, Current, Focus) or a counter.",
     "Previous and next buttons (Button icon, Secondary, sm). Below the slides with Controls: Below."
@@ -122,6 +122,7 @@
     "--carousel-title-foreground"
   ],
   "related": [
+    "Section header",
     "Product card",
     "Card",
     "Product gallery",
@@ -129,7 +130,6 @@
   ],
   "open": [
     "Only horizontal.",
-    "No loop: at the end you go back with the previous button or the first dot.",
-    "Product gallery does not use this carousel yet, so swiping the main image still does not work."
+    "No loop: at the end you go back with the previous button or the first dot."
   ]
 }

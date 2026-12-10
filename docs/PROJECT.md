@@ -335,7 +335,7 @@ Na een deploy kan een open Storybook-tab "Importing a module script failed" geve
 - Postcode-API voor straat en plaats
 - Filterpaneel als Slideout op mobiel
 - "Mail me als het weer leverbaar is"
-- Inzoomen en vegen in Product gallery (Carousel bestaat nu; de gallery gebruikt hem nog niet)
+- Inzoomen in Product gallery (vegen werkt sinds de scroll-snap rij; de gallery deelt de techniek met Carousel, niet het component, omdat de pijlen en teller over de afbeelding liggen en de lijst rondloopt)
 
 **Dashboards en portalen**
 - Grafieken: `Chart` bestaat (line, bar, stacked-bar, donut, progress), eigen HTML, CSS en SVG. Nog niet: area, gestapelde kolommen, pie, sparkline in Metric card, tooltip, arcering voor de restgroep.

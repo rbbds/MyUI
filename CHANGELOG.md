@@ -2,7 +2,12 @@
 
 ## Unreleased
 
+### Added
+- **Product gallery**: you can swipe the main image on touch and trackpad. The images sit in a row with CSS scroll snap; the counter and the current thumbnail follow. Buttons, thumbnails and arrow keys work as before, and the list still loops around. Screen readers still get one image at a time. Images after the first load lazily. Because the main image now scrolls, it is a tab stop named "Main image" (new label `stage`, also in nl-NL); arrow keys, Home and End change the image there.
+
 ### Changed
+- **Carousel**: the title is now a `SectionHeader`, with the previous and next buttons as its actions. Same look and the same tokens (`--carousel-title-foreground`, `--carousel-header-gap`). On a very narrow carousel the buttons now move below a long title instead of squeezing it. The class `rb-carousel__title` is gone; use `.rb-carousel .rb-section-header__title` if you styled it.
+- **Product gallery**: the stage holds a scroll row, `.rb-gallery__track`, with all images. If you styled `.rb-gallery__stage > img`, use `.rb-gallery__track > img`.
 - **Footer**: the content now stays within the website container (`--footer-max-width`, 1200 px on a wide screen) and is centered. The background and the top line still run over the full width. The padding moved to an inner element, `.rb-footer__inner`. If you set `padding` on `.rb-footer` yourself, set `--footer-padding-horizontal` and `--footer-padding-vertical` instead.
 - Figma: the four Footer bases have a Container layer with the padding and a max width bound to the new variable `footer/max-width`.
 - The product site drops its own footer padding rule and only sets the side padding token.

@@ -278,7 +278,7 @@ export default [
     summary: 'A row of slides that scrolls sideways, with previous and next buttons and dots or a counter. For a row of products or articles that does not fit on one line.',
     use: ['A row of similar items next to each other: products, articles, reviews.', 'Extra content below the main content, like "Recommended for you".'],
     avoid: ['Content that everybody must see: people often miss what is not in view. Use a grid.', 'A hero that changes by itself. This carousel never plays by itself.', 'Photos of one product: use Product gallery.'],
-    anatomy: ['Header with a title and the buttons (Controls: Header).', 'Slides (slot). The last slide in view is cut off, so you see that there is more.', 'Indicator: dots (_Carousel dot: Default, Hover, Current, Focus) or a counter.', 'Previous and next buttons (Button icon, Secondary, sm). Below the slides with Controls: Below.'],
+    anatomy: ['Header with a title and the buttons (Controls: Header). In React this is a Section header.', 'Slides (slot). The last slide in view is cut off, so you see that there is more.', 'Indicator: dots (_Carousel dot: Default, Hover, Current, Focus) or a counter.', 'Previous and next buttons (Button icon, Secondary, sm). Below the slides with Controls: Below.'],
     figmaProps: [
       ['Controls', 'Below, Header', 'Header has a title and puts the buttons above the slides.'],
       ['Breakpoint', 'Desktop, Mobile', 'Bind it to the variable breakpoint/carousel to follow the screen size.'],
@@ -301,8 +301,8 @@ export default [
     do: ['Show a part of the next slide.'],
     dont: ['Change slides automatically.', 'Put a carousel inside a carousel.', 'Hide the buttons on touch screens: not everybody can swipe.'],
     tokens: ['--carousel-{gap|controls-gap|header-gap|button-gap}', '--carousel-dot-*', '--carousel-counter-foreground', '--carousel-title-foreground'],
-    related: ['Product card', 'Card', 'Product gallery', 'Product grid'],
-    open: ['Only horizontal.', 'No loop: at the end you go back with the previous button or the first dot.', 'Product gallery does not use this carousel yet, so swiping the main image still does not work.'],
+    related: ['Section header', 'Product card', 'Card', 'Product gallery', 'Product grid'],
+    open: ['Only horizontal.', 'No loop: at the end you go back with the previous button or the first dot.'],
   },
   {
     id: 'accordion',
