@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.12.0 (10 December 2026)
 
 ### Added
 - **Chart**: numbers as a picture, in five types: `line`, `bar`, `stacked-bar`, `donut` and `progress`. Plain HTML, CSS and SVG, so no chart library. Every chart has a required `summary`: screen readers get that text and a table with the same numbers, and the picture is hidden for them. `description` and `source` are the visible lines above and below. Six series colors and a remainder color come from the brand (two tones of primary, two of accent, two neutral), with their own values in Dark. Each has a contrast of at least 3:1 with the page in Iris, Forest and Berry.

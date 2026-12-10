@@ -293,6 +293,18 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.12.0',
+    items: [
+      'New component Carousel (Content): a row of slides with previous and next buttons and dots or a counter. Properties Controls (Below, Header), Breakpoint, Indicator and Position, and a native Slides slot.',
+      'New component Section header (Navigation): title, description and actions above a block on a page. Properties Breakpoint and Divider.',
+      'New component Footer (Navigation): Type Columns or Simple, with a native Columns slot and _Footer link (Default, Hover, Focus).',
+      'New component Chart (Data display): Type Line, Bar, Stacked bar, Donut and Progress, with _Chart legend item (Series 1 to 6, Remainder).',
+      'New variables color/chart/series-1 to series-6 and color/chart/remainder in ↳ theme. They point to the brand scales (primary, accent and neutral), so a brand gets its own chart colors. Each has a contrast of at least 3:1 with the page.',
+      'New component tokens for carousel, section-header, footer and chart, and the variables breakpoint/carousel, breakpoint/section-header and breakpoint/footer.',
+      'Text styles: 267 text layers that had the typography variables but no text style now have the matching style applied.',
+    ],
+  },
+  {
     version: '1.11.0',
     items: [
       'New brand variables brand/color/primary-solid and brand/color/primary-solid-dark (surface, surface-hover, surface-pressed and foreground): a brand can give the primary button its own color, such as black next to a colored brand, with its own values for Dark. Iris, Forest and Berry keep primary 600, 700 and 800 with white text.',
