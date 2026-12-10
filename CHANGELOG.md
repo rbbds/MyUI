@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Changed
+- **Footer**: the content now stays within the website container (`--footer-max-width`, 1200 px on a wide screen) and is centered. The background and the top line still run over the full width. The padding moved to an inner element, `.rb-footer__inner`. If you set `padding` on `.rb-footer` yourself, set `--footer-padding-horizontal` and `--footer-padding-vertical` instead.
+- Figma: the four Footer bases have a Container layer with the padding and a max width bound to the new variable `footer/max-width`.
+- The product site drops its own footer padding rule and only sets the side padding token.
 - Figma binding scan of 10 December 2026: 118 pages, 65,415 layers, 1,356 component tokens, none without a binding. The scan found `chart/point-size` unbound; the points in the line chart now use it.
 - `docs/PROJECT.md` lists the text layers that keep no text style on purpose.
 

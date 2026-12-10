@@ -15,6 +15,7 @@
     "Links that people need to do their task: put those in the Header or on the page."
   ],
   "anatomy": [
+    "Container: holds the padding and the max width.",
     "Brand: logo and one line of text.",
     "Columns with a title and links (slot in Figma).",
     "Divider.",
@@ -81,6 +82,7 @@
     ]
   ],
   "behaviour": [
+    "The background and the top line run over the full width. The content stays within the website container (--footer-max-width) and is centered.",
     "Columns move below each other when there is no room. Below 600 px there is one column.",
     "On mobile the legal links sit above the copyright line.",
     "Links use the LinkProvider of your router."

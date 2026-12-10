@@ -357,7 +357,6 @@ Na een deploy kan een open Storybook-tab "Importing a module script failed" geve
 
 **Productsite (myui.nl)**
 - De footer van de site is de `Footer` uit de library. De koppen van secties blijven eigen opmaak: het zijn marketingkoppen met een eyebrow, geen `SectionHeader`. `Carousel` heeft nog geen plek op de site.
-- `Footer` heeft geen maximale inhoudsbreedte. De site lost dat op met eigen padding. Overwegen: een token of prop voor de containerbreedte.
 
 **Proces**
 - E-commerce is code-first gebouwd. Nog een design review in Figma doen en aanpassingen doorzetten naar code.

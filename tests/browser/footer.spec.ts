@@ -20,6 +20,21 @@ test.describe('Footer and Section header: landmarks, names and headings', () => 
     await link.hover();
     await expect(link).toHaveCSS('text-decoration-line', 'underline');
   });
+  test('on a wide screen the content stays within the container and is centered; the background runs full width', async ({ page }) => {
+    await page.setViewportSize({ width: 1800, height: 800 });
+    for (const s of ['footer', 'footer-simple']) {
+      await page.goto('/?s=' + s);
+      const outer = (await page.getByRole('contentinfo').boundingBox())!;
+      const inner = (await page.locator('.rb-footer__inner').boundingBox())!;
+      expect(outer.width).toBeGreaterThan(1700);
+      expect(inner.width).toBe(1200);
+      expect(Math.abs((inner.x - outer.x) - (outer.x + outer.width - inner.x - inner.width))).toBeLessThanOrEqual(1);
+    }
+    await page.setViewportSize({ width: 390, height: 800 });
+    const o = (await page.getByRole('contentinfo').boundingBox())!;
+    const i = (await page.locator('.rb-footer__inner').boundingBox())!;
+    expect(i.width).toBe(o.width);
+  });
   test('without columns there is one nav with all links, named by the locale', async ({ page }) => {
     await page.goto('/?s=footer-simple');
     const footer = page.getByRole('contentinfo');
