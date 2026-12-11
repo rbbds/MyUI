@@ -1,6 +1,6 @@
 # MyUI (@rbbds/ui): projectoverzicht
 
-Stand: 10 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
+Stand: 11 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
 
 Eigen white-label design system van Robert Trimp: een Figma-library plus een React-library met Storybook, om te hergebruiken in eigen projecten en voor klanten. Los van PGGM.
 
@@ -318,6 +318,14 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #107 | Productsite gebruikt de `Footer` uit de library |
 | #108 | `Chart` (line, bar, stacked-bar, donut, progress) met een kleurreeks per merk |
 | #109 | Release 1.12.0 |
+| #110 | Figma binding-scan van 10 december |
+| #111–#113 | Footer max-breedte, Carousel met SectionHeader, Product gallery vegen, Chart ronde 2 (area, stacked-column, pie, sparkline) |
+| #114 | Templates Log in, Sign up, Forgot password, 404; 404-pagina op de site |
+| #115–#116 | Site: marquee verdween bij pauze; CI: installatie van Playwright-browsers |
+| #117 | Marketing-componenten (Hero, Feature item, Pricing card, Testimonial, Stat, Icon list, CTA section), Code block, Skip link, SectionHeader eyebrow/align/size, Marketing-template |
+| #118–#119 | Productsite volledig uit library-componenten, kopieerknoppen |
+| #120 | Code block: kopieerknop in de hoek zonder label |
+| #121 | Release 1.13.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |
@@ -350,7 +358,7 @@ Na een deploy kan een open Storybook-tab "Importing a module script failed" geve
 
 **Werkafspraken (vastgelegd in november 2026)**
 - Tekstlagen in Figma krijgen de vier typography-variabelen én de bijbehorende text style (Apply styles). Let op: een style toepassen op een base wist overrides van tekstdecoratie in instances; loop die daarna na (10 december 2026).
-- Bewuste uitzonderingen zonder text style: Price / Compare (doorgehaald) en Tier pricing table / Quantity (onderstreept), omdat de decoratie op de base staat; en de teller op de Cart button, omdat die 12/18 is (regelhoogte gelijk aan het bolletje) en geen text style die maat heeft.
+- Bewuste uitzonderingen zonder text style: Price / Compare (doorgehaald) en Tier pricing table / Quantity (onderstreept), omdat de decoratie op de base staat; en de teller op de Cart button, omdat die 12/18 is (regelhoogte gelijk aan het bolletje) en geen text style die maat heeft. Icon list item heeft twee text styles in één laag (vet begin plus gewone tekst); dat is bedoeld.
 - Componenten met een andere opbouw krijgen een eigen base, ook als ze als varianten in één set staan.
 - Een tabel: werkbalk en selectiebalk tegelijk zichtbaar; zoeken of filteren wist de selectie. De toevoegen-knop staat in de kop van de tabel of in de Page header, nooit in de werkbalk.
 - Groepen in Figma: vaste maximale aantallen via toggles (Accordion) of vrij via een slot (Table, Description list).

@@ -1,20 +1,6 @@
 # Changelog
 
-## Unreleased
-
-### Changed
-- **CodeBlock**: without a `label`, the copy button now sits in the top right corner of the code instead of on a row of its own. The code keeps room for it on the right. Two new tokens: `--code-block-copy-offset` (8 px) and `--code-block-padding-copy` (48 px). New story: No label.
-- Figma: Code block is a component set with the variant `Show label` (True, False) instead of the boolean. False has the copy button in the corner. The copy button now has its real size (Button icon sm, 36 px), as in React.
-- The product site drops its own corner rule for the step code: the component does it now.
-- Figma binding scan of 11 December 2026: 129 pages, 71,201 layers, 1,473 component tokens, none without a binding.
-
-### Added
-- **Product site**: the code blocks have a copy button: "Your code" in Try it and the three steps. The steps have no visible label, so their button sits in the top right corner of the code and is named after the step ("Copy code: Install").
-
-### Changed
-- **Product site**: myui.nl is now built from MyUI components: SkipLink, SectionHeader (Center, lg, with eyebrow) above every section, Hero (Split), StatGroup, IconList, FeatureGrid with Feature item cards (Why MyUI, the three steps and the brand skill flow), CodeBlock, PricingGrid with PricingCard, CtaSection (Dark), and Hero on the 404 page. The page looks the same as before: screenshots of every section, in Light and Dark, in Iris, Forest and Berry and from phone to desktop, match the previous version down to the pixel, apart from sub-pixel edges of letters.
-- The effects stay site code: the spotlight on the cards, the glow and grid behind the hero and the CTA, the tilt of the example screen, the numbers that count up, the rise and reveal animations and the hover lift. Wrappers around the components pass the pointer position on.
-- `site.css` gives the components the larger marketing look of the site (heading sizes, leads, gaps) through component tokens and a few overrides, and drops the rules it no longer needs.
+## 1.13.0 (11 December 2026)
 
 ### Added
 - **Marketing components**, in Figma and React, so a marketing page such as myui.nl can be built from the library alone:
@@ -30,42 +16,36 @@
 - **Templates**: Marketing, built only from library components (header, skip link, hero, section headers, feature cards, pricing, testimonials as clear placeholders, FAQ, dark CTA and footer), in Figma and Storybook.
 - Tokens: component tokens for all of the above, a monospace font (`--brand-font-mono`, `--font-font-family-mono`) and the text style Body/Code (`--text-body-code-*`). In Figma the mono font is Roboto Mono.
 - `npm run check:contrast` checks the new pairs (text 4.5:1, icons and values 3:1).
-
-### Changed
-- **SectionHeader**: new props `eyebrow` (a small line above the title), `align` (`'left' | 'center'`) and `size` (`'md' | 'lg'`, lg uses the h1 style). Figma: Section header has the properties Align and Size (16 variants) and an Eyebrow, with a separate base for Center.
-- Figma binding scan of 11 December 2026: 129 pages, 69,948 layers, 1,471 component tokens, none without a binding. The grid and list gaps of the new components are bound in their examples.
-
-### Fixed
-- **CI**: the a11y job (and sometimes build) failed before any test ran, because `playwright install --with-deps` stopped on a 403 from a Microsoft package source on the GitHub runner. The workflow now removes that source, which MyUI does not need, and tries the install up to three times.
-
-### Fixed
-- **Product site**: pausing the moving list of components made the whole list and the pause button disappear. The scroll reveal set a class that React removed as soon as the list changed its own class. It now uses the attribute `data-revealed`. The same fix covers the two videos when you turn your phone.
-
-### Added
 - **Templates**: Log in, Sign up, Forgot password (with the "Check your email" state after sending) and Not found (404), in Figma and in Storybook. The auth pages have no header or footer and use a new layout token for their width: `--layout-screen-size-container-size-auth-container-max-width` (400 px). In Storybook, Forgot password moves focus to the new title after sending, and the alert is announced.
-- **Product site**: a 404 page (`site/404.html`) with the same header and footer as the home page. Vercel shows it for any address that does not exist. Links in its header and footer lead to the sections of the home page.
-
-### Fixed
-- **Chart**: in a donut the white gap lines between the segments were in the wrong place (a CSS `transform-origin` moved them a second time). They now sit on the edges of the segments.
-
-### Added
 - **Chart**: three new types. `area`: one line with a light fill down to the axis, for a total over time. `stacked-column`: the parts of a total per category, series 1 at the bottom; the y-axis runs to the highest total and the table for screen readers gets a total column (new label `total`, also in nl-NL). `pie`: a donut without a hole; use at most 5 parts.
 - **MetricCard**: `sparkline`, a small line of recent values below the change. It is a picture only (hidden from screen readers) in `color/chart/series-1`, with a contrast of at least 3:1 on the card.
 - Figma: Chart types Area, Stacked column and Pie, each with its own base. Metric card has a `Show sparkline` property (off by default).
 - Tokens: `--chart-area-opacity`, `--chart-column-width` and four `--metric-card-sparkline-*` component tokens.
 - `npm run check:contrast` also checks the sparkline (3:1 on the card).
-
-### Added
 - **Product gallery**: you can swipe the main image on touch and trackpad. The images sit in a row with CSS scroll snap; the counter and the current thumbnail follow. Buttons, thumbnails and arrow keys work as before, and the list still loops around. Screen readers still get one image at a time. Images after the first load lazily. Because the main image now scrolls, it is a tab stop named "Main image" (new label `stage`, also in nl-NL); arrow keys, Home and End change the image there.
+- **Product site**: the code blocks have a copy button: "Your code" in Try it and the three steps. The steps have no visible label, so their button sits in the top right corner of the code and is named after the step ("Copy code: Install").
+- **Product site**: a 404 page (`site/404.html`) with the same header and footer as the home page. Vercel shows it for any address that does not exist. Links in its header and footer lead to the sections of the home page.
 
 ### Changed
+- **CodeBlock**: without a `label`, the copy button now sits in the top right corner of the code instead of on a row of its own. The code keeps room for it on the right. Two new tokens: `--code-block-copy-offset` (8 px) and `--code-block-padding-copy` (48 px). New story: No label.
+- Figma: Code block is a component set with the variant `Show label` (True, False) instead of the boolean. False has the copy button in the corner. The copy button now has its real size (Button icon sm, 36 px), as in React.
+- Figma binding scan of 11 December 2026: 129 pages, 71,201 layers, 1,473 component tokens, none without a binding.
+- **SectionHeader**: new props `eyebrow` (a small line above the title), `align` (`'left' | 'center'`) and `size` (`'md' | 'lg'`, lg uses the h1 style). Figma: Section header has the properties Align and Size (16 variants) and an Eyebrow, with a separate base for Center.
 - **Carousel**: the title is now a `SectionHeader`, with the previous and next buttons as its actions. Same look and the same tokens (`--carousel-title-foreground`, `--carousel-header-gap`). On a very narrow carousel the buttons now move below a long title instead of squeezing it. The class `rb-carousel__title` is gone; use `.rb-carousel .rb-section-header__title` if you styled it.
 - **Product gallery**: the stage holds a scroll row, `.rb-gallery__track`, with all images. If you styled `.rb-gallery__stage > img`, use `.rb-gallery__track > img`.
 - **Footer**: the content now stays within the website container (`--footer-max-width`, 1200 px on a wide screen) and is centered. The background and the top line still run over the full width. The padding moved to an inner element, `.rb-footer__inner`. If you set `padding` on `.rb-footer` yourself, set `--footer-padding-horizontal` and `--footer-padding-vertical` instead.
 - Figma: the four Footer bases have a Container layer with the padding and a max width bound to the new variable `footer/max-width`.
-- The product site drops its own footer padding rule and only sets the side padding token.
-- Figma binding scan of 10 December 2026: 118 pages, 65,415 layers, 1,356 component tokens, none without a binding. The scan found `chart/point-size` unbound; the points in the line chart now use it.
 - `docs/PROJECT.md` lists the text layers that keep no text style on purpose.
+- The product site drops its own corner rule for the step code: the component does it now.
+- **Product site**: myui.nl is now built from MyUI components: SkipLink, SectionHeader (Center, lg, with eyebrow) above every section, Hero (Split), StatGroup, IconList, FeatureGrid with Feature item cards (Why MyUI, the three steps and the brand skill flow), CodeBlock, PricingGrid with PricingCard, CtaSection (Dark), and Hero on the 404 page. The page looks the same as before: screenshots of every section, in Light and Dark, in Iris, Forest and Berry and from phone to desktop, match the previous version down to the pixel, apart from sub-pixel edges of letters.
+- The effects stay site code: the spotlight on the cards, the glow and grid behind the hero and the CTA, the tilt of the example screen, the numbers that count up, the rise and reveal animations and the hover lift. Wrappers around the components pass the pointer position on.
+- `site.css` gives the components the larger marketing look of the site (heading sizes, leads, gaps) through component tokens and a few overrides, and drops the rules it no longer needs.
+- The product site drops its own footer padding rule and only sets the side padding token.
+
+### Fixed
+- **CI**: the a11y job (and sometimes build) failed before any test ran, because `playwright install --with-deps` stopped on a 403 from a Microsoft package source on the GitHub runner. The workflow now removes that source, which MyUI does not need, and tries the install up to three times.
+- **Chart**: in a donut the white gap lines between the segments were in the wrong place (a CSS `transform-origin` moved them a second time). They now sit on the edges of the segments.
+- **Product site**: pausing the moving list of components made the whole list and the pause button disappear. The scroll reveal set a class that React removed as soon as the list changed its own class. It now uses the attribute `data-revealed`. The same fix covers the two videos when you turn your phone.
 
 ## 1.12.0 (10 December 2026)
 

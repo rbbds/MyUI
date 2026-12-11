@@ -293,6 +293,18 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.13.0',
+    items: [
+      'New category Marketing with Hero, Feature item, Pricing card, Testimonial, Stat, Icon list and CTA section, each with an Example and a Docs frame.',
+      'New components in Utilities: Code block (variant Show label; without a label the copy button sits in the corner of the code) and Skip link.',
+      'Section header: properties Align (Left, Center) and Size (md, lg), and an optional Eyebrow. Center has its own base.',
+      'Chart: types Area, Stacked column and Pie. Metric card: Show sparkline.',
+      'Footer: a Container layer with a max width (footer/max-width).',
+      'Templates: Log in, Sign up, Forgot password (with Check your email), Not found (404) and Marketing.',
+      'New variables: component tokens for all of the above, responsive-components/hero/media-height and media-height-split, the auth container width, and a monospace chain (brand/font/mono, Roboto Mono) with the text style Body/Code/Regular.',
+    ],
+  },
+  {
     version: '1.12.0',
     items: [
       'New component Carousel (Content): a row of slides with previous and next buttons and dots or a counter. Properties Controls (Below, Header), Breakpoint, Indicator and Position, and a native Slides slot.',
