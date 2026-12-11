@@ -26,7 +26,10 @@ export interface CodeBlockProps extends HTMLAttributes<HTMLDivElement> {
   labels?: Partial<CodeBlockLabels>;
 }
 
-/** Code of one or more lines with a label and a copy button. The code scrolls sideways; it does not wrap. */
+/**
+ * Code of one or more lines with a label and a copy button. The code scrolls sideways; it does not wrap.
+ * Without a label the copy button sits in the top right corner of the code.
+ */
 export function CodeBlock({ code, label, copyable = true, labels, className, ...rest }: CodeBlockProps) {
   const l = useLabels('codeBlock', DEFAULT_CODE_BLOCK_LABELS, labels);
   const id = useId();
@@ -36,7 +39,7 @@ export function CodeBlock({ code, label, copyable = true, labels, className, ...
     try { await navigator.clipboard.writeText(code); setCopied(true); } catch { setCopied(false); }
   };
   return (
-    <div className={cx('rb-code-block', className)} {...rest}>
+    <div className={cx('rb-code-block', copyable && !label && 'rb-code-block--corner', className)} {...rest}>
       {(label || copyable) && (
         <div className="rb-code-block__header">
           {label && <span id={`${id}-l`} className="rb-code-block__label">{label}</span>}

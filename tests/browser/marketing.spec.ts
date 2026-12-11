@@ -79,8 +79,17 @@ test.describe('Marketing components', () => {
     await expect(region).toHaveAttribute('tabindex', '0');
     test.skip(browserName !== 'chromium', 'Clipboard permissions are a Chromium feature in Playwright.');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.getByRole('button', { name: 'Copy code' }).click();
+    await page.getByRole('button', { name: 'Copy code', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npm install @rbbds/ui');
+  });
+
+  test('code block without a label: copy button in the top right corner of the code', async ({ page }) => {
+    const code = (await page.getByRole('region', { name: 'Build: code example' }).boundingBox())!;
+    const button = (await page.getByRole('button', { name: 'Copy code: Build' }).boundingBox())!;
+    expect(Math.round(code.x + code.width - (button.x + button.width))).toBe(8);
+    expect(Math.round(button.y - code.y)).toBe(8);
+    const padding = await page.getByRole('region', { name: 'Build: code example' }).evaluate((e) => getComputedStyle(e).paddingRight);
+    expect(padding).toBe('48px');
   });
 });
