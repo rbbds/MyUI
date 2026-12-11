@@ -1,10 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Bell, Briefcase, ChartColumn, CircleHelp, FileText, FolderKanban, House, ListChecks, ListFilter, Settings, Users, Wallet } from 'lucide-react';
 import { Logo as BrandLogo } from '../docs/brand/Logo';
-import { Button, ButtonIcon } from '../components/Button/Button';
+import { Button, ButtonIcon, LinkButton } from '../components/Button/Button';
 import { Avatar, FeaturedIcon } from '../components/Display/Display';
 import { Input } from '../components/Form/Input';
+import { PasswordInput } from '../components/Portal/PasswordInput';
+import { Alert } from '../components/Overlay/Alert';
+import { Footer } from '../components/Navigation/Footer';
 import { Select } from '../components/Form/Select';
 import { Textarea } from '../components/Form/Textarea';
 import { Checkbox } from '../components/Selection/Checkbox';
@@ -29,7 +32,7 @@ const meta: Meta = {
   title: 'Templates',
   parameters: {
     layout: 'fullscreen',
-    docs: { description: { component: 'Page templates, the same as the Templates page in Figma. Every spacing and width comes from the layout tokens (`--layout-*`), so the pages follow the breakpoints. Resize the viewport to see them adapt: below 900px the Sidebar makes way for a header and Bottom navigation, and the Shop filters move into a Slideout.' } },
+    docs: { description: { component: 'Page templates, the same as the Templates page in Figma. Log in, Sign up and Forgot password have no header or footer: one task, nothing else on the page. Every spacing and width comes from the layout tokens (`--layout-*`), so the pages follow the breakpoints. Resize the viewport to see them adapt: below 900px the Sidebar makes way for a header and Bottom navigation, and the Shop filters move into a Slideout.' } },
   },
 };
 export default meta;
@@ -195,6 +198,117 @@ export const Form: Story = {
           </form>
         </div>
       </main>
+    </div>
+  ),
+};
+
+/* ---------- Log in, Sign up, Forgot password ---------- */
+function AuthPage({ title, description, children }: { title: string; description: string; children: ReactNode }) {
+  return (
+    <div className="rb-template rb-template--plain rb-template--auth">
+      <main className="rb-template__page">
+        <div className="rb-template__content rb-template__content--auth">
+          <div className="rb-template__head">
+            <Logo />
+            <PageHeader title={title} description={description} divider={false} />
+          </div>
+          {children}
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export const LogIn: Story = {
+  name: 'Log in',
+  render: () => (
+    <AuthPage title="Log in" description="Welcome back. Log in with your email address.">
+      <form className="rb-template__fields" onSubmit={(e) => e.preventDefault()}>
+        <Input label="Email address" type="email" autoComplete="email" placeholder="name@example.com" required />
+        <PasswordInput label="Password" autoComplete="current-password" required />
+        <div className="rb-template__options">
+          <Checkbox label="Remember me" />
+          <LinkButton href="#" hierarchy="link">Forgot password?</LinkButton>
+        </div>
+        <Button type="submit" fullWidth>Log in</Button>
+      </form>
+      <p className="rb-template__switch">No account yet? <LinkButton href="#" hierarchy="link">Sign up</LinkButton></p>
+    </AuthPage>
+  ),
+};
+
+export const SignUp: Story = {
+  name: 'Sign up',
+  render: () => (
+    <AuthPage title="Create an account" description="It takes less than a minute.">
+      <form className="rb-template__fields" onSubmit={(e) => e.preventDefault()}>
+        <Input label="Full name" autoComplete="name" placeholder="Your name" required />
+        <Input label="Email address" type="email" autoComplete="email" placeholder="name@example.com" hint="We send a link to confirm this address." required />
+        <PasswordInput label="Password" autoComplete="new-password" showStrength required />
+        <Checkbox label="I agree to the terms and the privacy statement" hint="Read them before you continue." required />
+        <Button type="submit" fullWidth>Create account</Button>
+      </form>
+      <p className="rb-template__switch">Already have an account? <LinkButton href="#" hierarchy="link">Log in</LinkButton></p>
+    </AuthPage>
+  ),
+};
+
+/** After "Send link" the page shows the second state. Focus moves to its title, and the alert is announced. */
+function ForgotPassword({ initiallySent = false }: { initiallySent?: boolean }) {
+  const [sent, setSent] = useState(initiallySent);
+  const [email, setEmail] = useState('name@example.com');
+  const [again, setAgain] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
+  useEffect(() => {
+    if (!sent || !moved.current) return;
+    // The title is not a control, so it gets tabindex -1 to take the focus.
+    const h = box.current?.querySelector<HTMLElement>('h1');
+    h?.setAttribute('tabindex', '-1');
+    h?.focus();
+  }, [sent]);
+  if (sent) {
+    return (
+      <div ref={box}>
+        <AuthPage title="Check your email" description={`If there is an account for ${email}, you get an email with a link to choose a new password.`}>
+          <Alert color="success" title={again ? 'Email sent again' : 'Email sent'} role="status">The link works for 1 hour. Check your spam folder if you do not see it.</Alert>
+          <p className="rb-template__switch">No email? <Button hierarchy="link" type="button" onClick={() => setAgain(true)}>Send it again</Button></p>
+          <p className="rb-template__switch"><LinkButton href="#" hierarchy="link">Back to log in</LinkButton></p>
+        </AuthPage>
+      </div>
+    );
+  }
+  return (
+    <AuthPage title="Forgot your password?" description="Fill in your email address. We send you a link to choose a new password.">
+      <form className="rb-template__fields" onSubmit={(e) => { e.preventDefault(); const v = new FormData(e.currentTarget).get('email'); if (typeof v === 'string' && v) setEmail(v); moved.current = true; setSent(true); }}>
+        <Input label="Email address" name="email" type="email" autoComplete="email" placeholder="name@example.com" required />
+        <Button type="submit" fullWidth>Send link</Button>
+      </form>
+      <p className="rb-template__switch"><LinkButton href="#" hierarchy="link">Back to log in</LinkButton></p>
+    </AuthPage>
+  );
+}
+
+export const ForgotPasswordForm: Story = { name: 'Forgot password', render: () => <ForgotPassword /> };
+export const ForgotPasswordSent: Story = { name: 'Forgot password: sent', render: () => <ForgotPassword initiallySent /> };
+
+/* ---------- Not found (404) ---------- */
+export const NotFound: Story = {
+  name: 'Not found (404)',
+  render: () => (
+    <div className="rb-template rb-template--plain rb-template--center">
+      {siteHeader}
+      <main className="rb-template__page">
+        <div className="rb-template__content rb-template__content--center">
+          <p className="rb-template__eyebrow">Error 404</p>
+          <PageHeader title="We cannot find this page" description="The page may have moved, or the link has a typo. Check the address, or go to the home page." divider={false} />
+          <div className="rb-template__center-actions">
+            <LinkButton href="#">Go to the home page</LinkButton>
+            <LinkButton href="#" hierarchy="secondary">Contact us</LinkButton>
+          </div>
+        </div>
+      </main>
+      <Footer logo={<Logo />} links={[{ label: 'About us', href: '#' }, { label: 'Contact', href: '#' }, { label: 'Privacy', href: '#' }, { label: 'Terms', href: '#' }]} copyright="© 2026 Company name. All rights reserved." />
     </div>
   ),
 };

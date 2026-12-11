@@ -16,5 +16,7 @@ export default defineConfig({
   build: {
     outDir: resolve(import.meta.dirname, 'site/dist'),
     emptyOutDir: true,
+    // Two pages: the home page and the 404 page that Vercel shows for an unknown address.
+    rollupOptions: { input: { main: resolve(import.meta.dirname, 'site/index.html'), notFound: resolve(import.meta.dirname, 'site/404.html') } },
   },
 });

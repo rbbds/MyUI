@@ -8,7 +8,7 @@ import {
 } from '@rbbds/ui';
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
-import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, PRICING, REASONS, SKILL_VIDEO, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
+import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, NOT_FOUND, PRICING, REASONS, SKILL_VIDEO, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
 import { reducedMotion, useCountUp, useDeviceMotionVars, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, type BrandStyle } from './hooks';
 import { ComponentTabs, HeroShowcase, MiniPreview } from './Showcase';
 
@@ -47,15 +47,16 @@ function Stat({ value, prefix = '', suffix, label }: { value: number; prefix?: s
   );
 }
 
-function SiteHeader({ look }: { look: Look }) {
+/** base: '' on the home page, '/' on other pages, so the links in the header still lead to the sections of the home page. */
+function SiteHeader({ look, base = '' }: { look: Look; base?: string }) {
   const scrolled = useScrolled();
   const dark = look.theme === 'dark';
   const toggle = (e: MouseEvent<HTMLButtonElement>) => look.setTheme(dark ? 'light' : 'dark', { x: e.clientX, y: e.clientY });
   return (
     <div className={cx('site-header', scrolled && 'is-scrolled')}>
       <Header
-        logo={<a href="#top" className="site-logo-link" aria-label={UI.home}><Logo tagline="" label="" aria-hidden="true" role="presentation" /></a>}
-        links={NAV}
+        logo={<a href={base ? base : '#top'} className="site-logo-link" aria-label={base ? UI.homePage : UI.home}><Logo tagline="" label="" aria-hidden="true" role="presentation" /></a>}
+        links={NAV.map((l) => ({ ...l, href: base + l.href }))}
         actions={
           <>
             <ButtonIcon hierarchy="tertiary" icon={dark ? <Sun /> : <Moon />} aria-label={dark ? UI.toLight : UI.toDark} onClick={toggle} />
@@ -475,12 +476,13 @@ function FinalCta() {
   );
 }
 
-function SiteFooter() {
+function SiteFooter({ base = '' }: { base?: string }) {
+  const columns = FOOTER.groups.map((g) => ({ ...g, links: g.links.map((l) => ({ ...l, href: l.href.startsWith('#') ? base + l.href : l.href })) }));
   return (
     <Footer
       className="site-footer"
       logo={<Logo tagline={FOOTER.tagline} />}
-      columns={FOOTER.groups}
+      columns={columns}
       legalLinks={FOOTER.legal}
       copyright={FOOTER.copyright}
     />
@@ -509,6 +511,30 @@ export function App() {
         <FinalCta />
       </main>
       <SiteFooter />
+    </div>
+  );
+}
+
+/** The page Vercel shows for an address that does not exist (site/404.html). Same header and footer as the home page. */
+export function NotFoundPage() {
+  const look = useLook();
+  useLogoEyes();
+  return (
+    <div className="rb-root site" id="top">
+      <a className="site-skip" href="#main">{UI.skip}</a>
+      <SiteHeader look={look} base="/" />
+      <main id="main" tabIndex={-1} className="site-404">
+        <div className="site-404__inner">
+          <p className="site-eyebrow">{NOT_FOUND.eyebrow}</p>
+          <h1 className="site-h2">{NOT_FOUND.title}</h1>
+          <p className="site-lead">{NOT_FOUND.text}</p>
+          <div className="site-404__actions">
+            <LinkButton href="/" size="lg">{NOT_FOUND.home}</LinkButton>
+            <LinkButton href={LINKS.storybook} size="lg" hierarchy="secondary">{NOT_FOUND.docs}</LinkButton>
+          </div>
+        </div>
+      </main>
+      <SiteFooter base="/" />
     </div>
   );
 }
