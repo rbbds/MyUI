@@ -35,6 +35,12 @@
 .rb-section-header__title{margin:0;color:var(--section-header-foreground-title);font-family:var(--text-headings-h3-font-family);font-size:var(--text-headings-h3-font-size);line-height:var(--text-headings-h3-line-height);font-weight:var(--text-headings-h3-font-weight);overflow-wrap:break-word}
 .rb-section-header__description{margin:0;max-width:72ch;color:var(--section-header-foreground-description);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
 .rb-section-header__actions{display:flex;flex-wrap:wrap;gap:var(--section-header-actions-gap)}
+.rb-section-header__eyebrow{margin:0;color:var(--section-header-foreground-eyebrow);font-size:var(--text-body-sub-text-semibold-font-size);line-height:var(--text-body-sub-text-semibold-line-height);font-weight:var(--text-body-sub-text-semibold-font-weight)}
+.rb-section-header--lg .rb-section-header__title{font-family:var(--text-headings-h1-font-family);font-size:var(--text-headings-h1-font-size);line-height:var(--text-headings-h1-line-height);font-weight:var(--text-headings-h1-font-weight);text-wrap:balance}
+.rb-section-header--center{flex-direction:column;text-align:center}
+.rb-section-header--center .rb-section-header__text{flex:none;width:100%;align-items:center}
+.rb-section-header--center .rb-section-header__description{margin-inline:auto}
+.rb-section-header--center .rb-section-header__actions{justify-content:center}
 
 /* ---------- Description list ---------- */
 .rb-dlist{background:var(--description-list-surface);border:var(--description-list-border-width) solid var(--description-list-border);border-radius:var(--description-list-radius);overflow:hidden}

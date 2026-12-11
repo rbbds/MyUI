@@ -1,0 +1,67 @@
+{
+  "name": "Stat",
+  "page": "Marketing",
+  "figma": {
+    "node": "17648:60",
+    "base": "_Stat"
+  },
+  "react": "Stat",
+  "summary": "A key number with a label, in a row of numbers (StatGroup).",
+  "use": [
+    "A few facts in numbers on a marketing page."
+  ],
+  "avoid": [
+    "A dashboard tile with a change: use Metric card."
+  ],
+  "anatomy": [
+    "Value in the Display style.",
+    "Label."
+  ],
+  "figmaProps": [
+    [
+      "Align",
+      "Center, Left",
+      ""
+    ],
+    [
+      "Value / Label",
+      "text",
+      ""
+    ]
+  ],
+  "reactProps": [
+    [
+      "value, label",
+      "ReactNode",
+      "Required."
+    ],
+    [
+      "StatGroup: align",
+      "'center' | 'left'",
+      "Default 'center'."
+    ]
+  ],
+  "behaviour": [
+    "As many columns as fit."
+  ],
+  "a11y": [
+    "StatGroup is a description list: the label is the term, the value its description. A screen reader reads the pair.",
+    "An animation that counts up is decoration: let the real value be in the HTML."
+  ],
+  "content": [
+    "Label of one to three words."
+  ],
+  "do": [
+    "Three or four numbers in a row."
+  ],
+  "dont": [
+    "A number without a label."
+  ],
+  "tokens": [
+    "--stat-*"
+  ],
+  "related": [
+    "Metric card"
+  ],
+  "open": []
+}

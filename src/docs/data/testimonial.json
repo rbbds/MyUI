@@ -1,0 +1,85 @@
+{
+  "name": "Testimonial",
+  "page": "Marketing",
+  "figma": {
+    "node": "17641:572",
+    "base": "_Testimonial"
+  },
+  "react": "Testimonial",
+  "summary": "A quote from a real customer, with their name, role and optional stars.",
+  "use": [
+    "Proof from customers on a marketing page."
+  ],
+  "avoid": [
+    "Made-up quotes or names: only use real quotes, with permission."
+  ],
+  "anatomy": [
+    "Rating (optional).",
+    "Quote.",
+    "Avatar, name and role."
+  ],
+  "figmaProps": [
+    [
+      "Type",
+      "Card, Large",
+      "Large: one big quote in the middle."
+    ],
+    [
+      "Show rating / avatar",
+      "boolean",
+      "Rating is off by default."
+    ]
+  ],
+  "reactProps": [
+    [
+      "quote, name",
+      "ReactNode",
+      "Required."
+    ],
+    [
+      "jobTitle",
+      "ReactNode",
+      "Role and company."
+    ],
+    [
+      "avatar",
+      "ReactNode",
+      "Usually an Avatar."
+    ],
+    [
+      "rating",
+      "number",
+      "Stars from 0 to 5."
+    ],
+    [
+      "variant",
+      "'card' | 'large'",
+      "Default 'card'."
+    ]
+  ],
+  "behaviour": [
+    "Large adds quotation marks around the quote.",
+    "In a TestimonialGrid the cards get the same height."
+  ],
+  "a11y": [
+    "A figure with a blockquote and a figcaption.",
+    "The rating says its value to screen readers (\"5 out of 5 stars\")."
+  ],
+  "content": [
+    "One or two sentences, in the words of the customer."
+  ],
+  "do": [
+    "Ask the customer before you publish the quote."
+  ],
+  "dont": [
+    "Stars without a real rating of this customer."
+  ],
+  "tokens": [
+    "--testimonial-*"
+  ],
+  "related": [
+    "Rating",
+    "Avatar"
+  ],
+  "open": []
+}

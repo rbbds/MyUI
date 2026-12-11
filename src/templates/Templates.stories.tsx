@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Bell, Briefcase, ChartColumn, CircleHelp, FileText, FolderKanban, House, ListChecks, ListFilter, Settings, Users, Wallet } from 'lucide-react';
+import { Accessibility, Code, Moon, Palette, PenTool, Sparkles, Bell, Briefcase, ChartColumn, CircleHelp, FileText, FolderKanban, House, ListChecks, ListFilter, Settings, Users, Wallet } from 'lucide-react';
 import { Logo as BrandLogo } from '../docs/brand/Logo';
 import { Button, ButtonIcon, LinkButton } from '../components/Button/Button';
 import { Avatar, FeaturedIcon } from '../components/Display/Display';
@@ -26,6 +26,15 @@ import { DocumentItem, DocumentList } from '../components/Portal/DocumentList';
 import { ProductCard, ProductGrid } from '../components/Commerce/ProductCard';
 import { ActiveFilters, FilterGroup } from '../components/Commerce/Filters';
 import { products } from '../components/Commerce/demo-data';
+import { Accordion } from '../components/Content/Content';
+import { Badge } from '../components/Display/Display';
+import { SectionHeader } from '../components/Portal/SectionHeader';
+import { SkipLink } from '../components/Navigation/SkipLink';
+import { Hero } from '../components/Marketing/Hero';
+import { FeatureGrid, FeatureItem, PricingGrid, TestimonialGrid } from '../components/Marketing/FeatureItem';
+import { PricingCard } from '../components/Marketing/PricingCard';
+import { Testimonial } from '../components/Marketing/Testimonial';
+import { CtaSection } from '../components/Marketing/CtaSection';
 import './templates.css';
 
 const meta: Meta = {
@@ -305,6 +314,60 @@ export const NotFound: Story = {
           <div className="rb-template__center-actions">
             <LinkButton href="#">Go to the home page</LinkButton>
             <LinkButton href="#" hierarchy="secondary">Contact us</LinkButton>
+          </div>
+        </div>
+      </main>
+      <Footer logo={<Logo />} links={[{ label: 'About us', href: '#' }, { label: 'Contact', href: '#' }, { label: 'Privacy', href: '#' }, { label: 'Terms', href: '#' }]} copyright="© 2026 Company name. All rights reserved." />
+    </div>
+  ),
+};
+
+/* ---------- Marketing ---------- */
+const heroImage = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='600'><rect width='1200' height='600' fill='#e5e7eb'/></svg>")}`;
+const features = [[<Code key="a" />, 'Fast to start', 'Set up your first project in an afternoon.'], [<Palette key="b" />, 'Your brand', 'Change colors, fonts and the logo in one place.'], [<PenTool key="c" />, 'Works together', 'The same names in design and in code.'], [<Accessibility key="d" />, 'Accessible', 'Keyboard, focus and screen reader names are built in.'], [<Moon key="e" />, 'Light and Dark', 'Every color has a value for Light and for Dark.'], [<Sparkles key="f" />, 'No lock-in', 'Use as much or as little as you like.']] as const;
+const quote = { quote: 'Write the words of a real customer here. One or two sentences about what changed for them.', name: 'Name Surname', jobTitle: 'Role, Company', avatar: <Avatar name="Name Surname" initials="NS" /> };
+
+/** A marketing page made of library components only: Hero, Feature item, Pricing card, Testimonial, Section header with Accordion, CTA section and Footer. The quotes are placeholders. */
+export const Marketing: Story = {
+  render: () => (
+    <div className="rb-template rb-template--plain" style={{ position: 'relative' }}>
+      <SkipLink href="#marketing-main" />
+      <Header logo={<Logo />} links={[{ label: 'Features', href: '#' }, { label: 'Pricing', href: '#' }, { label: 'FAQ', href: '#' }]} actions={<LinkButton href="#" size="sm">Get started</LinkButton>} />
+      <main id="marketing-main" tabIndex={-1}>
+        <div className="rb-template__band">
+          <Hero titleId="mk-hero" badge={<Badge color="brand">New: version 2.0</Badge>} title="A short promise in a few words" description="One or two sentences that say what the product does and for whom." actions={<><LinkButton href="#" size="lg">Get started</LinkButton><LinkButton href="#" size="lg" hierarchy="secondary">Learn more</LinkButton></>} media={<img src={heroImage} alt="" />} />
+        </div>
+        <section className="rb-template__band rb-template__band--alt" aria-labelledby="mk-features">
+          <div className="rb-template__content">
+            <SectionHeader titleId="mk-features" align="center" size="lg" eyebrow="Features" title="Why teams choose us" description="Six reasons in one line each." />
+            <FeatureGrid aria-labelledby="mk-features">{features.map(([i, t, x]) => <FeatureItem key={t} variant="card" icon={<FeaturedIcon icon={i} />} title={t}><p>{x}</p></FeatureItem>)}</FeatureGrid>
+          </div>
+        </section>
+        <section className="rb-template__band" aria-labelledby="mk-pricing">
+          <div className="rb-template__content">
+            <SectionHeader titleId="mk-pricing" align="center" size="lg" eyebrow="Pricing" title="Simple prices" description="Pick a plan. You can change it at any time." />
+            <PricingGrid aria-labelledby="mk-pricing">
+              <PricingCard name="Starter" description="Free for small teams." price="€0" period="Free, forever" features={['Up to 3 projects', 'Up to 2 team members']} action={<LinkButton href="#" hierarchy="secondary">Get started</LinkButton>} />
+              <PricingCard featured badge={<Badge color="brand">Most popular</Badge>} name="Pro" description="For a team that ships every week." price="€29" period="per month" features={['Unlimited projects', 'Up to 10 team members', 'Version history of 1 year']} action={<LinkButton href="#">Choose Pro</LinkButton>} />
+              <PricingCard name="Business" description="For a company with many teams." price="€99" period="per month" features={['Everything in Pro', 'Single sign-on']} action={<LinkButton href="#" hierarchy="secondary">Contact sales</LinkButton>} />
+            </PricingGrid>
+          </div>
+        </section>
+        <section className="rb-template__band rb-template__band--alt" aria-labelledby="mk-quotes">
+          <div className="rb-template__content">
+            <SectionHeader titleId="mk-quotes" align="center" size="lg" eyebrow="Customers" title="What customers say" description="Use real quotes only, with permission." />
+            <TestimonialGrid aria-labelledby="mk-quotes"><Testimonial {...quote} /><Testimonial {...quote} /><Testimonial {...quote} /></TestimonialGrid>
+          </div>
+        </section>
+        <section className="rb-template__band" aria-labelledby="mk-faq">
+          <div className="rb-template__content rb-template__content--form">
+            <SectionHeader titleId="mk-faq" align="center" size="lg" eyebrow="FAQ" title="Questions and answers" />
+            <Accordion items={[{ id: 'a', title: 'Can I change my plan later?', content: <p>Yes, at any time.</p> }, { id: 'b', title: 'Can I invite my team?', content: <p>Yes, from the Pro plan.</p> }, { id: 'c', title: 'How do I cancel?', content: <p>In your account, under Plan.</p> }]} />
+          </div>
+        </section>
+        <div className="rb-template__band">
+          <div className="rb-template__content">
+            <CtaSection tone="dark" titleId="mk-cta" title="Ready to start?" description="It takes less than a minute." actions={<><LinkButton href="#" size="lg">Get started</LinkButton><LinkButton href="#" size="lg" hierarchy="secondary">Talk to us</LinkButton></>} />
           </div>
         </div>
       </main>

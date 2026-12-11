@@ -16,9 +16,10 @@
     "A block that already has a title: Card, Table card and Carousel have their own."
   ],
   "anatomy": [
+    "Eyebrow (optional).",
     "Title.",
     "Description (optional).",
-    "Actions on the right (optional).",
+    "Actions on the right, or below with Align Center (optional).",
     "Divider (optional)."
   ],
   "figmaProps": [
@@ -30,6 +31,21 @@
     [
       "Divider",
       "True, False",
+      ""
+    ],
+    [
+      "Align",
+      "Left, Center",
+      "Center has its own base: the actions go below the text."
+    ],
+    [
+      "Size",
+      "md, lg",
+      "lg: title in the h1 style, for a section of a marketing page."
+    ],
+    [
+      "Show eyebrow / Eyebrow",
+      "boolean, text",
       ""
     ],
     [
@@ -50,9 +66,19 @@
       "Required."
     ],
     [
-      "description, actions",
+      "description, actions, eyebrow",
       "ReactNode",
       ""
+    ],
+    [
+      "align",
+      "'left' | 'center'",
+      "Default 'left'."
+    ],
+    [
+      "size",
+      "'md' | 'lg'",
+      "Default 'md'."
     ],
     [
       "divider",
@@ -95,7 +121,5 @@
     "Carousel",
     "Card"
   ],
-  "open": [
-    "Carousel has its own header with the same look. It does not use this component yet."
-  ]
+  "open": []
 }

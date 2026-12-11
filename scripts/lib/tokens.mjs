@@ -54,8 +54,8 @@ export function readTokens(files = TOKEN_FILES) {
 
 // Layer per token: primitive, brand, semantic or component.
 const SEMANTIC = /^(color|spacing|border|font|size|shadow|focus|effect|effects|layout|base|typography|responsive|icon|screen|opacity|motion|z)-/;
-// focus-* and size-chip-* in the mapped block are component tokens (keuze 23; e-commerce/size-chip); the prefix only looks semantic.
-const isSemanticName = (key) => SEMANTIC.test(key) && !(MAPPED.has(key) && /^(focus|size-chip)-/.test(key));
+// focus-*, size-chip-* and icon-list-* in the mapped block are component tokens (keuze 23; e-commerce/size-chip; marketing/icon-list); the prefix only looks semantic.
+const isSemanticName = (key) => SEMANTIC.test(key) && !(MAPPED.has(key) && /^(focus|size-chip|icon-list)-/.test(key));
 
 export function layerOf(key, modes) {
   if (key.startsWith('brand-')) return 'brand';

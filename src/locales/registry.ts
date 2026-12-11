@@ -16,6 +16,8 @@ import type { DEFAULT_INPUT_LABELS } from '../components/Form/Input';
 import type { DEFAULT_RANGE_SLIDER_LABELS } from '../components/Form/RangeSlider';
 import type { DEFAULT_SEARCH_INPUT_LABELS } from '../components/Form/SearchInput';
 import type { DEFAULT_FOOTER_LABELS } from '../components/Navigation/Footer';
+import type { DEFAULT_SKIP_LINK_LABELS } from '../components/Navigation/SkipLink';
+import type { DEFAULT_CODE_BLOCK_LABELS } from '../components/Content/CodeBlock';
 import type { DEFAULT_DUAL_SIDEBAR_LABELS, DEFAULT_HEADER_LABELS, DEFAULT_SIDEBAR_LABELS } from '../components/Navigation/AppShell';
 import type { DEFAULT_BREADCRUMBS_LABELS, DEFAULT_PAGINATION_LABELS } from '../components/Navigation/Navigation';
 import type { DEFAULT_STEPPER_LABELS } from '../components/Navigation/Stepper';
@@ -54,6 +56,7 @@ export interface LabelSets {
   checklistItem: typeof DEFAULT_CHECKLIST_ITEM_LABELS;
   combobox: typeof DEFAULT_COMBOBOX_LABELS;
   commandMenu: typeof DEFAULT_COMMAND_MENU_LABELS;
+  codeBlock: typeof DEFAULT_CODE_BLOCK_LABELS;
   copyInput: typeof DEFAULT_COPY_INPUT_LABELS;
   datePicker: typeof DEFAULT_DATE_PICKER_LABELS;
   dateRangePicker: typeof DEFAULT_DATE_RANGE_PICKER_LABELS;
@@ -65,6 +68,7 @@ export interface LabelSets {
   filterGroup: typeof DEFAULT_FILTER_GROUP_LABELS;
   footer: typeof DEFAULT_FOOTER_LABELS;
   header: typeof DEFAULT_HEADER_LABELS;
+  skipLink: typeof DEFAULT_SKIP_LINK_LABELS;
   input: typeof DEFAULT_INPUT_LABELS;
   metricCard: typeof DEFAULT_METRIC_CARD_LABELS;
   miniCart: typeof DEFAULT_MINI_CART_LABELS;

@@ -113,6 +113,8 @@ export const nlNL: CompleteLocale = {
     input: { help: 'Meer informatie' },
     rangeSlider: { min: 'Minimum', max: 'Maximum' },
     searchInput: { clear: 'Wis zoekopdracht' },
+    codeBlock: { copy: 'Code kopiëren', copied: 'Gekopieerd', copiedMessage: 'Code gekopieerd naar het klembord.', region: 'Code' },
+    skipLink: { skip: 'Naar de inhoud' },
     copyInput: { copy: 'Kopiëren', copied: 'Gekopieerd', copiedMessage: 'Gekopieerd naar het klembord.' },
     passwordRequirement: { length: 'Minstens 12 tekens', case: 'Een hoofdletter en een kleine letter', digit: 'Een cijfer of een symbool' },
     passwordInput: {
