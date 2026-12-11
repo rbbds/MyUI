@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- **Product site**: the code blocks have a copy button: "Your code" in Try it and the three steps. The steps have no visible label, so their button sits in the top right corner of the code and is named after the step ("Copy code: Install").
+
 ### Changed
 - **Product site**: myui.nl is now built from MyUI components: SkipLink, SectionHeader (Center, lg, with eyebrow) above every section, Hero (Split), StatGroup, IconList, FeatureGrid with Feature item cards (Why MyUI, the three steps and the brand skill flow), CodeBlock, PricingGrid with PricingCard, CtaSection (Dark), and Hero on the 404 page. The page looks the same as before: screenshots of every section, in Light and Dark, in Iris, Forest and Berry and from phone to desktop, match the previous version down to the pixel, apart from sub-pixel edges of letters.
 - The effects stay site code: the spotlight on the cards, the glow and grid behind the hero and the CTA, the tilt of the example screen, the numbers that count up, the rise and reveal animations and the hover lift. Wrappers around the components pass the pointer position on.

@@ -246,7 +246,7 @@ function TryIt({ look }: { look: Look }) {
           </div>
           <div className="site-try__result">
             <MiniPreview />
-            <CodeBlock code={code} label={TRY.codeLabel} copyable={false} />
+            <CodeBlock code={code} label={TRY.codeLabel} />
           </div>
         </div>
 
@@ -255,7 +255,7 @@ function TryIt({ look }: { look: Look }) {
           {STEPS.items.map((step, i) => (
             <FeatureItem key={step.title} className="site-step" variant="card" number={i + 1} headingLevel={4} title={step.title} data-reveal style={{ '--i': i } as CSSProperties}>
               <p>{step.text}</p>
-              <CodeBlock code={step.code} labels={{ region: `${step.title}: code example` }} copyable={false} />
+              <CodeBlock code={step.code} labels={{ region: `${step.title}: code example`, copy: `Copy code: ${step.title}` }} />
             </FeatureItem>
           ))}
         </FeatureGrid>
