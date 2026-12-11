@@ -28,3 +28,20 @@
   .rb-template__filters{display:none}
   .rb-template__filter-button{display:inline-flex}
 }
+
+/* Log in, Sign up, Forgot password: one narrow column, no header or footer. Centered on wide screens, from the top on small ones. */
+.rb-template--plain{background:var(--base-color-surface-primary)}
+.rb-template--auth .rb-template__page{display:flex;flex-direction:column;justify-content:center}
+.rb-template__content--auth{max-width:var(--layout-screen-size-container-size-auth-container-max-width)}
+.rb-template__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--layout-responsive-spacings-component-spacings-xl)}
+.rb-template__options{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--layout-responsive-spacings-component-spacings-s)}
+.rb-template__switch{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--layout-responsive-spacings-component-spacings-xs);margin:0;color:var(--page-header-foreground-description);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
+@media (max-width:599px){.rb-template--auth .rb-template__page{justify-content:flex-start}}
+
+/* Not found: the message in the middle of the page, between header and footer. */
+.rb-template--center .rb-template__page{display:flex;flex-direction:column;justify-content:center}
+.rb-template__content--center{max-width:var(--layout-screen-size-container-size-form-container-max-width);align-items:center;text-align:center}
+.rb-template__content--center .rb-page-header__description{margin-inline:auto}
+.rb-template__eyebrow{margin:0;color:var(--base-color-foreground-brand);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
+.rb-template__center-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--layout-responsive-spacings-component-spacings-s)}
+@media (max-width:599px){.rb-template__center-actions{flex-direction:column;align-self:stretch}}

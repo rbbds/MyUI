@@ -247,3 +247,8 @@ main:focus { outline: none; }
   .site-marquee__track > :nth-child(n + 21) { display: none; }
   .site-marquee__pause { display: none; }
 }
+
+/* 404 page: the message in the middle, between header and footer. */
+.site-404{display:flex;min-height:60vh;align-items:center;justify-content:center;padding:var(--layout-responsive-spacings-template-spacings-margin-top-bottom) var(--base-spacing-6)}
+.site-404__inner{display:flex;flex-direction:column;align-items:center;gap:var(--base-spacing-4);max-width:var(--layout-screen-size-container-size-form-container-max-width);text-align:center}
+.site-404__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--base-spacing-3);margin-top:var(--base-spacing-4)}

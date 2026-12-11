@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+- **Templates**: Log in, Sign up, Forgot password (with the "Check your email" state after sending) and Not found (404), in Figma and in Storybook. The auth pages have no header or footer and use a new layout token for their width: `--layout-screen-size-container-size-auth-container-max-width` (400 px). In Storybook, Forgot password moves focus to the new title after sending, and the alert is announced.
+- **Product site**: a 404 page (`site/404.html`) with the same header and footer as the home page. Vercel shows it for any address that does not exist. Links in its header and footer lead to the sections of the home page.
+
 ### Fixed
 - **Chart**: in a donut the white gap lines between the segments were in the wrong place (a CSS `transform-origin` moved them a second time). They now sit on the edges of the segments.
 

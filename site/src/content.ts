@@ -243,6 +243,15 @@ export const UI = {
   toLight: 'Switch to light mode',
   github: 'MyUI on GitHub',
   home: 'MyUI, to the top of the page',
+  homePage: 'MyUI, to the home page',
   /** Button under the example screen on iPhone and iPad. iOS only gives the tilt of the device after a press and a system question. */
   tilt: 'Move it with your phone',
+};
+
+export const NOT_FOUND = {
+  eyebrow: 'Error 404',
+  title: 'We cannot find this page',
+  text: 'The page may have moved, or the link has a typo. Check the address, or go to the home page.',
+  home: 'Go to the home page',
+  docs: 'Open Storybook',
 };
