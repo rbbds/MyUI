@@ -1650,6 +1650,8 @@
 --input-sm-padding-vertical:var(--spacing-2);
 --input-surface-default:var(--color-surface-primary);
 --input-surface-disabled:var(--color-surface-disabled);
+--multi-select-row-gap:var(--spacing-1);
+--multi-select-tag-gap:var(--spacing-1);
 --password-input-gap:var(--spacing-3);
 --password-input-icon-size:var(--icon-size-md);
 --password-input-requirement-gap:var(--spacing-2);

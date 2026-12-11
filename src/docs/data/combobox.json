@@ -129,10 +129,10 @@
   ],
   "related": [
     "Select",
+    "Multi-select",
     "Command menu"
   ],
   "open": [
-    "Multiple choice (multi select with tags) does not exist yet.",
     "Loading options asynchronously does not exist yet.",
     "Phone number with a country code (flag + prefix) does not exist yet."
   ]
