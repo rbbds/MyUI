@@ -19,6 +19,9 @@ const PAIRS = [
   ...['chart-series-1', 'chart-series-2', 'chart-series-3', 'chart-series-4', 'chart-series-5', 'chart-series-6', 'chart-remainder'].flatMap((fg) => SURFACES.map((bg) => [fg, bg])),
   // The sparkline in a Metric card only shows itself through a color, 3:1 on the card.
   ['metric-card-sparkline-stroke', 'metric-card-surface'],
+  // Marketing: small texts 4.5:1 on their surface, icons and big numbers 3:1.
+  ...[['section-header-foreground-eyebrow', 'color-surface-primary'], ['section-header-foreground-eyebrow', 'color-surface-secondary'], ['pricing-card-foreground-period', 'pricing-card-surface'], ['pricing-card-foreground-feature', 'pricing-card-surface'], ['testimonial-foreground-role', 'testimonial-surface'], ['testimonial-foreground-quote', 'testimonial-surface'], ['stat-foreground-label', 'color-surface-primary'], ['icon-list-foreground-text', 'color-surface-primary'], ['cta-section-foreground-text', 'cta-section-surface'], ['code-block-foreground-code', 'code-block-surface'], ['skip-link-foreground', 'skip-link-surface'], ['feature-item-number-foreground', 'feature-item-number-surface']].map(([fg, bg]) => [fg, bg, TEXT]),
+  ...[['stat-foreground-value', 'color-surface-primary'], ['icon-list-icon', 'color-surface-primary'], ['pricing-card-icon', 'pricing-card-surface'], ['pricing-card-border-featured', 'pricing-card-surface']],
   // Footer texts on the footer, 4.5:1.
   ...['footer-foreground-heading', 'footer-foreground-link', 'footer-foreground-link-hover', 'footer-foreground-text'].map((fg) => [fg, 'footer-surface', TEXT]),
   // The focus ring and the focus border of a field on every surface, 3:1.

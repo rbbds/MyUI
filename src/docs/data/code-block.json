@@ -1,0 +1,82 @@
+{
+  "name": "Code block",
+  "page": "Utilities",
+  "figma": {
+    "node": "17648:17"
+  },
+  "react": "CodeBlock",
+  "summary": "Code of one or more lines with a label and a copy button.",
+  "use": [
+    "Install commands and short code examples in docs or on a marketing page."
+  ],
+  "avoid": [
+    "One value people copy in a form: use Copy input."
+  ],
+  "anatomy": [
+    "Label (optional).",
+    "Copy button (optional).",
+    "Code area."
+  ],
+  "figmaProps": [
+    [
+      "Show label / copy",
+      "boolean",
+      ""
+    ],
+    [
+      "Label",
+      "text",
+      ""
+    ]
+  ],
+  "reactProps": [
+    [
+      "code",
+      "string",
+      "Required."
+    ],
+    [
+      "label",
+      "ReactNode",
+      "Also the name of the code area."
+    ],
+    [
+      "copyable",
+      "boolean",
+      "Default true."
+    ],
+    [
+      "labels",
+      "{ copy, copied, copiedMessage, region }",
+      "Defaults in DEFAULT_CODE_BLOCK_LABELS."
+    ]
+  ],
+  "behaviour": [
+    "The code does not wrap; a long line scrolls sideways.",
+    "After copying the button shows a check for 2 seconds."
+  ],
+  "a11y": [
+    "The code area is a region with a name and a tab stop, so keyboard users can scroll it.",
+    "After copying a screen reader hears \"Code copied to the clipboard.\""
+  ],
+  "content": [
+    "Label says what the code does: \"Install\"."
+  ],
+  "do": [
+    "Short examples that people can paste as they are."
+  ],
+  "dont": [
+    "Code with secrets, such as keys or passwords."
+  ],
+  "tokens": [
+    "--code-block-*",
+    "--text-body-code-*"
+  ],
+  "related": [
+    "Copy input"
+  ],
+  "open": [
+    "No syntax colors.",
+    "The font is the system monospace font (Roboto Mono in Figma)."
+  ]
+}

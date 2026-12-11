@@ -14,7 +14,7 @@
  */
 figma.skipInvisibleInstanceChildren = false;
 const PREFIX = 'component-tokens/';
-const CATEGORIES = new Set(['action', 'forms', 'selection-controls', 'badges-and-tags', 'avatars', 'feedback', 'overlays', 'navigation', 'data-display', 'content', 'e-commerce', 'utilities']);
+const CATEGORIES = new Set(['action', 'forms', 'selection-controls', 'badges-and-tags', 'avatars', 'feedback', 'overlays', 'navigation', 'data-display', 'content', 'e-commerce', 'utilities', 'marketing']);
 const vars = await figma.variables.getLocalVariablesAsync();
 const ct = vars.filter((v) => v.name.startsWith(PREFIX));
 const uses = Object.fromEntries(ct.map((v) => [v.id, { layers: 0, aliases: 0, styles: 0 }]));

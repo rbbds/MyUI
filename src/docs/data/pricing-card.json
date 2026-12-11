@@ -1,0 +1,101 @@
+{
+  "name": "Pricing card",
+  "page": "Marketing",
+  "figma": {
+    "node": "17641:189",
+    "base": "_Pricing card"
+  },
+  "react": "PricingCard",
+  "summary": "One plan in a pricing section: badge, name, description, price, what you get and a button.",
+  "use": [
+    "Two to four plans next to each other, in a PricingGrid."
+  ],
+  "avoid": [
+    "Volume prices of one product: use Tier pricing table."
+  ],
+  "anatomy": [
+    "Badge (optional, any text).",
+    "Name.",
+    "Description.",
+    "Price and period.",
+    "List title (optional) and a list with checks.",
+    "Button at the bottom."
+  ],
+  "figmaProps": [
+    [
+      "Featured",
+      "False, True",
+      "True: brand border and a shadow."
+    ],
+    [
+      "Show badge / description / list title",
+      "boolean",
+      "List title is off by default."
+    ],
+    [
+      "Items",
+      "slot",
+      "The lines of the list."
+    ]
+  ],
+  "reactProps": [
+    [
+      "name, price",
+      "ReactNode",
+      "Required. Write the price as you show it: \"€29\"."
+    ],
+    [
+      "description, badge, period, featuresTitle",
+      "ReactNode",
+      ""
+    ],
+    [
+      "features",
+      "ReactNode[]",
+      "Each item gets a check."
+    ],
+    [
+      "action",
+      "ReactNode",
+      "A Button or LinkButton. It fills the width."
+    ],
+    [
+      "featured",
+      "boolean",
+      ""
+    ],
+    [
+      "headingLevel",
+      "2 | 3 | 4",
+      "Default 3."
+    ]
+  ],
+  "behaviour": [
+    "In a PricingGrid every card has the same height and the button sits at the bottom, so the buttons line up."
+  ],
+  "a11y": [
+    "The name is a heading, the list is a real list.",
+    "A plan that is not available: a button with aria-disabled and a text that says why (\"Coming soon\").",
+    "The featured card is not only marked by color: give it a badge."
+  ],
+  "content": [
+    "Name of one or two words.",
+    "Period says what the price is for: \"per month\", \"One-time payment\".",
+    "Button text says what happens: \"Choose Pro\"."
+  ],
+  "do": [
+    "Feature at most one plan."
+  ],
+  "dont": [
+    "Hide fees: put them in the period or a note under the grid."
+  ],
+  "tokens": [
+    "--pricing-card-*"
+  ],
+  "related": [
+    "Icon list",
+    "Badge",
+    "Tier pricing table"
+  ],
+  "open": []
+}

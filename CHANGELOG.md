@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### Added
+- **Marketing components**, in Figma and React, so a marketing page such as myui.nl can be built from the library alone:
+  - `Hero`: the first section of a page, centered or split (text next to an image from 900 px). The media height is a responsive token (`--hero-media-height`, 560 px wide, 240 px on a phone).
+  - `FeatureItem` with `FeatureGrid`: an icon or a step number, a title and a short text, plain or as a card, vertical or horizontal. `ordered` makes the grid an `ol` for steps.
+  - `PricingCard` with `PricingGrid`: badge, name, price, a list with checks and a button that lines up at the bottom. Featured gets a brand border and a shadow.
+  - `Testimonial` with `TestimonialGrid`: a quote as a card or large, with avatar, name, role (`jobTitle`) and optional stars. Use only real quotes, with permission.
+  - `Stat` with `StatGroup`: key numbers as a description list.
+  - `IconList` and `IconListItem`: a list with a check (or another icon), an optional bold lead and optional lines between items.
+  - `CtaSection`: a call to action at the end of a page; `tone="dark"` sets the Dark theme on the section.
+- **CodeBlock** (Utilities): code with a label and a copy button. The code area is a named region with a tab stop; after copying, a screen reader hears that the code was copied. New labels `codeBlock` (also in nl-NL).
+- **SkipLink** (Utilities): "Skip to main content", hidden until it gets keyboard focus. New label `skipLink` (also in nl-NL).
+- **Templates**: Marketing, built only from library components (header, skip link, hero, section headers, feature cards, pricing, testimonials as clear placeholders, FAQ, dark CTA and footer), in Figma and Storybook.
+- Tokens: component tokens for all of the above, a monospace font (`--brand-font-mono`, `--font-font-family-mono`) and the text style Body/Code (`--text-body-code-*`). In Figma the mono font is Roboto Mono.
+- `npm run check:contrast` checks the new pairs (text 4.5:1, icons and values 3:1).
+
+### Changed
+- **SectionHeader**: new props `eyebrow` (a small line above the title), `align` (`'left' | 'center'`) and `size` (`'md' | 'lg'`, lg uses the h1 style). Figma: Section header has the properties Align and Size (16 variants) and an Eyebrow, with a separate base for Center.
+- Figma binding scan of 11 December 2026: 129 pages, 69,948 layers, 1,471 component tokens, none without a binding. The grid and list gaps of the new components are bound in their examples.
+
 ### Fixed
 - **CI**: the a11y job (and sometimes build) failed before any test ran, because `playwright install --with-deps` stopped on a 403 from a Microsoft package source on the GitHub runner. The workflow now removes that source, which MyUI does not need, and tries the install up to three times.
 

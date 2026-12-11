@@ -1,0 +1,79 @@
+{
+  "name": "Icon list",
+  "page": "Marketing",
+  "figma": {
+    "node": "17648:167",
+    "base": "_Icon list item"
+  },
+  "react": "IconList",
+  "summary": "A list where every item starts with an icon, a check by default. Optionally with a bold start.",
+  "use": [
+    "Reasons, benefits or what a plan includes."
+  ],
+  "avoid": [
+    "Tasks people tick off: use Checklist."
+  ],
+  "anatomy": [
+    "Icon.",
+    "Text with an optional bold lead.",
+    "Line under the item (Divided)."
+  ],
+  "figmaProps": [
+    [
+      "Size",
+      "md, sm",
+      ""
+    ],
+    [
+      "Divided",
+      "False, True",
+      ""
+    ]
+  ],
+  "reactProps": [
+    [
+      "IconList: size",
+      "'sm' | 'md'",
+      "Default 'md'."
+    ],
+    [
+      "IconList: divided",
+      "boolean",
+      ""
+    ],
+    [
+      "IconListItem: lead",
+      "ReactNode",
+      "Bold start."
+    ],
+    [
+      "IconListItem: icon",
+      "ReactNode",
+      "Another icon instead of the check."
+    ]
+  ],
+  "behaviour": [
+    "The icon stays at the top when the text wraps."
+  ],
+  "a11y": [
+    "A real list (ul with li). The icon is hidden from screen readers."
+  ],
+  "content": [
+    "A lead of two or three words, then one sentence."
+  ],
+  "do": [
+    "The same icon for every item."
+  ],
+  "dont": [
+    "Icons with a meaning people need: say it in the text."
+  ],
+  "tokens": [
+    "--icon-list-*"
+  ],
+  "related": [
+    "Pricing card",
+    "Checklist",
+    "Feature item"
+  ],
+  "open": []
+}

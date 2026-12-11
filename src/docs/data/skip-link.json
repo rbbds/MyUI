@@ -1,0 +1,63 @@
+{
+  "name": "Skip link",
+  "page": "Utilities",
+  "figma": {
+    "node": "17648:781"
+  },
+  "react": "SkipLink",
+  "summary": "The first link on every page. Hidden until it gets keyboard focus; then it shows in the top left corner and jumps to the main content.",
+  "use": [
+    "On every page with a header or navigation before the main content."
+  ],
+  "avoid": [],
+  "anatomy": [
+    "Link with a brand surface and a focus ring."
+  ],
+  "figmaProps": [
+    [
+      "Label",
+      "text",
+      "Shows the focused look."
+    ]
+  ],
+  "reactProps": [
+    [
+      "href",
+      "string",
+      "Default \"#main\"."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "Default text from labels.skip."
+    ],
+    [
+      "labels",
+      "{ skip }",
+      "Default \"Skip to main content\"."
+    ]
+  ],
+  "behaviour": [
+    "It slides into view on focus and out again when the focus moves on."
+  ],
+  "a11y": [
+    "Put it first in the page, before the header.",
+    "Give the main element the id and tabIndex={-1}, so the focus really moves there."
+  ],
+  "content": [
+    "\"Skip to main content\" or the same in your language."
+  ],
+  "do": [
+    "Test it: press Tab on a fresh page."
+  ],
+  "dont": [
+    "Hide it with display: none: then keyboard users cannot reach it."
+  ],
+  "tokens": [
+    "--skip-link-*"
+  ],
+  "related": [
+    "Header"
+  ],
+  "open": []
+}

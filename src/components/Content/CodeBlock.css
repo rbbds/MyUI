@@ -1,0 +1,7 @@
+.rb-code-block{display:flex;flex-direction:column;gap:var(--code-block-gap);min-width:0;font-family:var(--text-body-paragraph-font-family)}
+.rb-code-block__header{display:flex;align-items:center;justify-content:space-between;gap:var(--code-block-gap);min-height:0}
+.rb-code-block__label{color:var(--code-block-foreground-label);font-size:var(--text-body-sub-text-semibold-font-size);line-height:var(--text-body-sub-text-semibold-line-height);font-weight:var(--text-body-sub-text-semibold-font-weight)}
+.rb-code-block__copy{margin-inline-start:auto}
+.rb-code-block__pre{box-sizing:border-box;margin:0;padding:var(--code-block-padding);overflow-x:auto;border:var(--code-block-border-width) solid var(--code-block-border);border-radius:var(--code-block-radius);background:var(--code-block-surface);color:var(--code-block-foreground-code);font-family:var(--text-body-code-font-family);font-size:var(--text-body-code-font-size);line-height:var(--text-body-code-line-height);font-weight:var(--text-body-code-font-weight);white-space:pre}
+.rb-code-block__pre code{font:inherit}
+.rb-code-block__pre:focus-visible{outline:none;box-shadow:var(--focus-ring)}

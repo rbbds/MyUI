@@ -1,0 +1,3 @@
+.rb-skip-link{position:absolute;top:var(--skip-link-offset);left:var(--skip-link-offset);z-index:60;padding:var(--skip-link-padding-vertical) var(--skip-link-padding-horizontal);border-radius:var(--skip-link-radius);background:var(--skip-link-surface);color:var(--skip-link-foreground);font-family:var(--text-body-sub-text-semibold-font-family);font-size:var(--text-body-sub-text-semibold-font-size);line-height:var(--text-body-sub-text-semibold-line-height);font-weight:var(--text-body-sub-text-semibold-font-weight);text-decoration:none;transform:translateY(calc(-100% - var(--skip-link-offset) * 2));transition:transform .15s}
+.rb-skip-link:focus{transform:none}
+.rb-skip-link:focus-visible{outline:none;box-shadow:var(--focus-ring)}

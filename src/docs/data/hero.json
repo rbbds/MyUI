@@ -1,0 +1,111 @@
+{
+  "name": "Hero",
+  "page": "Marketing",
+  "figma": {
+    "node": "17642:248",
+    "base": "_Hero"
+  },
+  "react": "Hero",
+  "summary": "The first section of a marketing page: a short promise, one or two sentences, actions and an image or video.",
+  "use": [
+    "The top of a home page or a landing page."
+  ],
+  "avoid": [
+    "The top of a page in an app: use Page header."
+  ],
+  "anatomy": [
+    "Badge (optional).",
+    "Title: the h1 of the page, in the Display style.",
+    "Lead: one or two sentences.",
+    "Actions: one or two buttons.",
+    "Extra (optional): for example an install line.",
+    "Media: an image, a video or your own content (slot in Figma)."
+  ],
+  "figmaProps": [
+    [
+      "Layout",
+      "Centered, Split",
+      "Split puts the media next to the text from 900 px."
+    ],
+    [
+      "Breakpoint",
+      "Desktop, Mobile",
+      "Mobile uses the centered layout; Split Mobile is left aligned."
+    ],
+    [
+      "Show badge / secondary action / media",
+      "boolean",
+      ""
+    ],
+    [
+      "Media",
+      "slot",
+      "Put your image here."
+    ]
+  ],
+  "reactProps": [
+    [
+      "title",
+      "ReactNode",
+      "Required."
+    ],
+    [
+      "description, badge, actions, media",
+      "ReactNode",
+      ""
+    ],
+    [
+      "children",
+      "ReactNode",
+      "Extra content under the actions."
+    ],
+    [
+      "layout",
+      "'centered' | 'split'",
+      "Default 'centered'."
+    ],
+    [
+      "headingLevel",
+      "1 | 2",
+      "Default 1."
+    ],
+    [
+      "titleId",
+      "string",
+      "The section gets aria-labelledby with it."
+    ]
+  ],
+  "behaviour": [
+    "An img, video or picture as media fills a frame with a fixed height: 560 px on a wide screen, 240 px on a phone (--hero-media-height). Other content keeps its own height.",
+    "Split: text and media next to each other from 900 px, below that the media goes under the text.",
+    "Centered: the text is at most 600 px wide."
+  ],
+  "a11y": [
+    "The title is the h1 of the page by default. Use one h1 per page.",
+    "Give a decorative image alt=\"\". An image that shows something people need gets a real alt text.",
+    "With titleId the section is a landmark with a name."
+  ],
+  "content": [
+    "Title: a promise in a few words, not the product name alone.",
+    "Lead: what it does and for whom.",
+    "One primary action. The second action is secondary."
+  ],
+  "do": [
+    "Keep the title short enough for two lines on a phone."
+  ],
+  "dont": [
+    "Text on top of a photo: the contrast changes with every photo.",
+    "More than two actions."
+  ],
+  "tokens": [
+    "--hero-*"
+  ],
+  "related": [
+    "Feature item",
+    "CTA section",
+    "Section header"
+  ],
+  "open": [
+    "No video controls of its own: use a video element with controls."
+  ]
+}

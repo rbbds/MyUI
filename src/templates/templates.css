@@ -45,3 +45,8 @@
 .rb-template__eyebrow{margin:0;color:var(--base-color-foreground-brand);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
 .rb-template__center-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--layout-responsive-spacings-component-spacings-s)}
 @media (max-width:599px){.rb-template__center-actions{flex-direction:column;align-self:stretch}}
+
+/* Marketing: full-width bands; the content stays within the website container. */
+.rb-template__band{padding:var(--layout-responsive-spacings-template-spacings-margin-top-bottom) var(--layout-responsive-spacings-template-spacings-margin-left-right)}
+.rb-template__band:first-child{padding:0}
+.rb-template__band--alt{background:var(--base-color-surface-secondary)}

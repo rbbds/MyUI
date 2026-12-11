@@ -1,0 +1,117 @@
+{
+  "name": "Feature item",
+  "page": "Marketing",
+  "figma": {
+    "node": "17641:382",
+    "base": "_Feature item"
+  },
+  "react": "FeatureItem",
+  "summary": "One feature, benefit or step: an icon or a number, a title and a short text. Put them in a FeatureGrid.",
+  "use": [
+    "A row or grid of reasons, features or steps."
+  ],
+  "avoid": [
+    "A list of short lines: use Icon list.",
+    "Content people click as a whole: use Card."
+  ],
+  "anatomy": [
+    "Icon (Featured icon) or Number.",
+    "Title.",
+    "Text.",
+    "Link (optional)."
+  ],
+  "figmaProps": [
+    [
+      "Layout",
+      "Vertical, Horizontal",
+      "Icon on top or on the left."
+    ],
+    [
+      "Style",
+      "Plain, Card",
+      "Card puts the item in a frame."
+    ],
+    [
+      "Show icon / number / text / link",
+      "boolean",
+      "Number replaces the icon for steps."
+    ]
+  ],
+  "reactProps": [
+    [
+      "title",
+      "ReactNode",
+      "Required."
+    ],
+    [
+      "children",
+      "ReactNode",
+      "The text."
+    ],
+    [
+      "icon",
+      "ReactNode",
+      "Usually a FeaturedIcon."
+    ],
+    [
+      "number",
+      "ReactNode",
+      "A step number instead of the icon."
+    ],
+    [
+      "action",
+      "ReactNode",
+      "A link under the text."
+    ],
+    [
+      "layout",
+      "'vertical' | 'horizontal'",
+      "Default 'vertical'."
+    ],
+    [
+      "variant",
+      "'plain' | 'card'",
+      "Default 'plain'."
+    ],
+    [
+      "headingLevel",
+      "2 | 3 | 4",
+      "Default 3."
+    ],
+    [
+      "FeatureGrid: columns, ordered",
+      "2 | 3 | 4, boolean",
+      "Columns from 900 px (default 3). ordered gives an ol, for steps."
+    ]
+  ],
+  "behaviour": [
+    "FeatureGrid: as many columns as fit below 900 px, from 900 px the number in columns.",
+    "Cards in one row get the same height."
+  ],
+  "a11y": [
+    "FeatureGrid is a list; give it an aria-label or put it under a heading.",
+    "Steps: use ordered, so screen readers hear the order. The visible number is hidden for them.",
+    "The title is a real heading. Choose the level that fits the page."
+  ],
+  "content": [
+    "Title of a few words.",
+    "Text of one or two sentences."
+  ],
+  "do": [
+    "Use the same layout and style for every item in a grid."
+  ],
+  "dont": [
+    "More than six items in one grid."
+  ],
+  "tokens": [
+    "--feature-item-*"
+  ],
+  "related": [
+    "Featured icon",
+    "Icon list",
+    "Card"
+  ],
+  "open": [
+    "A glow that follows the pointer is decoration of your own site, not part of the component."
+  ]
+}
