@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import {
-  Accessibility, ArrowRight, Check, Clock, Code, FileUp, ListChecks, Moon, Package, Volume2, VolumeX, Palette, Pause, PenTool, Play, RotateCcw,
+  Accessibility, ArrowRight, Clock, Code, FileUp, ListChecks, Moon, Package, Volume2, VolumeX, Palette, Pause, PenTool, Play, RotateCcw,
   Smartphone, Sparkles, Sun, WandSparkles,
 } from 'lucide-react';
 import {
-  Accordion, Badge, Button, ButtonGroup, ButtonIcon, Card, LinkButton, CopyInput, FeaturedIcon, Footer, Header, Tag, cx,
+  Accordion, Badge, Button, ButtonGroup, ButtonIcon, CodeBlock, CopyInput, CtaSection, FeatureGrid, FeatureItem, FeaturedIcon, Footer, Header, Hero as HeroSection,
+  IconList, IconListItem, LinkButton, PricingCard, PricingGrid, SectionHeader, SkipLink, Stat as StatItem, StatGroup, Tag, cx,
 } from '@rbbds/ui';
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
@@ -14,36 +15,25 @@ import { ComponentTabs, HeroShowcase, MiniPreview } from './Showcase';
 
 type Look = ReturnType<typeof useLook>;
 
-/** A link that looks like a MyUI Button. MyUI's Button is always a <button>; a link that navigates must be an <a>. */
+/** The centered heading above a section: the MyUI SectionHeader (Align Center, Size lg) with an eyebrow. */
 function SectionHead({ eyebrow, title, text, id }: { eyebrow: string; title: string; text?: string; id: string }) {
-  return (
-    <div className="site-head" data-reveal>
-      <p className="site-eyebrow">{eyebrow}</p>
-      <h2 id={id} className="site-h2">{title}</h2>
-      {text && <p className="site-lead">{text}</p>}
-    </div>
-  );
-}
-
-function CodeBlock({ code, label }: { code: string; label: string }) {
-  return (
-    <pre className="site-code" tabIndex={0} role="region" aria-label={label}><code>{code}</code></pre>
-  );
+  return <SectionHeader className="site-head" data-reveal align="center" size="lg" eyebrow={eyebrow} title={title} description={text} titleId={id} />;
 }
 
 const WHY_ICONS: Record<string, ReactNode> = {
   code: <Code />, palette: <Palette />, figma: <PenTool />, accessibility: <Accessibility />, moon: <Moon />, sparkles: <Sparkles />,
 };
 
+/** A MyUI Stat whose number counts up when it scrolls into view (site decoration). */
 function Stat({ value, prefix = '', suffix, label }: { value: number; prefix?: string; suffix: string; label: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const shown = useCountUp(value, ref);
   return (
-    <div ref={ref} className="site-stat">
-      {/* The end value is what assistive tech reads; the counting is visual only. */}
-      <dt className="site-stat__label">{label}</dt>
-      <dd className="site-stat__value"><span aria-hidden="true">{prefix}{shown}{suffix}</span><span className="rb-visually-hidden">{prefix}{value}{suffix}</span></dd>
-    </div>
+    <StatItem
+      label={label}
+      // The end value is what assistive tech reads; the counting is visual only.
+      value={<><span ref={ref} aria-hidden="true">{prefix}{shown}{suffix}</span><span className="rb-visually-hidden">{prefix}{value}{suffix}</span></>}
+    />
   );
 }
 
@@ -68,47 +58,51 @@ function SiteHeader({ look, base = '' }: { look: Look; base?: string }) {
   );
 }
 
+/** The MyUI Hero (Split). The glow, the grid, the tilt and the rise-in are site decoration around it. */
 function Hero() {
-  const ref = usePointerVars<HTMLElement>();
+  const ref = usePointerVars<HTMLDivElement>();
   const motion = useDeviceMotionVars(ref);
   return (
-    <section ref={ref} className="site-hero" aria-labelledby="hero-title">
+    <div ref={ref} className="site-hero">
       <div className="site-aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="site-grid-bg" aria-hidden="true" />
-      <div className="site-container site-hero__inner">
-        <div className="site-hero__copy">
-          <Badge color="brand" size="lg" iconLeading={<Sparkles aria-hidden="true" />} className="site-rise" style={{ '--i': 0 } as CSSProperties}>{HERO.badge}</Badge>
-          <h1 id="hero-title" className="site-display site-rise" style={{ '--i': 1 } as CSSProperties}>
-            {HERO.titleStart} <span className="site-gradient-text">{HERO.titleAccent}</span>
-          </h1>
-          <p className="site-hero__text site-rise" style={{ '--i': 2 } as CSSProperties}>{HERO.text}</p>
-          <div className="site-hero__actions site-rise" style={{ '--i': 3 } as CSSProperties}>
-            <LinkButton href={LINKS.storybook} size="lg" iconTrailing={<ArrowRight aria-hidden="true" />}>{HERO.primary}</LinkButton>
-            <LinkButton href="#video" size="lg" hierarchy="secondary" iconLeading={<Play aria-hidden="true" />}>{HERO.secondary}</LinkButton>
-          </div>
-          <div className="site-hero__install site-rise" style={{ '--i': 4 } as CSSProperties}>
-            <CopyInput label={HERO.installLabel} value={INSTALL} />
-          </div>
-        </div>
-        <div className="site-hero__visual site-rise" style={{ '--i': 3 } as CSSProperties}>
-          <HeroShowcase />
-          {motion.ask && (
-            <div className="site-hero__motion">
-              <Button size="sm" hierarchy="secondary" iconLeading={<Smartphone aria-hidden="true" />} onClick={motion.start}>{UI.tilt}</Button>
-            </div>
-          )}
-        </div>
+      <div className="site-container">
+        <HeroSection
+          layout="split"
+          titleId="hero-title"
+          badge={<Badge color="brand" size="lg" iconLeading={<Sparkles aria-hidden="true" />}>{HERO.badge}</Badge>}
+          title={<>{HERO.titleStart} <span className="site-gradient-text">{HERO.titleAccent}</span></>}
+          description={HERO.text}
+          actions={
+            <>
+              <LinkButton href={LINKS.storybook} size="lg" iconTrailing={<ArrowRight aria-hidden="true" />}>{HERO.primary}</LinkButton>
+              <LinkButton href="#video" size="lg" hierarchy="secondary" iconLeading={<Play aria-hidden="true" />}>{HERO.secondary}</LinkButton>
+            </>
+          }
+          media={
+            <>
+              <HeroShowcase />
+              {motion.ask && (
+                <div className="site-hero__motion">
+                  <Button size="sm" hierarchy="secondary" iconLeading={<Smartphone aria-hidden="true" />} onClick={motion.start}>{UI.tilt}</Button>
+                </div>
+              )}
+            </>
+          }
+        >
+          <CopyInput label={HERO.installLabel} value={INSTALL} />
+        </HeroSection>
       </div>
-    </section>
+    </div>
   );
 }
 
 function Stats() {
   return (
     <section className="site-container" aria-label="MyUI in numbers">
-      <dl className="site-stats" data-reveal>
+      <StatGroup className="site-stats" data-reveal>
         {STATS.map((s) => <Stat key={s.label} {...s} />)}
-      </dl>
+      </StatGroup>
     </section>
   );
 }
@@ -117,19 +111,12 @@ function Stats() {
 function Reasons() {
   return (
     <section id="why" className="site-container site-reasons" aria-labelledby="reasons-title">
-      <div className="site-reasons__intro" data-reveal>
-        <p className="site-eyebrow">{REASONS.eyebrow}</p>
-        <h2 id="reasons-title" className="site-h2 site-h2--sm">{REASONS.title}</h2>
-        <p className="site-body">{REASONS.text}</p>
-      </div>
-      <ul className="site-reasons__list">
+      <SectionHeader className="site-reasons__intro" data-reveal eyebrow={REASONS.eyebrow} title={REASONS.title} description={REASONS.text} titleId="reasons-title" />
+      <IconList className="site-reasons__list" divided>
         {REASONS.items.map((item, i) => (
-          <li key={item.lead} data-reveal style={{ '--i': i } as CSSProperties}>
-            <Check aria-hidden="true" />
-            <span><strong>{item.lead}</strong> {item.text}</span>
-          </li>
+          <IconListItem key={item.lead} lead={item.lead} data-reveal style={{ '--i': i } as CSSProperties}>{item.text}</IconListItem>
         ))}
-      </ul>
+      </IconList>
     </section>
   );
 }
@@ -138,21 +125,20 @@ function Why() {
   return (
     <section id="features" className="site-section site-container" aria-labelledby="why-title">
       <SectionHead id="why-title" {...WHY} />
-      <ul className="site-bento">
+      <FeatureGrid className="site-bento" aria-labelledby="why-title">
         {WHY.items.map((item, i) => <WhyCard key={item.title} index={i} {...item} />)}
-      </ul>
+      </FeatureGrid>
     </section>
   );
 }
 
+/** A MyUI Feature item (Card). The spotlight that follows the pointer is site decoration: the wrapper passes --mx and --my on. */
 function WhyCard({ icon, title, text, index }: { icon: string; title: string; text: string; index: number }) {
-  const ref = usePointerVars<HTMLLIElement>();
+  const ref = usePointerVars<HTMLDivElement>();
   return (
-    <li ref={ref} className="site-spot" data-reveal style={{ '--i': index % 3 } as CSSProperties}>
-      <FeaturedIcon icon={WHY_ICONS[icon]} />
-      <h3 className="site-h3">{title}</h3>
-      <p className="site-body">{text}</p>
-    </li>
+    <div ref={ref} className="site-spot-wrap" data-reveal style={{ '--i': index % 3 } as CSSProperties}>
+      <FeatureItem className="site-spot" variant="card" icon={<FeaturedIcon icon={WHY_ICONS[icon]} />} title={title}><p>{text}</p></FeatureItem>
+    </div>
   );
 }
 
@@ -260,27 +246,19 @@ function TryIt({ look }: { look: Look }) {
           </div>
           <div className="site-try__result">
             <MiniPreview />
-            <div>
-              <p className="site-label">{TRY.codeLabel}</p>
-              <CodeBlock code={code} label={TRY.codeLabel} />
-            </div>
+            <CodeBlock code={code} label={TRY.codeLabel} copyable={false} />
           </div>
         </div>
 
-        <div className="site-steps-head" data-reveal>
-          <p className="site-eyebrow">{STEPS.eyebrow}</p>
-          <h3 className="site-h2 site-h2--sm">{STEPS.title}</h3>
-        </div>
-        <ol className="site-steps">
+        <SectionHeader className="site-steps-head" data-reveal align="center" headingLevel={3} eyebrow={STEPS.eyebrow} title={STEPS.title} titleId="steps-title" />
+        <FeatureGrid className="site-steps" ordered aria-labelledby="steps-title">
           {STEPS.items.map((step, i) => (
-            <li key={step.title} className="site-step" data-reveal style={{ '--i': i } as CSSProperties}>
-              <span className="site-step__number" aria-hidden="true">{i + 1}</span>
-              <h4 className="site-h3">{step.title}</h4>
-              <p className="site-body">{step.text}</p>
-              <CodeBlock code={step.code} label={`${step.title}: code example`} />
-            </li>
+            <FeatureItem key={step.title} className="site-step" variant="card" number={i + 1} headingLevel={4} title={step.title} data-reveal style={{ '--i': i } as CSSProperties}>
+              <p>{step.text}</p>
+              <CodeBlock code={step.code} labels={{ region: `${step.title}: code example` }} copyable={false} />
+            </FeatureItem>
           ))}
-        </ol>
+        </FeatureGrid>
       </div>
     </section>
   );
@@ -389,15 +367,13 @@ function BrandSkill() {
     <section id="brand-skill" className="site-section site-container" aria-labelledby="skill-title">
       <SectionHead id="skill-title" eyebrow={BRAND_SKILL.eyebrow} title={BRAND_SKILL.title} text={BRAND_SKILL.text} />
       {SKILL_VIDEO.src && <SkillVideo />}
-      <ol className="site-flow">
+      <FeatureGrid className="site-flow" columns={4} ordered aria-labelledby="skill-title">
         {BRAND_SKILL.items.map((item, i) => (
-          <li key={item.title} className="site-flow__item" data-reveal style={{ '--i': i } as CSSProperties}>
-            <FeaturedIcon size="lg" icon={SKILL_ICONS[i]} />
-            <h3 className="site-h3">{item.title}</h3>
-            <p className="site-body">{item.text}</p>
-          </li>
+          <FeatureItem key={item.title} className="site-flow__item" icon={<FeaturedIcon size="lg" icon={SKILL_ICONS[i]} />} title={item.title} data-reveal style={{ '--i': i } as CSSProperties}>
+            <p>{item.text}</p>
+          </FeatureItem>
         ))}
-      </ol>
+      </FeatureGrid>
       <div className="site-center" data-reveal>
         <LinkButton href={LINKS.brandSkill} hierarchy="secondary" iconTrailing={<ArrowRight aria-hidden="true" />}>{BRAND_SKILL.action}</LinkButton>
       </div>
@@ -411,32 +387,27 @@ function Pricing() {
     <section id="pricing" className="site-section site-band" aria-labelledby="pricing-title">
       <div className="site-container">
         <SectionHead id="pricing-title" eyebrow={PRICING.eyebrow} title={PRICING.title} text={PRICING.text} />
-        <ul className="site-plans">
+        <PricingGrid className="site-plans" aria-labelledby="pricing-title">
           {PRICING.plans.map((plan, i) => (
-            <li key={plan.id} data-reveal style={{ '--i': i } as CSSProperties}>
-              <Card
-                className={cx('site-plan', plan.featured && 'site-plan--featured')}
-                elevated={plan.featured}
-                title={plan.name}
+            <div key={plan.id} className="site-plan-wrap" data-reveal style={{ '--i': i } as CSSProperties}>
+              <PricingCard
+                className="site-plan"
+                featured={plan.featured}
+                badge={plan.available ? <Badge color="success" dot>Available now</Badge> : <Badge color="gray" iconLeading={<Clock aria-hidden="true" />}>{PRICING.soon}</Badge>}
+                name={plan.name}
                 description={plan.text}
-                meta={plan.available ? <Badge color="success" dot>Available now</Badge> : <Badge color="gray" iconLeading={<Clock aria-hidden="true" />}>{PRICING.soon}</Badge>}
-                actions={
+                price={`€${plan.price}`}
+                period={plan.period}
+                features={plan.features}
+                action={
                   plan.available
-                    ? <LinkButton href={LINKS.npm} className="site-plan__action">{plan.action}</LinkButton>
+                    ? <LinkButton href={LINKS.npm}>{plan.action}</LinkButton>
                     : <Button hierarchy="secondary" fullWidth aria-disabled="true">{plan.action}</Button>
                 }
-              >
-                <p className="site-price">
-                  <span className="site-price__amount">€{plan.price}</span>
-                  <span className="site-price__period">{plan.period}</span>
-                </p>
-                <ul className="site-checks">
-                  {plan.features.map((f) => <li key={f}><Check aria-hidden="true" />{f}</li>)}
-                </ul>
-              </Card>
-            </li>
+              />
+            </div>
           ))}
-        </ul>
+        </PricingGrid>
         <p className="site-note" data-reveal>{PRICING.note}</p>
       </div>
     </section>
@@ -458,21 +429,30 @@ function Faq() {
   );
 }
 
+/** The MyUI CTA section (Dark). The glow behind it is site decoration; the wrapper passes the pointer position on. */
 function FinalCta() {
   const ref = usePointerVars<HTMLDivElement>();
   return (
-    <section className="site-section site-container" aria-labelledby="cta-title">
-      <div ref={ref} className="site-cta" data-reveal data-theme="dark">
-        <div className="site-aurora site-aurora--calm" aria-hidden="true"><i /><i /><i /></div>
-        <h2 id="cta-title" className="site-h2">{CTA.title}</h2>
-        <p className="site-lead">{CTA.text}</p>
-        <div className="site-cta__install"><CopyInput label={HERO.installLabel} hideLabel value={INSTALL} /></div>
-        <div className="site-hero__actions">
-          <LinkButton href={LINKS.storybook} size="lg" hierarchy="accent" iconTrailing={<ArrowRight aria-hidden="true" />}>{CTA.primary}</LinkButton>
-          <LinkButton href={LINKS.github} size="lg" hierarchy="secondary">{CTA.secondary}</LinkButton>
-        </div>
+    <div className="site-section site-container">
+      <div ref={ref} className="site-cta-wrap" data-reveal>
+        <CtaSection
+          className="site-cta"
+          tone="dark"
+          titleId="cta-title"
+          title={CTA.title}
+          description={CTA.text}
+          actions={
+            <>
+              <LinkButton href={LINKS.storybook} size="lg" hierarchy="accent" iconTrailing={<ArrowRight aria-hidden="true" />}>{CTA.primary}</LinkButton>
+              <LinkButton href={LINKS.github} size="lg" hierarchy="secondary">{CTA.secondary}</LinkButton>
+            </>
+          }
+        >
+          <div className="site-aurora site-aurora--calm" aria-hidden="true"><i /><i /><i /></div>
+          <div className="site-cta__install"><CopyInput label={HERO.installLabel} hideLabel value={INSTALL} /></div>
+        </CtaSection>
       </div>
-    </section>
+    </div>
   );
 }
 
@@ -495,7 +475,7 @@ export function App() {
   useLogoEyes();
   return (
     <div className="rb-root site" id="top">
-      <a className="site-skip" href="#main">{UI.skip}</a>
+      <SkipLink>{UI.skip}</SkipLink>
       <SiteHeader look={look} />
       <main id="main" tabIndex={-1}>
         <Hero />
@@ -521,18 +501,22 @@ export function NotFoundPage() {
   useLogoEyes();
   return (
     <div className="rb-root site" id="top">
-      <a className="site-skip" href="#main">{UI.skip}</a>
+      <SkipLink>{UI.skip}</SkipLink>
       <SiteHeader look={look} base="/" />
       <main id="main" tabIndex={-1} className="site-404">
-        <div className="site-404__inner">
-          <p className="site-eyebrow">{NOT_FOUND.eyebrow}</p>
-          <h1 className="site-h2">{NOT_FOUND.title}</h1>
-          <p className="site-lead">{NOT_FOUND.text}</p>
-          <div className="site-404__actions">
-            <LinkButton href="/" size="lg">{NOT_FOUND.home}</LinkButton>
-            <LinkButton href={LINKS.storybook} size="lg" hierarchy="secondary">{NOT_FOUND.docs}</LinkButton>
-          </div>
-        </div>
+        <HeroSection
+          className="site-404__inner"
+          titleId="not-found-title"
+          badge={<p className="site-eyebrow">{NOT_FOUND.eyebrow}</p>}
+          title={NOT_FOUND.title}
+          description={NOT_FOUND.text}
+          actions={
+            <>
+              <LinkButton href="/" size="lg">{NOT_FOUND.home}</LinkButton>
+              <LinkButton href={LINKS.storybook} size="lg" hierarchy="secondary">{NOT_FOUND.docs}</LinkButton>
+            </>
+          }
+        />
       </main>
       <SiteFooter base="/" />
     </div>

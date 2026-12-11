@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+- **Product site**: myui.nl is now built from MyUI components: SkipLink, SectionHeader (Center, lg, with eyebrow) above every section, Hero (Split), StatGroup, IconList, FeatureGrid with Feature item cards (Why MyUI, the three steps and the brand skill flow), CodeBlock, PricingGrid with PricingCard, CtaSection (Dark), and Hero on the 404 page. The page looks the same as before: screenshots of every section, in Light and Dark, in Iris, Forest and Berry and from phone to desktop, match the previous version down to the pixel, apart from sub-pixel edges of letters.
+- The effects stay site code: the spotlight on the cards, the glow and grid behind the hero and the CTA, the tilt of the example screen, the numbers that count up, the rise and reveal animations and the hover lift. Wrappers around the components pass the pointer position on.
+- `site.css` gives the components the larger marketing look of the site (heading sizes, leads, gaps) through component tokens and a few overrides, and drops the rules it no longer needs.
+
 ### Added
 - **Marketing components**, in Figma and React, so a marketing page such as myui.nl can be built from the library alone:
   - `Hero`: the first section of a page, centered or split (text next to an image from 900 px). The media height is a responsive token (`--hero-media-height`, 560 px wide, 240 px on a phone).
