@@ -35,7 +35,13 @@ jobs:
       # The product site (site/) uses the library from source: a breaking change in a component shows up here.
       - run: npm run site:build
       - run: npm run build-storybook
-      - run: npx playwright install --with-deps chromium webkit
+      # The runner image has a Microsoft apt source that sometimes answers 403 and breaks "apt-get update".
+      # We need nothing from it, so remove it, and try the install up to three times.
+      - name: Install Playwright browsers
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          for i in 1 2 3; do npx playwright install --with-deps chromium webkit && exit 0; echo "Install failed, try $i of 3"; sleep 20; done
+          exit 1
       - run: npm run test:browser
 
   # axe on every story in Light and Dark and in Iris, Forest and Berry (check of 17 November). Runs next to build.
@@ -51,5 +57,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build-storybook
-      - run: npx playwright install --with-deps chromium
+      # The runner image has a Microsoft apt source that sometimes answers 403 and breaks "apt-get update".
+      # We need nothing from it, so remove it, and try the install up to three times.
+      - name: Install Playwright browsers
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          for i in 1 2 3; do npx playwright install --with-deps chromium && exit 0; echo "Install failed, try $i of 3"; sleep 20; done
+          exit 1
       - run: npm run check:a11y -- --workers 4

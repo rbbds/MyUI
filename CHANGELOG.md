@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Fixed
+- **CI**: the a11y job (and sometimes build) failed before any test ran, because `playwright install --with-deps` stopped on a 403 from a Microsoft package source on the GitHub runner. The workflow now removes that source, which MyUI does not need, and tries the install up to three times.
+
+### Fixed
 - **Product site**: pausing the moving list of components made the whole list and the pause button disappear. The scroll reveal set a class that React removed as soon as the list changed its own class. It now uses the attribute `data-revealed`. The same fix covers the two videos when you turn your phone.
 
 ### Added
