@@ -21,6 +21,8 @@ export const DEFAULT_TEXT_LABELS = {
   'countrySelect.placeholder': 'Choose a country',
   'countrySelect.preferredLabel': 'Popular',
   'dateRangePicker.placeholder': 'Choose a period',
+  'multiSelect.emptyText': 'No results',
+  'multiSelect.placeholder': 'Choose or type to search',
   'notificationButton.label': 'Notifications',
   'notificationPanel.title': 'Notifications',
   'promoCode.label': 'Discount code',

@@ -1,6 +1,6 @@
 # Figma binding scan
 
-File: MyUI Design System. Scanned 2026-12-11T10:27:00.990Z with `scripts/figma-binding-scan.js` (read-only): 129 pages, 71201 layers, 1473 component tokens.
+File: MyUI Design System. Scanned 2026-12-11T12:27:39.516Z with `scripts/figma-binding-scan.js` (read-only): 130 pages, 71809 layers, 1475 component tokens.
 Counted: layer fields, fills, strokes, effects and text ranges (also hidden layers in instances), aliases and styles.
 
 | Check | Result |
