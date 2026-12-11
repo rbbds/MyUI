@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- **Product site**: pausing the moving list of components made the whole list and the pause button disappear. The scroll reveal set a class that React removed as soon as the list changed its own class. It now uses the attribute `data-revealed`. The same fix covers the two videos when you turn your phone.
+
 ### Added
 - **Templates**: Log in, Sign up, Forgot password (with the "Check your email" state after sending) and Not found (404), in Figma and in Storybook. The auth pages have no header or footer and use a new layout token for their width: `--layout-screen-size-container-size-auth-container-max-width` (400 px). In Storybook, Forgot password moves focus to the new title after sending, and the alert is announced.
 - **Product site**: a 404 page (`site/404.html`) with the same header and footer as the home page. Vercel shows it for any address that does not exist. Links in its header and footer lead to the sections of the home page.

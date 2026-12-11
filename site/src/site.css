@@ -40,7 +40,7 @@ main:focus { outline: none; }
 @keyframes site-rise { from { opacity: 0; transform: translateY(24px); } }
 .js .site-rise { animation: site-rise .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 90ms); }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
+.js [data-reveal][data-revealed] { opacity: 1; transform: none; }
 /* Theme and style switch: the new look grows as a circle (see hooks.ts). */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
@@ -110,7 +110,7 @@ main:focus { outline: none; }
 /* ---------- Why: cards with a spotlight that follows the pointer ---------- */
 .site-bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--base-spacing-6); margin: 0; padding: 0; list-style: none; }
 .site-spot { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--base-spacing-3); padding: var(--base-spacing-8); border: var(--base-border-width-containers-default) solid var(--base-color-border-secondary); border-radius: var(--base-radius-containers-lg); background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -40%), var(--base-color-surface-brand-subtle), transparent 65%), var(--base-color-surface-primary); box-shadow: var(--shadow-xs); }
-.js .site-spot.is-visible { transition: transform .22s, box-shadow .22s, border-color .22s; transition-delay: 0s; }
+.js .site-spot[data-revealed] { transition: transform .22s, box-shadow .22s, border-color .22s; transition-delay: 0s; }
 .site-spot:hover { transform: translateY(-4px); border-color: var(--base-color-border-brand); box-shadow: var(--shadow-lg); }
 .site-spot .rb-featured-icon { margin-bottom: var(--base-spacing-2); }
 
@@ -124,7 +124,7 @@ main:focus { outline: none; }
 .site-video__play svg { width: var(--base-spacing-8); height: var(--base-spacing-8); margin-left: var(--base-spacing-1); }
 @keyframes site-ring { from { transform: scale(1); opacity: .5; } to { transform: scale(1.9); opacity: 0; } }
 .site-video__play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--base-color-border-brand); opacity: 0; }
-.js .site-video.is-visible .site-video__play::after { animation: site-ring 1.6s ease-out 3; }
+.js .site-video[data-revealed] .site-video__play::after { animation: site-ring 1.6s ease-out 3; }
 
 /* ---------- Try it ---------- */
 .site-try { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--base-spacing-6); }
@@ -239,7 +239,7 @@ main:focus { outline: none; }
 /* ---------- Less motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .site-rise, .js .site-video.is-visible .site-video__play::after { animation: none; }
+  .js .site-rise, .js .site-video[data-revealed] .site-video__play::after { animation: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .site-stage__tilt, .site-float, .site-aurora i, .site .myui-logo__pupil { transition: none; }
   .site-spot:hover, .site-plan:hover, .site-swatch:hover { transform: none; }
