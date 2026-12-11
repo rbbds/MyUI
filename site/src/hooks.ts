@@ -74,13 +74,17 @@ export function useLook() {
   return { theme, setTheme, brand, setBrand, color, setColor };
 }
 
-/** Adds .is-visible to every [data-reveal] element when it scrolls into view. One observer for the page. */
+/**
+ * Sets data-revealed on every [data-reveal] element when it scrolls into view. One observer for the page.
+ * An attribute and not a class: React rewrites className when a component changes its own classes
+ * (for example the marquee when you pause it), and a class set here would be lost, so the block would disappear.
+ */
 export function useReveal() {
   useEffect(() => {
     const items = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-    if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-visible')); return; }
+    if (!('IntersectionObserver' in window)) { items.forEach((el) => el.setAttribute('data-revealed', '')); return; }
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      for (const e of entries) if (e.isIntersecting) { e.target.setAttribute('data-revealed', ''); io.unobserve(e.target); }
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach((el) => io.observe(el));
     return () => io.disconnect();
