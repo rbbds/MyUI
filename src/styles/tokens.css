@@ -851,10 +851,12 @@
 --button-tertiary-surface-pressed:var(--color-surface-active);
 --code-block-border:var(--color-border-secondary);
 --code-block-border-width:var(--border-width-containers-default);
+--code-block-copy-offset:var(--spacing-2);
 --code-block-foreground-code:var(--color-foreground-primary);
 --code-block-foreground-label:var(--color-foreground-primary);
 --code-block-gap:var(--spacing-2);
 --code-block-padding:var(--spacing-4);
+--code-block-padding-copy:var(--spacing-12);
 --code-block-radius:var(--border-radius-containers-sm);
 --code-block-surface:var(--color-surface-secondary);
 --cta-section-actions-gap:var(--spacing-3);

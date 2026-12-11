@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+- **CodeBlock**: without a `label`, the copy button now sits in the top right corner of the code instead of on a row of its own. The code keeps room for it on the right. Two new tokens: `--code-block-copy-offset` (8 px) and `--code-block-padding-copy` (48 px). New story: No label.
+- Figma: Code block is a component set with the variant `Show label` (True, False) instead of the boolean. False has the copy button in the corner. The copy button now has its real size (Button icon sm, 36 px), as in React.
+- The product site drops its own corner rule for the step code: the component does it now.
+- Figma binding scan of 11 December 2026: 129 pages, 71,201 layers, 1,473 component tokens, none without a binding.
+
 ### Added
 - **Product site**: the code blocks have a copy button: "Your code" in Try it and the three steps. The steps have no visible label, so their button sits in the top right corner of the code and is named after the step ("Copy code: Install").
 

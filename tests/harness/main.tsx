@@ -122,6 +122,7 @@ const scenarios: Record<string, ReactNode> = {
       <IconList divided><IconListItem lead="One look.">Same everywhere.</IconListItem><IconListItem>Second.</IconListItem></IconList>
       <CtaSection tone="dark" titleId="cta-t" title="Ready?" actions={<button type="button">Go</button>} />
       <CodeBlock label="Install" code="npm install @rbbds/ui" />
+      <CodeBlock code="npm run build" labels={{ region: 'Build: code example', copy: 'Copy code: Build' }} />
     </main>
   </div>,
   'chart-2': <div style={{ width: 480 }}><div data-testid="area"><Chart type="area" categories={['Q1', 'Q2', 'Q3']} series={[{ label: 'Visitors', values: [20, 60, 40] }]} max={100} summary="Visitors peaked in Q2." /></div><div data-testid="stacked"><Chart type="stacked-column" categories={['Q1', 'Q2']} series={[{ label: 'Online', values: [30, 60] }, { label: 'In store', values: [10, 40] }]} summary="Q2 doubled." /></div><div data-testid="pie"><Chart type="pie" segments={[{ label: 'Direct', value: 60 }, { label: 'Other', value: 40, remainder: true }]} total="100" summary="Most orders are direct." /></div><div data-testid="metric"><MetricCard label="Revenue" value="€24k" sparkline={[1, 3, 2, 5]} /></div></div>,

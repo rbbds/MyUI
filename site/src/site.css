@@ -148,10 +148,6 @@ main:focus { outline: none; }
 .site-step { --feature-item-gap: var(--base-spacing-3); --feature-item-text-gap: var(--base-spacing-3); }
 .site-step .rb-feature__text, .site-step .rb-feature__body { display: flex; flex-direction: column; flex: 1; align-self: stretch; gap: var(--base-spacing-3); }
 .site-step .rb-code-block { margin-top: auto; }
-/* The step code has no visible label: the copy button sits in the top right corner of the code. */
-.site-step .rb-code-block { position: relative; }
-.site-step .rb-code-block__header { position: absolute; top: var(--base-spacing-2); right: var(--base-spacing-2); }
-.site-step .rb-code-block__pre { padding-right: var(--base-spacing-12); }
 .site-step .rb-feature__number { font-family: var(--text-body-paragraph-bold-font-family); }
 
 /* ---------- Components ---------- */
