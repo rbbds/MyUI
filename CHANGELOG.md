@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.14.0 (12 December 2026)
 
 ### Added
 - **MultiSelect** (Form inputs): choose more than one option from a list with search. Chosen options show as tags in the field, each with a remove button, and the field grows to more lines. The list stays open after a choice; Enter or a click adds or removes an option, Backspace in an empty search removes the last tag. A live region announces the result count and "… added." or "… removed.". `name` gives one hidden input per value, and `required` needs at least one choice. Options are the same as Combobox (`icon`, `group`, `keywords`, `disabled`). New labels `multiSelect` and texts `multiSelect.placeholder` and `multiSelect.emptyText`, also in nl-NL.
