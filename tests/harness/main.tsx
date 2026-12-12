@@ -13,7 +13,7 @@ import { ProductGallery } from '../../src/components/Commerce/Product';
 import { useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../../src/styles/index.css';
-import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing } from '../../src';
+import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing } from '../../src';
 import { Info } from 'lucide-react';
 import { nlNL } from '../../src/locales/nl-NL';
 
@@ -156,6 +156,7 @@ const scenarios: Record<string, ReactNode> = {
   'modal-combobox': <InModal><Combobox label="Country" options={options} /></InModal>,
   'modal-toast': <InModal toast />,
   combobox: <Combobox label="Country" options={options} />,
+  'multi-select': <form onSubmit={(e) => e.preventDefault()}><MultiSelect label="Skills" name="skills" placeholder="Choose skills" options={[{ value: 'ds', label: 'Design systems' }, { value: 'ux', label: 'UX writing' }, { value: 'a11y', label: 'Accessibility', keywords: ['WCAG'] }, { value: 'figma', label: 'Figma' }, { value: 'cobol', label: 'COBOL', disabled: true }]} required /><button type="submit">Send</button></form>,
   'popover-focus': <><Popover title="Help" trigger={<Button hierarchy="secondary">Info</Button>}>Text</Popover><Button>After</Button></>,
   'modal-clip': (
     <InModal>

@@ -11,6 +11,7 @@ import type { DEFAULT_CAROUSEL_LABELS } from '../components/Content/Carousel';
 import type { DEFAULT_FILE_UPLOAD_ITEM_LABELS, DEFAULT_FILE_UPLOAD_LABELS, DEFAULT_TABLE_CARD_LABELS } from '../components/Content/Content';
 import type { DEFAULT_AVATAR_GROUP_LABELS, DEFAULT_AVATAR_LABELS, DEFAULT_TAG_LABELS } from '../components/Display/Display';
 import type { DEFAULT_COMBOBOX_LABELS } from '../components/Form/Combobox';
+import type { DEFAULT_MULTI_SELECT_LABELS } from '../components/Form/MultiSelect';
 import type { DEFAULT_CALENDAR_LABELS, DEFAULT_DATE_PICKER_LABELS } from '../components/Form/DatePicker';
 import type { DEFAULT_INPUT_LABELS } from '../components/Form/Input';
 import type { DEFAULT_RANGE_SLIDER_LABELS } from '../components/Form/RangeSlider';
@@ -55,6 +56,7 @@ export interface LabelSets {
   checklist: typeof DEFAULT_CHECKLIST_LABELS;
   checklistItem: typeof DEFAULT_CHECKLIST_ITEM_LABELS;
   combobox: typeof DEFAULT_COMBOBOX_LABELS;
+  multiSelect: typeof DEFAULT_MULTI_SELECT_LABELS;
   commandMenu: typeof DEFAULT_COMMAND_MENU_LABELS;
   codeBlock: typeof DEFAULT_CODE_BLOCK_LABELS;
   copyInput: typeof DEFAULT_COPY_INPUT_LABELS;

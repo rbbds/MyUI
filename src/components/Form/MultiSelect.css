@@ -1,0 +1,4 @@
+.rb-multiselect__control{align-items:center}
+.rb-multiselect__values{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:var(--multi-select-row-gap) var(--multi-select-tag-gap);min-width:0}
+.rb-multiselect__input{flex:1 1 8ch;min-width:8ch}
+.rb-multiselect__tag{max-width:100%}

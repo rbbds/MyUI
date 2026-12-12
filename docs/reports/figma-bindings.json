@@ -1,10 +1,10 @@
 {
   "file": "MyUI Design System",
-  "scannedAt": "2026-12-11T10:27:00.990Z",
+  "scannedAt": "2026-12-11T12:27:39.516Z",
   "script": "scripts/figma-binding-scan.js",
-  "pages": 129,
-  "nodes": 71201,
-  "componentTokens": 1473,
+  "pages": 130,
+  "nodes": 71809,
+  "componentTokens": 1475,
   "unbound": [],
   "codeSyntaxMismatch": [],
   "exceptions": [

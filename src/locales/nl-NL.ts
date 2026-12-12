@@ -88,6 +88,7 @@ export const nlNL: CompleteLocale = {
     checklistItem: { done: 'Klaar' },
 
     // Forms
+    multiSelect: { count: (count) => `${count} ${count === 1 ? 'resultaat' : 'resultaten'}`, required: 'Kies minstens één optie uit de lijst.', toggle: 'Toon opties', added: (label) => `${label} toegevoegd.`, removed: (label) => `${label} verwijderd.`, remove: (label) => `${label} verwijderen` },
     combobox: { count: (count) => `${count} ${count === 1 ? 'resultaat' : 'resultaten'}`, required: 'Kies een optie uit de lijst.', toggle: 'Toon opties' },
     calendar: {
       previous: 'Vorige maand', next: 'Volgende maand',
@@ -159,6 +160,8 @@ export const nlNL: CompleteLocale = {
     'countrySelect.placeholder': 'Kies een land',
     'countrySelect.preferredLabel': 'Veelgekozen',
     'dateRangePicker.placeholder': 'Kies een periode',
+    'multiSelect.emptyText': 'Geen resultaten',
+    'multiSelect.placeholder': 'Kies of typ om te zoeken',
     'notificationButton.label': 'Meldingen',
     'notificationPanel.title': 'Meldingen',
     'promoCode.label': 'Kortingscode',

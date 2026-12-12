@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **MultiSelect** (Form inputs): choose more than one option from a list with search. Chosen options show as tags in the field, each with a remove button, and the field grows to more lines. The list stays open after a choice; Enter or a click adds or removes an option, Backspace in an empty search removes the last tag. A live region announces the result count and "… added." or "… removed.". `name` gives one hidden input per value, and `required` needs at least one choice. Options are the same as Combobox (`icon`, `group`, `keywords`, `disabled`). New labels `multiSelect` and texts `multiSelect.placeholder` and `multiSelect.emptyText`, also in nl-NL.
+- Tokens: `--multi-select-tag-gap` and `--multi-select-row-gap`.
+- Figma: page Multi-select with State Placeholder, Filled, Focus, Open, Error and Disabled, a base with Show tag 1 to 3 (exposed Tag instances), an Example and a Docs frame.
+- Figma binding scan of 11 December 2026: 130 pages, 71,809 layers, 1,475 component tokens, none without a binding.
+
 ## 1.13.0 (11 December 2026)
 
 ### Added
