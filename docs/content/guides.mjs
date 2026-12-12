@@ -293,6 +293,14 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.14.0',
+    items: [
+      'New component Multi-select (Form inputs): State Placeholder, Filled, Focus, Open, Error and Disabled. Chosen options are Tag instances in the field (Show tag 1 to 3, exposed instances); the field grows to more lines.',
+      'New variables component-tokens/forms/multi-select/tag-gap and row-gap.',
+      'Combobox: the Docs frame links to Multi-select.',
+    ],
+  },
+  {
     version: '1.13.0',
     items: [
       'New category Marketing with Hero, Feature item, Pricing card, Testimonial, Stat, Icon list and CTA section, each with an Example and a Docs frame.',
