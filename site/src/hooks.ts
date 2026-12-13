@@ -304,3 +304,32 @@ export function useLogoEyes() {
     };
   }, []);
 }
+
+const SPONSOR_KEY = 'myui-sponsor-asked';
+/**
+ * Shows the sponsor thank-you once per visitor, after the first copy of an install command or code
+ * example on the site. It waits a moment, so the "Copied" message is read first.
+ */
+export function useSponsorToast(delay = 1200) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (store.get(SPONSOR_KEY)) return;
+    let timer: number | undefined;
+    const onClick = (e: Event) => {
+      const button = (e.target as Element | null)?.closest('.rb-copy__row button, .rb-code-block__header button');
+      if (!button || store.get(SPONSOR_KEY)) return;
+      store.set(SPONSOR_KEY, '1');
+      timer = window.setTimeout(() => setOpen(true), delay);
+      document.removeEventListener('click', onClick, true);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => { document.removeEventListener('click', onClick, true); window.clearTimeout(timer); };
+  }, [delay]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+  return { open, close: () => setOpen(false) };
+}
