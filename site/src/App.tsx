@@ -1,16 +1,16 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import {
-  Accessibility, ArrowRight, Clock, Code, FileUp, ListChecks, Moon, Package, Volume2, VolumeX, Palette, Pause, PenTool, Play, RotateCcw,
+  Accessibility, ArrowRight, Clock, Code, FileUp, Heart, ListChecks, Moon, Package, Volume2, VolumeX, Palette, Pause, PenTool, Play, RotateCcw,
   Smartphone, Sparkles, Sun, WandSparkles,
 } from 'lucide-react';
 import {
   Accordion, Badge, Button, ButtonGroup, ButtonIcon, CodeBlock, CopyInput, CtaSection, FeatureGrid, FeatureItem, FeaturedIcon, Footer, Header, Hero as HeroSection,
-  IconList, IconListItem, LinkButton, PricingCard, PricingGrid, SectionHeader, SkipLink, Stat as StatItem, StatGroup, Tag, cx,
+  IconList, IconListItem, LinkButton, PricingCard, PricingGrid, SectionHeader, SkipLink, Stat as StatItem, StatGroup, Tag, Toast, ToastRegion, cx,
 } from '@rbbds/ui';
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
-import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, NOT_FOUND, PRICING, REASONS, SKILL_VIDEO, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
-import { reducedMotion, useCountUp, useDeviceMotionVars, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, type BrandStyle } from './hooks';
+import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, NOT_FOUND, PRICING, REASONS, SKILL_VIDEO, SPONSOR, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
+import { reducedMotion, useCountUp, useDeviceMotionVars, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, useSponsorToast, type BrandStyle } from './hooks';
 import { ComponentTabs, HeroShowcase, MiniPreview } from './Showcase';
 
 type Look = ReturnType<typeof useLook>;
@@ -492,7 +492,28 @@ export function App() {
         <FinalCta />
       </main>
       <SiteFooter />
+      <SponsorToast />
     </div>
+  );
+}
+
+/** A thank-you after the first copy of an install command or code example: once per visitor, not a dialog, closes with the button or Escape. */
+function SponsorToast() {
+  const { open, close } = useSponsorToast();
+  return (
+    <ToastRegion>
+      {open && (
+        <Toast
+          color="brand"
+          icon={<Heart />}
+          title={SPONSOR.title}
+          onClose={close}
+          actions={<LinkButton href={LINKS.sponsor} hierarchy="link" size="sm" onClick={close}>{SPONSOR.action}</LinkButton>}
+        >
+          {SPONSOR.text}
+        </Toast>
+      )}
+    </ToastRegion>
   );
 }
 

@@ -230,6 +230,13 @@ export const CTA = {
   secondary: 'View on GitHub',
 };
 
+/** The thank-you toast after the first copy of an install command or code example. */
+export const SPONSOR = {
+  title: 'Thanks for trying MyUI',
+  text: 'MyUI is free and stays free. Does it save you time?',
+  action: 'Sponsor the work on GitHub',
+};
+
 export const FOOTER = {
   tagline: 'Eyes on every detail',
   groups: [
