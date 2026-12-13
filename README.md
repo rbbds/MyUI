@@ -86,7 +86,7 @@ import { nlNL } from '@rbbds/ui/locales/nl-NL';
 
 ### Not in MyUI yet
 
-A postcode API for street and city, and payment logos. Ask before you build one of these yourself, so it can become part of MyUI.
+Charts, a carousel for product rows, a postcode API for street and city, and payment logos. Ask before you build one of these yourself, so it can become part of MyUI.
 
 ### Questions and bugs
 
@@ -127,9 +127,9 @@ The build also writes `dist/tokens.json` (import `@rbbds/ui/tokens.json`): every
 | Selection | `Checkbox`, `Radio`, `RadioGroup`, `Toggle`, `SelectionCard`, `SelectionCardGroup` |
 | Display | `Badge`, `Tag`, `Avatar`, `AvatarGroup`, `Divider`, `FeaturedIcon`, `Spinner`, `Skeleton`, `Kbd`, `ProgressBar`, `Tooltip`, `StatusIndicator` |
 | Feedback and overlays | `Alert`, `Banner`, `Toast`, `ToastRegion`, `Modal`, `Slideout`, `Popover`, `DropdownMenu`, `CommandMenu` |
-| Navigation | `Header`, `MegaMenu`, `MobileNav`, `Sidebar`, `DualSidebar`, `SidebarUser`, `Tabs`, `Breadcrumbs`, `Pagination`, `NavItem`, `Stepper`, `BottomNavigation`, `Footer`, `LinkProvider` |
-| Content | `Card`, `Carousel`, `Accordion`, `EmptyState`, `FileUpload`, `FileUploadItem`, `TableCard`, `Table`, `TableHeader`, `PersonCell`, `TableToolbar`, `TableBulkActions` |
-| Dashboards and portals | `PageHeader`, `SectionHeader`, `MetricCard`, `Chart`, `DescriptionList`, `DocumentList`, `ActivityFeed`, `NotificationButton`, `NotificationPanel`, `SettingsSection`, `Checklist` |
+| Navigation | `Header`, `MegaMenu`, `MobileNav`, `Sidebar`, `DualSidebar`, `SidebarUser`, `Tabs`, `Breadcrumbs`, `Pagination`, `NavItem`, `Stepper`, `BottomNavigation`, `LinkProvider` |
+| Content | `Card`, `Accordion`, `EmptyState`, `FileUpload`, `FileUploadItem`, `TableCard`, `Table`, `TableHeader`, `PersonCell`, `TableToolbar`, `TableBulkActions` |
+| Dashboards and portals | `PageHeader`, `MetricCard`, `DescriptionList`, `DocumentList`, `ActivityFeed`, `NotificationButton`, `NotificationPanel`, `SettingsSection`, `Checklist` |
 | E-commerce | `ProductCard`, `ProductGrid`, `Price`, `Rating`, `QuantityStepper`, `StockIndicator`, `ProductGallery`, `VariantPicker`, `AddToCart`, `TierPricingTable`, `CartItem`, `CartSummary`, `PromoCode`, `CartButton`, `MiniCart`, `AddressFields`, `FilterGroup`, `ActiveFilters` |
 | Flags (`@rbbds/ui/flags`) | `Flag`, `CountrySelect` |
 
@@ -155,6 +155,10 @@ MyUI follows semantic versioning (see Getting started / Versioning in Storybook)
 3. Give the Figma file the same version number on the How to use page and publish the library.
 
 Trusted publishing is set up once on npmjs.com (package settings > Trusted publisher: GitHub Actions, `rbbds/MyUI`, `publish.yml`). Version 1.0.0 was published by hand, because npm can only add a trusted publisher to a package that exists.
+
+## Support MyUI
+
+The React library is free and open source. If it saves you time, you can [sponsor the work on GitHub Sponsors](https://github.com/sponsors/rbbds). It is a thank you: sponsors do not get extra features or support.
 
 ## License
 
