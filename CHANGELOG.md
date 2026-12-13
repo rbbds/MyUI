@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- CI and publishing: `actions/checkout` and `actions/setup-node` to v5 and `actions/upload-artifact` to v6. These run on Node 24, so the warning about Node 20 is gone. No change to the package.
+
 ## 1.14.0 (12 December 2026)
 
 ### Added
