@@ -170,7 +170,7 @@ Trusted publishing is set up once on npmjs.com (package settings > Trusted publi
 
 ## Support MyUI
 
-The React library is free and open source. If it saves you time, you can [sponsor the work on GitHub Sponsors](https://github.com/sponsors/rbbds). It is a thank you: sponsors do not get extra features or support.
+MyUI is free and open source: the Figma file and the React library. If it saves you time, you can [sponsor the work on GitHub Sponsors](https://github.com/sponsors/rbbds). It is a thank you: sponsors do not get extra features or support.
 
 ## License
 

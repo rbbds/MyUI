@@ -45,7 +45,7 @@ export const NAV = [
 ];
 
 export const HERO = {
-  badge: 'The React library is free and open source',
+  badge: 'Free and open source, for Figma and React',
   titleStart: 'One system,',
   titleAccent: 'many faces.',
   text: 'MyUI is a white label design system for Figma and React. Pick a style, add your brand colors, fonts and logo, and start building.',
@@ -58,7 +58,7 @@ export const STATS = [
   { value: 80, suffix: '+', label: 'components' },
   { value: 3, suffix: '', label: 'styles to start from' },
   { value: 2, suffix: '', label: 'themes: light and dark' },
-  { value: 0, prefix: '€', suffix: '', label: 'for the React library' },
+  { value: 0, prefix: '€', suffix: '', label: 'for Figma and React' },
 ];
 
 /** The short "why" for companies, right under the hero. Keep it to five lines. */
@@ -71,7 +71,7 @@ export const REASONS = {
     { lead: 'One system, many brands.', text: 'Each brand gets its own colors, fonts and dark mode. The components stay the same.' },
     { lead: 'Design and code stay in sync.', text: 'Designers and developers use the same components, names and tokens.' },
     { lead: 'Accessible from the start.', text: 'Keyboard, focus and contrast are built in, so you fix less afterwards.' },
-    { lead: 'No license costs, no lock-in.', text: 'The React library is free and open source. The code is yours to use.' },
+    { lead: 'No license costs, no lock-in.', text: 'The Figma file and the React library are free and open source. They are yours to use.' },
   ],
 };
 
@@ -80,7 +80,7 @@ export const WHY = {
   title: 'Build the product. Not the buttons.',
   text: 'Most teams build the same components again for every client. MyUI gives you one base that takes on any brand.',
   items: [
-    { icon: 'code', title: 'Free and open source in React', text: '80+ components in React and TypeScript, with an MIT license. Install from npm and use it in any project, also for clients.' },
+    { icon: 'code', title: 'Free and open source', text: '80+ components in Figma and in React with TypeScript, with an MIT license. Use them in any project, also for clients.' },
     { icon: 'palette', title: 'One brand layer', text: 'Change colors, fonts, corner radius and border width in one place. Every component follows.' },
     { icon: 'figma', title: 'Figma and code match', text: 'The same components, the same names and the same tokens. What you design is what you build.' },
     { icon: 'accessibility', title: 'Accessible from the start', text: 'Keyboard use, focus and screen reader names are built in. Every component is checked with axe, in light and in dark.' },
@@ -219,13 +219,13 @@ export const FAQ = {
     { id: 'a11y', q: 'Is MyUI accessible?', a: 'Accessibility is part of every component: keyboard use, focus, screen reader names and contrast. We test every component with axe, in light and dark and in all three styles. A test can not find everything, so always check your own pages too.' },
     { id: 'feedback', q: 'How can I share my feedback?', a: 'We would love to hear how you use MyUI. Share it in GitHub Discussions, in the category Testimonials. With your permission, we show your words on this site. Found a bug? Report it on GitHub.' },
     { id: 'sponsor', q: 'Can I support MyUI?', a: 'Yes, and thank you. MyUI is free and open source. If it saves you time, you can sponsor the work on GitHub Sponsors, once or every month. It is a thank you: sponsors do not get extra features or support.' },
-    { id: 'support', q: 'Do I get support and updates?', a: 'Updates arrive when they are ready, and the changelog shows what changed. There is no personal support. Did you find a bug in the React library? Report it on GitHub.' },
+    { id: 'support', q: 'Do I get support and updates?', a: 'Updates arrive when they are ready, and the changelog shows what changed. There is no personal support. Did you find a bug? Report it on GitHub.' },
   ],
 };
 
 export const CTA = {
-  title: 'Start with the free React library',
-  text: 'Install MyUI, pick a style and build your first page today.',
+  title: 'Start with MyUI, for free',
+  text: 'Install the React library or open the Figma file, pick a style and build your first page today.',
   primary: 'Open the docs',
   secondary: 'View on GitHub',
 };
