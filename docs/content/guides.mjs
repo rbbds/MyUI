@@ -11,11 +11,11 @@ export const guides = [
       {
         heading: '1. Add the library to your files',
         steps: [
-          'Put the MyUI file in your own Figma team, for example by importing the .fig file.',
-          'Publish it as a library: Assets panel > Libraries > Publish.',
+          'Open MyUI on Figma Community (the link is on myui.nl) and click Open in Figma. Figma puts a copy in your drafts.',
+          'Move the copy to your team and publish it as a library: Assets panel > Libraries > Publish.',
           'In your project file, turn the library on: Assets panel > Libraries > MyUI.',
         ],
-        note: 'What you can publish depends on your Figma plan. Check the plan details on figma.com.',
+        note: 'MyUI is free, with an MIT license. The file uses variable modes, so you need a paid Figma plan (Professional or higher). What you can publish depends on your plan. Check the plan details on figma.com.',
       },
       {
         heading: '2. Pick a style and a theme',
@@ -73,8 +73,17 @@ export const guides = [
         heading: '7. Updates',
         paragraphs: [
           'Each update comes with a version number and a changelog. Read the changelog first: it says what changed and if you need to do something.',
-          'Put the new file in your team and publish it. In your project files, use Swap library in the Libraries panel to move to the new file. Then accept the updates in the Assets panel.',
+          'Your copy does not update by itself. Open the new version on Figma Community, move it to your team and publish it.',
+          'Did you add your own brand mode? Add it to the new file too, with the values from figma-brand.json. Do this before you swap.',
+          'In your project files, use Swap library in the Libraries panel to move to the new file. Then accept the updates in the Assets panel.',
           'See Versioning for what a major, minor or patch update means.',
+        ],
+      },
+      {
+        heading: '8. Share your feedback',
+        paragraphs: [
+          'MyUI is free. Does it help you? Tell us how you use it in GitHub Discussions, in the category Testimonials (github.com/rbbds/MyUI). With your permission, we show your words on myui.nl.',
+          'Found a bug or missing something? Open an issue on GitHub. Want to say thanks? You can sponsor the work on GitHub Sponsors. Sponsors do not get extra features or support.',
         ],
       },
     ],
@@ -168,6 +177,13 @@ export const guides = [
         codeFirst: true,
         code: 'npm outdated @rbbds/ui\nnpm install @rbbds/ui@latest',
         paragraphs: ['Read the changelog before you update. A major update can need changes in your code; the changelog lists them under Breaking. See Versioning.'],
+      },
+      {
+        heading: '10. Share your feedback',
+        paragraphs: [
+          'MyUI is free. Does it help you? Tell us how you use it in GitHub Discussions, in the category Testimonials (github.com/rbbds/MyUI). With your permission, we show your words on myui.nl.',
+          'Found a bug or missing something? Open an issue on GitHub. Want to say thanks? You can sponsor the work on GitHub Sponsors. Sponsors do not get extra features or support.',
+        ],
       },
     ],
   },
@@ -291,7 +307,7 @@ export const guides = [
   {
     id: 'licenses',
     title: 'Third-party licenses',
-    intro: 'MyUI is made by Robert Trimp and uses the MIT license. It also uses icons, flags and fonts made by others. Their licenses allow commercial use. Keep these notices when you copy, share or sell MyUI files.',
+    intro: 'MyUI is made by Robert Trimp. The Figma file and the React library both use the MIT license. MyUI also uses icons, flags and fonts made by others. Their licenses allow commercial use. Keep these notices when you copy, share or sell MyUI files.',
     sections: [
       {
         heading: 'What MyUI uses',
@@ -306,6 +322,15 @@ export const guides = [
           ],
         },
         note: 'The npm package does not include Lucide, the flags or the fonts. You install them yourself, and each package comes with its own license file.',
+      },
+      {
+        heading: 'MyUI (MIT)',
+        paragraphs: [
+          'Copyright (c) 2026 Robert Trimp. This license covers the MyUI Figma file and the React library @rbbds/ui.',
+          "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the 'Software'), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+          "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+          "THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        ],
       },
       {
         heading: 'Lucide icons (ISC)',
