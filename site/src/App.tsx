@@ -5,11 +5,11 @@ import {
 } from 'lucide-react';
 import {
   Accordion, Badge, Button, ButtonGroup, ButtonIcon, CodeBlock, CopyInput, CtaSection, FeatureGrid, FeatureItem, FeaturedIcon, Footer, Header, Hero as HeroSection,
-  IconList, IconListItem, LinkButton, PricingCard, PricingGrid, SectionHeader, SkipLink, Stat as StatItem, StatGroup, Tag, Toast, ToastRegion, cx,
+  IconList, IconListItem, LinkButton, PricingCard, PricingGrid, SectionHeader, SkipLink, Stat as StatItem, StatGroup, Table, TableCard, Tag, Toast, ToastRegion, cx,
 } from '@rbbds/ui';
 import { Logo } from '../../src/docs/brand/Logo';
 import { WHITE, brandScale, contrast } from '../../src/docs/brand/color';
-import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LINKS, NAV, NOT_FOUND, PRICING, REASONS, SKILL_VIDEO, SPONSOR, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
+import { BRAND_SKILL, COMPONENTS, CTA, FAQ, FOOTER, HERO, INSTALL, LICENSES, LINKS, NAV, NOT_FOUND, PRICING, REASONS, SKILL_VIDEO, SPONSOR, STATS, STEPS, TRY, UI, VIDEO, VIDEO_SECTION, WHY } from './content';
 import { reducedMotion, useCountUp, useDeviceMotionVars, useLogoEyes, useLook, usePointerVars, useReveal, useScrolled, useSponsorToast, type BrandStyle } from './hooks';
 import { ComponentTabs, HeroShowcase, MiniPreview } from './Showcase';
 
@@ -539,6 +539,42 @@ export function NotFoundPage() {
             </>
           }
         />
+      </main>
+      <SiteFooter base="/" />
+    </div>
+  );
+}
+
+/** The page /licenses/: the icons, flags and fonts MyUI uses, with their copyright lines and license texts. */
+export function LicensesPage() {
+  const look = useLook();
+  useLogoEyes();
+  const [overview, ...texts] = LICENSES.sections;
+  const table = overview.table!;
+  return (
+    <div className="rb-root site" id="top">
+      <SkipLink>{UI.skip}</SkipLink>
+      <SiteHeader look={look} base="/" />
+      <main id="main" tabIndex={-1} className="site-legal">
+        <div className="site-container site-container--narrow site-legal__inner">
+          <HeroSection className="site-legal__head" titleId="licenses-title" title={LICENSES.title} description={LICENSES.intro} />
+          <div className="site-legal__overview">
+            <TableCard title={overview.heading} headingLevel={2}>
+              <Table>
+                <thead><tr>{table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+                <tbody>{table.rows.map(([part, ...cells]) => <tr key={part}><td>{part}</td>{cells.map((c) => <td key={c}>{c}</td>)}</tr>)}</tbody>
+              </Table>
+            </TableCard>
+            {overview.note && <p className="site-legal__note">{overview.note}</p>}
+          </div>
+          {texts.map((s, i) => (
+            <section key={s.heading} className="site-legal__section" aria-labelledby={`license-${i}`}>
+              <h2 id={`license-${i}`} className="site-legal__title">{s.heading}</h2>
+              {s.paragraphs?.map((p) => <p key={p}>{p}</p>)}
+              {s.bullets && <ul>{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
+            </section>
+          ))}
+        </div>
       </main>
       <SiteFooter base="/" />
     </div>

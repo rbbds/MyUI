@@ -33,9 +33,9 @@ main:focus { outline: none; }
  * marketing-page look the site had before (headings, leads, gaps), so nothing changes for visitors.
  */
 .site-head { --section-header-text-gap: var(--base-spacing-3); margin-bottom: var(--base-spacing-12); }
-.site-head .rb-section-header__title, .site-cta .rb-cta__title, .site-404 .rb-hero__title { font-family: var(--text-headings-h1-font-family); font-size: var(--text-headings-h1-font-size); line-height: 1.15; font-weight: var(--text-headings-h1-font-weight); letter-spacing: -0.01em; text-wrap: balance; }
+.site-head .rb-section-header__title, .site-cta .rb-cta__title, .site-404 .rb-hero__title, .site-legal__head .rb-hero__title { font-family: var(--text-headings-h1-font-family); font-size: var(--text-headings-h1-font-size); line-height: 1.15; font-weight: var(--text-headings-h1-font-weight); letter-spacing: -0.01em; text-wrap: balance; }
 .site-reasons__intro .rb-section-header__title, .site-steps-head .rb-section-header__title { font-family: var(--text-headings-h1-font-family); font-size: var(--text-headings-h2-font-size); line-height: 1.15; font-weight: var(--text-headings-h1-font-weight); letter-spacing: -0.01em; text-wrap: balance; }
-.site-head .rb-section-header__description, .site-cta .rb-cta__description, .site-404 .rb-hero__lead { max-width: 60ch; font-family: var(--text-body-paragraph-font-family); font-size: var(--text-headings-h5-font-size); line-height: 1.5; font-weight: var(--text-body-paragraph-font-weight); text-wrap: pretty; }
+.site-head .rb-section-header__description, .site-cta .rb-cta__description, .site-404 .rb-hero__lead, .site-legal__head .rb-hero__lead { max-width: 60ch; font-family: var(--text-body-paragraph-font-family); font-size: var(--text-headings-h5-font-size); line-height: 1.5; font-weight: var(--text-body-paragraph-font-weight); text-wrap: pretty; }
 .site-head .rb-section-header__eyebrow, .site-reasons__intro .rb-section-header__eyebrow, .site-steps-head .rb-section-header__eyebrow { font-family: var(--text-body-sub-text-semibold-font-family); }
 .site-spot .rb-feature__title, .site-step .rb-feature__title, .site-flow__item .rb-feature__title { font-family: var(--text-headings-h4-font-family); font-size: var(--text-headings-h4-font-size); line-height: var(--text-headings-h4-line-height); font-weight: var(--text-headings-h4-font-weight); }
 .site-gradient-text { background: linear-gradient(100deg, var(--base-color-foreground-brand), color-mix(in oklab, var(--base-color-foreground-brand) 45%, var(--base-color-foreground-accent))); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -255,3 +255,14 @@ main:focus { outline: none; }
 /* 404 page: the message in the middle, between header and footer. */
 .site-404{display:flex;min-height:60vh;align-items:center;justify-content:center;padding:var(--layout-responsive-spacings-template-spacings-margin-top-bottom) var(--base-spacing-6)}
 .site-404__inner{--hero-padding-vertical:0px;--hero-padding-horizontal:0px;--hero-padding-vertical-mobile:0px;--hero-padding-horizontal-mobile:0px;--hero-content-max-width:var(--layout-screen-size-container-size-form-container-max-width)}
+
+/* ---------- Licenses page (/licenses/) ---------- */
+.site-legal{padding-block:var(--layout-responsive-spacings-template-spacings-margin-top-bottom)}
+.site-legal__inner{display:flex;flex-direction:column;gap:var(--base-spacing-12)}
+.site-legal__head{--hero-padding-vertical:0px;--hero-padding-horizontal:0px;--hero-padding-vertical-mobile:0px;--hero-padding-horizontal-mobile:0px}
+.site-legal__overview{display:flex;flex-direction:column;gap:var(--base-spacing-3)}
+.site-legal__note{margin:0;color:var(--base-color-foreground-tertiary);font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height)}
+.site-legal__section{display:flex;flex-direction:column;gap:var(--base-spacing-3);color:var(--base-color-foreground-secondary);font-family:var(--text-body-paragraph-font-family);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height);overflow-wrap:anywhere}
+.site-legal__section p,.site-legal__section ul{margin:0}
+.site-legal__section ul{padding-inline-start:var(--base-spacing-5);display:flex;flex-direction:column;gap:var(--base-spacing-2)}
+.site-legal__title{margin:0;color:var(--base-color-foreground-heading);font-family:var(--text-headings-h4-font-family);font-size:var(--text-headings-h4-font-size);line-height:var(--text-headings-h4-line-height);font-weight:var(--text-headings-h4-font-weight)}
