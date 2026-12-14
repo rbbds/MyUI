@@ -1,3 +1,4 @@
+import { guides } from '../../docs/content/guides.mjs';
 /**
  * All text and links of the product site live in this file.
  * Change copy here, not in the components. Language: B1 English.
@@ -243,7 +244,7 @@ export const FOOTER = {
     { title: 'Product', links: [{ label: 'Why MyUI', href: '#why' }, { label: 'Features', href: '#features' }, { label: 'Components', href: '#components' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }] },
     { title: 'Developers', links: [{ label: 'Storybook', href: LINKS.storybook }, { label: 'GitHub', href: LINKS.github }, { label: 'npm', href: LINKS.npm }, { label: 'Changelog', href: LINKS.changelog }, { label: 'Sponsor MyUI', href: LINKS.sponsor }] },
   ],
-  legal: [{ label: 'MIT license', href: LINKS.license }, { label: 'Report a bug', href: LINKS.issues }],
+  legal: [{ label: 'MIT license', href: LINKS.license }, { label: 'Third-party licenses', href: '/licenses/' }, { label: 'Report a bug', href: LINKS.issues }],
   copyright: '© 2026 Robert Trimp. Icons by Lucide. Fonts: Inter and Source Serif 4.',
 };
 
@@ -265,3 +266,6 @@ export const NOT_FOUND = {
   home: 'Go to the home page',
   docs: 'Open Storybook',
 };
+
+/** The page /licenses/: the guide "Third-party licenses" from docs/content/guides.mjs, the same text as in Storybook and Figma. */
+export const LICENSES = guides.find((g) => g.id === 'licenses')!;

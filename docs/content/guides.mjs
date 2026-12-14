@@ -288,6 +288,62 @@ export const guides = [
       },
     ],
   },
+  {
+    id: 'licenses',
+    title: 'Third-party licenses',
+    intro: 'MyUI is made by Robert Trimp and uses the MIT license. It also uses icons, flags and fonts made by others. Their licenses allow commercial use. Keep these notices when you copy, share or sell MyUI files.',
+    sections: [
+      {
+        heading: 'What MyUI uses',
+        table: {
+          head: ['Part', 'License', 'Where'],
+          rows: [
+            ['Lucide icons', 'ISC (some icons MIT, from Feather)', 'Icons in Figma, lucide-react in code'],
+            ['Country flag icons', 'MIT', 'Flag and Country select in code'],
+            ['Inter', 'SIL Open Font License 1.1', 'Text in all styles'],
+            ['Source Serif 4', 'SIL Open Font License 1.1', 'Titles in the style Forest'],
+            ['Roboto Mono', 'SIL Open Font License 1.1', 'Code text in Figma'],
+          ],
+        },
+        note: 'The npm package does not include Lucide, the flags or the fonts. You install them yourself, and each package comes with its own license file.',
+      },
+      {
+        heading: 'Lucide icons (ISC)',
+        paragraphs: [
+          'Copyright (c) 2026 Lucide Icons and Contributors. lucide.dev',
+          "Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.",
+          "THE SOFTWARE IS PROVIDED \"AS IS\" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.",
+        ],
+      },
+      {
+        heading: 'Feather icons in Lucide (MIT)',
+        paragraphs: [
+          'Copyright (c) 2013-present Cole Bemis. Some Lucide icons come from the Feather project and use this license.',
+          "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the 'Software'), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+          "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+          "THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        ],
+      },
+      {
+        heading: 'Country flag icons (MIT)',
+        paragraphs: [
+          'Copyright (c) 2020 @catamphetamine. Package country-flag-icons.',
+          "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the 'Software'), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:",
+          "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.",
+          "THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+        ],
+      },
+      {
+        heading: 'Fonts (SIL Open Font License 1.1)',
+        bullets: [
+          'Inter: Copyright 2016 The Inter Project Authors (github.com/rsms/inter).',
+          "Source Serif 4: Copyright 2014 - 2023 Adobe (adobe.com), with Reserved Font Name 'Source'. Source is a trademark of Adobe in the United States and other countries.",
+          'Roboto Mono: Copyright 2015 The Roboto Mono Project Authors (github.com/googlefonts/robotomono).',
+        ],
+        paragraphs: ['The fonts below use the SIL Open Font License 1.1. The full text is at openfontlicense.org. You can use them in any project, also a commercial one. You cannot sell the fonts on their own.'],
+      },
+    ],
+  },
 ];
 
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.

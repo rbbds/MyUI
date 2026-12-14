@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- **Product site: Third-party licenses page** (`/licenses/`): the same text as the guide, built with Hero, TableCard and Table. The footer links to it next to the MIT license.
+- **Docs: Third-party licenses**: a new guide under Getting started (Storybook) and a frame on the Figma page How to use. It lists the icons, flags and fonts MyUI uses, with their copyright lines and license texts (Lucide ISC, Feather MIT, country-flag-icons MIT, Inter, Source Serif 4 and Roboto Mono under the SIL Open Font License 1.1).
 - **Product site**: a thank-you after the first copy of an install command or code example. A toast (the library Toast in a ToastRegion) asks to sponsor the work on GitHub. Once per visitor, about a second after the copy, so "Copied" is read first. It is not a dialog: focus stays where it was, and it closes with the close button or Escape. It does not disappear by itself, because it holds a link.
 - **Sponsor button**: `.github/FUNDING.yml` adds the Sponsor button to the repository (GitHub Sponsors, account `rbbds`). The product site has a line under the pricing, a link in the footer and a question in the FAQ. The README has a section "Support MyUI".
 
