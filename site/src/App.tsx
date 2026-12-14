@@ -393,15 +393,15 @@ function Pricing() {
               <PricingCard
                 className="site-plan"
                 featured={plan.featured}
-                badge={plan.available ? <Badge color="success" dot>Available now</Badge> : <Badge color="gray" iconLeading={<Clock aria-hidden="true" />}>{PRICING.soon}</Badge>}
+                badge={plan.href ? <Badge color="success" dot>{PRICING.available}</Badge> : <Badge color="gray" iconLeading={<Clock aria-hidden="true" />}>{PRICING.soon}</Badge>}
                 name={plan.name}
                 description={plan.text}
                 price={`€${plan.price}`}
                 period={plan.period}
                 features={plan.features}
                 action={
-                  plan.available
-                    ? <LinkButton href={LINKS.npm}>{plan.action}</LinkButton>
+                  plan.href
+                    ? <LinkButton href={plan.href}>{plan.action}</LinkButton>
                     : <Button hierarchy="secondary" fullWidth aria-disabled="true">{plan.action}</Button>
                 }
               />
@@ -409,7 +409,7 @@ function Pricing() {
           ))}
         </PricingGrid>
         <p className="site-note" data-reveal>{PRICING.note}</p>
-        <p className="site-note" data-reveal>{PRICING.support.text} <a href={LINKS.sponsor}>{PRICING.support.action}</a>.</p>
+        <p className="site-note" data-reveal>{PRICING.support.text} <a href={LINKS.feedback}>{PRICING.support.feedback}</a> {PRICING.support.or} <a href={LINKS.sponsor}>{PRICING.support.action}</a>.</p>
       </div>
     </section>
   );

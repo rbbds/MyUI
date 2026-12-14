@@ -4,6 +4,7 @@
 
 ### Added
 - **Figma file is free**: the guides For designers and For developers explain how to get MyUI from Figma Community, how to move to a new version (your copy does not update by itself; add your own brand mode first), and how to share feedback. Third-party licenses now starts with the MIT notice for MyUI itself, which covers the Figma file and the React library.
+- **Product site: the Figma file is free.** Two pricing cards (Figma file and React library, both € 0 and MIT). The Figma button goes to Figma Community; until the link is set in `LINKS.figma` it shows Coming soon. Under the cards: share your story (GitHub Discussions, Testimonials) or sponsor the work. FAQ: new questions on how to get and update the Figma file and how to share feedback; the questions about paying, solo and team, and buying are gone. README: the Figma file is MIT too.
 - **Testimonials form**: `.github/DISCUSSION_TEMPLATE/testimonials.yml` for the GitHub Discussions category Testimonials, with a permission checkbox for myui.nl.
 - **Product site: Third-party licenses page** (`/licenses/`): the same text as the guide, built with Hero, TableCard and Table. The footer links to it next to the MIT license.
 - **Docs: Third-party licenses**: a new guide under Getting started (Storybook) and a frame on the Figma page How to use. It lists the icons, flags and fonts MyUI uses, with their copyright lines and license texts (Lucide ISC, Feather MIT, country-flag-icons MIT, Inter, Source Serif 4 and Roboto Mono under the SIL Open Font License 1.1).

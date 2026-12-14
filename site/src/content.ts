@@ -14,6 +14,10 @@ export const LINKS = {
   issues: 'https://github.com/rbbds/MyUI/issues',
   brandSkill: 'https://github.com/rbbds/MyUI/tree/main/skills/myui-brand',
   sponsor: 'https://github.com/sponsors/rbbds',
+  /** The MyUI file on Figma Community. Empty until it is published: the Figma card then shows "Coming soon". */
+  figma: '',
+  /** GitHub Discussions, category Testimonials (form: .github/DISCUSSION_TEMPLATE/testimonials.yml). */
+  feedback: 'https://github.com/rbbds/MyUI/discussions/categories/testimonials',
 };
 
 export const INSTALL = 'npm install @rbbds/ui lucide-react';
@@ -177,26 +181,22 @@ export const BRAND_SKILL = {
 
 export const PRICING = {
   eyebrow: 'Pricing',
-  title: 'React is free. Figma is a small one-time price.',
-  text: 'No subscription. Pay once for the Figma file and use it for as long as you want. Solo and team are the same file: the license is the difference.',
+  title: 'Free. For designers and developers.',
+  text: 'The Figma file and the React library are both free and open source, with an MIT license. No subscription, no account, no catch.',
   soon: 'Coming soon',
-  support: { text: 'The React library is free and stays free. Do you like MyUI?', action: 'Support the work on GitHub Sponsors' },
-  note: 'Prices are one-time and in euros. Both licenses are for unlimited projects, also for clients. You may not resell or share the file as a UI kit. The Figma file needs a paid Figma plan (Professional or higher) and comes without support. Updates arrive when they are ready.',
+  available: 'Available now',
+  support: { text: 'MyUI is free and stays free. Does it help you?', feedback: 'Share your story', or: 'or', action: 'sponsor the work on GitHub' },
+  note: 'Use MyUI for as many projects as you want, also for clients. The Figma file needs a paid Figma plan (Professional or higher). There is no personal support. Updates arrive when they are ready.',
   plans: [
+    {
+      id: 'figma', name: 'Figma file', price: 0, period: 'Free, forever', text: 'Open source on Figma Community.',
+      features: ['The full MyUI Figma library', 'Every component with all its states', 'Iris, Forest and Berry, in light and dark', 'Page templates for every screen size', 'Add your brand by hand or with the brand skill'],
+      action: 'Get the Figma file', href: LINKS.figma, featured: false,
+    },
     {
       id: 'react', name: 'React library', price: 0, period: 'Free, forever', text: 'Open source with an MIT license.',
       features: ['80+ components in React and TypeScript', 'Iris, Forest and Berry, in light and dark', 'Storybook with docs for every component', 'Brand builder and brand skill', 'Updates through npm'],
-      action: 'Install from npm', available: true, featured: true,
-    },
-    {
-      id: 'solo', name: 'Figma file, solo', price: 19, period: 'One-time payment', text: 'A license for one person.',
-      features: ['For one designer or freelancer', 'The full MyUI Figma library', 'Every component with all its states', 'Add your brand by hand or with the brand skill', 'Updates included'],
-      action: 'Coming soon', available: false, featured: false,
-    },
-    {
-      id: 'team', name: 'Figma file, team', price: 49, period: 'One-time payment', text: 'A license for one company.',
-      features: ['For everyone in your company', 'The same file as solo', 'Publish it as a shared library for your team', 'No counting of seats', 'Updates included'],
-      action: 'Coming soon', available: false, featured: false,
+      action: 'Install from npm', href: LINKS.npm, featured: true,
     },
   ],
 };
@@ -206,11 +206,9 @@ export const FAQ = {
   title: 'Questions and answers',
   items: [
     { id: 'what', q: 'What is MyUI?', a: 'MyUI is a white label design system. It has a Figma library for designers and a React library for developers. Both use the same components, names and tokens. You pick a style and add your own brand.' },
-    { id: 'free', q: 'Is the React library really free?', a: 'Yes. The React library is open source with an MIT license. You can use it in your own projects and in projects for clients, without paying.' },
-    { id: 'pay', q: 'What do I pay for?', a: 'Only for the Figma file. It is a small one-time price. There is no subscription.' },
-    { id: 'when', q: 'When can I buy the Figma file?', a: 'Soon. We are finishing the last steps. The React library is ready now, so you can already start building.' },
-    { id: 'license', q: 'What is the difference between solo and team?', a: 'The file is the same. The license is different. Solo is for one person. Team is for everyone in one company, and lets you publish MyUI as a shared library for your colleagues. We can not check how many people use the file. We trust you to pick the license that fits.' },
-    { id: 'deliver', q: 'How do I get the Figma file?', a: 'After you pay, you get a .fig file to download. You open it in your own Figma account and it is yours to change.' },
+    { id: 'free', q: 'Is MyUI really free?', a: 'Yes. The Figma file and the React library are both free and open source, with an MIT license. You can use them in your own projects and in projects for clients, without paying.' },
+    { id: 'deliver', q: 'How do I get the Figma file?', a: 'Open MyUI on Figma Community and click Open in Figma. Figma puts a copy in your drafts. Move it to your team and publish it as a library. The page How to use in the file shows every step.' },
+    { id: 'figma-updates', q: 'How do I update the Figma file?', a: 'Your copy does not update by itself. When there is a new version, open it again on Figma Community and use Swap library in your project files. Did you add your own brand? Add it to the new file first. The changelog shows what changed.' },
     { id: 'figma-plan', q: 'Does the Figma file work on a free Figma account?', a: 'No. MyUI uses variable modes: for light and dark, for the styles, for sizes and for screen sizes. Figma only gives modes on a paid plan, so you need Professional or higher. The React library has no such limit.' },
     { id: 'brand', q: 'How do I add my own brand?', a: 'Change the brand tokens: colors, fonts, corners, border width and the color of the primary button. Use the Brand builder in Storybook, or let the brand skill read your brand guide. You do not change the components.' },
     { id: 'figma-brand', q: 'Can the brand skill update my Figma file?', a: 'Yes, when your AI tool is connected to Figma. Figma calls this the Figma MCP server. The skill shows a plan first and waits for your yes. It only changes the brand variables. You choose: only your brand, or your brand next to the examples. How many brands fit in one file depends on your paid Figma plan. No connection? Then you get the values to type in by hand.' },
@@ -219,7 +217,8 @@ export const FAQ = {
     { id: 'dark', q: 'Does it have a dark mode?', a: 'Yes. Every style has a light and a dark theme. You switch with one attribute, for the whole page or for one section.' },
     { id: 'stack', q: 'What do I need to use the React library?', a: 'React 18 or newer. The components are written in TypeScript and styled with CSS variables. There is no CSS-in-JS and you do not need Tailwind. It also works with the Next.js App Router.' },
     { id: 'a11y', q: 'Is MyUI accessible?', a: 'Accessibility is part of every component: keyboard use, focus, screen reader names and contrast. We test every component with axe, in light and dark and in all three styles. A test can not find everything, so always check your own pages too.' },
-    { id: 'sponsor', q: 'Can I support MyUI?', a: 'Yes, and thank you. The React library is free and open source. If it saves you time, you can sponsor the work on GitHub Sponsors, once or every month. It is a thank you: sponsors do not get extra features or support.' },
+    { id: 'feedback', q: 'How can I share my feedback?', a: 'We would love to hear how you use MyUI. Share it in GitHub Discussions, in the category Testimonials. With your permission, we show your words on this site. Found a bug? Report it on GitHub.' },
+    { id: 'sponsor', q: 'Can I support MyUI?', a: 'Yes, and thank you. MyUI is free and open source. If it saves you time, you can sponsor the work on GitHub Sponsors, once or every month. It is a thank you: sponsors do not get extra features or support.' },
     { id: 'support', q: 'Do I get support and updates?', a: 'Updates arrive when they are ready, and the changelog shows what changed. There is no personal support. Did you find a bug in the React library? Report it on GitHub.' },
   ],
 };

@@ -162,4 +162,4 @@ The React library is free and open source. If it saves you time, you can [sponso
 
 ## License
 
-The React package is MIT licensed, see [LICENSE](LICENSE). The Figma file is sold separately under its own license.
+The React package and the Figma file are both MIT licensed, see [LICENSE](LICENSE). Get the Figma file for free on Figma Community (link on [myui.nl](https://www.myui.nl)). Third-party licenses: [myui.nl/licenses](https://www.myui.nl/licenses/).
