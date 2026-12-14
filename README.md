@@ -174,4 +174,4 @@ MyUI is free and open source: the Figma file and the React library. If it saves 
 
 ## License
 
-The React package and the Figma file are both MIT licensed, see [LICENSE](LICENSE). Get the Figma file for free on Figma Community (link on [myui.nl](https://www.myui.nl)). Third-party licenses: [myui.nl/licenses](https://www.myui.nl/licenses/).
+The React package and the Figma file are both MIT licensed, see [LICENSE](LICENSE). Get the Figma file for free on [Figma Community](https://www.figma.com/community/file/1714300465603833154). Third-party licenses: [myui.nl/licenses](https://www.myui.nl/licenses/).

@@ -14,8 +14,8 @@ export const LINKS = {
   issues: 'https://github.com/rbbds/MyUI/issues',
   brandSkill: 'https://github.com/rbbds/MyUI/tree/main/skills/myui-brand',
   sponsor: 'https://github.com/sponsors/rbbds',
-  /** The MyUI file on Figma Community. Empty until it is published: the Figma card then shows "Coming soon". */
-  figma: '',
+  /** The MyUI file on Figma Community. Leave empty to show "Coming soon" on the Figma card. */
+  figma: 'https://www.figma.com/community/file/1714300465603833154',
   /** GitHub Discussions, category Testimonials (form: .github/DISCUSSION_TEMPLATE/testimonials.yml). */
   feedback: 'https://github.com/rbbds/MyUI/discussions/categories/testimonials',
 };
