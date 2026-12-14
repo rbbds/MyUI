@@ -18,6 +18,7 @@ export interface LinkProviderProps {
  * so navigation does not reload the page (M20).
  *
  * ```tsx
+ * // Next.js: in a file of your own that starts with 'use client', not in a server layout.
  * import NextLink from 'next/link';
  * <LinkProvider component={NextLink}>…</LinkProvider>
  *

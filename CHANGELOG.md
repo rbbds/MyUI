@@ -11,6 +11,10 @@
 ### Changed
 - Docs: the Figma links in Storybook ("Open in Figma") and the docs point to the new MyUI Design System file in Robert's own Figma team (`mqQHUP1ghhd5oKnewIxuDk`). Page and node IDs are the same.
 - CI and publishing: `actions/checkout` and `actions/setup-node` to v5 and `actions/upload-artifact` to v6. These run on Node 24, so the warning about Node 20 is gone. No change to the package.
+- Build: one file per component in `dist/` (Vite `preserveModules`) in place of one large `index.js`. A bundler now only takes the components an app imports. Measured with esbuild (minified, gzip, without CSS): Button alone 20.0 KB before, 2.4 KB now; Field, Input, Select and Checkbox 4.9 KB; Modal 2.8 KB; DatePicker 8.2 KB. Importing everything stays about the same (48.6 KB). The package exports and import paths do not change. Every file still starts with `'use client'`. Tested in a Next.js 16 App Router build: server-rendered, no hydration errors.
+
+### Fixed
+- Docs: the Next.js example for `LinkProvider` (README, For developers guide, llms.txt). Passing `NextLink` from a server layout fails the build with "Functions cannot be passed directly to Client Components". The example now puts the `LinkProvider` in a file of your own that starts with `'use client'`.
 
 ## 1.14.0 (12 December 2026)
 
