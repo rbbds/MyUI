@@ -1,0 +1,39 @@
+# Form for the discussion category "Testimonials". The file name must match the category slug.
+title: "Testimonial: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for using MyUI. Tell us what you made and what MyUI did for you. A few lines are enough.
+  - type: textarea
+    id: quote
+    attributes:
+      label: Your words
+      description: What do you like? What did it save you? This is the text we may show on myui.nl.
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name to show
+      description: Your name, or leave it empty to show only your role.
+  - type: input
+    id: role
+    attributes:
+      label: Role and company
+      placeholder: Product designer at Example Co.
+  - type: dropdown
+    id: uses
+    attributes:
+      label: What do you use?
+      multiple: true
+      options:
+        - Figma file
+        - React library
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: You may show my words, name, role and GitHub avatar on myui.nl. I can ask to remove them at any time.

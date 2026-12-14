@@ -180,7 +180,7 @@ main:focus { outline: none; }
 .site-flow__item .rb-feature__body { max-width: 34ch; }
 
 /* ---------- Pricing ---------- */
-.site-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--base-spacing-6); }
+.site-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--base-spacing-6); max-width: calc(var(--layout-screen-size-container-size-website-container-max-width) * 0.6); margin-inline: auto; }
 .site-plan { --pricing-card-radius: var(--base-radius-containers-md); --pricing-card-price-gap: var(--base-spacing-2); --pricing-card-padding: var(--base-spacing-6); --pricing-card-gap: var(--base-spacing-4); --pricing-card-foreground-feature: var(--base-color-foreground-primary); box-shadow: var(--shadow-xs); }
 .site-plan.rb-pricing--featured { box-shadow: var(--shadow-lg); }
 .site-plan .rb-pricing__name { font-family: var(--text-headings-h4-font-family); font-size: var(--text-headings-h4-font-size); line-height: var(--text-headings-h4-line-height); font-weight: var(--text-headings-h4-font-weight); }
