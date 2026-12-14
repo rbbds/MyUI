@@ -1,4 +1,4 @@
-// Figma page id per component (file gV7OuQywH2cOUVfQagW6nC). One page per component, grouped under "---- Category ----" header pages.
+// Figma page id per component (file mqQHUP1ghhd5oKnewIxuDk). One page per component, grouped under "---- Category ----" header pages.
 export const FIGMA_PAGES = {
   'Status indicator': '17071:94', 'Document list': '17071:96', 'Activity feed': '17071:95', 'Notifications': '17071:98', 'Popover': '17071:97', 'Settings section': '17071:100', 'Checklist': '17071:99', 'Verification code': '17071:93', 'Password input': '17071:92', 'Copy input': '17071:91',
   'Metric card': '17044:71', 'Chart': '17618:2', 'Description list': '17044:70', 'Page header': '17044:72', 'Section header': '17610:10', 'Footer': '17611:23', 'Hero': '17640:63', 'Feature item': '17640:64', 'Pricing card': '17640:65', 'Testimonial': '17640:66', 'Stat': '17647:1217', 'Icon list': '17647:1218', 'CTA section': '17647:1219', 'Code block': '17647:1220', 'Skip link': '17647:1221', 'Banner': '17044:73',

@@ -7,6 +7,7 @@
 - **Sponsor button**: `.github/FUNDING.yml` adds the Sponsor button to the repository (GitHub Sponsors, account `rbbds`). The product site has a line under the pricing, a link in the footer and a question in the FAQ. The README has a section "Support MyUI".
 
 ### Changed
+- Docs: the Figma links in Storybook ("Open in Figma") and the docs point to the new MyUI Design System file in Robert's own Figma team (`mqQHUP1ghhd5oKnewIxuDk`). Page and node IDs are the same.
 - CI and publishing: `actions/checkout` and `actions/setup-node` to v5 and `actions/upload-artifact` to v6. These run on Node 24, so the warning about Node 20 is gone. No change to the package.
 
 ## 1.14.0 (12 December 2026)
