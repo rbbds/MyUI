@@ -12,6 +12,7 @@
 - **Sponsor button**: `.github/FUNDING.yml` adds the Sponsor button to the repository (GitHub Sponsors, account `rbbds`). The product site has a line under the pricing, a link in the footer and a question in the FAQ. The README has a section "Support MyUI".
 
 ### Changed
+- Product site: all copy now says the Figma file is free too: hero badge, the € 0 stat (for Figma and React), the reasons, the first feature, the final call to action, the bug question in the FAQ, the meta description and the README.
 - Docs: the Figma links in Storybook ("Open in Figma") and the docs point to the new MyUI Design System file in Robert's own Figma team (`mqQHUP1ghhd5oKnewIxuDk`). Page and node IDs are the same.
 - CI and publishing: `actions/checkout` and `actions/setup-node` to v5 and `actions/upload-artifact` to v6. These run on Node 24, so the warning about Node 20 is gone. No change to the package.
 - Build: one file per component in `dist/` (Vite `preserveModules`) in place of one large `index.js`. A bundler now only takes the components an app imports. Measured with esbuild (minified, gzip, without CSS): Button alone 20.0 KB before, 2.4 KB now; Field, Input, Select and Checkbox 4.9 KB; Modal 2.8 KB; DatePicker 8.2 KB. Importing everything stays about the same (48.6 KB). The package exports and import paths do not change. Every file still starts with `'use client'`. Tested in a Next.js 16 App Router build: server-rendered, no hydration errors.
