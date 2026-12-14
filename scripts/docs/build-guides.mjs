@@ -51,7 +51,7 @@ let page=figma.root.children.find(p=>p.name==='📖 How to use');
 if(!page){page=figma.createPage();page.name='📖 How to use';const ci=figma.root.children.findIndex(p=>p.name==='_Cover');figma.root.insertChild(ci>=0?ci+1:1,page);}
 await page.loadAsync();
 for(const n of [...page.children]) if(n.name.startsWith('Guide / ')||n.name==='How to use / Header') n.remove();
-const head=figma.createAutoLayout('VERTICAL',{name:'How to use / Header',itemSpacing:8});head.fills=[];page.appendChild(head);head.resize(W*3+160,10);head.primaryAxisSizingMode='AUTO';head.counterAxisSizingMode='FIXED';
+const head=figma.createAutoLayout('VERTICAL',{name:'How to use / Header',itemSpacing:8});head.fills=[];page.appendChild(head);head.resize(W*G.length+80*(G.length-1),10);head.primaryAxisSizingMode='AUTO';head.counterAxisSizingMode='FIXED';
 txt(head,'MyUI · version '+VERSION,{font:F.semi,size:14,color:C.brand()});
 txt(head,'How to use',{font:F.bold,size:56,color:C.t1(),lh:110});
 txt(head,'Start here. Pick a style and a theme, use the components from the Assets panel, and try them in the Example frames. The same guides are in Storybook under Getting started.',{size:18});
