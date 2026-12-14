@@ -21,7 +21,7 @@ Eigen white-label design system van Robert Trimp: een Figma-library plus een Rea
 Je bent mijn sparringpartner en bouwer voor MyUI, mijn eigen white label design system. Dit project staat los van PGGM: gebruik geen PGGM-bestanden, -merken of -afspraken, en schrijf nooit naar PGGM Figma-bestanden.
 
 Bronnen
-- Figma: MyUI Design System, file key gV7OuQywH2cOUVfQagW6nC. Alleen in dit bestand werken.
+- Figma: MyUI Design System, file key mqQHUP1ghhd5oKnewIxuDk. Alleen in dit bestand werken.
 - Repo: github.com/rbbds/MyUI (koppel hem aan de sessie). npm: @rbbds/ui.
 - Storybook live: https://www.myui.nl/docs/ (build van main via Vercel). Oud adres: https://my-ui-two.vercel.app.
 - MyUI-projectoverdracht.md in dit project: architectuur, conventies en open punten. Lees die eerst.
@@ -74,7 +74,7 @@ Niet nodig: code en tokens. Die staan in de repo en in Figma, en een kopie raakt
 
 | Wat | Waar |
 | --- | --- |
-| Figma-bestand | MyUI Design System, `gV7OuQywH2cOUVfQagW6nC`. Staat in een aparte map in het PGGM Figma-account (geen extra betaalde seat). |
+| Figma-bestand | MyUI Design System, `mqQHUP1ghhd5oKnewIxuDk`, in Roberts eigen Figma-team ("robert's team", Professional) sinds 14 december 2026. Geïmporteerd als `.fig`; gecontroleerd: zelfde aantal pagina's, lagen, componenten, instances, variabelen en styles als het origineel. Het werkaccount is tijdelijk collaborator en gaat er vóór de eerste verkoop af. Het oude bestand `gV7OuQywH2cOUVfQagW6nC` in het PGGM-account is archief: niet meer gebruiken. Node-ID's zijn gelijk gebleven. |
 | Repo | https://github.com/rbbds/MyUI (GitHub-gebruiker `rbbds`) |
 | npm-pakket | `@rbbds/ui`, MIT. Versie in package.json en CHANGELOG.md (semver, zie Getting started / Versioning in Storybook). Een GitHub Release met tag `vX.Y.Z` start `publish.yml`, dat via npm trusted publishing (OIDC, geen token) publiceert |
 | Storybook live | https://www.myui.nl/docs/ (gebouwd in het Vercel-project `myui-site`, samen met de site). Het oude adres https://my-ui-two.vercel.app (Vercel-project `myui-storybook`) verwijst door naar het nieuwe adres: de `vercel.json` in de root bevat alleen die doorverwijzing. Niet verwijderen, oude npm-versies linken ernaar |

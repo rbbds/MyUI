@@ -22,7 +22,7 @@ export interface DocData {
   open: string[];
 }
 
-const FIGMA_FILE = 'https://www.figma.com/design/gV7OuQywH2cOUVfQagW6nC/WL-Design-System--rbbds-';
+const FIGMA_FILE = 'https://www.figma.com/design/mqQHUP1ghhd5oKnewIxuDk/MyUI-Design-System';
 
 /** Renders <tags>, `code` and --token-names as inline code. */
 function rich(text: string): ReactNode {
