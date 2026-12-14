@@ -55,16 +55,28 @@ Full guides for designers and developers, and the versioning policy, are in Stor
 
 ### Routing
 
-Wrap your app in `LinkProvider` so every MyUI link (NavItem, Header, Mega menu, Breadcrumbs, Card and more) uses your router and does not reload the page. Without it, MyUI renders a plain `<a href>`. The build has `'use client'`, so this works in the Next.js App Router.
+Wrap your app in `LinkProvider` so every MyUI link (NavItem, Header, Mega menu, Breadcrumbs, Card and more) uses your router and does not reload the page. Without it, MyUI renders a plain `<a href>`.
+
+Next.js App Router: put the `LinkProvider` in a file of your own that starts with `'use client'`, and use that in your layout. A server layout cannot pass `NextLink` to `LinkProvider` directly; the build then fails with "Functions cannot be passed directly to Client Components".
 
 ```tsx
+// app/providers.tsx
+'use client';
+import NextLink from 'next/link';
 import { LinkProvider } from '@rbbds/ui';
 
-// Next.js
-import NextLink from 'next/link';
-<LinkProvider component={NextLink}>{children}</LinkProvider>
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <LinkProvider component={NextLink}>{children}</LinkProvider>;
+}
 
+// app/layout.tsx: <body><Providers>{children}</Providers></body>
+```
+
+The components themselves need no wrapper: every file in the package starts with `'use client'`, so you can import them in a server component.
+
+```tsx
 // React Router: map href to to
+import { LinkProvider } from '@rbbds/ui';
 import { Link as RouterLink } from 'react-router';
 <LinkProvider component={({ href, ...props }) => <RouterLink to={href} {...props} />}>{children}</LinkProvider>
 ```

@@ -116,10 +116,11 @@ export const guides = [
       {
         heading: '5. Routing and Next.js',
         codeFirst: true,
-        code: "import NextLink from 'next/link';\nimport { LinkProvider } from '@rbbds/ui';\n\n<LinkProvider component={NextLink}>\n  <App />\n</LinkProvider>",
+        code: "// app/providers.tsx\n'use client';\nimport NextLink from 'next/link';\nimport { LinkProvider } from '@rbbds/ui';\n\nexport function Providers({ children }: { children: React.ReactNode }) {\n  return <LinkProvider component={NextLink}>{children}</LinkProvider>;\n}\n\n// app/layout.tsx\n<body><Providers>{children}</Providers></body>",
         paragraphs: [
           'MyUI links (NavItem, Header, Mega menu, Breadcrumbs, Card, Bottom navigation, Stepper, Document list) render a plain <a href>. Put a LinkProvider around your app and they use the link of your router, so a click does not reload the page. For React Router, map href to to: component={({ href, ...p }) => <RouterLink to={href} {...p} />}.',
           'Next.js App Router: every file in the package starts with \'use client\'. You can import the components in a server component.',
+          'Put the LinkProvider in a file of your own that starts with \'use client\', as in the example, and use that in your layout. A server layout cannot pass NextLink to LinkProvider directly: the build then fails with "Functions cannot be passed directly to Client Components".',
         ],
       },
       {

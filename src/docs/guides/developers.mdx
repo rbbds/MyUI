@@ -56,17 +56,24 @@ For tools and AI assistants: `@rbbds/ui/tokens.json` has all tokens with their v
 ## 5. Routing and Next.js
 
 ```tsx
+// app/providers.tsx
+'use client';
 import NextLink from 'next/link';
 import { LinkProvider } from '@rbbds/ui';
 
-<LinkProvider component={NextLink}>
-  <App />
-</LinkProvider>
+export function Providers({ children }: { children: React.ReactNode }) {
+  return <LinkProvider component={NextLink}>{children}</LinkProvider>;
+}
+
+// app/layout.tsx
+<body><Providers>{children}</Providers></body>
 ```
 
 MyUI links (NavItem, Header, Mega menu, Breadcrumbs, Card, Bottom navigation, Stepper, Document list) render a plain \<a href\>. Put a LinkProvider around your app and they use the link of your router, so a click does not reload the page. For React Router, map href to to: component=\{(\{ href, ...p \}) =\> \<RouterLink to=\{href\} \{...p\} /\>\}.
 
 Next.js App Router: every file in the package starts with 'use client'. You can import the components in a server component.
+
+Put the LinkProvider in a file of your own that starts with 'use client', as in the example, and use that in your layout. A server layout cannot pass NextLink to LinkProvider directly: the build then fails with "Functions cannot be passed directly to Client Components".
 
 ## 6. Your own brand
 

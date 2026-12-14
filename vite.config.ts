@@ -26,7 +26,8 @@ export default defineConfig({
     rollupOptions: {
       external: ['react', 'react-dom', 'react/jsx-runtime', 'lucide-react', /^country-flag-icons/],
       // M20: the components use state and effects. Mark every chunk as a client module for the Next.js App Router.
-      output: { banner: "'use client';" },
+      // preserveModules: one file per source module, so a bundler only takes the components an app imports (tree-shaking).
+      output: { banner: "'use client';", preserveModules: true, preserveModulesRoot: 'src', entryFileNames: '[name].js' },
     },
     sourcemap: true,
     emptyOutDir: true,
