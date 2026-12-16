@@ -113,7 +113,8 @@
   "behaviour": [
     "A row with href is one link, a row with onClick one button. Tab goes to each row, Enter (and Space on a button) opens or chooses it.",
     "A row with control is not a link or button itself: Tab goes to the control.",
-    "Hover and focus cover the whole row. Inside a card the focus ring is on the inside, so the card does not cut it off."
+    "Hover and focus cover the whole row. Inside a card the focus ring is on the inside, so the card does not cut it off.",
+    "When the trailing content does not fit next to the text (the text keeps at least half the row), it moves below the text, for example a Button group on a phone."
   ],
   "a11y": [
     "<section> with a heading, or an aria-label when there is no title, and a <ul> with one <li> per row.",

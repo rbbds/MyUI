@@ -5,14 +5,15 @@
 .rb-list__items{list-style:none;margin:0;padding:0}
 .rb-list-item{border-bottom:var(--list-item-border-width) solid var(--list-divider)}
 .rb-list-item:last-child{border-bottom:0}
-.rb-list-item__main{box-sizing:border-box;display:flex;align-items:center;gap:var(--list-item-gap);width:100%;min-height:var(--list-item-min-height);margin:0;padding:var(--list-item-padding-vertical) var(--list-item-padding-horizontal);border:0;background:var(--list-item-surface);color:inherit;font:inherit;text-align:left;text-decoration:none}
+.rb-list-item__main{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:var(--list-item-gap);width:100%;min-height:var(--list-item-min-height);margin:0;padding:var(--list-item-padding-vertical) var(--list-item-padding-horizontal);border:0;background:var(--list-item-surface);color:inherit;font:inherit;text-align:left;text-decoration:none}
 a.rb-list-item__main,button.rb-list-item__main{cursor:pointer}
 a.rb-list-item__main:hover,button.rb-list-item__main:hover:not(:disabled){background:var(--list-item-surface-hover)}
 a.rb-list-item__main:focus-visible,button.rb-list-item__main:focus-visible{outline:none;box-shadow:var(--focus-ring-inset)}
 .rb-list-item--selected .rb-list-item__main,.rb-list-item--selected .rb-list-item__main:hover{background:var(--list-item-surface-selected)}
 .rb-list-item__leading{display:flex;align-items:center;flex-shrink:0;color:var(--list-foreground-icon)}
 .rb-list-item__leading>svg{width:var(--list-item-icon-size);height:var(--list-item-icon-size)}
-.rb-list-item__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--list-item-text-gap)}
+/* The text takes at least half the row. When the trailing content does not fit next to it, it moves below the text. */
+.rb-list-item__text{flex:1 1 50%;min-width:0;display:flex;flex-direction:column;gap:var(--list-item-text-gap)}
 .rb-list-item__title{color:var(--list-foreground-title);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
 .rb-list-item--selected .rb-list-item__title{color:var(--list-foreground-title-selected)}
 .rb-list-item__description,.rb-list-item__trailing{color:var(--list-foreground-description);font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height);font-weight:var(--text-body-sub-text-font-weight)}
