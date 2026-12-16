@@ -17,6 +17,7 @@ export * from './components/Overlay/Modal';
 export * from './components/Overlay/DropdownMenu';
 export * from './components/Navigation/Navigation';
 export * from './components/Content/Content';
+export * from './components/Content/StepList';
 export * from './components/Content/Carousel';
 export * from './components/Display/Feedback';
 export * from './components/Form/SearchInput';

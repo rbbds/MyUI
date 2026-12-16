@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **Step list** (Content): `StepList` and `StepListItem`, a list of collapsible steps with a status per step (`todo`, `current`, `complete`, `warning`, `error`, `review`, `loading`, `disabled`, `locked`). The header shows a number or status icon, the title, the chosen value (`summary`), a `message` and an optional `aside` such as a price effect; the panel has free content and a `footer`. All steps are in the page from the start, also when closed. Open steps are controlled with `value` and `onValueChange` (one open by default, `allowMultiple` for more). Choosing something inside a step never moves the page: when a step opens and one above it closes, the opened header stays where it was, and focus moves to that header when a button inside a step opened it. A change of status is announced to screen readers; status texts come from `labels` and the nl-NL locale. 47 tokens `--step-list-*` and the primitive `--sizing-7`. Stories: Default, Statuses, Status change, Allow multiple, Dutch. Browser test `tests/browser/step-list.spec.ts`; contrast pairs for the header texts and indicators. Figma: page Step list with Step item (19 variants) and Step list.
+- `llms.txt`: other names for Step list (configurator steps, collapsible steps, vertical wizard).
+
 ## 1.15.0 (16 December 2026)
 
 ### Added

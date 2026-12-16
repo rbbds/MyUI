@@ -42,6 +42,11 @@ const PAIRS = [
   ...['list-surface', 'list-item-surface-hover', 'list-item-surface-selected'].flatMap((bg) => ['list-foreground-title', 'list-foreground-description'].map((fg) => [fg, bg, TEXT])),
   ['list-foreground-title-selected', 'list-item-surface-selected', TEXT],
   ['list-foreground-icon', 'list-surface'],
+  // Step list: header texts on the list and on a hovered header (4.5:1); the number or icon on its indicator; the chevron (3:1).
+  ...['step-list-surface', 'step-list-header-surface-hover'].flatMap((bg) => ['step-list-foreground-title', 'step-list-foreground-summary', 'step-list-foreground-message', 'step-list-foreground-message-warning', 'step-list-foreground-message-error'].map((fg) => [fg, bg, TEXT])),
+  ...['todo', 'current', 'complete', 'neutral'].map((s) => [`step-list-indicator-foreground-${s}`, `step-list-indicator-surface-${s}`, TEXT]),
+  ...['warning', 'error'].map((s) => [`step-list-indicator-foreground-${s}`, `step-list-indicator-surface-${s}`]),
+  ['step-list-foreground-icon', 'step-list-surface'],
 ];
 
 const { values } = readTokens();
