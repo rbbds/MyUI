@@ -3,7 +3,7 @@
   "page": "Content",
   "figma": {
     "node": "17716:554",
-    "base": "_Step item"
+    "base": "_Step list item"
   },
   "react": "StepList, StepListItem",
   "summary": "A list of collapsible steps with a status per step: a number or icon, a title, the chosen value, a status message and an optional aside such as a price effect. All steps are in the page from the start. For a product configurator, a checkout on one page, a request form or onboarding.",
@@ -18,27 +18,27 @@
   ],
   "anatomy": [
     "Step list: a card with Items (slot).",
-    "Step item header: indicator (number or status icon), title, summary (the chosen value), message, Aside (slot, for example a price effect) and a chevron.",
-    "Step item panel: Content (slot) and Footer (slot, for example a Next button)."
+    "Step list item header: indicator (number or status icon), title, summary (the chosen value), message, Aside (slot, for example a price effect) and a chevron.",
+    "Step list item panel: Content (slot) and Footer (slot, for example a Next button)."
   ],
   "figmaProps": [
     [
       "Step list: Items",
       "slot",
-      "Put Step items here. Turn Show divider off on the last one."
+      "Put Step list items here. Turn Show divider off on the last one."
     ],
     [
-      "Step item: Status",
+      "Step list item: Status",
       "To do, Current, Complete, Warning, Error, Review, Loading, Disabled, Locked",
       "Review: an earlier choice is no longer valid, choose again. Locked: can be read, not changed."
     ],
     [
-      "Step item: Open",
+      "Step list item: Open",
       "False, True",
       "Disabled only exists closed."
     ],
     [
-      "Step item: State",
+      "Step list item: State",
       "Default, Hover, Focus",
       "Hover and Focus on Status To do, closed."
     ],

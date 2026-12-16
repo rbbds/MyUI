@@ -2563,8 +2563,8 @@ Tabs
 ### Anatomy
 
 1. Step list: a card with Items (slot).
-2. Step item header: indicator (number or status icon), title, summary (the chosen value), message, Aside (slot, for example a price effect) and a chevron.
-3. Step item panel: Content (slot) and Footer (slot, for example a Next button).
+2. Step list item header: indicator (number or status icon), title, summary (the chosen value), message, Aside (slot, for example a price effect) and a chevron.
+3. Step list item panel: Content (slot) and Footer (slot, for example a Next button).
 
 ### React props
 
@@ -2625,10 +2625,10 @@ Tabs
 
 | Property | Values | Notes |
 | --- | --- | --- |
-| Step list: Items | slot | Put Step items here. Turn Show divider off on the last one. |
-| Step item: Status | To do, Current, Complete, Warning, Error, Review, Loading, Disabled, Locked | Review: an earlier choice is no longer valid, choose again. Locked: can be read, not changed. |
-| Step item: Open | False, True | Disabled only exists closed. |
-| Step item: State | Default, Hover, Focus | Hover and Focus on Status To do, closed. |
+| Step list: Items | slot | Put Step list items here. Turn Show divider off on the last one. |
+| Step list item: Status | To do, Current, Complete, Warning, Error, Review, Loading, Disabled, Locked | Review: an earlier choice is no longer valid, choose again. Locked: can be read, not changed. |
+| Step list item: Open | False, True | Disabled only exists closed. |
+| Step list item: State | Default, Hover, Focus | Hover and Focus on Status To do, closed. |
 | Number / Title / Summary / Message | text | With Show summary and Show message. |
 | Aside / Content / Footer | slot | With Show aside and Show footer. |
 | Show divider | boolean |  |
