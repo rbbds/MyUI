@@ -15,7 +15,7 @@ import { createRoot } from 'react-dom/client';
 import '../../src/styles/index.css';
 import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing } from '../../src';
 import { Info } from 'lucide-react';
-import { Checkbox, Toggle } from '../../src/components/Selection/Checkbox';
+import { Checkbox, Radio, RadioGroup, Toggle } from '../../src/components/Selection/Checkbox';
 import { List, ListItem } from '../../src/components/Display/List';
 import { StepList, StepListItem } from '../../src/components/Content/StepList';
 import { nlNL } from '../../src/locales/nl-NL';
@@ -165,6 +165,12 @@ const scenarios: Record<string, ReactNode> = {
   'locale-none': <><CartSummary subtotal={1234.56} total={1234.56} /><QuantityStepper /><Spinner /></>,
   'heading-color': <Alert title="Heads up">Body text</Alert>,
   'step-list': <StepListCase />,
+  'radio-unchecked': (
+    <>
+      <RadioGroup legend="Colour"><Radio name="c" label="Navy" /><Radio name="c" label="Black" /></RadioGroup>
+      <Checkbox label="Unchecked" /><Checkbox label="Some" indeterminate />
+    </>
+  ),
   'list': (
     <List title="Settings">
       <ListItem href="#account" title="Account" description="Name and email" />
