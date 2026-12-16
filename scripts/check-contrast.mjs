@@ -38,6 +38,10 @@ const PAIRS = [
   ['tier-pricing-border-active', 'table-surface-selected'],
   // Selection card: the meta line keeps the text color on a disabled card, because it carries the reason.
   ...['selection-card-surface', 'selection-card-surface-checked', 'selection-card-surface-disabled'].map((bg) => ['selection-card-foreground-text', bg, TEXT]),
+  // List: title and description on the list, on a hovered row and on a selected row; the selected title on its tint, 4.5:1.
+  ...['list-surface', 'list-item-surface-hover', 'list-item-surface-selected'].flatMap((bg) => ['list-foreground-title', 'list-foreground-description'].map((fg) => [fg, bg, TEXT])),
+  ['list-foreground-title-selected', 'list-item-surface-selected', TEXT],
+  ['list-foreground-icon', 'list-surface'],
 ];
 
 const { values } = readTokens();

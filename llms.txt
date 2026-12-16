@@ -58,6 +58,7 @@ Looking for a component by another name? Use these:
 - OTP input, PIN input: `VerificationCode`
 - Keyboard key: `Kbd`
 - Progress steps, wizard: `Stepper`
+- List view, settings list, table view (iOS): `List` with `ListItem`
 
 ## Docs
 

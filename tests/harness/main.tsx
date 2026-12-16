@@ -15,7 +15,8 @@ import { createRoot } from 'react-dom/client';
 import '../../src/styles/index.css';
 import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing } from '../../src';
 import { Info } from 'lucide-react';
-import { Checkbox } from '../../src/components/Selection/Checkbox';
+import { Checkbox, Toggle } from '../../src/components/Selection/Checkbox';
+import { List, ListItem } from '../../src/components/Display/List';
 import { nlNL } from '../../src/locales/nl-NL';
 
 /** One scenario per test, picked with ?s=name. Keep them small: one question each. */
@@ -149,6 +150,14 @@ const scenarios: Record<string, ReactNode> = {
   'locale-nl': <LocaleProvider locale="nl-NL" labels={{ cartSummary: { total: 'Totaal' } }} texts={{ 'cartSummary.title': 'Overzicht', 'spinner.label': 'Laden' }}><CartSummary subtotal={1234.56} total={1234.56} /><p data-testid="own-locale"><Price amount={2} locale="en-US" /></p><QuantityStepper /><Spinner /></LocaleProvider>,
   'locale-none': <><CartSummary subtotal={1234.56} total={1234.56} /><QuantityStepper /><Spinner /></>,
   'heading-color': <Alert title="Heads up">Body text</Alert>,
+  'list': (
+    <List title="Settings">
+      <ListItem href="#account" title="Account" description="Name and email" />
+      <ListItem title="Email" description="News and updates" control={<Toggle />} />
+      <ListItem title="Deutsch" selected onClick={() => {}} />
+      <ListItem title="Español" disabled onClick={() => {}} />
+    </List>
+  ),
   'table-header-checkbox': (
     <div>
       <Table data-testid="with"><thead><tr><th scope="col"><Checkbox aria-label="Select all" /></th><th scope="col">Name</th></tr></thead><tbody><tr><td><Checkbox aria-label="Select Anne" /></td><td>Anne</td></tr></tbody></Table>
