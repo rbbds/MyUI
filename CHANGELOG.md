@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- **Template Settings**: page header, a List as sub navigation (General, Profile, Privacy, Email), Notifications with a Toggle per row (List with `control`) and Appearance with a Button group for the theme. Figma: section Settings template with Desktop, Mobile and Sidebar.
+- **Templates with a Sidebar**: Account and Settings have a Storybook control **Navigation**: Header (website) or Sidebar (the app shell after log in, the same as Dashboard). Dashboard, Account and Settings now share one app shell in the stories. Figma: `Template / Account (Sidebar)` and `Template / Settings (Sidebar)`, built on the Dashboard shell.
 - **List** (Data display): `List` and `ListItem`, a list of rows in a card or `plain`. A row has `leading` (icon, Avatar, FeaturedIcon), a `title`, an optional `description`, `trailing` content (text, Badge) and an optional chevron. With `href` the whole row is a link (chevron by default), with `onClick` a button (`selected` gives `aria-pressed`, on a link `aria-current="page"`). `control` takes a Toggle or Checkbox and names it with the row title and description. Stories: Navigation, People, With controls, Selectable, Plain. Browser test `tests/browser/list.spec.ts`; contrast pairs for the list texts.
 - Tokens: `--list-*` and `--list-item-*` (25).
 - Figma: page List with `List` (Style Card and Plain, Items slot), `List item` (State Default, Hover, Focus, Selected, Disabled; slots Leading and Trailing; Show description, chevron and divider), bases and an Example in Light and Dark.

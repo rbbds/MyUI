@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Accessibility, Code, Moon, Palette, PenTool, Sparkles, Bell, Briefcase, ChartColumn, CircleHelp, FileText, FolderKanban, House, ListChecks, ListFilter, Settings, Users, Wallet } from 'lucide-react';
+import { Accessibility, Code, Moon, Palette, PenTool, Sparkles, Bell, Briefcase, ChartColumn, CircleHelp, FileText, FolderKanban, House, ListChecks, ListFilter, Settings, Users, Wallet, Lock, Mail, Smartphone, User } from 'lucide-react';
 import { Logo as BrandLogo } from '../docs/brand/Logo';
 import { Button, ButtonIcon, LinkButton } from '../components/Button/Button';
 import { Avatar, FeaturedIcon } from '../components/Display/Display';
@@ -27,6 +27,9 @@ import { ProductCard, ProductGrid } from '../components/Commerce/ProductCard';
 import { ActiveFilters, FilterGroup } from '../components/Commerce/Filters';
 import { products } from '../components/Commerce/demo-data';
 import { Accordion } from '../components/Content/Content';
+import { List, ListItem } from '../components/Display/List';
+import { ButtonGroup } from '../components/Button/ButtonGroup';
+import { Toggle } from '../components/Selection/Checkbox';
 import { Badge } from '../components/Display/Display';
 import { SectionHeader } from '../components/Portal/SectionHeader';
 import { SkipLink } from '../components/Navigation/SkipLink';
@@ -53,96 +56,160 @@ const Logo = () => (
   </a>
 );
 
-/* ---------- Dashboard ---------- */
-export const Dashboard: Story = {
-  render: () => {
-    return (
-      <div className="rb-template rb-template--app">
-        <div className="rb-template__mobile-header">
-          <Header logo={<Logo />} actions={<ButtonIcon hierarchy="tertiary" icon={<Bell />} aria-label="Notifications" />} />
-        </div>
-        <div className="rb-template__body">
-          <div className="rb-template__sidebar">
-            <Sidebar
-              logo={<Logo />}
-              footer={<><NavItem href="#" icon={<Settings />}>Settings</NavItem><NavItem href="#" icon={<CircleHelp />}>Help</NavItem></>}
-              user={<SidebarUser avatar={<Avatar name="Sanne de Vries" initials="SV" />} name="Sanne de Vries" email="sanne@example.com" />}
-            >
-              <NavItem href="#" icon={<House />} active>Home</NavItem>
-              <NavItem href="#" icon={<FolderKanban />} count={12}>Projects</NavItem>
-              <NavItem href="#" icon={<ListChecks />}>Tasks</NavItem>
-              <NavItem href="#" icon={<ChartColumn />}>Reports</NavItem>
-              <NavItem href="#" icon={<Users />}>Team</NavItem>
-            </Sidebar>
-          </div>
-          <main className="rb-template__main">
-            <PageHeader title="Dashboard" description="Overview of your workspace." actions={<Button size="sm">New project</Button>} />
-            <section aria-labelledby="tpl-kpi">
-              <h2 id="tpl-kpi" className="rb-visually-hidden">Key figures</h2>
-              <div className="rb-template__row">
-                <MetricCard label="Team members" value="1,204" delta="+18" trend="up" meta="this month" icon={<FeaturedIcon size="sm" icon={<Users />} />} />
-                <MetricCard label="Monthly invoice" value="€24,580" delta="+2.1%" trend="up" meta="vs last month" icon={<FeaturedIcon size="sm" icon={<Wallet />} />} />
-                <MetricCard label="Open tasks" value="7" delta="−3" trend="down" meta="to do" icon={<FeaturedIcon size="sm" icon={<Briefcase />} />} />
-                <MetricCard label="Documents" value="42" delta="0" trend="neutral" meta="new" icon={<FeaturedIcon size="sm" icon={<FileText />} />} />
-              </div>
-            </section>
-            <div className="rb-template__row">
-              <DocumentList title="Recent documents" actions={<Button hierarchy="link" size="sm">View all</Button>}>
-                <DocumentItem title="Quarterly report Q3" href="#" meta="PDF, Oct 12" unread />
-                <DocumentItem title="Invoice October" href="#" meta="PDF, Oct 1" />
-                <DocumentItem title="Project plan" href="#" meta="PDF, Sep 18" />
-              </DocumentList>
-              <section aria-labelledby="tpl-activity">
-                <h2 id="tpl-activity" className="rb-visually-hidden">Activity</h2>
-                <ActivityFeed>
-                  <ActivityItem title="Sanne added 3 tasks" time="9:14 AM" />
-                  <ActivityItem title="Invoice October was paid" time="Yesterday" />
-                  <ActivityItem title="Tom joined the team" time="Oct 10" />
-                </ActivityFeed>
-              </section>
-            </div>
-          </main>
-        </div>
-        <div className="rb-template__bottom-nav">
-          <BottomNavigation>
-            <BottomNavItem href="#" icon={<House />} active>Home</BottomNavItem>
-            <BottomNavItem href="#" icon={<FolderKanban />}>Projects</BottomNavItem>
-            <BottomNavItem href="#" icon={<ListChecks />} badge>Tasks</BottomNavItem>
-            <BottomNavItem href="#" icon={<ChartColumn />}>Reports</BottomNavItem>
-            <BottomNavItem href="#" icon={<Users />}>Team</BottomNavItem>
-          </BottomNavigation>
-        </div>
+/* ---------- App shell: Sidebar on wide screens, a header and Bottom navigation below 900px ---------- */
+type AppSection = 'home' | 'settings' | 'none';
+function AppShell({ current, children }: { current: AppSection; children: ReactNode }) {
+  return (
+    <div className="rb-template rb-template--app">
+      <div className="rb-template__mobile-header">
+        <Header logo={<Logo />} actions={<ButtonIcon hierarchy="tertiary" icon={<Bell />} aria-label="Notifications" />} />
       </div>
-    );
-  },
-};
+      <div className="rb-template__body">
+        <div className="rb-template__sidebar">
+          <Sidebar
+            logo={<Logo />}
+            footer={<><NavItem href="#" icon={<Settings />} active={current === 'settings'}>Settings</NavItem><NavItem href="#" icon={<CircleHelp />}>Help</NavItem></>}
+            user={<SidebarUser avatar={<Avatar name="Sanne de Vries" initials="SV" />} name="Sanne de Vries" email="sanne@example.com" />}
+          >
+            <NavItem href="#" icon={<House />} active={current === 'home'}>Home</NavItem>
+            <NavItem href="#" icon={<FolderKanban />} count={12}>Projects</NavItem>
+            <NavItem href="#" icon={<ListChecks />}>Tasks</NavItem>
+            <NavItem href="#" icon={<ChartColumn />}>Reports</NavItem>
+            <NavItem href="#" icon={<Users />}>Team</NavItem>
+          </Sidebar>
+        </div>
+        <main className="rb-template__main">{children}</main>
+      </div>
+      <div className="rb-template__bottom-nav">
+        <BottomNavigation>
+          <BottomNavItem href="#" icon={<House />} active={current === 'home'}>Home</BottomNavItem>
+          <BottomNavItem href="#" icon={<FolderKanban />}>Projects</BottomNavItem>
+          <BottomNavItem href="#" icon={<ListChecks />} badge>Tasks</BottomNavItem>
+          <BottomNavItem href="#" icon={<ChartColumn />}>Reports</BottomNavItem>
+          <BottomNavItem href="#" icon={<Settings />} active={current === 'settings'}>Settings</BottomNavItem>
+        </BottomNavigation>
+      </div>
+    </div>
+  );
+}
 
 const siteHeader = <Header logo={<Logo />} links={[{ label: 'Home', href: '#' }, { label: 'Projects', href: '#', current: true }, { label: 'Team', href: '#' }]} actions={<Avatar name="Sanne de Vries" initials="SV" />} />;
 
-/* ---------- Account ---------- */
-export const Account: Story = {
-  render: () => (
+/** A website-style page: a header with links on top and the content in the middle. */
+function SiteShell({ banner, children }: { banner?: ReactNode; children: ReactNode }) {
+  return (
     <div className="rb-template">
       {siteHeader}
-      <Banner color="info" title="Maintenance on Saturday.">The app is unavailable from 8:00 AM to 12:00 PM.</Banner>
+      {banner}
       <main className="rb-template__page">
-        <div className="rb-template__content">
-          <PageHeader breadcrumbs={<Breadcrumbs items={[{ label: 'Workspace', href: '#' }, { label: 'Account', href: '#' }, { label: 'My details' }]} />} title="My details" description="Check your details and change them right away." />
-          <div className="rb-template__row">
-            <DescriptionList title="Personal details" actions={<Button hierarchy="secondary" size="sm">Change</Button>}>
-              <DescriptionItem label="Name">Sanne de Vries</DescriptionItem>
-              <DescriptionItem label="Email address">sanne@example.com</DescriptionItem>
-              <DescriptionItem label="Member since">11/06/2026</DescriptionItem>
-            </DescriptionList>
-            <DocumentList title="Documents">
-              <DocumentItem title="Invoice October" href="#" meta="PDF, Oct 1" unread />
-              <DocumentItem title="Terms of service" href="#" meta="PDF, Jan 4" />
-            </DocumentList>
-          </div>
-        </div>
+        <div className="rb-template__content">{children}</div>
       </main>
     </div>
+  );
+}
+
+/** Account and Settings work with a website header or inside the app shell with a Sidebar (after log in). */
+type NavigationArgs = { navigation: 'Header' | 'Sidebar' };
+const navigationArg = {
+  args: { navigation: 'Header' } as NavigationArgs,
+  argTypes: { navigation: { name: 'Navigation', control: { type: 'inline-radio' as const }, options: ['Header', 'Sidebar'] as const, description: 'Header: a website header. Sidebar: the app shell after log in, the same as Dashboard.' } },
+};
+
+/* ---------- Dashboard ---------- */
+export const Dashboard: Story = {
+  render: () => (
+    <AppShell current="home">
+      <PageHeader title="Dashboard" description="Overview of your workspace." actions={<Button size="sm">New project</Button>} />
+      <section aria-labelledby="tpl-kpi">
+        <h2 id="tpl-kpi" className="rb-visually-hidden">Key figures</h2>
+        <div className="rb-template__row">
+          <MetricCard label="Team members" value="1,204" delta="+18" trend="up" meta="this month" icon={<FeaturedIcon size="sm" icon={<Users />} />} />
+          <MetricCard label="Monthly invoice" value="€24,580" delta="+2.1%" trend="up" meta="vs last month" icon={<FeaturedIcon size="sm" icon={<Wallet />} />} />
+          <MetricCard label="Open tasks" value="7" delta="−3" trend="down" meta="to do" icon={<FeaturedIcon size="sm" icon={<Briefcase />} />} />
+          <MetricCard label="Documents" value="42" delta="0" trend="neutral" meta="new" icon={<FeaturedIcon size="sm" icon={<FileText />} />} />
+        </div>
+      </section>
+      <div className="rb-template__row">
+        <DocumentList title="Recent documents" actions={<Button hierarchy="link" size="sm">View all</Button>}>
+          <DocumentItem title="Quarterly report Q3" href="#" meta="PDF, Oct 12" unread />
+          <DocumentItem title="Invoice October" href="#" meta="PDF, Oct 1" />
+          <DocumentItem title="Project plan" href="#" meta="PDF, Sep 18" />
+        </DocumentList>
+        <section aria-labelledby="tpl-activity">
+          <h2 id="tpl-activity" className="rb-visually-hidden">Activity</h2>
+          <ActivityFeed>
+            <ActivityItem title="Sanne added 3 tasks" time="9:14 AM" />
+            <ActivityItem title="Invoice October was paid" time="Yesterday" />
+            <ActivityItem title="Tom joined the team" time="Oct 10" />
+          </ActivityFeed>
+        </section>
+      </div>
+    </AppShell>
   ),
+};
+
+/* ---------- Account ---------- */
+const accountContent = (
+  <>
+    <PageHeader breadcrumbs={<Breadcrumbs items={[{ label: 'Workspace', href: '#' }, { label: 'Account', href: '#' }, { label: 'My details' }]} />} title="My details" description="Check your details and change them right away." />
+    <div className="rb-template__row">
+      <DescriptionList title="Personal details" actions={<Button hierarchy="secondary" size="sm">Change</Button>}>
+        <DescriptionItem label="Name">Sanne de Vries</DescriptionItem>
+        <DescriptionItem label="Email address">sanne@example.com</DescriptionItem>
+        <DescriptionItem label="Member since">11/06/2026</DescriptionItem>
+      </DescriptionList>
+      <DocumentList title="Documents">
+        <DocumentItem title="Invoice October" href="#" meta="PDF, Oct 1" unread />
+        <DocumentItem title="Terms of service" href="#" meta="PDF, Jan 4" />
+      </DocumentList>
+    </div>
+  </>
+);
+
+export const Account: StoryObj<NavigationArgs> = {
+  ...navigationArg,
+  render: ({ navigation }) => navigation === 'Sidebar'
+    ? <AppShell current="none">{accountContent}</AppShell>
+    : <SiteShell banner={<Banner color="info" title="Maintenance on Saturday.">The app is unavailable from 8:00 AM to 12:00 PM.</Banner>}>{accountContent}</SiteShell>,
+};
+
+/* ---------- Settings ---------- */
+function SettingsContent() {
+  const [on, setOn] = useState({ email: true, push: false, alerts: true });
+  const set = (k: keyof typeof on) => (e: { target: { checked: boolean } }) => setOn({ ...on, [k]: e.target.checked });
+  return (
+    <>
+      <PageHeader title="Settings" description="Manage your profile, notifications and how the app looks." />
+      <div className="rb-template__settings">
+        <nav className="rb-template__settings-nav" aria-label="Settings">
+          <List aria-label="Settings sections">
+            <ListItem href="#" leading={<Settings aria-hidden />} title="General" selected chevron={false} />
+            <ListItem href="#" leading={<User aria-hidden />} title="Profile" chevron={false} />
+            <ListItem href="#" leading={<Lock aria-hidden />} title="Privacy" chevron={false} />
+            <ListItem href="#" leading={<Mail aria-hidden />} title="Email" chevron={false} />
+          </List>
+        </nav>
+        <div className="rb-template__stack">
+          <List title="Notifications">
+            <ListItem leading={<Mail aria-hidden />} title="Email" description="News and product updates" control={<Toggle checked={on.email} onChange={set('email')} />} />
+            <ListItem leading={<Smartphone aria-hidden />} title="Push" description="On this device" control={<Toggle checked={on.push} onChange={set('push')} />} />
+            <ListItem leading={<Lock aria-hidden />} title="Security alerts" description="New sign-ins and password changes" control={<Toggle checked={on.alerts} onChange={set('alerts')} />} />
+          </List>
+          <List title="Appearance">
+            <ListItem title="Theme" description="Light, dark or like your device" trailing={<ButtonGroup label="Theme" defaultValue="system" options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'system', label: 'System' }]} />} />
+          </List>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export const SettingsPage: StoryObj<NavigationArgs> = {
+  name: 'Settings',
+  ...navigationArg,
+  render: ({ navigation }) => navigation === 'Sidebar'
+    ? <AppShell current="settings"><SettingsContent /></AppShell>
+    : <SiteShell><SettingsContent /></SiteShell>,
 };
 
 /* ---------- Shop ---------- */

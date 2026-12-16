@@ -18,6 +18,11 @@
   .rb-template__mobile-header,.rb-template__bottom-nav{display:block}
 }
 
+/* Settings: a list of sections next to the settings; below the card width they stack */
+.rb-template__settings{display:flex;flex-wrap:wrap;gap:var(--layout-responsive-spacings-template-spacings-gutter);align-items:flex-start}
+.rb-template__settings-nav{flex:1 1 var(--layout-screen-size-container-size-card-min-width);max-width:100%}
+.rb-template__stack{flex:999 1 var(--layout-screen-size-container-size-card-min-width);display:flex;flex-direction:column;gap:var(--layout-responsive-spacings-template-spacings-gutter);min-width:0}
+
 /* Shop: filters next to the products; below 900px the filters move into a slideout */
 .rb-template__shop{display:flex;gap:var(--layout-responsive-spacings-template-spacings-gutter);align-items:flex-start}
 .rb-template__filters{flex:0 0 var(--layout-screen-size-container-size-card-min-width)}
