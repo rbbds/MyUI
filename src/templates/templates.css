@@ -23,6 +23,8 @@
 .rb-template__settings-nav{flex:1 1 var(--layout-screen-size-container-size-card-min-width);max-width:100%}
 /* The sections menu shows chevrons only on small screens, where each section opens its own page. */
 @media (min-width:900px){.rb-template__settings-nav .rb-list-item__chevron{display:none}}
+/* On small screens the menu is a list to tap through, so no section looks selected. */
+@media (max-width:899px){.rb-template__settings-nav .rb-list-item--selected a.rb-list-item__main{background:var(--list-item-surface)}.rb-template__settings-nav .rb-list-item--selected a.rb-list-item__main:hover{background:var(--list-item-surface-hover)}.rb-template__settings-nav .rb-list-item--selected .rb-list-item__title{color:var(--list-foreground-title)}}
 .rb-template__stack{flex:999 1 var(--layout-screen-size-container-size-card-min-width);display:flex;flex-direction:column;gap:var(--layout-responsive-spacings-template-spacings-gutter);min-width:0}
 
 /* Shop: filters next to the products; below 900px the filters move into a slideout */
