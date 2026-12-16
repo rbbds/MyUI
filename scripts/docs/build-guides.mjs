@@ -4,14 +4,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { guides, figmaChangelog } from '../../docs/content/guides.mjs';
 
-const CODEISH = /(--[a-z0-9*-]+|data-[a-z]+="[^"]*"|<html>|locale="[^"]*"|@?[\w./-]+\.(?:css|tsx|json|fig|md|mdx)\b|node_modules\/[\w@/.-]+|↳ [a-z-]+)/g;
+const CODEISH = /(--[a-z0-9*-]+|data-[a-z]+="[^"]*"|<html>|locale="[^"]*"|(?<![\w:/.-])@?[\w./-]+\.(?:css|tsx|json|fig|md|mdx)\b|node_modules\/[\w@/.-]+|↳ [a-z-]+)/g;
 const esc = (t) => t.split(CODEISH).map((part, i) => (i % 2 ? '`' + part + '`' : part.replace(/([<>{}])/g, '\\$1'))).join('');
 
 function mdx(g, order) {
   const out = [`import { Meta } from '@storybook/addon-docs/blocks';`, '', `<Meta title="Getting started/${g.title}" />`, '', `{/* Generated from docs/content/guides.mjs by scripts/docs/build-guides.mjs. Do not edit. */}`, '', `# ${g.title}`, '', esc(g.intro), ''];
   for (const s of g.sections) {
     out.push(`## ${s.heading}`, '');
-    const code = () => out.push('```' + (/import|export|npm/.test(s.code) ? (s.code.startsWith('npm') ? 'bash' : 'tsx') : 'css'), s.code, '```', '');
+    const code = () => out.push('```' + (s.lang ?? (/import|export|npm/.test(s.code) ? (s.code.startsWith('npm') ? 'bash' : 'tsx') : 'css')), s.code, '```', '');
     if (s.code && s.codeFirst) code();
     for (const p of s.paragraphs ?? []) out.push(esc(p), '');
     if (s.steps) { s.steps.forEach((t, i) => out.push(`${i + 1}. ${esc(t)}`)); out.push(''); }

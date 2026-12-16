@@ -189,6 +189,67 @@ export const guides = [
     ],
   },
   {
+    id: 'ai',
+    title: 'Build with AI',
+    intro: 'MyUI is made to work with AI coding tools. Give your tool the MyUI docs and a short rules file. It then uses the components and tokens instead of writing its own buttons, colors and spacing. That gives you a result that is consistent, accessible and in your brand, with less code to check.',
+    sections: [
+      {
+        heading: '1. What your AI tool can read',
+        paragraphs: ['All files are generated from the same docs as Storybook and Figma, so they stay up to date with every release.'],
+        table: {
+          head: ['File', 'Where', 'Use it for'],
+          rows: [
+            ['llms.txt', 'In the package, and https://www.myui.nl/llms.txt', 'How MyUI is built, the rules for generated code, and on the site a list of all components.'],
+            ['Component pages', 'https://www.myui.nl/components/<name>.md', 'One component: when to use it, the import, props, behaviour, accessibility and tokens.'],
+            ['llms-full.txt', 'In the package, and https://www.myui.nl/llms-full.txt', 'Everything in one file. Good for tools that read one link or one file.'],
+            ['tokens.json', '@rbbds/ui/tokens.json', 'Every token with its value per style, theme and screen size.'],
+          ],
+        },
+      },
+      {
+        heading: '2. Add a rules file to your project',
+        paragraphs: [
+          'Most AI coding tools read a rules file in your project. Save the text below as AGENTS.md in the root of your project and change it to your needs.',
+          'Claude Code reads CLAUDE.md: put the line @AGENTS.md in it, or copy the text. Check the docs of your own tool for the file name it reads.',
+        ],
+        code: "# Rules for AI coding tools\n\nThis project uses MyUI (@rbbds/ui): React components with design tokens.\nDocs for AI tools: https://www.myui.nl/llms.txt (rules and a list of components)\nand https://www.myui.nl/components/<name>.md (one page per component).\n\n## Components\n- Use MyUI components. Do not rebuild a button, input, menu, dialog or list\n  with plain HTML and your own CSS.\n- Import from '@rbbds/ui'. Country select comes from '@rbbds/ui/flags'.\n- Icons come from lucide-react and are passed as props, with aria-hidden.\n- Before you use a component for the first time, read its .md page.\n\n## Styling\n- Never hard-code colors, spacing, radius or font sizes.\n- For your own layout, use semantic tokens: var(--color-*), var(--spacing-*),\n  var(--border-radius-*), var(--text-*).\n- Component tokens (--button-*, --list-*) are for the components themselves.\n- Brand colors and fonts: only override --brand-* tokens.\n\n## Accessibility\n- Every form field has a label. ButtonIcon has an aria-label.\n- Keep focus styles. Check every page with the keyboard (Tab, Enter, Escape).\n- Do not show a state with color alone: add text or an icon.",
+        lang: 'text',
+      },
+      {
+        heading: '3. Prompts that work',
+        bullets: [
+          'Name the components you want: "Build a settings page with MyUI. Use List with a Toggle as control for each setting."',
+          'Point to the docs: "Read https://www.myui.nl/components/list.md first."',
+          'Ask for tokens: "Use only MyUI tokens for colors and spacing. No hex values."',
+          'Start from a template: "Use the MyUI Settings template as the starting point." The templates are in Storybook under Templates.',
+          'Ask for a check: "Check that every field has a label and that it works with the keyboard."',
+        ],
+      },
+      {
+        heading: '4. Tools that build a whole app',
+        paragraphs: [
+          'Some tools build an app from one prompt and have no rules file. Give them the link https://www.myui.nl/llms-full.txt in your first prompt and ask them to install @rbbds/ui. We have not tested every tool, so check the result.',
+        ],
+      },
+      {
+        heading: '5. Your own brand',
+        paragraphs: [
+          'The myui-brand skill sets up your brand: it reads a brand guide or moodboard and sets the --brand-* tokens, with a contrast check. In Figma it can also set the brand modes through a Figma MCP connection. You find it in node_modules/@rbbds/ui/skills/myui-brand.',
+        ],
+      },
+      {
+        heading: '6. Check the result',
+        steps: [
+          'Search the code for hex colors (#) and px values in your own CSS. Replace them with tokens.',
+          'Check that components come from @rbbds/ui and are not rebuilt.',
+          'Go through every page with the keyboard only: Tab, Enter, Space, Escape.',
+          'Switch to Dark and to another style (data-theme, data-brand) and look again.',
+        ],
+        note: 'AI tools make mistakes. MyUI makes them smaller, but you stay responsible for what you ship.',
+      },
+    ],
+  },
+  {
     id: 'building',
     title: 'Building components',
     intro: 'Rules for anyone who adds or changes a component in the Figma file. They keep spacing, click areas and focus the same in every component, and they match the CSS.',
