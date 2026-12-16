@@ -11,6 +11,7 @@ export * from './components/Form/Textarea';
 export * from './components/Form/Slider';
 export * from './components/Selection/Checkbox';
 export * from './components/Display/Display';
+export * from './components/Display/List';
 export * from './components/Overlay/Alert';
 export * from './components/Overlay/Modal';
 export * from './components/Overlay/DropdownMenu';
