@@ -1,0 +1,85 @@
+# Product card
+
+> Product tile for overviews and carousels: image, brand, title, rating, colors, price and an optional button. The whole card is clickable through the title.
+
+- Category: E-commerce
+- React: `ProductCard`. `import { ProductCard } from '@rbbds/ui'`
+- Storybook: https://www.myui.nl/docs/?path=/docs/e-commerce-product-card--docs
+
+## When to use
+
+- Product overviews, search results, "You may also like".
+
+### Do not use for
+
+- Long descriptions: they belong on the product page.
+- More than one primary action per card.
+
+## Anatomy
+
+1. Media (square) with a badge on the left and a wishlist button on the right.
+2. Brand or category (meta).
+3. Title (link to the product page).
+4. Rating (sm).
+5. Color dots (4 at most plus "+n").
+6. Price and an optional stock status.
+7. Optional: "Add to cart" button.
+
+## React props
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| title, href | string | Required. The title is the link. |
+| image | { src, alt? } | Leave alt empty if the image adds nothing to the title. |
+| meta, badge | ReactNode | Badge for example <Badge color="error">Sale</Badge>. |
+| price, compareAt, currency | number, number, string | compareAt higher than price = sale. |
+| rating, reviewCount | number |  |
+| swatches | string[] | CSS colors. The number is read out, the dots are not. |
+| stock | 'in-stock' \| 'low' \| 'out' \| 'preorder' |  |
+| wishlisted, onToggleWishlist | boolean, () => void | Button with aria-pressed. |
+| onAddToCart, addToCartLabel | () => void, string | Shows the button. |
+| layout | 'vertical' \| 'horizontal' |  |
+| labels | { wishlist(title), colors(n) } | Defaults in DEFAULT_PRODUCT_CARD_LABELS. |
+
+## Behaviour and states
+
+- A click on the card opens the product page. The wishlist and cart buttons sit on top and work on their own.
+- On hover: a shadow and an underlined title. On keyboard focus: a focus ring around the whole card.
+
+## Accessibility
+
+- One tab stop for the card (the title), plus the buttons.
+- Wishlist button named "Save {title} to wishlist" with aria-pressed.
+- Price: "Old price … Now …" for screen readers.
+
+## Text and content
+
+- Short, clear title, without the brand name if it is already in meta.
+
+## Do
+
+- Use the same image ratio for all products in an overview.
+
+## Don't
+
+- A second link in the card next to the title.
+- Use only color to show "sale": also use the badge.
+
+## Tokens
+
+- `--product-card-*`
+- `--price-*`
+- `--rating-*`
+
+## Figma properties
+
+| Property | Values | Notes |
+| --- | --- | --- |
+| Layout | Vertical, Horizontal | Horizontal for lists and search results. |
+| State | Default, Hover, Focus, Sold out | Sold out: button off, image dimmed, stock status visible. |
+| Title, Meta | text |  |
+| Show badge / wishlist / rating / swatches / stock / button | boolean | Replace the image with an image fill on Media. |
+
+## Related
+
+Product grid, Price, Rating, Stock indicator

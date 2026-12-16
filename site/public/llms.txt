@@ -1,0 +1,212 @@
+# @rbbds/ui (MyUI)
+
+> White label design system: a React component library with design tokens as CSS custom properties, three styles (Iris, Forest, Berry), Light and Dark, and a matching Figma library. React 18+, TypeScript, MIT.
+
+This file is for AI assistants and tools. It says how MyUI is built and how to use it without guessing.
+
+## Use the package
+
+- Install: `npm install @rbbds/ui lucide-react`
+- Load once: `import '@rbbds/ui/styles.css'` (tokens + component styles). Load fonts yourself (Inter; Forest also uses Source Serif 4 for titles).
+- Import components: `import { Button, Input } from '@rbbds/ui'`. Icons come from lucide-react and are passed as props, for example `iconLeading={<Plus aria-hidden />}`.
+- Style: `data-brand="forest"` or `data-brand="berry"` on `<html>` (Iris is the default). Theme: `data-theme="dark"` on `<html>` or on a section.
+- Routing: MyUI links render a plain `<a href>`. Wrap the app in `<LinkProvider component={NextLink}>` (Next.js: inside a file of your own that starts with `'use client'`, never directly in a server layout) or `<LinkProvider component={({ href, ...p }) => <RouterLink to={href} {...p} />}>` (React Router) so NavItem, Header, Mega menu, Breadcrumbs, Card and the other links use your router. Downloads stay a plain `<a download>`.
+- Language: built-in texts are English and formats are en-US. Wrap the app in `<LocaleProvider locale="nl-NL" labels={{ cartSummary: { total: 'Totaal' } }} texts={{ 'cartSummary.title': 'Overzicht' }}>` to set the locale (Intl formats) and the texts for every component. `labels` is keyed by component (camelCase, see the `LabelSets` type), `texts` by `component.prop` (see `DEFAULT_TEXT_LABELS`). A `locale` or `labels` prop on a component wins. Dutch is included: `import { nlNL } from '@rbbds/ui/locales/nl-NL'` and `<LocaleProvider locale={nlNL}>`.
+- Next.js App Router: every file in the package starts with `'use client'`, so you can import components in a server component without a wrapper.
+- Built-in labels are English. Every text a user sees or hears is a prop: a single prop such as `closeLabel`, or a `labels` prop with the English defaults in an exported `DEFAULT_<COMPONENT>_LABELS` object, for example `<CartButton labels={{ count: (n) => `${n} artikelen` }} />`. Dates and amounts have a `locale` prop. CI fails on fixed text in component JSX (`npm run check:strings`).
+
+## Rules for generated code
+
+1. Use the components. Do not rebuild a button, input, menu or dialog with plain HTML and your own CSS.
+2. Never hard-code colors, spacing, radius or font sizes. Use tokens: `var(--color-surface-primary)`, `var(--spacing-4)`.
+3. For your own layout, use semantic tokens (`--color-*`, `--spacing-*`, `--border-radius-*`, `--text-*`). Component tokens (`--button-*`, `--input-*`) are for the components themselves.
+4. To make a brand, only override `--brand-*` tokens (colors, fonts, radius, border width, font weight). The `myui-brand` skill in `node_modules/@rbbds/ui/skills` does this with a contrast check.
+5. Keep accessibility: `ButtonIcon` needs an `aria-label`; form fields need a `label`; do not remove focus styles.
+6. Site navigation: use `Header` with `links`. A link with `menu: { columns, featured }` opens a Mega menu (a disclosure: a button with `aria-expanded` and plain links, opened on click, not on hover). Below 900px Header moves the links into a Slideout with `MobileNav` (accordion). Pass the search as `search={<SearchInput … />}`, not in `actions`: Header moves it into the mobile menu.
+7. Panels (Dropdown menu, Popover, Date picker, Date range picker, Notification menu, Combobox list) open in the browser top layer and place themselves. Do not wrap them in a portal or give them a z-index. Render one `ToastRegion` always, also when it is empty; it moves into an open Modal by itself.
+
+## Tokens
+
+- Full list with values, types and modes: `@rbbds/ui/tokens.json` (Design Tokens / DTCG format). CSS: `@rbbds/ui/tokens.css`.
+- Layers, from raw to specific:
+  - primitive: raw values (`--gray-900`, `--spacings-3` = 12px, `--radius-1-5` = 6px). Do not use directly.
+  - brand: per style (`--brand-color-primary-500`, `--brand-font-body`). Override for your brand.
+  - semantic: meaning, follows the theme (`--color-surface-primary`, `--color-foreground-secondary`, `--color-border-focus`, `--spacing-4`, `--border-radius-control-sm`).
+  - component: `<component>-<part>-<property>-<state>` (`--button-primary-surface-hover`, `--menu-item-padding-horizontal`).
+- Naming: the Figma variable path with `/` becomes `-`. A decimal comma becomes `-`: Figma `spacing/1,5` is `--spacing-1-5`. The state is always last: `-hover`, `-disabled`, `-checked-hover`.
+- Scale: steps of 4px, half steps (2px) allowed: `--spacing-3` = 12px, `--spacing-2-5` = 10px.
+- Focus: one ring for every component, `box-shadow: var(--focus-ring)` (`--focus-ring-error` for destructive actions, `--focus-ring-inset` inside a scroll area). These and `--shadow-*` are in `tokens.css`, `tokens.json` and `styles.css`.
+
+## Sizes
+
+- Controls (Button, Input, Select, Search input) are 36 (sm), 40 (md) or 48 (lg) px high. Button group is 40 px. Quantity stepper is 36 (sm) or 40 (md) px. Borders are inside that height.
+- Checkbox and Radio: as high as the line height of their label (20 or 24 px, 16 or 20 px on small screens). Tag and Badge: 20, 24, 28 px. Rows for touch (Mobile nav, Bottom navigation): 48 px. Menu items, nav items, Command items and Combobox options: 36 px.
+- Text styles: 12/16, 14/20, 16/24, 18/28, 20/32, 24/36, 40/60 (font size / line height).
+
+## Other names
+
+Looking for a component by another name? Use these:
+
+- Segmented control, toggle button group: `ButtonGroup`
+- Switch: `Toggle`
+- Dialog: `Modal`
+- Drawer, side sheet: `Slideout`
+- Snackbar: `Toast`
+- Chip: `Tag`
+- Autocomplete: `Combobox`
+- Command palette: `CommandMenu`
+- OTP input, PIN input: `VerificationCode`
+- Keyboard key: `Kbd`
+- Progress steps, wizard: `Stepper`
+- List view, settings list, table view (iOS): `List` with `ListItem`
+
+## Docs
+
+- Storybook (props, states, accessibility notes per component): https://www.myui.nl/docs/
+- One Markdown page per component, for AI tools: `https://www.myui.nl/components/<name>.md`, for example https://www.myui.nl/components/list.md. The list of all pages is in https://www.myui.nl/llms.txt.
+- Everything in one file: `llms-full.txt` in the package, or https://www.myui.nl/llms-full.txt.
+- Guides in Storybook under Getting started: For designers, For developers, Building components (build rules), Versioning.
+- Changelog: `CHANGELOG.md` in the package.
+
+## Components
+
+One Markdown page per component, with when to use it, React props, behaviour, accessibility and tokens. Everything in one file: https://www.myui.nl/llms-full.txt
+
+### Buttons
+
+- [Button](https://www.myui.nl/components/button.md): Starts an action: send a form, confirm a choice or go to the next step. All variants come from one base component (_Button). Change spacing, radius or typography there, and all 75 variants follow.
+- [Button destructive](https://www.myui.nl/components/button-destructive.md): Red variant of Button for actions that delete data or that you cannot undo. Same base, properties and states as Button. Only the color tokens are different.
+- [Button icon](https://www.myui.nl/components/button-icon.md): Square button with only an icon, for compact actions like close, edit or more options. Has no Link hierarchy.
+- [Button group](https://www.myui.nl/components/button-group.md): Row of joined buttons where one is active, like a period choice (Day, Week, Month). Also called a segmented control or toggle button group. Built from Button group items.
+
+### Form inputs
+
+- [Input](https://www.myui.nl/components/input.md): Single-line text field with a label, hint and error message. Label, hint and error are part of the component, so they are always linked correctly.
+- [Select](https://www.myui.nl/components/select.md): Choose one option from a list. In code a native <select>, so keyboard, mobile and screen readers work out of the box.
+- [Textarea](https://www.myui.nl/components/textarea.md): Multi-line text field for explanations and messages. 128 px high by default, and you can make it taller.
+- [Slider](https://www.myui.nl/components/slider.md): Choose a number in a range by dragging. Useful when exploring matters more than the exact value.
+- [Search input](https://www.myui.nl/components/search-input.md): Search field with an icon, a clear button and an optional shortcut hint. The label is visually hidden by default, but always there for screen readers.
+- [Date picker](https://www.myui.nl/components/date-picker.md): Date field (in the order of the locale, mm/dd/yyyy by default) with a calendar as an extra. The calendar works like MUI DateCalendar: click "November 2026 ▾" to pick a year (and month if you want), arrows on the right for the previous and next month. Built from Calendar, Calendar day and Calendar cell.
+- [Combobox](https://www.myui.nl/components/combobox.md): Select with search and a visual per option (flag, avatar or icon). Typing filters the list, arrows and Enter choose. Country select is the Combobox with flags and all countries as a ready-made preset.
+- [Multi-select](https://www.myui.nl/components/multi-select.md): Choose more than one option from a list with search. Chosen options show as tags in the field, each with a remove button. The list stays open after a choice, so you can pick several in a row.
+- [Range slider](https://www.myui.nl/components/range-slider.md): Slider with two handles for a range, like a price from-to. In Figma this is Slider Type=Range.
+- [Date range picker](https://www.myui.nl/components/date-range-picker.md): Pick a period: presets on the left, two months side by side, confirm with Apply. On mobile one month, with the presets as a row on top.
+- [Verification code](https://www.myui.nl/components/verification-code.md): One-time code (2FA, email check) shown as boxes. In code it is one input, so typing, pasting and SMS autofill all work.
+- [Password input](https://www.myui.nl/components/password-input.md): Password field with show/hide. For a new password also a strength meter and rules that tick off as you type.
+- [Copy input](https://www.myui.nl/components/copy-input.md): Value to copy, like an account ID, reference number or API key. After copying it shows "Copied" for 2 seconds.
+
+### Selection controls
+
+- [Checkbox](https://www.myui.nl/components/checkbox.md): Separate on/off choice, or several choices from a list. Indeterminate shows that only some of the items below it are chosen.
+- [Radio](https://www.myui.nl/components/radio.md): One choice from a small set (2 to 6) of options that are all visible. Always in a group.
+- [Toggle](https://www.myui.nl/components/toggle.md): Switch for a setting that works straight away, without saving.
+- [Selection card](https://www.myui.nl/components/selection-card.md): Large clickable option with a title and an explanation. The whole card is the label of a native radio or checkbox.
+
+### Badges & tags
+
+- [Badge](https://www.myui.nl/components/badge.md): Small, non-interactive label for a status or category. The color carries meaning: Success, Warning, Error, Info, Brand or neutral Gray.
+- [Tag](https://www.myui.nl/components/tag.md): Interactive label for chosen filters or values. Optionally removable with a close button.
+- [Status indicator](https://www.myui.nl/components/status-indicator.md): Status of an item with a colored dot and text. Calmer than a Badge, for tables and lists.
+
+### Avatars
+
+- [Avatar](https://www.myui.nl/components/avatar.md): Picture of a person: photo, initials or an icon, with an optional online status.
+- [Avatar group](https://www.myui.nl/components/avatar-group.md): Overlapping stack of avatars with a counter for the rest, to show who is involved in something.
+
+### Utilities
+
+- [Divider](https://www.myui.nl/components/divider.md): Line that separates content, optionally with a label in the middle ("or").
+- [Featured icon](https://www.myui.nl/components/featured-icon.md): Decorative icon in a tinted circle. Gives Alerts, Modals and Empty states a visual anchor.
+- [Spinner](https://www.myui.nl/components/spinner.md): Spinning indicator for loading when you do not know how long it takes.
+- [Skeleton](https://www.myui.nl/components/skeleton.md): Gray shapes with a soft shine where content will appear. Shows the layout early, so the page does not jump.
+- [Kbd](https://www.myui.nl/components/kbd.md): Small label for a key or shortcut, like ⌘K or Esc. Used in Search input and Command menu.
+- [Close button](https://www.myui.nl/components/close-button.md): The X button that closes or removes something. One building block for Tag, Alert, Toast, Modal and Slideout, so the size, hover and hit area are the same everywhere.
+- [Code block](https://www.myui.nl/components/code-block.md): Code of one or more lines with a label and a copy button.
+- [Skip link](https://www.myui.nl/components/skip-link.md): The first link on every page. Hidden until it gets keyboard focus; then it shows in the top left corner and jumps to the main content.
+
+### Feedback
+
+- [Tooltip](https://www.myui.nl/components/tooltip.md): Short explanation that shows on hover and keyboard focus. Never for essential or interactive content.
+- [Progress](https://www.myui.nl/components/progress.md): Bar that shows progress when the total is known, with an optional percentage to the right or below the bar.
+- [Alert](https://www.myui.nl/components/alert.md): Message on the page, linked to the content around it. Stays until the situation changes or the user closes it.
+- [Toast](https://www.myui.nl/components/toast.md): Short-lived message after a user action, at the bottom right of the screen. Shares its base with Alert.
+- [Banner](https://www.myui.nl/components/banner.md): Message across the full width of the page, above the content: maintenance, missing details, a new feature.
+
+### Overlays
+
+- [Dropdown menu](https://www.myui.nl/components/dropdown-menu.md): Floating menu with actions, opened from a Button or Button icon. The items sit in a native Figma slot, so you fill them per use.
+- [Modal](https://www.myui.nl/components/modal.md): Dialog for a focused task or a confirmation. Blocks the rest of the page until the user makes a choice. The content sits in a native Figma slot.
+- [Slideout](https://www.myui.nl/components/slideout.md): Panel that slides in from the side for side tasks: filters, details, mobile navigation. Content is a native Figma slot.
+- [Command menu](https://www.myui.nl/components/command-menu.md): Search across pages and actions with the keyboard, opened with ⌘K or Ctrl+K. Results is a native Figma slot with Command items.
+- [Notifications](https://www.myui.nl/components/notifications.md): Notifications in the header: a bell with the number of unread items, a panel with notifications, "Mark all as read" and a link to all notifications.
+- [Popover](https://www.myui.nl/components/popover.md): Panel next to a button with an explanation or a small form. Closes with the close button, Escape, Tab out of the panel or a click outside.
+
+### Navigation
+
+- [Tabs](https://www.myui.nl/components/tabs.md): Switch between related panels on the same page. Two styles: Underline and Pill.
+- [Breadcrumbs](https://www.myui.nl/components/breadcrumbs.md): Trail that shows where the page sits in the structure, with links to the levels above it.
+- [Pagination](https://www.myui.nl/components/pagination.md): Navigation between the pages of a long list or table, with Previous and Next.
+- [Nav item](https://www.myui.nl/components/nav-item.md): Link in a side navigation, with icon, label and an optional count. In a collapsed sidebar it shows only the icon.
+- [Stepper](https://www.myui.nl/components/stepper.md): Shows where the user is in a process with several steps. Built from Step variants (Complete, Current, Upcoming). Compact is the mobile version: a short title above a bar per step.
+- [Header](https://www.myui.nl/components/header.md): Top bar with logo, main navigation, search and actions. A link with a menu opens a Mega menu. Below 900px the links and the search move into a Slideout behind a menu button, with Mobile nav. Logo and Navigation are native Figma slots.
+- [Mega menu](https://www.myui.nl/components/mega-menu.md): Panel below the Header for a main link with many subpages: 2 to 4 columns with a heading and links (icon, title, one line of description), and an optional featured block. Header renders it for links with a menu.
+- [Mobile nav](https://www.myui.nl/components/mobile-nav.md): The navigation inside the mobile menu (Slideout "Menu" of Header). Items with subpages expand in place (accordion), with the same icons as in the Mega menu.
+- [Sidebar](https://www.myui.nl/components/sidebar.md): Side panel for apps: logo, search, main menu, secondary menu and the signed-in user. It can collapse to icons only. The two-level version has a rail with sections and a panel with the pages of one section.
+- [Page header](https://www.myui.nl/components/page-header.md): Top of a page in a portal or dashboard: breadcrumbs, title (h1), description, actions and optional tabs.
+- [Section header](https://www.myui.nl/components/section-header.md): Title, optional description and optional actions above a block on a page, such as a list, a grid or a carousel.
+- [Footer](https://www.myui.nl/components/footer.md): Closes every page: links to the main parts of the site, legal links and a copyright line.
+
+### Data display
+
+- [Table](https://www.myui.nl/components/table.md): Data in rows and columns in a TableCard with a header, Table toolbar and Table bulk actions. In Figma you add columns through a slot and choose the number of rows with Rows.
+- [Metric card](https://www.myui.nl/components/metric-card.md): KPI tile for dashboards: label, value and the change since the last period. Optional icon, menu and a link at the bottom.
+- [Description list](https://www.myui.nl/components/description-list.md): Data as label and value, like personal details or contract details. In code a <dl> in a section with a heading.
+- [Chart](https://www.myui.nl/components/chart.md): Numbers as a picture: a line, an area, bars, stacked columns, a stacked bar, a donut, a pie or progress toward a target. With a description, a legend and a source.
+- [Document list](https://www.myui.nl/components/document-list.md): List of documents like invoices, contracts and reports: icon, title as a link, type, size, date and a download button.
+- [List](https://www.myui.nl/components/list.md): A list of rows, in a card or plain. Each row has leading content, a title, an optional description, trailing content and an optional chevron. For settings, people, files and navigation on mobile.
+- [Activity feed](https://www.myui.nl/components/activity-feed.md): Timeline of events, like the progress of an application. With a marker (icon, avatar or dot), title, time and text.
+
+### Content
+
+- [Card](https://www.myui.nl/components/card.md): Container for one connected piece of content, like an article or a project. With a native Figma slot for your own content.
+- [Carousel](https://www.myui.nl/components/carousel.md): A row of slides that scrolls sideways, with previous and next buttons and dots or a counter. For a row of products or articles that does not fit on one line.
+- [Accordion](https://www.myui.nl/components/accordion.md): List of sections you can open and close. The panel is a native Figma slot.
+- [Empty state](https://www.myui.nl/components/empty-state.md): Shown when a list, search or table has no content. Explains why and what the user can do now.
+- [File upload](https://www.myui.nl/components/file-upload.md): Drop zone with a real file input, with the files below it. Each file shows its progress and status, and has slots for a preview, your own actions and free content.
+- [Settings section](https://www.myui.nl/components/settings-section.md): Block on a settings page: title and explanation on the left, settings on the right in a card. Each setting has a label, an explanation and a control.
+- [Checklist](https://www.myui.nl/components/checklist.md): Onboarding progress: title, progress bar and steps (done, current, open). The current step shows an explanation and an action.
+
+### Bottom navigation
+
+- [Bottom navigation](https://www.myui.nl/components/bottom-navigation.md): App navigation at the bottom of the screen on phones and portrait tablets. It replaces the Sidebar below 900px, so the main sections stay one tap away. An optional raised button in the middle holds the main action.
+
+### E-commerce
+
+- [Product card](https://www.myui.nl/components/product-card.md): Product tile for overviews and carousels: image, brand, title, rating, colors, price and an optional button. The whole card is clickable through the title.
+- [Product grid](https://www.myui.nl/components/product-grid.md): Grid of Product cards that grows with the screen width. It is a list, so screen readers hear the number of products.
+- [Price](https://www.myui.nl/components/price.md): Price with an optional old price (sale), a text before and after it, and a VAT text. Amounts are formatted with Intl: en-US and euro by default, or the locale of the LocaleProvider.
+- [Rating](https://www.myui.nl/components/rating.md): Star rating, read only, in half stars, with the number and the number of reviews as options.
+- [Quantity stepper](https://www.myui.nl/components/quantity-stepper.md): Choose an amount with − and +. You can also type. The value stays between min and max, and follows the order unit (step) when there is one.
+- [Stock indicator](https://www.myui.nl/components/stock-indicator.md): Availability with a colored dot. The text carries the meaning.
+- [Product gallery](https://www.myui.nl/components/product-gallery.md): Main image with arrows, a counter and thumbnails.
+- [Variant picker](https://www.myui.nl/components/variant-picker.md): Choose color swatches or sizes. Options that are not available stay visible, struck through, and you cannot choose them.
+- [Add to cart](https://www.myui.nl/components/add-to-cart.md): Buy block on the product page: stock, quantity, "Add to cart" button and delivery time. Optional: a minimum order, an order unit and a second action such as "Request a quote".
+- [Tier pricing table](https://www.myui.nl/components/tier-pricing-table.md): Unit price per quantity tier, for bulk orders. The row that matches the current quantity is marked.
+- [Cart item](https://www.myui.nl/components/cart-item.md): Product row in the cart, the Mini cart and the order summary. The price is unit price × quantity.
+- [Cart summary](https://www.myui.nl/components/cart-summary.md): Total block for the cart and checkout: subtotal, shipping, discount, total, promo code and an action. In checkout also the order summary.
+- [Promo code](https://www.myui.nl/components/promo-code.md): Enter a discount code. After applying, the code shows as a Tag you can remove.
+- [Mini cart](https://www.myui.nl/components/mini-cart.md): Cart in a Slideout. Opens from the Cart button in the header or after "Add to cart".
+- [Checkout options](https://www.myui.nl/components/checkout-options.md): A pattern, not a component: delivery and payment options as a Selection card group, with the price or a logo on the right (prop aside). Copy the example in Figma and change the texts.
+- [Address fields](https://www.myui.nl/components/address-fields.md): Dutch address: first postcode, house number and addition, then street and city. With autocomplete attributes and a postcode check.
+- [Filter group](https://www.myui.nl/components/filter-group.md): Filter section you can open and close, with checkboxes (with counts) or your own content like a price range. Several below each other form the filter panel.
+- [Active filters](https://www.myui.nl/components/active-filters.md): Number of results and the chosen filters as Tags you can remove, with "Clear all".
+
+### Marketing
+
+- [Hero](https://www.myui.nl/components/hero.md): The first section of a marketing page: a short promise, one or two sentences, actions and an image or video.
+- [Feature item](https://www.myui.nl/components/feature-item.md): One feature, benefit or step: an icon or a number, a title and a short text. Put them in a FeatureGrid.
+- [Pricing card](https://www.myui.nl/components/pricing-card.md): One plan in a pricing section: badge, name, description, price, what you get and a button.
+- [Testimonial](https://www.myui.nl/components/testimonial.md): A quote from a real customer, with their name, role and optional stars.
+- [Stat](https://www.myui.nl/components/stat.md): A key number with a label, in a row of numbers (StatGroup).
+- [Icon list](https://www.myui.nl/components/icon-list.md): A list where every item starts with an icon, a check by default. Optionally with a bold start.
+- [CTA section](https://www.myui.nl/components/cta-section.md): A call to action at the end of a page: a title, one sentence and one or two actions.
