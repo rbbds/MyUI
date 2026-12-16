@@ -456,6 +456,17 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.15.0',
+    items: [
+      'New component List (Data display): List with Style Card and Plain and an Items slot, List item with State Default, Hover, Focus, Selected and Disabled, slots Leading and Trailing, and Show description, chevron and divider. With an Example in Light and Dark and a Docs frame.',
+      'New variables component-tokens/data-display/list/* (25).',
+      'New template Settings: Desktop, Mobile and Sidebar. Account also has a Sidebar version, for an app after log in.',
+      'Table: a header cell with a checkbox is 40 px, like the other header cells, so the rows of the checkbox column line up again. The sort icon of Sort=Descending is 16 px. In State=Selected the header checkbox is Indeterminate.',
+      'Button group: the description and the Docs frame say it is also called a segmented control.',
+      'How to use: new guide Build with AI.',
+    ],
+  },
+  {
     version: '1.14.0',
     items: [
       'New component Multi-select (Form inputs): State Placeholder, Filled, Focus, Open, Error and Disabled. Chosen options are Tag instances in the field (Show tag 1 to 3, exposed instances); the field grows to more lines.',
