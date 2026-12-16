@@ -59,6 +59,7 @@ Looking for a component by another name? Use these:
 - Keyboard key: `Kbd`
 - Progress steps, wizard: `Stepper`
 - Configurator steps, collapsible steps, accordion with status, vertical wizard: `StepList`
+- Image picker, file picker, logo picker, upload tile, asset grid: `MediaTileGroup`, `MediaTile`, `MediaTileUpload`
 - Loader, loading indicator: `Spinner`
 - Loading placeholder, shimmer: `Skeleton`
 - Dropdown, popup menu, context actions: `DropdownMenu`
@@ -180,6 +181,7 @@ One Markdown page per component, with when to use it, React props, behaviour, ac
 - [Step list](https://www.myui.nl/components/step-list.md): A list of collapsible steps with a status per step: a number or icon, a title, the chosen value, a status message and an optional aside such as a price effect. All steps are in the page from the start. For a product configurator, a checkout on one page, a request form or onboarding.
 - [Empty state](https://www.myui.nl/components/empty-state.md): Shown when a list, search or table has no content. Explains why and what the user can do now.
 - [File upload](https://www.myui.nl/components/file-upload.md): Drop zone with a real file input, with the files below it. Each file shows its progress and status, and has slots for a preview, your own actions and free content.
+- [Media tile](https://www.myui.nl/components/media-tile.md): A file to choose from a set, with a preview, the file name, short facts and the result of a check. A Media tile group shows the files in a grid, with a Media tile upload at the end to add one. For example: choose a logo you uploaded before.
 - [Settings section](https://www.myui.nl/components/settings-section.md): Block on a settings page: title and explanation on the left, settings on the right in a card. Each setting has a label, an explanation and a control.
 - [Checklist](https://www.myui.nl/components/checklist.md): Onboarding progress: title, progress bar and steps (done, current, open). The current step shows an explanation and an action.
 
