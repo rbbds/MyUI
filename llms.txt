@@ -58,6 +58,10 @@ Looking for a component by another name? Use these:
 - OTP input, PIN input: `VerificationCode`
 - Keyboard key: `Kbd`
 - Progress steps, wizard: `Stepper`
+- Loader, loading indicator: `Spinner`
+- Loading placeholder, shimmer: `Skeleton`
+- Dropdown, popup menu, context actions: `DropdownMenu`
+- Tabs bar on mobile, tab bar: `BottomNavigation`
 - List view, settings list, table view (iOS): `List` with `ListItem`
 
 ## Docs
@@ -65,5 +69,6 @@ Looking for a component by another name? Use these:
 - Storybook (props, states, accessibility notes per component): https://www.myui.nl/docs/
 - One Markdown page per component, for AI tools: `https://www.myui.nl/components/<name>.md`, for example https://www.myui.nl/components/list.md. The list of all pages is in https://www.myui.nl/llms.txt.
 - Everything in one file: `llms-full.txt` in the package, or https://www.myui.nl/llms-full.txt.
+- MCP server: `npx -y @rbbds/mcp` gives an AI tool these docs, the rules and the tokens as tools (`get_rules`, `list_components`, `search_components`, `get_component`, `get_tokens`).
 - Guides in Storybook under Getting started: For designers, For developers, Building components (build rules), Versioning.
 - Changelog: `CHANGELOG.md` in the package.

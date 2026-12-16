@@ -61,6 +61,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "prepublishOnly": "npm run build",
     "docs:build": "node scripts/docs/build-mdx.mjs && node scripts/docs/build-guides.mjs && node scripts/docs/build-llms.mjs",
+    "mcp:build": "node scripts/build-tokens-json.mjs && node scripts/build-mcp-data.mjs",
+    "mcp:test": "node scripts/check-mcp-version.mjs && npm run mcp:build && npm --prefix packages/mcp test",
     "docs:figma": "node scripts/docs/build-figma-payload.mjs",
     "test:browser": "playwright test",
     "check:a11y": "node scripts/check-a11y-stories.mjs",

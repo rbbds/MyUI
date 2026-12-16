@@ -32,6 +32,8 @@ jobs:
           name: token-lint
           path: reports/
       - run: npm run build
+      # The MCP server (packages/mcp): same version as the library, and a real MCP client can call every tool.
+      - run: npm --prefix packages/mcp ci && npm run mcp:test
       # The product site (site/) uses the library from source: a breaking change in a component shows up here.
       - run: npm run site:build
       - run: npm run build-storybook
