@@ -43,6 +43,22 @@ This file is for AI assistants and tools. It says how MyUI is built and how to u
 - Checkbox and Radio: as high as the line height of their label (20 or 24 px, 16 or 20 px on small screens). Tag and Badge: 20, 24, 28 px. Rows for touch (Mobile nav, Bottom navigation): 48 px. Menu items, nav items, Command items and Combobox options: 36 px.
 - Text styles: 12/16, 14/20, 16/24, 18/28, 20/32, 24/36, 40/60 (font size / line height).
 
+## Other names
+
+Looking for a component by another name? Use these:
+
+- Segmented control, toggle button group: `ButtonGroup`
+- Switch: `Toggle`
+- Dialog: `Modal`
+- Drawer, side sheet: `Slideout`
+- Snackbar: `Toast`
+- Chip: `Tag`
+- Autocomplete: `Combobox`
+- Command palette: `CommandMenu`
+- OTP input, PIN input: `VerificationCode`
+- Keyboard key: `Kbd`
+- Progress steps, wizard: `Stepper`
+
 ## Docs
 
 - Storybook (props, states, accessibility notes per component): https://www.myui.nl/docs/

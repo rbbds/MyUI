@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- **Docs: other names.** `llms.txt` has a list of names people and AI tools search for, with the MyUI component to use (segmented control is `ButtonGroup`, switch is `Toggle`, drawer is `Slideout`, and more). The Button group docs (Storybook and Figma) and its Figma description say it is also called a segmented control or toggle button group, so a search in Figma Assets finds it too.
 - **Figma file is free**: the guides For designers and For developers explain how to get MyUI from Figma Community, how to move to a new version (your copy does not update by itself; add your own brand mode first), and how to share feedback. Third-party licenses now starts with the MIT notice for MyUI itself, which covers the Figma file and the React library.
 - **Product site: the Figma file is free.** Two pricing cards (Figma file and React library, both € 0 and MIT). The Figma button goes to Figma Community; until the link is set in `LINKS.figma` it shows Coming soon. Under the cards: share your story (GitHub Discussions, Testimonials) or sponsor the work. FAQ: new questions on how to get and update the Figma file and how to share feedback; the questions about paying, solo and team, and buying are gone. README: the Figma file is MIT too.
 - **Testimonials form**: `.github/DISCUSSION_TEMPLATE/testimonials.yml` for the GitHub Discussions category Testimonials, with a permission checkbox for myui.nl.
