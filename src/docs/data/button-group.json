@@ -6,7 +6,7 @@
     "base": "_Button group item"
   },
   "react": "ButtonGroup",
-  "summary": "Row of joined buttons where one is active, like a period choice (Day, Week, Month). Built from Button group items.",
+  "summary": "Row of joined buttons where one is active, like a period choice (Day, Week, Month). Also called a segmented control or toggle button group. Built from Button group items.",
   "use": [
     "Switch between 2 to 5 views or filters of the same content.",
     "When the choice works straight away, without saving."

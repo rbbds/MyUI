@@ -158,7 +158,7 @@ export default [
     figma: { node: '16961:126', base: '_Button group item' },
     react: 'ButtonGroup',
     stories: { file: 'Button/ButtonGroup.stories', items: ['Group', 'GroupDisabled'] },
-    summary: 'Row of joined buttons where one is active, like a period choice (Day, Week, Month). Built from Button group items.',
+    summary: 'Row of joined buttons where one is active, like a period choice (Day, Week, Month). Also called a segmented control or toggle button group. Built from Button group items.',
     use: ['Switch between 2 to 5 views or filters of the same content.', 'When the choice works straight away, without saving.'],
     avoid: ['Separate actions next to each other: use separate Buttons with space between them.', 'Navigation between sections with their own content: use Tabs.', 'More than 5 options: use Select.'],
     anatomy: ['Group container with a shared border.', 'Items: label, optional leading icon. The active item has a ring and background in the brand color.'],
