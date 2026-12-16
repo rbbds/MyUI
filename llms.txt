@@ -63,5 +63,7 @@ Looking for a component by another name? Use these:
 ## Docs
 
 - Storybook (props, states, accessibility notes per component): https://www.myui.nl/docs/
+- One Markdown page per component, for AI tools: `https://www.myui.nl/components/<name>.md`, for example https://www.myui.nl/components/list.md. The list of all pages is in https://www.myui.nl/llms.txt.
+- Everything in one file: `llms-full.txt` in the package, or https://www.myui.nl/llms-full.txt.
 - Guides in Storybook under Getting started: For designers, For developers, Building components (build rules), Versioning.
 - Changelog: `CHANGELOG.md` in the package.
