@@ -19,6 +19,7 @@ All files are generated from the same docs as Storybook and Figma, so they stay 
     <tr><th scope="row">Component pages</th><td>https://www.myui.nl/components/&lt;name&gt;.md</td><td>One component: when to use it, the import, props, behaviour, accessibility and tokens.</td></tr>
     <tr><th scope="row">llms-full.txt</th><td>In the package, and https://www.myui.nl/llms-full.txt</td><td>Everything in one file. Good for tools that read one link or one file.</td></tr>
     <tr><th scope="row">tokens.json</th><td>@rbbds/ui/tokens.json</td><td>Every token with its value per style, theme and screen size.</td></tr>
+    <tr><th scope="row">MCP server</th><td>npx -y @rbbds/mcp (see step 3)</td><td>Your tool looks up components, docs and tokens itself.</td></tr>
   </tbody>
 </table>
 
@@ -55,7 +56,33 @@ and https://www.myui.nl/components/<name>.md (one page per component).
 - Do not show a state with color alone: add text or an icon.
 ```
 
-## 3. Prompts that work
+## 3. Connect the MCP server
+
+With the MyUI MCP server your AI tool looks things up itself: which component fits, its props and the tokens. You do not have to paste links. It runs on your own computer, only reads its own data and is free. You need Node.js 18 or newer.
+
+Claude Code: run claude mcp add myui -- npx -y @rbbds/mcp in your project. Cursor, VS Code and other tools: add the text below to the MCP config file of your tool.
+
+```json
+{
+  "mcpServers": {
+    "myui": { "command": "npx", "args": ["-y", "@rbbds/mcp"] }
+  }
+}
+```
+
+<table>
+  <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">get_rules</th><td>How to use MyUI in code.</td></tr>
+    <tr><th scope="row">list_components, search_components</th><td>Find the component for a need, also by a name from another library, like "segmented control" or "drawer".</td></tr>
+    <tr><th scope="row">get_component</th><td>The full docs of one component.</td></tr>
+    <tr><th scope="row">get_tokens</th><td>Tokens by name, with their values per style and theme.</td></tr>
+  </tbody>
+</table>
+
+> @rbbds/mcp has the same version number as @rbbds/ui, from 1.15.0.
+
+## 4. Prompts that work
 
 - Name the components you want: "Build a settings page with MyUI. Use List with a Toggle as control for each setting."
 - Point to the docs: "Read https://www.myui.nl/components/list.md first."
@@ -63,15 +90,15 @@ and https://www.myui.nl/components/<name>.md (one page per component).
 - Start from a template: "Use the MyUI Settings template as the starting point." The templates are in Storybook under Templates.
 - Ask for a check: "Check that every field has a label and that it works with the keyboard."
 
-## 4. Tools that build a whole app
+## 5. Tools that build a whole app
 
 Some tools build an app from one prompt and have no rules file. Give them the link https://www.myui.nl/llms-full.txt in your first prompt and ask them to install @rbbds/ui. We have not tested every tool, so check the result.
 
-## 5. Your own brand
+## 6. Your own brand
 
 The myui-brand skill sets up your brand: it reads a brand guide or moodboard and sets the `--brand-*` tokens, with a contrast check. In Figma it can also set the brand modes through a Figma MCP connection. You find it in `node_modules/@rbbds/ui/skills/myui-brand.`
 
-## 6. Check the result
+## 7. Check the result
 
 1. Search the code for hex colors (#) and px values in your own CSS. Replace them with tokens.
 2. Check that components come from @rbbds/ui and are not rebuilt.

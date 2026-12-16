@@ -1,5 +1,5 @@
 name: Publish package
-# Publishes @rbbds/ui to npmjs.com when you publish a GitHub Release (tag vX.Y.Z).
+# Publishes @rbbds/ui and @rbbds/mcp to npmjs.com when you publish a GitHub Release (tag vX.Y.Z).
 # Uses npm trusted publishing (OIDC): no NPM_TOKEN secret. Set it up once on
 # npmjs.com > @rbbds/ui > Settings > Trusted publisher: GitHub Actions,
 # owner rbbds, repository MyUI, workflow publish.yml.
@@ -31,3 +31,15 @@ jobs:
           if [ "$TAG" != "$VERSION" ]; then echo "Tag v$TAG does not match package.json $VERSION"; exit 1; fi
       - run: npm run build
       - run: npm publish --access public
+      # @rbbds/mcp: the MCP server, with the docs and tokens of this version. Same trusted publishing setup,
+      # on npmjs.com > @rbbds/mcp. Its first version is published by hand (see packages/mcp/PUBLISHING.md):
+      # until the package exists this step only prints a notice. A version that is already there is skipped.
+      - name: Build and test @rbbds/mcp
+        run: npm --prefix packages/mcp ci && npm run mcp:test
+      - name: Publish @rbbds/mcp
+        working-directory: packages/mcp
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if ! npm view @rbbds/mcp name >/dev/null 2>&1; then echo "::notice::@rbbds/mcp is not on npm yet. Publish the first version by hand: packages/mcp/PUBLISHING.md"; exit 0; fi
+          if npm view "@rbbds/mcp@$VERSION" version >/dev/null 2>&1; then echo "::notice::@rbbds/mcp $VERSION is already on npm"; exit 0; fi
+          npm publish --access public

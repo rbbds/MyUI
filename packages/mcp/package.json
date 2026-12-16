@@ -1,0 +1,34 @@
+{
+  "name": "@rbbds/mcp",
+  "version": "1.14.0",
+  "description": "MCP server for MyUI (@rbbds/ui): gives AI coding tools the component docs, rules and design tokens.",
+  "license": "MIT",
+  "author": "Robert Trimp",
+  "homepage": "https://www.myui.nl",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rbbds/MyUI.git",
+    "directory": "packages/mcp"
+  },
+  "keywords": ["mcp", "model-context-protocol", "design-system", "react", "myui", "ai"],
+  "type": "module",
+  "bin": {
+    "myui-mcp": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "data.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

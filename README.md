@@ -106,6 +106,10 @@ Open an issue in [rbbds/MyUI](https://github.com/rbbds/MyUI/issues). What change
 
 More context (architecture, conventions, open points): [docs/PROJECT.md](docs/PROJECT.md).
 
+### AI tools
+
+`llms.txt` and `llms-full.txt` are in the package. The MCP server gives an AI tool the docs, rules and tokens as tools: `npx -y @rbbds/mcp` (see [packages/mcp](packages/mcp/README.md) and the guide Build with AI in Storybook).
+
 ## Token architecture
 
 Same four layers as in Figma:
@@ -162,8 +166,8 @@ npm run test:browser     # Playwright, Chromium and WebKit
 
 MyUI follows semantic versioning (see Getting started / Versioning in Storybook).
 
-1. Update `CHANGELOG.md` and bump `version` in `package.json`. Merge to `main`.
-2. Create a GitHub Release with tag `vX.Y.Z` (the same number). The workflow `publish.yml` checks the tag and publishes to npmjs.com through npm trusted publishing, with provenance. No token is needed.
+1. Update `CHANGELOG.md` and bump `version` in `package.json` and in `packages/mcp/package.json` (the same number; CI checks this). Merge to `main`.
+2. Create a GitHub Release with tag `vX.Y.Z` (the same number). The workflow `publish.yml` checks the tag and publishes `@rbbds/ui` and the MCP server `@rbbds/mcp` to npmjs.com through npm trusted publishing, with provenance. No token is needed.
 3. Give the Figma file the same version number on the How to use page and publish the library.
 
 Trusted publishing is set up once on npmjs.com (package settings > Trusted publisher: GitHub Actions, `rbbds/MyUI`, `publish.yml`). Version 1.0.0 was published by hand, because npm can only add a trusted publisher to a package that exists.
