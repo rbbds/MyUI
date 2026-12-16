@@ -130,6 +130,7 @@ export const nlNL: CompleteLocale = {
     breadcrumbs: { label: 'Kruimelpad', home: 'Home', back: 'Terug' },
     pagination: { label: 'Paginering', previous: 'Vorige', next: 'Volgende', pageStatus: (p, c) => `Pagina ${p} van ${c}`, page: (p) => `Pagina ${p}` },
     stepper: { label: 'Voortgang', complete: 'afgerond', current: 'huidige stap', upcoming: 'nog te doen' },
+    stepList: { todo: 'nog te doen', current: 'huidige stap', complete: 'afgerond', warning: 'vraagt aandacht', error: 'niet geldig', review: 'kies opnieuw', loading: 'bezig', disabled: 'nog niet beschikbaar', locked: 'vergrendeld', announce: (title, status) => `${title}: ${status}.` },
 
     // Feedback and overlays
     alert: { close: 'Sluiten' },

@@ -58,6 +58,7 @@ Looking for a component by another name? Use these:
 - OTP input, PIN input: `VerificationCode`
 - Keyboard key: `Kbd`
 - Progress steps, wizard: `Stepper`
+- Configurator steps, collapsible steps, accordion with status, vertical wizard: `StepList`
 - Loader, loading indicator: `Spinner`
 - Loading placeholder, shimmer: `Skeleton`
 - Dropdown, popup menu, context actions: `DropdownMenu`

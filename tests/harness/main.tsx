@@ -17,6 +17,7 @@ import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, 
 import { Info } from 'lucide-react';
 import { Checkbox, Toggle } from '../../src/components/Selection/Checkbox';
 import { List, ListItem } from '../../src/components/Display/List';
+import { StepList, StepListItem } from '../../src/components/Content/StepList';
 import { nlNL } from '../../src/locales/nl-NL';
 
 /** One scenario per test, picked with ?s=name. Keep them small: one question each. */
@@ -107,6 +108,19 @@ function CartMin() {
   return <CartItem title="Pen" price={0.52} quantity={q} minQuantity={50} maxQuantity={5000} quantityStep={25} onQuantityChange={setQ} onRemove={() => {}} />;
 }
 
+function StepListCase() {
+  const [open, setOpen] = useState<string[]>(['a']);
+  const [status, setStatus] = useState<'loading' | 'warning'>('loading');
+  return (
+    <div style={{ paddingTop: 600, paddingBottom: 1400 }}>
+      <StepList aria-label="Steps" value={open} onValueChange={setOpen}>
+        <StepListItem id="a" title="Colour" status="complete" summary="Navy" footer={<button type="button" onClick={() => setOpen(['b'])}>Next</button>}><div style={{ height: 400 }}>Tall content</div></StepListItem>
+        <StepListItem id="b" title="Print" status={status} message={status === 'warning' ? '3 colours found' : 'Checking'}><button type="button" onClick={() => setStatus('warning')}>Finish check</button></StepListItem>
+        <StepListItem id="c" title="Logo" status="disabled" message="Choose a print first">Hidden content c</StepListItem>
+      </StepList>
+    </div>
+  );
+}
 const IMG = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='800' height='400' fill='#ccd'/></svg>")}`;
 const scenarios: Record<string, ReactNode> = {
   'marketing': <div style={{ width: 1100 }}>
@@ -150,6 +164,7 @@ const scenarios: Record<string, ReactNode> = {
   'locale-nl': <LocaleProvider locale="nl-NL" labels={{ cartSummary: { total: 'Totaal' } }} texts={{ 'cartSummary.title': 'Overzicht', 'spinner.label': 'Laden' }}><CartSummary subtotal={1234.56} total={1234.56} /><p data-testid="own-locale"><Price amount={2} locale="en-US" /></p><QuantityStepper /><Spinner /></LocaleProvider>,
   'locale-none': <><CartSummary subtotal={1234.56} total={1234.56} /><QuantityStepper /><Spinner /></>,
   'heading-color': <Alert title="Heads up">Body text</Alert>,
+  'step-list': <StepListCase />,
   'list': (
     <List title="Settings">
       <ListItem href="#account" title="Account" description="Name and email" />

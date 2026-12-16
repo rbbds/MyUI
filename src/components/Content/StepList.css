@@ -1,0 +1,35 @@
+/* overflow-anchor: the list keeps the opened header in place itself, the browser must not do it a second time. */
+.rb-step-list{list-style:none;margin:0;padding:0;counter-reset:rb-step;background:var(--step-list-surface);border:var(--step-list-border-width) solid var(--step-list-border);border-radius:var(--step-list-radius);overflow:hidden;overflow-anchor:none;font-family:var(--text-body-sub-text-font-family)}
+.rb-step-item{counter-increment:rb-step}
+.rb-step-item+.rb-step-item{border-top:var(--step-list-border-width) solid var(--step-list-divider)}
+.rb-step-item__heading{margin:0;font:inherit}
+.rb-step-item__trigger{box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--step-list-header-gap);width:100%;margin:0;padding:var(--step-list-header-padding-vertical) var(--step-list-header-padding-horizontal);border:0;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color .15s ease}
+.rb-step-item__trigger:hover{background:var(--step-list-header-surface-hover)}
+.rb-step-item__trigger:focus-visible{outline:none;box-shadow:var(--focus-ring-inset)}
+.rb-step-item__trigger[aria-disabled="true"]{cursor:not-allowed}
+.rb-step-item__trigger[aria-disabled="true"]:hover{background:transparent}
+.rb-step-item__indicator{box-sizing:border-box;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:var(--step-list-indicator-size);height:var(--step-list-indicator-size);border:var(--step-list-indicator-border-width) solid var(--_b);border-radius:var(--step-list-indicator-radius);background:var(--_s);color:var(--_f);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight);--_s:var(--step-list-indicator-surface-todo);--_b:var(--step-list-indicator-border-todo);--_f:var(--step-list-indicator-foreground-todo)}
+.rb-step-item__indicator:empty::before{content:counter(rb-step)}
+.rb-step-item__indicator>svg{width:var(--step-list-indicator-icon-size);height:var(--step-list-indicator-icon-size)}
+.rb-step-item--current .rb-step-item__indicator{--_s:var(--step-list-indicator-surface-current);--_b:var(--step-list-indicator-border-current);--_f:var(--step-list-indicator-foreground-current)}
+.rb-step-item--complete .rb-step-item__indicator{--_s:var(--step-list-indicator-surface-complete);--_b:var(--step-list-indicator-border-complete);--_f:var(--step-list-indicator-foreground-complete)}
+.rb-step-item--warning .rb-step-item__indicator,.rb-step-item--review .rb-step-item__indicator{--_s:var(--step-list-indicator-surface-warning);--_b:var(--step-list-indicator-border-warning);--_f:var(--step-list-indicator-foreground-warning)}
+.rb-step-item--error .rb-step-item__indicator{--_s:var(--step-list-indicator-surface-error);--_b:var(--step-list-indicator-border-error);--_f:var(--step-list-indicator-foreground-error)}
+.rb-step-item--loading .rb-step-item__indicator,.rb-step-item--locked .rb-step-item__indicator{--_s:var(--step-list-indicator-surface-neutral);--_b:var(--step-list-indicator-border-neutral);--_f:var(--step-list-indicator-foreground-neutral)}
+.rb-step-item--disabled .rb-step-item__indicator{--_s:var(--step-list-indicator-surface-disabled);--_b:var(--step-list-indicator-border-disabled);--_f:var(--step-list-indicator-foreground-disabled)}
+.rb-step-item--loading .rb-step-item__indicator>svg{animation:rb-spin 1s linear infinite}
+.rb-step-item__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--step-list-text-gap);padding-top:var(--step-list-text-padding-top)}
+.rb-step-item__title{color:var(--step-list-foreground-title);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
+.rb-step-item__summary,.rb-step-item__message,.rb-step-item__aside{font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height);font-weight:var(--text-body-sub-text-font-weight)}
+.rb-step-item__summary,.rb-step-item__aside{color:var(--step-list-foreground-summary)}
+.rb-step-item__message{color:var(--step-list-foreground-message)}
+.rb-step-item--warning .rb-step-item__message,.rb-step-item--review .rb-step-item__message{color:var(--step-list-foreground-message-warning)}
+.rb-step-item--error .rb-step-item__message{color:var(--step-list-foreground-message-error)}
+.rb-step-item__aside{flex-shrink:0;display:flex;align-items:center;gap:var(--step-list-header-gap);padding-top:var(--step-list-text-padding-top)}
+.rb-step-item__chevron{flex-shrink:0;width:var(--step-list-toggle-icon-size);height:var(--step-list-toggle-icon-size);margin-top:calc((var(--step-list-indicator-size) - var(--step-list-toggle-icon-size)) / 2);color:var(--step-list-foreground-icon);transition:transform .15s ease}
+.rb-step-item.is-open .rb-step-item__chevron{transform:rotate(180deg)}
+.rb-step-item--disabled :is(.rb-step-item__title,.rb-step-item__chevron){color:var(--step-list-foreground-disabled)}
+.rb-step-item__panel{padding:0 var(--step-list-panel-padding-horizontal) var(--step-list-panel-padding-bottom)}
+.rb-step-item__panel:not([hidden]){display:flex;flex-direction:column;gap:var(--step-list-panel-gap)}
+.rb-step-item__footer{display:flex;flex-wrap:wrap;align-items:center;gap:var(--step-list-header-gap)}
+@media (prefers-reduced-motion:reduce){.rb-step-item__trigger,.rb-step-item__chevron{transition:none}.rb-step-item--loading .rb-step-item__indicator>svg{animation:none}}
