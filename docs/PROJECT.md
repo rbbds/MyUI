@@ -1,6 +1,6 @@
 # MyUI (@rbbds/ui): projectoverzicht
 
-Stand: 12 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
+Stand: 16 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
 
 Eigen white-label design system van Robert Trimp: een Figma-library plus een React-library met Storybook, om te hergebruiken in eigen projecten en voor klanten. Los van PGGM.
 
@@ -22,7 +22,7 @@ Je bent mijn sparringpartner en bouwer voor MyUI, mijn eigen white label design 
 
 Bronnen
 - Figma: MyUI Design System, file key mqQHUP1ghhd5oKnewIxuDk. Alleen in dit bestand werken.
-- Repo: github.com/rbbds/MyUI (koppel hem aan de sessie). npm: @rbbds/ui.
+- Repo: github.com/rbbds/MyUI (koppel hem aan de sessie). npm: @rbbds/ui en @rbbds/mcp (MCP-server).
 - Storybook live: https://www.myui.nl/docs/ (build van main via Vercel). Oud adres: https://my-ui-two.vercel.app.
 - MyUI-projectoverdracht.md in dit project: architectuur, conventies en open punten. Lees die eerst.
 
@@ -134,6 +134,11 @@ scripts/
   docs/build-mdx.mjs           docs naar Storybook (npm run docs:build)
   docs/build-figma-payload.mjs docs naar Figma-script (npm run docs:figma)
   docs/figma-builder.js        bouwt de Docs-frames in Figma
+  docs/build-llms.mjs          llms.txt op de site, llms-full.txt en een .md per component (onderdeel van docs:build)
+  build-mcp-data.mjs           packages/mcp/data.json voor de MCP-server (npm run mcp:build)
+  check-mcp-version.mjs        @rbbds/ui en @rbbds/mcp hebben dezelfde versie
+packages/
+  mcp/                         MCP-server @rbbds/mcp (eigen package.json en lockfile, test met npm run mcp:test)
 ```
 
 ### Token architecture
@@ -328,6 +333,15 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #121 | Release 1.13.0 |
 | #122 | MultiSelect (Combobox met tags) |
 | #123 | Release 1.14.0 |
+| #134 | Table: header blijft 40px met een checkbox |
+| #135 | Button group vindbaar als segmented control, andere namen in llms.txt |
+| #136 | List en ListItem |
+| #137 | Token-export: script klopt weer met tokens.css (marketing, opacity, mono-font) |
+| #138–#139 | Template Settings; Account en Settings met Header of Sidebar |
+| #140 | llms-full.txt en een Markdown-pagina per component (`scripts/docs/build-llms.mjs`) |
+| #141 | Gids Build with AI |
+| #142 | MCP-server `@rbbds/mcp` in `packages/mcp` (zelfde versie als `@rbbds/ui`, `npm run mcp:test`) |
+| #143 | Release 1.15.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |

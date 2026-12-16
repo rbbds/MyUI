@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.15.0 (16 December 2026)
 
 ### Added
 - **MCP server `@rbbds/mcp`** (new package, `packages/mcp`): gives an AI tool the MyUI docs, rules and tokens as tools. `npx -y @rbbds/mcp`, or in Claude Code `claude mcp add myui -- npx -y @rbbds/mcp`. Tools: `get_rules`, `list_components`, `search_components` (also finds a component by a name from another library), `get_component` and `get_tokens`. Local and read only, no network. The data is built from `docs/content`, `llms.txt` and `tokens.json` (`npm run mcp:build`), and the package has the same version as `@rbbds/ui`. Tested with a real MCP client over stdio (`npm run mcp:test`, also in CI). `publish.yml` publishes it with every release; the first version is published by hand (`packages/mcp/PUBLISHING.md`).
