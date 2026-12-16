@@ -12,6 +12,8 @@
 .rb-table__sort::after{content:"";position:absolute;left:0;right:0;top:50%;height:24px;transform:translateY(-50%)}
 .rb-table__sort:focus-visible{outline:none;box-shadow:var(--focus-ring)}
 .rb-table__sort svg{width:var(--table-sort-icon-size);height:var(--table-sort-icon-size);flex-shrink:0;color:var(--table-foreground-icon)}
+/* A checkbox is taller than the header label. Pull it into the label line so the header row stays as high as without one. */
+.rb-table th > .rb-check{vertical-align:top;margin-block:calc((var(--text-body-description-medium-line-height) - var(--selection-control-size)) / 2)}
 .rb-table__align-right{text-align:right!important}
 .rb-table__actions{display:inline-flex;gap:var(--table-gap)}
 .rb-cell-person{display:flex;align-items:center;gap:var(--table-cell-gap)}
