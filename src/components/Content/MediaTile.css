@@ -1,0 +1,52 @@
+/* The radio or checkbox covers the whole tile, so a click anywhere chooses it. The remove button sits above it. */
+.rb-media-tile{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--media-tile-gap);min-width:0;padding:var(--media-tile-padding);background:var(--media-tile-surface);border:var(--media-tile-border-width) solid var(--media-tile-border);border-radius:var(--media-tile-radius);font-family:var(--text-body-sub-text-font-family);cursor:pointer;transition:background-color .15s ease}
+.rb-media-tile .rb-check__control{position:static;display:inline-flex}
+.rb-media-tile .rb-check__control::after{content:none}
+.rb-media-tile .rb-check__input{width:100%;height:100%;-webkit-appearance:none;appearance:none;border-radius:var(--media-tile-radius)}
+.rb-media-tile .rb-check__control>:not(.rb-check__input){position:relative;z-index:1;pointer-events:none}
+.rb-media-tile:hover{background:var(--media-tile-surface-hover)}
+.rb-media-tile:has(.rb-check__input:checked){background:var(--media-tile-surface-selected);border-color:var(--media-tile-border-selected);box-shadow:inset 0 0 0 calc(var(--media-tile-border-width-selected) - var(--media-tile-border-width)) var(--media-tile-border-selected)}
+.rb-media-tile:has(.rb-check__input:focus-visible){box-shadow:var(--focus-ring)}
+.rb-media-tile:has(.rb-check__input:checked:focus-visible){box-shadow:inset 0 0 0 calc(var(--media-tile-border-width-selected) - var(--media-tile-border-width)) var(--media-tile-border-selected),var(--focus-ring)}
+.rb-media-tile .rb-check__control:has(.rb-check__input:focus-visible){box-shadow:none}
+.rb-media-tile:has(.rb-check__input:disabled){cursor:default}
+.rb-media-tile:has(.rb-check__input:disabled):not(:has(.rb-check__input:checked)):hover{background:var(--media-tile-surface)}
+.rb-media-tile--disabled,.rb-media-tile--disabled:hover{background:var(--media-tile-surface-disabled);cursor:not-allowed}
+.rb-media-tile__preview{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;overflow:hidden;background:var(--media-tile-preview-surface);border-radius:var(--media-tile-preview-radius)}
+.rb-media-tile__preview>img{display:block;width:100%;height:100%;object-fit:contain}
+.rb-media-tile__placeholder{width:var(--media-tile-preview-icon-size);height:var(--media-tile-preview-icon-size);color:var(--media-tile-preview-icon)}
+.rb-media-tile__row{display:flex;align-items:flex-start;gap:var(--media-tile-row-gap)}
+.rb-media-tile__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--media-tile-text-gap)}
+.rb-media-tile__title,.rb-media-tile__meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-media-tile__title{color:var(--media-tile-foreground-name);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
+.rb-media-tile__meta,.rb-media-tile__status{font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height);font-weight:var(--text-body-sub-text-font-weight)}
+.rb-media-tile__meta{color:var(--media-tile-foreground-meta)}
+/* The meta line keeps its color on a disabled tile: it can hold the reason. The title is the label of the disabled input. */
+.rb-media-tile--disabled .rb-media-tile__title{color:var(--media-tile-foreground-disabled)}
+/* Above the input, so it gets its own clicks. */
+.rb-media-tile__remove{position:relative;z-index:1;flex-shrink:0}
+.rb-media-tile__status{display:flex;align-items:flex-start;gap:var(--media-tile-status-gap);color:var(--media-tile-status-foreground)}
+.rb-media-tile__status-icon{flex-shrink:0;width:var(--media-tile-status-icon-size);height:var(--media-tile-status-icon-size);margin-top:calc((var(--text-body-sub-text-line-height) - var(--media-tile-status-icon-size)) / 2)}
+.rb-media-tile--approved .rb-media-tile__status{color:var(--media-tile-status-foreground-success)}
+.rb-media-tile--warning .rb-media-tile__status{color:var(--media-tile-status-foreground-warning)}
+.rb-media-tile--error .rb-media-tile__status{color:var(--media-tile-status-foreground-error)}
+.rb-media-tile--checking .rb-media-tile__status-icon{animation:rb-spin 1s linear infinite}
+.rb-media-tile__progress{display:block;height:var(--progress-track-height);background:var(--progress-track);border-radius:var(--progress-radius);overflow:hidden}
+.rb-media-tile__progress-bar{display:block;height:100%;background:var(--progress-indicator);border-radius:inherit}
+
+.rb-media-tile-upload{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--media-tile-text-gap);min-width:0;min-height:100%;padding:var(--media-tile-padding);text-align:center;background:var(--media-tile-surface);border:var(--media-tile-border-width) dashed var(--media-tile-upload-border);border-radius:var(--media-tile-radius);cursor:pointer;transition:background-color .15s ease}
+/* Hover shows in the border: the action text does not reach 4.5:1 on the grey hover surface. */
+.rb-media-tile-upload:hover{border-color:var(--media-tile-upload-border-active)}
+.rb-media-tile-upload:has(input:focus-visible){box-shadow:var(--focus-ring)}
+.rb-media-tile-upload--active,.rb-media-tile-upload--active:hover{background:var(--media-tile-upload-surface-active);border-color:var(--media-tile-upload-border-active);box-shadow:inset 0 0 0 calc(var(--media-tile-border-width-selected) - var(--media-tile-border-width)) var(--media-tile-upload-border-active)}
+.rb-media-tile-upload__input{position:absolute;inset:0;width:100%;opacity:0;cursor:inherit}
+.rb-media-tile-upload__icon{width:var(--media-tile-preview-icon-size);height:var(--media-tile-preview-icon-size);margin-bottom:var(--media-tile-status-gap);color:var(--media-tile-upload-foreground-action)}
+.rb-media-tile-upload__action{color:var(--media-tile-upload-foreground-action);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
+.rb-media-tile-upload__hint{color:var(--media-tile-upload-foreground-text);font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height)}
+.rb-media-tile-upload--disabled,.rb-media-tile-upload--disabled:hover{background:var(--media-tile-surface-disabled);cursor:not-allowed}
+.rb-media-tile-upload--disabled :is(.rb-media-tile-upload__icon,.rb-media-tile-upload__action,.rb-media-tile-upload__hint){color:var(--media-tile-foreground-disabled)}
+
+.rb-media-tile-group{margin:0;padding:0;border:0;min-width:0}
+.rb-media-tile-group__legend{padding:0;margin-bottom:var(--media-tile-group-legend-gap);color:var(--media-tile-group-legend-foreground);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
+.rb-media-tile-group__items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--media-tile-min-width),100%),1fr));gap:var(--media-tile-group-gap)}
+@media (prefers-reduced-motion:reduce){.rb-media-tile,.rb-media-tile-upload{transition:none}.rb-media-tile--checking .rb-media-tile__status-icon{animation:none}}

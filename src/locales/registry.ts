@@ -27,6 +27,7 @@ import type { DEFAULT_COMMAND_MENU_LABELS } from '../components/Overlay/CommandM
 import type { DEFAULT_MODAL_LABELS } from '../components/Overlay/Modal';
 import type { DEFAULT_SLIDEOUT_LABELS } from '../components/Overlay/Slideout';
 import type { DEFAULT_STEP_LIST_LABELS } from '../components/Content/StepList';
+import type { DEFAULT_MEDIA_TILE_LABELS, DEFAULT_MEDIA_TILE_UPLOAD_LABELS } from '../components/Content/MediaTile';
 import type { DEFAULT_BANNER_LABELS } from '../components/Portal/Banner';
 import type { DEFAULT_CHART_LABELS } from '../components/Portal/Chart';
 import type { DEFAULT_CHECKLIST_ITEM_LABELS, DEFAULT_CHECKLIST_LABELS } from '../components/Portal/Checklist';
@@ -93,6 +94,8 @@ export interface LabelSets {
   searchInput: typeof DEFAULT_SEARCH_INPUT_LABELS;
   sidebar: typeof DEFAULT_SIDEBAR_LABELS;
   slideout: typeof DEFAULT_SLIDEOUT_LABELS;
+  mediaTile: typeof DEFAULT_MEDIA_TILE_LABELS;
+  mediaTileUpload: typeof DEFAULT_MEDIA_TILE_UPLOAD_LABELS;
   stepList: typeof DEFAULT_STEP_LIST_LABELS;
   stepper: typeof DEFAULT_STEPPER_LABELS;
   tierPricing: typeof DEFAULT_TIER_PRICING_LABELS;

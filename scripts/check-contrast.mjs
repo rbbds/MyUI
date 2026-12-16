@@ -47,6 +47,12 @@ const PAIRS = [
   ...['todo', 'current', 'complete', 'neutral'].map((s) => [`step-list-indicator-foreground-${s}`, `step-list-indicator-surface-${s}`, TEXT]),
   ...['warning', 'error'].map((s) => [`step-list-indicator-foreground-${s}`, `step-list-indicator-surface-${s}`]),
   ['step-list-foreground-icon', 'step-list-surface'],
+  // Media tile: name, meta and status texts on a tile, a hovered tile and a selected tile; the upload texts, also on drag over (4.5:1). The upload tile shows hover in its border. Preview icon (3:1).
+  ...['media-tile-surface', 'media-tile-surface-hover', 'media-tile-surface-selected'].flatMap((bg) => ['media-tile-foreground-name', 'media-tile-foreground-meta', 'media-tile-status-foreground', 'media-tile-status-foreground-success', 'media-tile-status-foreground-warning', 'media-tile-status-foreground-error'].map((fg) => [fg, bg, TEXT])),
+  ...['media-tile-upload-foreground-action', 'media-tile-upload-foreground-text'].flatMap((fg) => ['media-tile-surface', 'media-tile-upload-surface-active'].map((bg) => [fg, bg, TEXT])),
+  ['media-tile-preview-icon', 'media-tile-preview-surface'],
+  // The meta line keeps its color on a disabled tile, because it can hold the reason.
+  ['media-tile-foreground-meta', 'media-tile-surface-disabled', TEXT],
 ];
 
 const { values } = readTokens();

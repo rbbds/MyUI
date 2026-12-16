@@ -74,6 +74,8 @@ export const nlNL: CompleteLocale = {
     },
     tableBulkActions: { count: (n) => `${n} geselecteerd`, clear: 'Wis selectie' },
     fileUpload: { action: 'Klik om te uploaden', drop: 'of sleep een bestand hierheen', files: 'Bestanden' },
+    mediaTile: { remove: (title) => (title ? `Verwijder ${title}` : 'Verwijder bestand'), uploading: (title) => (title ? `${title} wordt geüpload` : 'Bezig met uploaden') },
+    mediaTileUpload: { action: 'Bestand uploaden' },
     fileUploadItem: {
       failed: 'Uploaden is mislukt. Probeer het opnieuw.', uploading: (name) => `${name} uploaden`, uploaded: 'Geüpload',
       remove: (name) => `Verwijder ${name}`, uploadedFile: (name) => `${name} is geüpload`, failedFile: (name) => `${name}: uploaden is mislukt`,

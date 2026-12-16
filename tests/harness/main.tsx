@@ -18,6 +18,7 @@ import { Info } from 'lucide-react';
 import { Checkbox, Radio, RadioGroup, Toggle } from '../../src/components/Selection/Checkbox';
 import { List, ListItem } from '../../src/components/Display/List';
 import { StepList, StepListItem } from '../../src/components/Content/StepList';
+import { MediaTile, MediaTileGroup, MediaTileUpload } from '../../src/components/Content/MediaTile';
 import { nlNL } from '../../src/locales/nl-NL';
 
 /** One scenario per test, picked with ?s=name. Keep them small: one question each. */
@@ -121,6 +122,22 @@ function StepListCase() {
     </div>
   );
 }
+function MediaTileCase() {
+  const [value, setValue] = useState('a');
+  const [removed, setRemoved] = useState('');
+  const [files, setFiles] = useState('');
+  return (
+    <div style={{ width: 700 }}>
+      <MediaTileGroup legend="Choose a logo">
+        <MediaTile name="logo" value="a" checked={value === 'a'} onChange={() => setValue('a')} title="logo-a.svg" meta="SVG · 24 KB" status="approved" statusText="Ready to print" onRemove={() => setRemoved('a')} />
+        <MediaTile name="logo" value="b" checked={value === 'b'} onChange={() => setValue('b')} title="logo-b.jpg" meta="JPG · 1.2 MB" status="warning" statusText="Low resolution" onRemove={() => setRemoved('b')} />
+        <MediaTile name="logo" value="c" checked={value === 'c'} onChange={() => setValue('c')} title="logo-c.png" status="uploading" progress={40} />
+        <MediaTileUpload onFiles={(f) => setFiles(f.map((x) => x.name).join(','))} hint="PNG or SVG" />
+      </MediaTileGroup>
+      <p data-testid="value">{value}</p><p data-testid="removed">{removed}</p><p data-testid="files">{files}</p>
+    </div>
+  );
+}
 const IMG = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='800' height='400' fill='#ccd'/></svg>")}`;
 const scenarios: Record<string, ReactNode> = {
   'marketing': <div style={{ width: 1100 }}>
@@ -165,6 +182,7 @@ const scenarios: Record<string, ReactNode> = {
   'locale-none': <><CartSummary subtotal={1234.56} total={1234.56} /><QuantityStepper /><Spinner /></>,
   'heading-color': <Alert title="Heads up">Body text</Alert>,
   'step-list': <StepListCase />,
+  'media-tile': <MediaTileCase />,
   'radio-unchecked': (
     <>
       <RadioGroup legend="Colour"><Radio name="c" label="Navy" /><Radio name="c" label="Black" /></RadioGroup>
