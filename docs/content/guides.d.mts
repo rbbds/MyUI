@@ -6,6 +6,8 @@ export interface GuideSection {
   bullets?: string[];
   code?: string;
   codeFirst?: boolean;
+  /** Language of the code block. Default: tsx for code with import or export, bash for npm, otherwise css. */
+  lang?: string;
   table?: { head: string[]; rows: string[][] };
   note?: string;
 }
