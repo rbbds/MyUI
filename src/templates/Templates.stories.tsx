@@ -183,10 +183,10 @@ function SettingsContent() {
       <div className="rb-template__settings">
         <nav className="rb-template__settings-nav" aria-label="Settings">
           <List aria-label="Settings sections">
-            <ListItem href="#" leading={<Settings aria-hidden />} title="General" selected chevron={false} />
-            <ListItem href="#" leading={<User aria-hidden />} title="Profile" chevron={false} />
-            <ListItem href="#" leading={<Lock aria-hidden />} title="Privacy" chevron={false} />
-            <ListItem href="#" leading={<Mail aria-hidden />} title="Email" chevron={false} />
+            <ListItem href="#" leading={<Settings aria-hidden />} title="General" selected />
+            <ListItem href="#" leading={<User aria-hidden />} title="Profile" />
+            <ListItem href="#" leading={<Lock aria-hidden />} title="Privacy" />
+            <ListItem href="#" leading={<Mail aria-hidden />} title="Email" />
           </List>
         </nav>
         <div className="rb-template__stack">
@@ -207,6 +207,7 @@ function SettingsContent() {
 export const SettingsPage: StoryObj<NavigationArgs> = {
   name: 'Settings',
   ...navigationArg,
+  parameters: { docs: { description: { story: 'On wide screens the sections are a menu next to the settings. Below 900px they are a list with chevrons on top: the usual pattern on phones, where each section opens its own page. Other patterns for small screens: an Accordion, for a few short sections on one page (gets long with many controls), or a Select or Tabs on top, for 3 to 5 sections (shows less of what is there). Pick what fits the number and size of your sections.' } } },
   render: ({ navigation }) => navigation === 'Sidebar'
     ? <AppShell current="settings"><SettingsContent /></AppShell>
     : <SiteShell><SettingsContent /></SiteShell>,
