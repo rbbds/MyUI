@@ -137,6 +137,9 @@ scripts/
   docs/build-llms.mjs          llms.txt op de site, llms-full.txt en een .md per component (onderdeel van docs:build)
   build-mcp-data.mjs           packages/mcp/data.json voor de MCP-server (npm run mcp:build)
   check-mcp-version.mjs        @rbbds/ui en @rbbds/mcp hebben dezelfde versie
+src/templates/configurator/
+  model.ts                     toestandsmodel van het template Product configurator (geen onderdeel van het pakket)
+  model.test.ts                unit tests, npm run test:unit (Node test runner)
 packages/
   mcp/                         MCP-server @rbbds/mcp (eigen package.json en lockfile, test met npm run mcp:test)
 ```
