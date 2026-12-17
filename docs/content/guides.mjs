@@ -562,6 +562,15 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.17.0',
+    items: [
+      'New component Price breakdown (E-commerce): what a configured product costs and what the price is made of. Status Indicative, Calculating, Final and Unavailable. A slot for the lines, price per piece, the total with and without VAT, and a slot for the actions. With _Price breakdown line and an Example in Light and Dark.',
+      'New component Action bar (E-commerce): a bar at the bottom of a small screen with a label, a hint, the amount and the main action. Status Ready, Incomplete, Calculating, Unavailable and Processing. With an Example in a phone frame in Light and Dark.',
+      'New template Product configurator on the Templates page: Desktop (gallery, steps and a price column) and Mobile (one column with the Action bar). Built from Step list, Variant picker, Media tile, Tier pricing table, Price breakdown and Action bar.',
+      'New variables: component-tokens/e-commerce/price-breakdown/* (23) and component-tokens/e-commerce/action-bar/* (14).',
+    ],
+  },
+  {
     version: '1.16.0',
     items: [
       'New component Step list (Content): Step list with an Items slot, and Step list item with nine statuses (To do, Current, Complete, Warning, Error, Review, Loading, Disabled, Locked), closed and open, Hover and Focus. Slots Aside, Content and Footer. With an Example in Light and Dark. For a product configurator, a checkout on one page or a request form.',
