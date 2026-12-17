@@ -23,6 +23,7 @@ export default {
   // A new value needs an entry here with a reason, or a token.
   rawAllow: [
     { kind: 'z-index', values: ['1', '2', '3', '4', '5'], reason: 'Stacking inside one component, for example a focused or current item above the shared border of its neighbours.' },
+    { kind: 'z-index', values: ['10'], reason: 'A bar fixed to the screen (Action bar): above the page, below every panel, menu and tooltip.' },
     { kind: 'z-index', values: ['20', '30', '40', '50', '60'], reason: 'Layer order without popover support (fallback): 20 date and combobox panels, 30 popover and notifications, 40 menu and header panel, 50 tooltip, 60 toasts. With popover support these panels sit in the top layer and z-index does not matter.' },
     { kind: 'duration', values: ['.12s', '.15s', '.2s', '.22s'], reason: 'Short transitions (hover, open, slide). Figma has no motion tokens; base.css turns motion off with prefers-reduced-motion.' },
     { kind: 'duration', values: ['.8s', '1s', '1.6s'], reason: 'Loop speed of Spinner (.8s), Button loading (1s) and Skeleton shimmer (1.6s).' },

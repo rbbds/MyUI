@@ -61,6 +61,7 @@ Looking for a component by another name? Use these:
 - Configurator steps, collapsible steps, accordion with status, vertical wizard: `StepList`
 - Image picker, file picker, logo picker, upload tile, asset grid: `MediaTileGroup`, `MediaTile`, `MediaTileUpload`
 - Price summary, price calculation, quote summary, cost breakdown: `PriceBreakdown`
+- Sticky bottom bar, checkout bar, mobile buy bar: `ActionBar`
 - Loader, loading indicator: `Spinner`
 - Loading placeholder, shimmer: `Skeleton`
 - Dropdown, popup menu, context actions: `DropdownMenu`

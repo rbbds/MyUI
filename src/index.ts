@@ -39,6 +39,7 @@ export * from './components/Commerce/Cart';
 export * from './components/Commerce/Product';
 export * from './components/Commerce/TierPricing';
 export * from './components/Commerce/PriceBreakdown';
+export * from './components/Commerce/ActionBar';
 export * from './components/Commerce/Filters';
 export * from './components/Commerce/Checkout';
 export * from './components/Portal/MetricCard';

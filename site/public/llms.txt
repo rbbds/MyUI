@@ -61,6 +61,7 @@ Looking for a component by another name? Use these:
 - Configurator steps, collapsible steps, accordion with status, vertical wizard: `StepList`
 - Image picker, file picker, logo picker, upload tile, asset grid: `MediaTileGroup`, `MediaTile`, `MediaTileUpload`
 - Price summary, price calculation, quote summary, cost breakdown: `PriceBreakdown`
+- Sticky bottom bar, checkout bar, mobile buy bar: `ActionBar`
 - Loader, loading indicator: `Spinner`
 - Loading placeholder, shimmer: `Skeleton`
 - Dropdown, popup menu, context actions: `DropdownMenu`
@@ -203,6 +204,7 @@ One Markdown page per component, with when to use it, React props, behaviour, ac
 - [Add to cart](https://www.myui.nl/components/add-to-cart.md): Buy block on the product page: stock, quantity, "Add to cart" button and delivery time. Optional: a minimum order, an order unit and a second action such as "Request a quote".
 - [Tier pricing table](https://www.myui.nl/components/tier-pricing-table.md): Unit price per quantity tier, for bulk orders. The row that matches the current quantity is marked.
 - [Price breakdown](https://www.myui.nl/components/price-breakdown.md): What a configured product costs and what the price is made of: lines, price per piece and the total. The status says how sure the price is: indicative (with the assumptions), calculating, final, or not available (with a next step).
+- [Action bar](https://www.myui.nl/components/action-bar.md): A bar fixed at the bottom of a small screen with the total and the main action, for a product configurator or a long form. It hides while the on-screen keyboard is open and keeps its own height free at the end of the page.
 - [Cart item](https://www.myui.nl/components/cart-item.md): Product row in the cart, the Mini cart and the order summary. The price is unit price × quantity.
 - [Cart summary](https://www.myui.nl/components/cart-summary.md): Total block for the cart and checkout: subtotal, shipping, discount, total, promo code and an action. In checkout also the order summary.
 - [Promo code](https://www.myui.nl/components/promo-code.md): Enter a discount code. After applying, the code shows as a Tag you can remove.

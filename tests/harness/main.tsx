@@ -20,6 +20,7 @@ import { List, ListItem } from '../../src/components/Display/List';
 import { StepList, StepListItem } from '../../src/components/Content/StepList';
 import { MediaTile, MediaTileGroup, MediaTileUpload } from '../../src/components/Content/MediaTile';
 import { PriceBreakdown, type PriceBreakdownStatus } from '../../src/components/Commerce/PriceBreakdown';
+import { ActionBar } from '../../src/components/Commerce/ActionBar';
 import { nlNL } from '../../src/locales/nl-NL';
 
 /** One scenario per test, picked with ?s=name. Keep them small: one question each. */
@@ -210,6 +211,19 @@ const scenarios: Record<string, ReactNode> = {
   ),
   'media-tile': <MediaTileCase />,
   'price-breakdown': <PriceBreakdownCase />,
+  'action-bar': (
+    <div>
+      <div style={{ height: 1200 }}>Page content</div>
+      <p>Last line of the page</p>
+      <ActionBar status="incomplete" amount={218} hint="· choose a logo first" actions={<button type="button">Add to cart</button>} />
+    </div>
+  ),
+  'action-bar-states': (
+    <div style={{ width: 390 }}>
+      <ActionBar fixed={false} smallScreensOnly={false} status="calculating" amount={218} actions={<button type="button">Add</button>} />
+      <ActionBar fixed={false} smallScreensOnly={false} status="unavailable" amount={218} actions={<button type="button">Request a quote</button>} />
+    </div>
+  ),
   'radio-unchecked': (
     <>
       <RadioGroup legend="Colour"><Radio name="c" label="Navy" /><Radio name="c" label="Black" /></RadioGroup>

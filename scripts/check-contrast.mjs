@@ -59,6 +59,9 @@ const PAIRS = [
   // Price breakdown: all texts on its surface (4.5:1), including the greyed amounts while calculating; the status icon (3:1).
   ...['price-breakdown-foreground-title', 'price-breakdown-foreground', 'price-breakdown-foreground-detail', 'price-breakdown-foreground-total', 'price-breakdown-foreground-pending', 'price-breakdown-status-foreground', 'price-breakdown-status-foreground-text', 'price-breakdown-status-foreground-final'].map((fg) => [fg, 'price-breakdown-surface', TEXT]),
   ['price-breakdown-status-icon', 'price-breakdown-surface'],
+  // Action bar: label, hint, amount and the greyed amount while calculating (4.5:1); the spinner (3:1).
+  ...['action-bar-foreground-label', 'action-bar-foreground-hint', 'action-bar-foreground-amount', 'action-bar-foreground-pending'].map((fg) => [fg, 'action-bar-surface', TEXT]),
+  ['action-bar-icon', 'action-bar-surface'],
 ];
 
 const { values } = readTokens();

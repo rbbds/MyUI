@@ -28,6 +28,7 @@ import type { DEFAULT_MODAL_LABELS } from '../components/Overlay/Modal';
 import type { DEFAULT_SLIDEOUT_LABELS } from '../components/Overlay/Slideout';
 import type { DEFAULT_STEP_LIST_LABELS } from '../components/Content/StepList';
 import type { DEFAULT_PRICE_BREAKDOWN_LABELS } from '../components/Commerce/PriceBreakdown';
+import type { DEFAULT_ACTION_BAR_LABELS } from '../components/Commerce/ActionBar';
 import type { DEFAULT_MEDIA_TILE_LABELS, DEFAULT_MEDIA_TILE_UPLOAD_LABELS } from '../components/Content/MediaTile';
 import type { DEFAULT_BANNER_LABELS } from '../components/Portal/Banner';
 import type { DEFAULT_CHART_LABELS } from '../components/Portal/Chart';
@@ -97,6 +98,7 @@ export interface LabelSets {
   slideout: typeof DEFAULT_SLIDEOUT_LABELS;
   mediaTile: typeof DEFAULT_MEDIA_TILE_LABELS;
   mediaTileUpload: typeof DEFAULT_MEDIA_TILE_UPLOAD_LABELS;
+  actionBar: typeof DEFAULT_ACTION_BAR_LABELS;
   priceBreakdown: typeof DEFAULT_PRICE_BREAKDOWN_LABELS;
   stepList: typeof DEFAULT_STEP_LIST_LABELS;
   stepper: typeof DEFAULT_STEPPER_LABELS;
