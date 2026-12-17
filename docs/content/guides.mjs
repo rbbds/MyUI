@@ -349,6 +349,112 @@ export const guides = [
     ],
   },
   {
+    id: 'configurator',
+    title: 'Product configurator',
+    codeOnly: true,
+    intro: 'The Product configurator template is a product page where a visitor composes a product step by step: choices, a file, a quantity and a price that follows along. It is template code, not a component: copy src/templates/configurator and connect your own data. This guide explains the parts, the state object and the events.',
+    sections: [
+      {
+        heading: '1. What it is made of',
+        paragraphs: ['There is no Configurator component. The page is built from library components, so you can change the order, leave parts out or add your own.'],
+        table: {
+          head: ['Part', 'Component', 'What it does here'],
+          rows: [
+            ['Steps', 'Step list', 'One step per choice, with a status, the chosen value and the price effect.'],
+            ['Colour', 'Variant picker with names', 'Swatches with a name, and a reason when an option is not available.'],
+            ['Options', 'Selection card', 'One option per card, with price effect, extra delivery time and "Recommended".'],
+            ['Quantity', 'Tier pricing table and Quantity stepper', 'Volume prices and the hint for the next tier.'],
+            ['Logo', 'Media tile', 'Choose an earlier file or upload one. The result of the check is on the tile.'],
+            ['Warnings and suggestions', 'Alert', 'Always with a reason and two ways out.'],
+            ['Price', 'Price breakdown', 'Indicative, calculating, final or unavailable.'],
+            ['Small screens', 'Action bar', 'Total and main action stay in view.'],
+          ],
+        },
+      },
+      {
+        heading: '2. Files',
+        table: {
+          head: ['File', 'Content', 'Change it?'],
+          rows: [
+            ['model.ts', 'Types, the state object, the events and the rules. No React, no UI.', 'Rarely. Has its own tests (model.test.ts).'],
+            ['products.ts', 'Mock products, mock price service, mock file check.', 'Yes: replace by your own data and requests.'],
+            ['Configurator.tsx', 'The page. Reads the state, sends events.', 'Yes: layout, texts, which component per kind of step.'],
+          ],
+        },
+      },
+      {
+        heading: '3. A product is data',
+        paragraphs: [
+          'A product is a list of steps. A step has a kind (swatch, radio, tiles, quantity, file or text) and options. The order of the list is the order on the page, so "logo first" is the same product with the steps in another order.',
+          'Rules are part of the data: an option can require values of other steps (requires), a step can wait for other steps (dependsOn), and both carry the reason that the visitor reads.',
+        ],
+        lang: 'ts',
+        code: "const sides: StepDef = {\n  id: 'sides', title: 'Print sides', kind: 'tiles', priceRelevant: true, assume: 'single',\n  options: [\n    { id: 'single', label: 'Single-sided' },\n    { id: 'double', label: 'Double-sided', priceEffect: 0.3,\n      requires: { values: { print: ['1', '2', '4'] }, reason: 'Not available with full colour.' } },\n  ],\n};",
+      },
+      {
+        heading: '4. The state object',
+        paragraphs: ['All state is in one object that you can store, send or log as JSON. The status of a step is not stored: stepStatus(product, state, stepId) derives it, so it cannot get out of sync.'],
+        table: {
+          head: ['Field', 'Content'],
+          rows: [
+            ['productId', 'Which product this state belongs to.'],
+            ['values', 'The chosen value per step id.'],
+            ['open', 'The ids of the open steps.'],
+            ['review', 'Steps whose choice no longer fits, with the reason. The value is kept until the visitor chooses again.'],
+            ['locked', 'Steps that cannot be changed, with the reason.'],
+            ['missing', 'Required steps that were still empty when the visitor clicked the action.'],
+            ['checks', 'Checks per step: running, ok, warning or unknown, the message, and whether a warning was accepted.'],
+            ['suggestions', 'Proposed values with a reason: proposed, accepted or dismissed.'],
+            ['price', 'Status (calculating, indicative, final, unavailable), amounts, lines and the assumptions behind an indicative price.'],
+            ['submitting', 'True while the action is being sent.'],
+          ],
+        },
+      },
+      {
+        heading: '5. Events',
+        paragraphs: ['The state only changes through reduce(product, state, event). Every event also goes to onEvent with the state after it. Use that for analytics, or to let an assistant follow along.'],
+        table: {
+          head: ['Event', 'When'],
+          rows: [
+            ['step_opened, step_closed', 'The visitor opens or closes a step.'],
+            ['option_chosen', 'A value is chosen. Dependent choices that no longer fit go to review, the price is requested again.'],
+            ['value_cleared', 'A value is removed.'],
+            ['check_started, check_finished', 'A check on a step runs and returns ok, warning or unknown.'],
+            ['warning_shown, warning_accepted', 'A warning is visible, and the visitor continues anyway.'],
+            ['suggestion_proposed, suggestion_accepted, suggestion_dismissed', 'A value is proposed. Only acceptance changes the value.'],
+            ['price_requested, price_received', 'The price service is asked and answers. An answer for older choices is ignored.'],
+            ['action_clicked', 'The main action or the quote request. Missing steps are marked and the first one opens.'],
+            ['submit_started, submit_finished', 'The configuration is sent.'],
+          ],
+        },
+        lang: 'tsx',
+        code: "<ProductConfigurator\n  product={product}\n  urlParam=\"c\"\n  onEvent={(event, state) => analytics.track(event.type, { product: state.productId })}\n/>",
+      },
+      {
+        heading: '6. Behaviour that is fixed',
+        bullets: [
+          'The main action is never disabled. With a step missing, a click opens that step and says what is needed.',
+          'A click while the price or a check is running waits for the result and then sends once. With no price available nothing is added.',
+          'A warning does not block. It gives the reason and two ways out: fix it, or continue.',
+          'Nothing changes silently. A choice that no longer fits is kept and marked "choose again", with the reason.',
+          'A suggestion is a proposal. The value only changes when the visitor accepts it.',
+          'An indicative price says what it assumes. Unknown is shown as unknown, not as approved.',
+          'The choices can be kept in the URL (urlParam), so a reload or a shared link restores them. serialize and parse do this.',
+        ],
+      },
+      {
+        heading: '7. Connect your own data',
+        steps: [
+          'Describe your products as ProductDef (section 3).',
+          'Replace quote() by a request to your price service. Return a PriceResult; return available: false when there is no price.',
+          'Replace checkFile() by your file check. Return ok, warning or unknown per check, with a message.',
+          'Handle submit_started in onEvent, or replace the mock submit in Configurator.tsx by your cart or quote request.',
+        ],
+        note: 'The scenarios are in Storybook under Templates / Product configurator: first visit, everything chosen, warning at logo, choice became invalid, price unavailable, edit existing, locked fields and mobile.',
+      },
+    ],
+  },
+  {
     id: 'versioning',
     title: 'Versioning',
     intro: 'MyUI uses semantic versioning (major.minor.patch) for the React package and the Figma file. Both get the same number, so you always know which Figma file matches which package.',

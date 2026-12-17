@@ -34,7 +34,8 @@ guides.forEach((g, i) => writeFileSync(`src/docs/guides/${g.id}.mdx`, mdx(g, i))
 
 // Figma: one page with a frame per guide.
 mkdirSync('docs/figma-payload', { recursive: true });
-const data = JSON.stringify(guides);
+// Guides with codeOnly are about code and stay out of Figma.
+const data = JSON.stringify(guides.filter((g) => !g.codeOnly));
 const version = JSON.parse((await import('node:fs')).readFileSync('package.json', 'utf8')).version;
 writeFileSync('docs/figma-payload/guides.js', `const G=${data},CL=${JSON.stringify(figmaChangelog)},VERSION=${JSON.stringify(version)};
 const F={reg:{family:'Inter',style:'Regular'},semi:{family:'Inter',style:'Semi Bold'},bold:{family:'Inter',style:'Bold'},mono:{family:'Roboto Mono',style:'Regular'}};

@@ -1,0 +1,121 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Product configurator" />
+
+{/* Generated from docs/content/guides.mjs by scripts/docs/build-guides.mjs. Do not edit. */}
+
+# Product configurator
+
+The Product configurator template is a product page where a visitor composes a product step by step: choices, a file, a quantity and a price that follows along. It is template code, not a component: copy src/templates/configurator and connect your own data. This guide explains the parts, the state object and the events.
+
+## 1. What it is made of
+
+There is no Configurator component. The page is built from library components, so you can change the order, leave parts out or add your own.
+
+<table>
+  <thead><tr><th scope="col">Part</th><th scope="col">Component</th><th scope="col">What it does here</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Steps</th><td>Step list</td><td>One step per choice, with a status, the chosen value and the price effect.</td></tr>
+    <tr><th scope="row">Colour</th><td>Variant picker with names</td><td>Swatches with a name, and a reason when an option is not available.</td></tr>
+    <tr><th scope="row">Options</th><td>Selection card</td><td>One option per card, with price effect, extra delivery time and "Recommended".</td></tr>
+    <tr><th scope="row">Quantity</th><td>Tier pricing table and Quantity stepper</td><td>Volume prices and the hint for the next tier.</td></tr>
+    <tr><th scope="row">Logo</th><td>Media tile</td><td>Choose an earlier file or upload one. The result of the check is on the tile.</td></tr>
+    <tr><th scope="row">Warnings and suggestions</th><td>Alert</td><td>Always with a reason and two ways out.</td></tr>
+    <tr><th scope="row">Price</th><td>Price breakdown</td><td>Indicative, calculating, final or unavailable.</td></tr>
+    <tr><th scope="row">Small screens</th><td>Action bar</td><td>Total and main action stay in view.</td></tr>
+  </tbody>
+</table>
+
+## 2. Files
+
+<table>
+  <thead><tr><th scope="col">File</th><th scope="col">Content</th><th scope="col">Change it?</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">model.ts</th><td>Types, the state object, the events and the rules. No React, no UI.</td><td>Rarely. Has its own tests (model.test.ts).</td></tr>
+    <tr><th scope="row">products.ts</th><td>Mock products, mock price service, mock file check.</td><td>Yes: replace by your own data and requests.</td></tr>
+    <tr><th scope="row">Configurator.tsx</th><td>The page. Reads the state, sends events.</td><td>Yes: layout, texts, which component per kind of step.</td></tr>
+  </tbody>
+</table>
+
+## 3. A product is data
+
+A product is a list of steps. A step has a kind (swatch, radio, tiles, quantity, file or text) and options. The order of the list is the order on the page, so "logo first" is the same product with the steps in another order.
+
+Rules are part of the data: an option can require values of other steps (requires), a step can wait for other steps (dependsOn), and both carry the reason that the visitor reads.
+
+```ts
+const sides: StepDef = {
+  id: 'sides', title: 'Print sides', kind: 'tiles', priceRelevant: true, assume: 'single',
+  options: [
+    { id: 'single', label: 'Single-sided' },
+    { id: 'double', label: 'Double-sided', priceEffect: 0.3,
+      requires: { values: { print: ['1', '2', '4'] }, reason: 'Not available with full colour.' } },
+  ],
+};
+```
+
+## 4. The state object
+
+All state is in one object that you can store, send or log as JSON. The status of a step is not stored: stepStatus(product, state, stepId) derives it, so it cannot get out of sync.
+
+<table>
+  <thead><tr><th scope="col">Field</th><th scope="col">Content</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">productId</th><td>Which product this state belongs to.</td></tr>
+    <tr><th scope="row">values</th><td>The chosen value per step id.</td></tr>
+    <tr><th scope="row">open</th><td>The ids of the open steps.</td></tr>
+    <tr><th scope="row">review</th><td>Steps whose choice no longer fits, with the reason. The value is kept until the visitor chooses again.</td></tr>
+    <tr><th scope="row">locked</th><td>Steps that cannot be changed, with the reason.</td></tr>
+    <tr><th scope="row">missing</th><td>Required steps that were still empty when the visitor clicked the action.</td></tr>
+    <tr><th scope="row">checks</th><td>Checks per step: running, ok, warning or unknown, the message, and whether a warning was accepted.</td></tr>
+    <tr><th scope="row">suggestions</th><td>Proposed values with a reason: proposed, accepted or dismissed.</td></tr>
+    <tr><th scope="row">price</th><td>Status (calculating, indicative, final, unavailable), amounts, lines and the assumptions behind an indicative price.</td></tr>
+    <tr><th scope="row">submitting</th><td>True while the action is being sent.</td></tr>
+  </tbody>
+</table>
+
+## 5. Events
+
+The state only changes through reduce(product, state, event). Every event also goes to onEvent with the state after it. Use that for analytics, or to let an assistant follow along.
+
+```tsx
+<ProductConfigurator
+  product={product}
+  urlParam="c"
+  onEvent={(event, state) => analytics.track(event.type, { product: state.productId })}
+/>
+```
+
+<table>
+  <thead><tr><th scope="col">Event</th><th scope="col">When</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">step_opened, step_closed</th><td>The visitor opens or closes a step.</td></tr>
+    <tr><th scope="row">option_chosen</th><td>A value is chosen. Dependent choices that no longer fit go to review, the price is requested again.</td></tr>
+    <tr><th scope="row">value_cleared</th><td>A value is removed.</td></tr>
+    <tr><th scope="row">check_started, check_finished</th><td>A check on a step runs and returns ok, warning or unknown.</td></tr>
+    <tr><th scope="row">warning_shown, warning_accepted</th><td>A warning is visible, and the visitor continues anyway.</td></tr>
+    <tr><th scope="row">suggestion_proposed, suggestion_accepted, suggestion_dismissed</th><td>A value is proposed. Only acceptance changes the value.</td></tr>
+    <tr><th scope="row">price_requested, price_received</th><td>The price service is asked and answers. An answer for older choices is ignored.</td></tr>
+    <tr><th scope="row">action_clicked</th><td>The main action or the quote request. Missing steps are marked and the first one opens.</td></tr>
+    <tr><th scope="row">submit_started, submit_finished</th><td>The configuration is sent.</td></tr>
+  </tbody>
+</table>
+
+## 6. Behaviour that is fixed
+
+- The main action is never disabled. With a step missing, a click opens that step and says what is needed.
+- A click while the price or a check is running waits for the result and then sends once. With no price available nothing is added.
+- A warning does not block. It gives the reason and two ways out: fix it, or continue.
+- Nothing changes silently. A choice that no longer fits is kept and marked "choose again", with the reason.
+- A suggestion is a proposal. The value only changes when the visitor accepts it.
+- An indicative price says what it assumes. Unknown is shown as unknown, not as approved.
+- The choices can be kept in the URL (urlParam), so a reload or a shared link restores them. serialize and parse do this.
+
+## 7. Connect your own data
+
+1. Describe your products as ProductDef (section 3).
+2. Replace quote() by a request to your price service. Return a PriceResult; return available: false when there is no price.
+3. Replace checkFile() by your file check. Return ok, warning or unknown per check, with a message.
+4. Handle submit_started in onEvent, or replace the mock submit in `Configurator.tsx` by your cart or quote request.
+
+> The scenarios are in Storybook under Templates / Product configurator: first visit, everything chosen, warning at logo, choice became invalid, price unavailable, edit existing, locked fields and mobile.
