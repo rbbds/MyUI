@@ -35,7 +35,7 @@ Werkwijze
 
 Git
 - Nooit direct op main. Na een merge altijd een nieuwe branch vanaf main en eerst checken of de vorige PR nog open staat.
-- Commits met auteur "Robert Trimp <robert.trimp@gmail.com>". PR's via gh api (REST).
+- Commits met auteur "Robert Trimp <86825565+rbbds@users.noreply.github.com>". PR's via gh api (REST). Nooit het Gmail-adres in commits, package.json of docs.
 - Werk CHANGELOG.md bij bij elke wijziging.
 - Releases: Claude maakt de release-PR (versie, kop in CHANGELOG.md, `figmaChangelog` in docs/content/guides.mjs). Robert mergt. Claude controleert daarna dat package.json op main die versie heeft en dat CI op main groen is, en meldt dat de release kan. Robert publiceert de GitHub Release (tag `vX.Y.Z` op main): Claude mag vanuit zijn sessie geen releases aanmaken (GitHub weigert het met 403). Daarna controleert Claude npm en werkt de Figma-pagina's Changelog en How to use bij. Nooit de release publiceren voordat de release-PR is gemerged.
 
