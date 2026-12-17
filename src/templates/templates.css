@@ -68,6 +68,7 @@
 .rb-template__configurator-summary{display:flex;flex-direction:column;gap:var(--layout-responsive-spacings-component-spacings-m);min-width:0;position:sticky;top:var(--layout-responsive-spacings-template-spacings-margin-top-bottom)}
 .rb-template__configurator-intro,.rb-template__configurator-note{margin:0;color:var(--page-header-foreground-description);font-family:var(--text-body-paragraph-font-family);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
 .rb-template__configurator-note{font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height)}
+.rb-template__configurator-list{margin:0 0 var(--layout-responsive-spacings-component-spacings-s);padding-inline-start:var(--layout-responsive-spacings-component-spacings-l)}
 .rb-template__configurator--no-gallery{grid-template-columns:minmax(0,10fr) minmax(0,4fr)}
 @media (max-width:1199px) and (min-width:900px){
   .rb-template__configurator{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}

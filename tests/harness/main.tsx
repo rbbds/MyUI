@@ -199,6 +199,7 @@ const scenarios: Record<string, ReactNode> = {
   'locale-none': <><CartSummary subtotal={1234.56} total={1234.56} /><QuantityStepper /><Spinner /></>,
   'heading-color': <Alert title="Heads up">Body text</Alert>,
   'step-list': <StepListCase />,
+  'variant-hide-label': <VariantPicker variant="color" label="Colour" hideLabel showNames defaultValue="blue" options={[{ value: 'blue', label: 'Blue', color: '#3b5b8c' }, { value: 'black', label: 'Black', color: '#2f2f2f' }]} />,
   'variant-names': (
     <>
       <VariantPicker variant="color" label="Colour" showNames defaultValue="blue" options={[{ value: 'blue', label: 'Blue', color: '#3b5b8c' }, { value: 'black', label: 'Black', color: '#2f2f2f', unavailable: true, reason: 'Sold out' }]} />

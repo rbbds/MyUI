@@ -30,6 +30,7 @@
 | options | { value, label, color?, unavailable?, reason? }[] | reason: why it is not available, shown as text. |
 | showNames | boolean | Color only: the name below each swatch and the reason below one that is not available. Without names, the reasons go in one line below the options. |
 | value / defaultValue, onValueChange |  | onChange is deprecated. |
+| hideLabel | boolean | Hides the label visually, for example in a step whose title already names the group. Screen readers still get it. An aside stays visible. |
 | aside | ReactNode |  |
 | error | string |  |
 | labels | { unavailable } | Defaults in DEFAULT_VARIANT_PICKER_LABELS. |
@@ -67,6 +68,7 @@
 | _Swatch option: Name, Reason, Show reason | text, boolean | Swatch with its name, used with Names. |
 | Label, Current value, Error text | text |  |
 | Show aside | boolean |  |
+| Show label | boolean | False hides the row with the label, when a heading right above already names the group. |
 | _Swatch / _Size chip: State | Default, (Hover), Selected, Focus, Unavailable | Color of a swatch via the fill of Color. |
 
 ## Related
