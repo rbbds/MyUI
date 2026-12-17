@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+- **Price breakdown** (E-commerce): `PriceBreakdown`. What a configured product costs and what the price is made of: lines with a detail, price per piece, the total and the other VAT amount. A `status` says how sure the price is: `indicative` (with the assumptions in `detail`), `calculating` (the last amounts stay in place, greyed, and the region is aria-busy), `final`, or `unavailable` (no amounts, with `actions` such as "Request a quote"). The result is read out once. 23 tokens `--price-breakdown-*`, the same look as Cart summary. Stories: Statuses, Recalculate, Dutch. Browser test `tests/browser/price-breakdown.spec.ts`; contrast pairs. Figma: page Price breakdown with Price breakdown (4 statuses) and `_Price breakdown line`.
+- `llms.txt`: other names for Price breakdown (price summary, cost breakdown, quote summary).
+
 ### Changed
 - **Project instructions** (`docs/PROJECT.md`): commits use the GitHub noreply address as author, so the private email address is no longer in new commits. No change to the packages.
 

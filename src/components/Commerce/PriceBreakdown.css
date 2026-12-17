@@ -1,0 +1,22 @@
+.rb-price-breakdown{display:flex;flex-direction:column;gap:var(--price-breakdown-gap);padding:var(--price-breakdown-padding);background:var(--price-breakdown-surface);border:var(--price-breakdown-border-width) solid var(--price-breakdown-border);border-radius:var(--price-breakdown-radius);font-family:var(--text-body-sub-text-font-family)}
+.rb-price-breakdown p,.rb-price-breakdown dl,.rb-price-breakdown dd{margin:0}
+.rb-price-breakdown__title{margin:0;color:var(--price-breakdown-foreground-title);font-family:var(--text-headings-h5-font-family);font-size:var(--text-headings-h5-font-size);line-height:var(--text-headings-h5-line-height);font-weight:var(--text-headings-h5-font-weight)}
+.rb-price-breakdown__status{display:flex;align-items:flex-start;gap:var(--price-breakdown-status-gap)}
+.rb-price-breakdown__status-icon{flex-shrink:0;width:var(--price-breakdown-status-icon-size);height:var(--price-breakdown-status-icon-size);margin-top:calc((var(--text-body-sub-text-medium-line-height) - var(--price-breakdown-status-icon-size)) / 2);color:var(--price-breakdown-status-icon)}
+.rb-price-breakdown__status-text{display:flex;flex-direction:column;gap:var(--price-breakdown-status-text-gap);min-width:0}
+.rb-price-breakdown__status-label{color:var(--price-breakdown-status-foreground);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
+.rb-price-breakdown--final :is(.rb-price-breakdown__status-icon,.rb-price-breakdown__status-label){color:var(--price-breakdown-status-foreground-final)}
+.rb-price-breakdown--calculating .rb-price-breakdown__status-icon{animation:rb-spin 1s linear infinite}
+.rb-price-breakdown__detail{color:var(--price-breakdown-status-foreground-text);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height)}
+.rb-price-breakdown__lines,.rb-price-breakdown__totals{display:flex;flex-direction:column;gap:var(--price-breakdown-rows-gap)}
+.rb-price-breakdown__totals{padding-top:var(--price-breakdown-total-padding-top);border-top:var(--price-breakdown-border-width) solid var(--price-breakdown-border)}
+.rb-price-breakdown__line{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--price-breakdown-line-gap);color:var(--price-breakdown-foreground);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height)}
+.rb-price-breakdown__line dt{display:flex;flex-direction:column;gap:var(--price-breakdown-line-text-gap);min-width:0}
+.rb-price-breakdown__line-detail{color:var(--price-breakdown-foreground-detail);font-family:var(--text-body-description-font-family);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}
+.rb-price-breakdown__value{flex-shrink:0;text-align:end;font-variant-numeric:tabular-nums}
+.rb-price-breakdown__line--total{color:var(--price-breakdown-foreground-total);font-family:var(--text-body-paragraph-semibold-font-family);font-size:var(--text-body-paragraph-semibold-font-size);line-height:var(--text-body-paragraph-semibold-line-height);font-weight:var(--text-body-paragraph-semibold-font-weight)}
+.rb-price-breakdown .rb-price-breakdown__secondary{margin-top:calc(var(--price-breakdown-note-gap) - var(--price-breakdown-gap));color:var(--price-breakdown-foreground);font-family:var(--text-body-description-font-family);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}
+/* Calculating: the last amounts stay in place, greyed, so the layout does not move. */
+.rb-price-breakdown--calculating .rb-price-breakdown__value{color:var(--price-breakdown-foreground-pending)}
+.rb-price-breakdown__actions{display:flex;flex-direction:column;gap:var(--price-breakdown-rows-gap)}
+@media (prefers-reduced-motion:reduce){.rb-price-breakdown--calculating .rb-price-breakdown__status-icon{animation:none}}

@@ -19,6 +19,7 @@ import { Checkbox, Radio, RadioGroup, Toggle } from '../../src/components/Select
 import { List, ListItem } from '../../src/components/Display/List';
 import { StepList, StepListItem } from '../../src/components/Content/StepList';
 import { MediaTile, MediaTileGroup, MediaTileUpload } from '../../src/components/Content/MediaTile';
+import { PriceBreakdown, type PriceBreakdownStatus } from '../../src/components/Commerce/PriceBreakdown';
 import { nlNL } from '../../src/locales/nl-NL';
 
 /** One scenario per test, picked with ?s=name. Keep them small: one question each. */
@@ -138,6 +139,18 @@ function MediaTileCase() {
     </div>
   );
 }
+function PriceBreakdownCase() {
+  const [status, setStatus] = useState<PriceBreakdownStatus>('indicative');
+  const [total, setTotal] = useState(218);
+  return (
+    <div style={{ width: 380 }}>
+      <button type="button" onClick={() => setStatus('calculating')}>Calculate</button>
+      <button type="button" onClick={() => { setTotal(607.5); setStatus('final'); }}>Finish</button>
+      <button type="button" onClick={() => setStatus('unavailable')}>Unavailable</button>
+      <PriceBreakdown status={status} detail="Based on 100 pieces." lines={[{ label: 'Print', detail: '1 colour', amount: 0.24 }, { label: 'Shipping', value: 'Free' }]} perPiece={2.18} total={total} totalSecondary={263.78} />
+    </div>
+  );
+}
 const IMG = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400'><rect width='800' height='400' fill='#ccd'/></svg>")}`;
 const scenarios: Record<string, ReactNode> = {
   'marketing': <div style={{ width: 1100 }}>
@@ -196,6 +209,7 @@ const scenarios: Record<string, ReactNode> = {
     </FileUpload>
   ),
   'media-tile': <MediaTileCase />,
+  'price-breakdown': <PriceBreakdownCase />,
   'radio-unchecked': (
     <>
       <RadioGroup legend="Colour"><Radio name="c" label="Navy" /><Radio name="c" label="Black" /></RadioGroup>
