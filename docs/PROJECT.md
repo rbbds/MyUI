@@ -1,6 +1,6 @@
 # MyUI (@rbbds/ui): projectoverzicht
 
-Stand: 16 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
+Stand: 17 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
 
 Eigen white-label design system van Robert Trimp: een Figma-library plus een React-library met Storybook, om te hergebruiken in eigen projecten en voor klanten. Los van PGGM.
 
@@ -342,6 +342,11 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #141 | Gids Build with AI |
 | #142 | MCP-server `@rbbds/mcp` in `packages/mcp` (zelfde versie als `@rbbds/ui`, `npm run mcp:test`) |
 | #143 | Release 1.15.0 |
+| #144–#145 | Step list (StepList, StepListItem); Figma-naam Step list item gelijk aan de code |
+| #146 | Radio: niet-gekozen radio zag eruit als gekozen |
+| #147 | Media tile (MediaTile, MediaTileUpload, MediaTileGroup) |
+| #148 | Variant picker: namen en redenen; File upload item: warning en unknown; fieldset Variant picker heeft weer een naam |
+| #149 | Release 1.16.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |

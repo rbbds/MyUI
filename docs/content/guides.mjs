@@ -456,6 +456,17 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.16.0',
+    items: [
+      'New component Step list (Content): Step list with an Items slot, and Step list item with nine statuses (To do, Current, Complete, Warning, Error, Review, Loading, Disabled, Locked), closed and open, Hover and Focus. Slots Aside, Content and Footer. With an Example in Light and Dark. For a product configurator, a checkout on one page or a request form.',
+      'New component Media tile (Content): choose a file from a set, with a Preview slot, a radio, the file name, a remove button and a status line (None, Uploading, Checking, Approved, Warning, Unknown, Error). Also Media tile upload and Media tile group. With an Example in Light and Dark.',
+      'Variant picker: new axis Names. With Names=True the name is below each color, and the reason below one that is not available. New line Reasons below the options, and new _Swatch option.',
+      'File upload item: new states Warning and Unknown, and a status line with an icon and text in the base (Show status, Status text).',
+      'New variables: component-tokens/content/step-list/* (47), component-tokens/content/media-tile/* (35), four for Variant picker and five for File upload item.',
+      'Text layers in Step list, Media tile and List use text styles.',
+    ],
+  },
+  {
     version: '1.15.0',
     items: [
       'New component List (Data display): List with Style Card and Plain and an Items slot, List item with State Default, Hover, Focus, Selected and Disabled, slots Leading and Trailing, and Show description, chevron and divider. With an Example in Light and Dark and a Docs frame.',
