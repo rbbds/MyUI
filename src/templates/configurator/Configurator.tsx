@@ -136,7 +136,7 @@ export function ProductConfigurator({ product, initial, delay = 600, onEvent, ur
         actions={<><Button size="sm" hierarchy="secondary" onClick={() => dispatch({ type: 'suggestion_accepted', id: x.id })}>Use this</Button><Button size="sm" hierarchy="tertiary" onClick={() => dispatch({ type: 'suggestion_dismissed', id: x.id })}>Choose myself</Button></>}>{x.reason}</Alert>
     ));
     const name = `${product.id}-${s.id}`;
-    if (s.kind === 'swatch') return <>{proposals}<VariantPicker variant="color" label={s.title} showNames value={value as string | undefined} onValueChange={(v) => choose(s.id, v)} options={(s.options ?? []).map((o) => ({ value: o.id, label: o.label, color: o.color, unavailable: !!optionBlocked(state, o), reason: optionBlocked(state, o) }))} /></>;
+    if (s.kind === 'swatch') return <>{proposals}<VariantPicker variant="color" label={s.title} hideLabel showNames value={value as string | undefined} onValueChange={(v) => choose(s.id, v)} options={(s.options ?? []).map((o) => ({ value: o.id, label: o.label, color: o.color, unavailable: !!optionBlocked(state, o), reason: optionBlocked(state, o) }))} /></>;
     if (s.kind === 'radio' || s.kind === 'tiles') return (
       <>{proposals}
         <SelectionCardGroup legend={s.title} hideLegend columns={s.kind === 'tiles' ? 2 : 1}>
@@ -157,6 +157,9 @@ export function ProductConfigurator({ product, initial, delay = 600, onEvent, ur
     const running = checks.some((c) => c.outcome === undefined);
     const warning = checks.find((c) => c.outcome === 'warning');
     const unknown = checks.find((c) => c.outcome === 'unknown');
+    // One message for all open warnings on the file, with one way to fix and one way to continue.
+    const warnings = checks.filter((c) => c.outcome === 'warning' && !c.acknowledged);
+    const fix = warnings.map((c) => fileResults.find((r) => r.id === c.id)?.fix).find(Boolean);
     return (
       <>
         <RadioGroup legend="How do you deliver your logo?">
@@ -174,16 +177,16 @@ export function ProductConfigurator({ product, initial, delay = 600, onEvent, ur
             <MediaTileUpload hint="PNG, SVG or PDF" onFiles={(list) => { const added = list.map((x) => ({ id: x.name, name: x.name, meta: `${Math.max(1, Math.round(x.size / 1024))} KB`, quality: 'unknown' as const, qualityMessage: 'We cannot check this file automatically. Our designer always looks at it.', src: '' })); if (!added.length) return; setFiles((old) => [...old, ...added]); choose(s.id, added[0].id); }} />
           </MediaTileGroup>
         )}
-        {!sendLater && checks.filter((c) => c.outcome === 'warning' && !c.acknowledged).map((c) => {
-          const fix = fileResults.find((r) => r.id === c.id)?.fix;
-          return (
-            <Alert key={c.id} color="warning" role="status" title={c.message}
-              actions={<>
-                {fix ? <Button size="sm" hierarchy="secondary" onClick={() => choose(fix.stepId, fix.value)}>{fix.label}</Button> : <Button size="sm" hierarchy="secondary" onClick={() => dispatch({ type: 'value_cleared', stepId: s.id })}>Choose another file</Button>}
-                <Button size="sm" hierarchy="tertiary" onClick={() => dispatch({ type: 'warning_accepted', checkId: c.id })}>Continue anyway</Button>
-              </>}>You can fix this now, or continue. Our designer always checks your file before printing.</Alert>
-          );
-        })}
+        {!sendLater && warnings.length > 0 && (
+          <Alert color="warning" role="status" title={warnings.length === 1 ? warnings[0].message : 'Check your file'}
+            actions={<>
+              {fix ? <Button size="sm" hierarchy="secondary" onClick={() => choose(fix.stepId, fix.value)}>{fix.label}</Button> : <Button size="sm" hierarchy="secondary" onClick={() => dispatch({ type: 'value_cleared', stepId: s.id })}>Choose another file</Button>}
+              <Button size="sm" hierarchy="tertiary" onClick={() => warnings.forEach((c) => dispatch({ type: 'warning_accepted', checkId: c.id }))}>Continue anyway</Button>
+            </>}>
+            {warnings.length > 1 && <ul className="rb-template__configurator-list">{warnings.map((c) => <li key={c.id}>{c.message}</li>)}</ul>}
+            You can fix this now, or continue. Our designer always checks your file before printing.
+          </Alert>
+        )}
         {!sendLater && !running && unknown && <Alert color="gray" role="status" title="Checked by hand">{unknown.message}</Alert>}
       </>
     );

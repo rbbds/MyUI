@@ -148,12 +148,14 @@ export interface VariantPickerProps {
   error?: string;
   /** Color swatches only: the name below each swatch, and the reason below one that is not available. */
   showNames?: boolean;
+  /** Hides the label visually when a heading right above already names the group, for example the title of a step. Screen readers still get it. */
+  hideLabel?: boolean;
   className?: string;
   labels?: Partial<VariantPickerLabels>;
 }
 
 /** Color swatches or size chips. A native radio group, so arrow keys and screen readers work out of the box. */
-export function VariantPicker({ label, variant, type: typeProp, options, value, defaultValue, onValueChange, onChange, name, aside, error, showNames = false, labels, className }: VariantPickerProps) {
+export function VariantPicker({ label, variant, type: typeProp, options, value, defaultValue, onValueChange, onChange, name, aside, error, showNames = false, hideLabel = false, labels, className }: VariantPickerProps) {
   const type = variant ?? typeProp ?? 'size';
   const l = useLabels('variantPicker', DEFAULT_VARIANT_PICKER_LABELS, labels);
   const [v, setValue] = useControlled<string | undefined>(value, defaultValue, (x) => { if (x === undefined) return; onValueChange?.(x); onChange?.(x); });
@@ -167,9 +169,9 @@ export function VariantPicker({ label, variant, type: typeProp, options, value, 
   const list = (items: string[]) => (ListFormat ? new ListFormat(locale, { type: 'conjunction' }).format(items) : items.join(', '));
   return (
     <fieldset className={cx('rb-variant', `rb-variant--${type}`, named && 'rb-variant--named', className)} aria-labelledby={`${auto}-l`} aria-describedby={error ? `${auto}-e` : undefined}>
-      <div className="rb-variant__head">
+      <div className={cx('rb-variant__head', hideLabel && !aside && 'rb-visually-hidden')}>
         {/* The legend sits in a row with the aside, so it is not the first child of the fieldset and does not name it: aria-labelledby does. */}
-        <legend id={`${auto}-l`} className="rb-variant__legend">
+        <legend id={`${auto}-l`} className={cx('rb-variant__legend', hideLabel && 'rb-visually-hidden')}>
           {label}{type === 'color' && current ? <span className="rb-variant__current">: {current.label}</span> : null}
         </legend>
         {aside}

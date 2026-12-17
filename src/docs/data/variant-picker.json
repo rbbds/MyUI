@@ -56,6 +56,11 @@
       ""
     ],
     [
+      "Show label",
+      "boolean",
+      "False hides the row with the label, when a heading right above already names the group."
+    ],
+    [
       "_Swatch / _Size chip: State",
       "Default, (Hover), Selected, Focus, Unavailable",
       "Color of a swatch via the fill of Color."
@@ -86,6 +91,11 @@
       "value / defaultValue, onValueChange",
       "",
       "onChange is deprecated."
+    ],
+    [
+      "hideLabel",
+      "boolean",
+      "Hides the label visually, for example in a step whose title already names the group. Screen readers still get it. An aside stays visible."
     ],
     [
       "aside",

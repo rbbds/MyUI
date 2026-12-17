@@ -40,3 +40,12 @@ test.describe('File upload item check results', () => {
     await expect(page.locator('.rb-file__status-icon')).toHaveCount(3);
   });
 });
+
+test('hideLabel: the label is not visible, the group keeps its name', async ({ page }) => {
+  await page.goto('/?s=variant-hide-label');
+  const group = page.getByRole('group', { name: /Colour/ });
+  await expect(group).toBeVisible();
+  const box = await page.locator('.rb-variant__legend').boundingBox();
+  expect(box && box.width <= 1 && box.height <= 1).toBe(true);
+  expect(await page.locator('.rb-variant__options, .rb-variant__named').first().evaluate((el) => el.getBoundingClientRect().top - (el.closest('fieldset') as HTMLElement).getBoundingClientRect().top)).toBeLessThan(2);
+});

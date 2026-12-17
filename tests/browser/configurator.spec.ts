@@ -38,6 +38,9 @@ test.describe('Product configurator template', () => {
     await page.goto('/?s=configurator-warning');
     const logo = step(page, 'logo');
     await expect(logo.getByText('Your file has 4 colours, you chose 2.')).toBeVisible();
+    // Two problems on one file: one message, one set of actions.
+    await expect(logo.getByText('Check your file')).toBeVisible();
+    await expect(logo.getByRole('button', { name: 'Continue anyway' })).toHaveCount(1);
     await logo.getByRole('button', { name: 'Change to 4 colours' }).click();
     await expect(step(page, 'print')).toContainText('4 colours');
     await expect(logo.getByText('Your file has 4 colours, you chose 2.')).toHaveCount(0);

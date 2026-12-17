@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+- **Variant picker**: `hideLabel` hides the label visually when a heading right above already names the group, for example the title of a step. The group keeps its name for screen readers and an `aside` stays visible. Figma: `Show label` on the base.
+
+### Changed
+- **Template Product configurator** (template code, not in the package): the colour step no longer shows its title twice, and several warnings on one file are one message with one set of actions ("Check your file"). Figma: the Next button in the template is Secondary, like in code.
+
 ## 1.17.0 (17 December 2026)
 
 ### Added
