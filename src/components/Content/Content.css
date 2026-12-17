@@ -84,6 +84,10 @@
 .rb-file__body:empty{display:none}
 .rb-upload-group,.rb-upload-group__files{display:flex;flex-direction:column;gap:var(--file-upload-gap)}
 .rb-upload-group__files:empty{display:none}
+.rb-file__status{display:flex;align-items:flex-start;gap:var(--file-upload-status-gap);margin:0;color:var(--file-upload-status-foreground);font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height);font-weight:var(--text-body-sub-text-font-weight)}
+.rb-file__status-icon{flex-shrink:0;width:var(--file-upload-status-icon-size);height:var(--file-upload-status-icon-size);margin-top:calc((var(--text-body-sub-text-line-height) - var(--file-upload-status-icon-size)) / 2)}
+.rb-file__status--warning{color:var(--file-upload-status-foreground-warning)}
+.rb-file__status--complete{color:var(--file-upload-status-foreground-success)}
 .rb-file__done{display:inline-flex;color:var(--file-upload-foreground-icon)}
 .rb-file__done svg{width:var(--file-upload-done-icon-size);height:var(--file-upload-done-icon-size)}
 .rb-file .rb-progress__indicator{background:var(--file-item-progress)}

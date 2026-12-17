@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, ShoppingCart, Truck } from 'lucide-react';
 import { cx } from '../../utils/cx';
-import { useLabels, useText } from '../../utils/locale';
+import { useLabels, useLocale, useText } from '../../utils/locale';
 import { useControlled } from '../../utils/useControlled';
 import { Button, ButtonIcon } from '../Button/Button';
 import { QuantityStepper, StockIndicator, type StockStatus } from './Basics';
@@ -123,6 +123,8 @@ export interface VariantOption {
   color?: string;
   /** Not available in this combination: still visible, crossed out, not selectable. */
   unavailable?: boolean;
+  /** Why it is not available, for example "Sold out" or "Not with full colour". Shown as text, not only on hover. */
+  reason?: string;
 }
 export interface VariantPickerLabels { unavailable: string }
 export const DEFAULT_VARIANT_PICKER_LABELS: VariantPickerLabels = { unavailable: ', not available' };
@@ -144,28 +146,37 @@ export interface VariantPickerProps {
   /** Link or button next to the label, e.g. "Size guide". */
   aside?: ReactNode;
   error?: string;
+  /** Color swatches only: the name below each swatch, and the reason below one that is not available. */
+  showNames?: boolean;
   className?: string;
   labels?: Partial<VariantPickerLabels>;
 }
 
 /** Color swatches or size chips. A native radio group, so arrow keys and screen readers work out of the box. */
-export function VariantPicker({ label, variant, type: typeProp, options, value, defaultValue, onValueChange, onChange, name, aside, error, labels, className }: VariantPickerProps) {
+export function VariantPicker({ label, variant, type: typeProp, options, value, defaultValue, onValueChange, onChange, name, aside, error, showNames = false, labels, className }: VariantPickerProps) {
   const type = variant ?? typeProp ?? 'size';
   const l = useLabels('variantPicker', DEFAULT_VARIANT_PICKER_LABELS, labels);
   const [v, setValue] = useControlled<string | undefined>(value, defaultValue, (x) => { if (x === undefined) return; onValueChange?.(x); onChange?.(x); });
   const auto = useId();
+  const locale = useLocale();
   const current = options.find((o) => o.value === v);
+  const named = type === 'color' && showNames;
+  // Without names, the reasons go in one line below the options, grouped: "XS and XXL: sold out."
+  const reasons = named ? [] : Array.from(options.filter((o) => o.unavailable && o.reason).reduce((m, o) => m.set(o.reason as string, [...(m.get(o.reason as string) ?? []), o.label]), new Map<string, string[]>()));
+  const ListFormat = (Intl as unknown as { ListFormat?: new (l: string, o: { type: 'conjunction' }) => { format: (items: string[]) => string } }).ListFormat;
+  const list = (items: string[]) => (ListFormat ? new ListFormat(locale, { type: 'conjunction' }).format(items) : items.join(', '));
   return (
-    <fieldset className={cx('rb-variant', `rb-variant--${type}`, className)} aria-describedby={error ? `${auto}-e` : undefined}>
+    <fieldset className={cx('rb-variant', `rb-variant--${type}`, named && 'rb-variant--named', className)} aria-labelledby={`${auto}-l`} aria-describedby={error ? `${auto}-e` : undefined}>
       <div className="rb-variant__head">
-        <legend className="rb-variant__legend">
+        {/* The legend sits in a row with the aside, so it is not the first child of the fieldset and does not name it: aria-labelledby does. */}
+        <legend id={`${auto}-l`} className="rb-variant__legend">
           {label}{type === 'color' && current ? <span className="rb-variant__current">: {current.label}</span> : null}
         </legend>
         {aside}
       </div>
       <div className="rb-variant__options">
         {options.map((o) => (
-          <label key={o.value} className={cx('rb-variant__option', o.unavailable && 'is-unavailable')} title={type === 'color' ? o.label : undefined}>
+          <label key={o.value} className={cx('rb-variant__option', o.unavailable && 'is-unavailable')} title={type === 'color' && !named ? o.label : undefined}>
             <input
               type="radio"
               className="rb-variant__input"
@@ -175,16 +186,23 @@ export function VariantPicker({ label, variant, type: typeProp, options, value, 
               disabled={o.unavailable}
               onChange={() => setValue(o.value)}
             />
-            {type === 'color' ? (
+            {named ? (
+              <>
+                <span className="rb-variant__swatch" style={{ ['--_c' as string]: o.color }} />
+                <span className="rb-variant__name">{o.label}{o.unavailable && <span className="rb-visually-hidden">{l.unavailable}</span>}</span>
+                {o.unavailable && o.reason && <span className="rb-variant__reason">{o.reason}</span>}
+              </>
+            ) : type === 'color' ? (
               <span className="rb-variant__swatch" style={{ ['--_c' as string]: o.color }}>
-                <span className="rb-visually-hidden">{o.label}{o.unavailable ? l.unavailable : ''}</span>
+                <span className="rb-visually-hidden">{o.label}{o.unavailable ? l.unavailable : ''}{o.unavailable && o.reason ? `: ${o.reason}` : ''}</span>
               </span>
             ) : (
-              <span className="rb-variant__chip">{o.label}{o.unavailable && <span className="rb-visually-hidden">{l.unavailable}</span>}</span>
+              <span className="rb-variant__chip">{o.label}{o.unavailable && <span className="rb-visually-hidden">{l.unavailable}{o.reason ? `: ${o.reason}` : ''}</span>}</span>
             )}
           </label>
         ))}
       </div>
+      {reasons.length > 0 && <p className="rb-variant__reasons" aria-hidden="true">{reasons.map(([reason, names]) => `${list(names)}: ${reason}`).join('. ')}</p>}
       {error && <p id={`${auto}-e`} className="rb-variant__error">{error}</p>}
     </fieldset>
   );

@@ -214,6 +214,20 @@ export const VariantPickers: Story = {
     </div>
   ),
 };
+/** The name below each swatch, and the reason below one that is not available: nothing is only on hover. Without names, reasons go in one line below the options. */
+export const VariantPickerNamesAndReasons: Story = {
+  render: () => {
+    const withReasons = colors.map((c) => (c.unavailable ? { ...c, reason: 'Sold out' } : c));
+    const sizesWithReasons = sizes.map((s) => (s.unavailable ? { ...s, reason: 'sold out' } : s));
+    return (
+      <div style={col}>
+        <VariantPicker variant="color" label="Color" options={withReasons} defaultValue="blue" showNames />
+        <VariantPicker variant="color" label="Color" options={withReasons} defaultValue="blue" />
+        <VariantPicker label="Size" options={sizesWithReasons} defaultValue="M" />
+      </div>
+    );
+  },
+};
 export const AddToCartExample: Story = {
   render: () => {
     const [msg, setMsg] = useState('');

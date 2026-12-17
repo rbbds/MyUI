@@ -1030,6 +1030,11 @@
 --file-upload-padding-vertical:var(--spacing-4);
 --file-upload-percent-foreground:var(--color-foreground-secondary);
 --file-upload-radius:var(--border-radius-containers-md);
+--file-upload-status-foreground:var(--color-foreground-tertiary);
+--file-upload-status-foreground-success:var(--color-foreground-success);
+--file-upload-status-foreground-warning:var(--color-foreground-warning);
+--file-upload-status-gap:var(--spacing-1);
+--file-upload-status-icon-size:var(--icon-size-sm);
 --file-upload-surface:var(--color-surface-primary);
 --file-upload-surface-active:var(--color-surface-brand-subtle);
 --file-upload-surface-disabled:var(--color-surface-disabled);
@@ -1436,10 +1441,14 @@
 --variant-foreground:var(--color-foreground-secondary);
 --variant-foreground-checked:var(--color-foreground-brand);
 --variant-foreground-label:var(--color-foreground-primary);
+--variant-foreground-name:var(--color-foreground-secondary);
+--variant-foreground-reason:var(--color-foreground-tertiary);
 --variant-foreground-unavailable:var(--color-foreground-disabled);
 --variant-foreground-value:var(--color-foreground-tertiary);
 --variant-gap:var(--spacing-2);
 --variant-head-gap:var(--spacing-2);
+--variant-named-gap:var(--spacing-1);
+--variant-named-options-gap:var(--spacing-3);
 --variant-options-gap:var(--spacing-2);
 --variant-options-row-gap:var(--spacing-2);
 --variant-padding-horizontal:var(--spacing-3);

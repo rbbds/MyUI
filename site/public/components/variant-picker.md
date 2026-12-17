@@ -27,7 +27,8 @@
 | --- | --- | --- |
 | label | string |  |
 | variant | 'color' \| 'size' | type is deprecated. |
-| options | { value, label, color?, unavailable? }[] |  |
+| options | { value, label, color?, unavailable?, reason? }[] | reason: why it is not available, shown as text. |
+| showNames | boolean | Color only: the name below each swatch and the reason below one that is not available. Without names, the reasons go in one line below the options. |
 | value / defaultValue, onValueChange |  | onChange is deprecated. |
 | aside | ReactNode |  |
 | error | string |  |
@@ -39,8 +40,9 @@
 
 ## Accessibility
 
-- Fieldset with a legend. Each swatch has a text name.
-- Not available is read out ("…, not available").
+- Fieldset named by its legend. Each swatch has a text name.
+- Not available is read out with its reason ("…, not available: sold out").
+- A color name and a reason are never only in a tooltip: use showNames, or give a reason so it shows below the options.
 
 ## Text and content
 
@@ -59,7 +61,10 @@
 | Property | Values | Notes |
 | --- | --- | --- |
 | Type | Color, Size |  |
+| Names | False, True | True only with Color: the name below each swatch, and the reason below one that is not available. |
 | State | Default, Error |  |
+| Show names / Show reasons, Reasons | boolean, text | Reasons: one line below the options, for compact swatches and sizes. |
+| _Swatch option: Name, Reason, Show reason | text, boolean | Swatch with its name, used with Names. |
 | Label, Current value, Error text | text |  |
 | Show aside | boolean |  |
 | _Swatch / _Size chip: State | Default, (Hover), Selected, Focus, Unavailable | Color of a swatch via the fill of Color. |

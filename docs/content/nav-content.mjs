@@ -376,12 +376,12 @@ export default [
     page: 'Content',
     figma: { node: '16960:170', base: '_File upload' },
     react: 'FileUpload',
-    stories: { file: 'Content/FileUpload.stories', items: ['Upload', 'WithFiles', 'ItemSlots', 'ArtworkCheckPattern', 'ArtworkCheckPatternDutch'] },
+    stories: { file: 'Content/FileUpload.stories', items: ['Upload', 'WithFiles', 'CheckResults', 'ItemSlots', 'ArtworkCheckPattern', 'ArtworkCheckPatternDutch'] },
     summary: 'Drop zone with a real file input, with the files below it. Each file shows its progress and status, and has slots for a preview, your own actions and free content.',
     use: ['Add documents or images to a form or project.'],
     avoid: ['One small file in a compact form: a normal button with a file input is enough.'],
     anatomy: ['Drop zone: featured icon, action link, drag text, hint.', 'Files: a list of File upload items below the drop zone.', 'File upload item: file icon or your own media, name, size, progress or a spinner with text, and on the right your own actions, the done icon and the remove button.', 'Optional content below a file, inside its card.'],
-    figmaProps: [
+    figmaProps: [['_File upload item: State', 'Uploading, Complete, Error, Processing, Warning, Unknown', 'Warning and Unknown show a status line.'], ['_File upload item: Show status, Status text', 'boolean, text', ''], 
       ['File upload: State', 'Default, Hover, Drag over, Disabled', ''],
       ['File upload: Hint', 'text', 'Allowed types and maximum size.'],
       ['File upload: Files / Show files', 'slot, boolean', 'Native slot below the drop zone with File upload items in it. Off by default. Add, remove or reorder the items in the slot.'],
@@ -390,7 +390,7 @@ export default [
       ['_File upload item: Actions / Show actions', 'slot, boolean', 'Native slot on the right for your own buttons.'],
       ['_File upload item: Content / Show content', 'slot, boolean', 'Native slot below the file for free content.'],
     ],
-    reactProps: [
+    reactProps: [['FileUploadItem status', "'uploading' | 'processing' | 'complete' | 'warning' | 'unknown' | 'error'", 'warning: a check found something, the file can still be used. unknown: the check could not decide.'], ['FileUploadItem statusText', 'ReactNode', 'One line with an icon under the file: the result of a check. Give it with warning and unknown; with complete it replaces the progress bar.'], 
       ['FileUpload onFiles', '(files: File[]) => void', ''],
       ['FileUpload hint / actionLabel / dropLabel', '', ''],
       ['FileUpload accept / multiple / disabled', 'native', ''],

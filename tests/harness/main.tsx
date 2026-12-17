@@ -13,7 +13,7 @@ import { ProductGallery } from '../../src/components/Commerce/Product';
 import { useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../../src/styles/index.css';
-import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing } from '../../src';
+import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing, VariantPicker } from '../../src';
 import { Info } from 'lucide-react';
 import { Checkbox, Radio, RadioGroup, Toggle } from '../../src/components/Selection/Checkbox';
 import { List, ListItem } from '../../src/components/Display/List';
@@ -182,6 +182,19 @@ const scenarios: Record<string, ReactNode> = {
   'locale-none': <><CartSummary subtotal={1234.56} total={1234.56} /><QuantityStepper /><Spinner /></>,
   'heading-color': <Alert title="Heads up">Body text</Alert>,
   'step-list': <StepListCase />,
+  'variant-names': (
+    <>
+      <VariantPicker variant="color" label="Colour" showNames defaultValue="blue" options={[{ value: 'blue', label: 'Blue', color: '#3b5b8c' }, { value: 'black', label: 'Black', color: '#2f2f2f', unavailable: true, reason: 'Sold out' }]} />
+      <VariantPicker label="Size" options={[{ value: 'XS', label: 'XS', unavailable: true, reason: 'sold out' }, { value: 'M', label: 'M' }, { value: 'XXL', label: 'XXL', unavailable: true, reason: 'sold out' }]} />
+    </>
+  ),
+  'file-status': (
+    <FileUpload onFiles={() => {}}>
+      <FileUploadItem name="photo.jpg" size="1.2 MB" status="warning" statusText="Low resolution" />
+      <FileUploadItem name="scan.pdf" size="310 KB" status="unknown" statusText="Checked by hand" />
+      <FileUploadItem name="vector.svg" size="24 KB" status="complete" statusText="Ready to print" />
+    </FileUpload>
+  ),
   'media-tile': <MediaTileCase />,
   'radio-unchecked': (
     <>

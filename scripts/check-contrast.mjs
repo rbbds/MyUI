@@ -53,6 +53,9 @@ const PAIRS = [
   ['media-tile-preview-icon', 'media-tile-preview-surface'],
   // The meta line keeps its color on a disabled tile, because it can hold the reason.
   ['media-tile-foreground-meta', 'media-tile-surface-disabled', TEXT],
+  // Variant picker names and reasons; File upload item status lines (4.5:1).
+  ['variant-foreground-name', 'variant-surface', TEXT], ['variant-foreground-reason', 'variant-surface', TEXT],
+  ...['file-upload-status-foreground', 'file-upload-status-foreground-success', 'file-upload-status-foreground-warning'].map((fg) => [fg, 'file-upload-surface', TEXT]),
 ];
 
 const { values } = readTokens();

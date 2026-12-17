@@ -87,6 +87,19 @@ export const WithFiles: StoryObj<typeof FileUpload> = {
   ),
 };
 
+/** After a check: warning (the file can still be used), unknown (checked by hand), or complete with a result. The status line always has an icon and text. */
+export const CheckResults: StoryObj<typeof FileUpload> = {
+  name: 'Check results',
+  decorators: [(S) => <div style={{ maxWidth: 512 }}><S /></div>],
+  render: () => (
+    <FileUpload onFiles={() => {}} accept=".pdf,.svg,.png" hint="PDF, SVG or PNG">
+      <FileUploadItem name="logo-vector.svg" size="24 KB" status="complete" statusText="Ready to print" onRemove={() => {}} />
+      <FileUploadItem name="logo-photo.jpg" size="1.2 MB" status="warning" statusText="Low resolution for this print size" onRemove={() => {}} />
+      <FileUploadItem name="logo-scan.pdf" size="310 KB" status="unknown" statusText="Checked by hand before print" onRemove={() => {}} />
+    </FileUpload>
+  ),
+};
+
 /* Thumbnail on a checkered background, so a transparent logo stays visible. Page code, not part of MyUI. */
 const checker = { width: 40, height: 40, borderRadius: 6, border: '1px solid var(--color-border-secondary)', backgroundColor: 'var(--color-surface-primary)', backgroundImage: 'linear-gradient(45deg, var(--color-surface-tertiary) 25%, transparent 25%, transparent 75%, var(--color-surface-tertiary) 75%), linear-gradient(45deg, var(--color-surface-tertiary) 25%, transparent 25%, transparent 75%, var(--color-surface-tertiary) 75%)', backgroundSize: '10px 10px', backgroundPosition: '0 0, 5px 5px', display: 'grid', placeItems: 'center', fontWeight: 700, color: 'var(--color-foreground-brand)' } as const;
 const Thumb = ({ label }: { label: string }) => <span style={checker} role="img" aria-label={label}>A</span>;
