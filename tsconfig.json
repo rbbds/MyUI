@@ -11,8 +11,10 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["vite/client"],
     "paths": { "@rbbds/ui": ["./src/index.ts"] }
   },
-  "include": ["src", ".storybook", "site/src"]
+  "include": ["src", ".storybook", "site/src"],
+  "exclude": ["src/**/*.test.ts"]
 }
