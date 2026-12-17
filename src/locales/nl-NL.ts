@@ -38,6 +38,7 @@ export const nlNL: CompleteLocale = {
     stock: { 'in-stock': 'Op voorraad', low: 'Bijna uitverkocht', out: 'Uitverkocht', preorder: 'Pre-order' },
     cartItem: { quantity: (quantity) => `Aantal: ${quantity}`, quantityOf: (title) => `Aantal ${title}`, remove: (title) => `Verwijder ${title}` },
     cartSummary: { subtotal: 'Subtotaal', total: 'Totaal' },
+    priceBreakdown: { title: 'Prijs', calculating: 'Prijs wordt berekend…', indicative: 'Indicatieve prijs', final: 'Definitieve prijs', unavailable: 'Geen prijs voor deze combinatie', perPiece: 'Per stuk', total: 'Totaal excl. btw', totalSecondary: (amount) => `${amount} incl. btw`, announce: (status, total) => (total ? `${status}: ${total}` : status) },
     promoCode: { empty: 'Vul een kortingscode in.', remove: (code) => `Verwijder kortingscode ${code}`, apply: 'Toepassen' },
     cartButton: { count: (count) => `${count} ${count === 1 ? 'artikel' : 'artikelen'}` },
     miniCart: {

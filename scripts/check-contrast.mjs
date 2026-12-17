@@ -56,6 +56,9 @@ const PAIRS = [
   // Variant picker names and reasons; File upload item status lines (4.5:1).
   ['variant-foreground-name', 'variant-surface', TEXT], ['variant-foreground-reason', 'variant-surface', TEXT],
   ...['file-upload-status-foreground', 'file-upload-status-foreground-success', 'file-upload-status-foreground-warning'].map((fg) => [fg, 'file-upload-surface', TEXT]),
+  // Price breakdown: all texts on its surface (4.5:1), including the greyed amounts while calculating; the status icon (3:1).
+  ...['price-breakdown-foreground-title', 'price-breakdown-foreground', 'price-breakdown-foreground-detail', 'price-breakdown-foreground-total', 'price-breakdown-foreground-pending', 'price-breakdown-status-foreground', 'price-breakdown-status-foreground-text', 'price-breakdown-status-foreground-final'].map((fg) => [fg, 'price-breakdown-surface', TEXT]),
+  ['price-breakdown-status-icon', 'price-breakdown-surface'],
 ];
 
 const { values } = readTokens();
