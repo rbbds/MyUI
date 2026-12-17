@@ -1,6 +1,6 @@
 {
   "name": "@rbbds/mcp",
-  "version": "1.16.0",
+  "version": "1.17.0",
   "description": "MCP server for MyUI (@rbbds/ui): gives AI coding tools the component docs, rules and design tokens.",
   "license": "MIT",
   "author": "Robert Trimp",

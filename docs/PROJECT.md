@@ -350,6 +350,12 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #147 | Media tile (MediaTile, MediaTileUpload, MediaTileGroup) |
 | #148 | Variant picker: namen en redenen; File upload item: warning en unknown; fieldset Variant picker heeft weer een naam |
 | #149 | Release 1.16.0 |
+| #150 | Commits met het GitHub noreply-adres |
+| #151 | Price breakdown (PriceBreakdown) |
+| #152 | Action bar (ActionBar) |
+| #153 | Toestandsmodel voor het template Product configurator (`src/templates/configurator/model.ts`, `npm run test:unit`) |
+| #154 | Template Product configurator, mockdata, scenario's en gids; gidsen met `codeOnly` komen niet in Figma |
+| #155 | Release 1.17.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |
