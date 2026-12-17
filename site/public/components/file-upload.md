@@ -25,6 +25,8 @@
 
 | Prop | Type | Notes |
 | --- | --- | --- |
+| FileUploadItem status | 'uploading' \| 'processing' \| 'complete' \| 'warning' \| 'unknown' \| 'error' | warning: a check found something, the file can still be used. unknown: the check could not decide. |
+| FileUploadItem statusText | ReactNode | One line with an icon under the file: the result of a check. Give it with warning and unknown; with complete it replaces the progress bar. |
 | FileUpload onFiles | (files: File[]) => void |  |
 | FileUpload hint / actionLabel / dropLabel |  |  |
 | FileUpload accept / multiple / disabled | native |  |
@@ -79,6 +81,8 @@
 
 | Property | Values | Notes |
 | --- | --- | --- |
+| _File upload item: State | Uploading, Complete, Error, Processing, Warning, Unknown | Warning and Unknown show a status line. |
+| _File upload item: Show status, Status text | boolean, text |  |
 | File upload: State | Default, Hover, Drag over, Disabled |  |
 | File upload: Hint | text | Allowed types and maximum size. |
 | File upload: Files / Show files | slot, boolean | Native slot below the drop zone with File upload items in it. Off by default. Add, remove or reorder the items in the slot. |

@@ -1,6 +1,6 @@
 import { createContext, forwardRef, useContext, useEffect, useId, useRef, useState, type DragEvent, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type ThHTMLAttributes } from 'react';
 import { Link } from '../../utils/link';
-import { ArrowDown, ArrowUp, ChevronsUpDown, CircleAlert, CircleCheck, CloudUpload, File as FileIcon, Minus, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronsUpDown, CircleAlert, CircleCheck, CloudUpload, File as FileIcon, Info, Minus, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { cx } from '../../utils/cx';
 import { useLabels } from '../../utils/locale';
 import { useControlled, type HeadingLevel } from '../../utils/useControlled';
@@ -244,19 +244,28 @@ export interface FileUploadItemLabels {
   processing: string;
   /** Read out when processing starts. */
   processingFile: (name: string) => string;
+  /** Read out when a check is done with a warning or an unknown result: the file name and the status text. */
+  checkedFile: (name: string, result: string) => string;
 }
 export const DEFAULT_FILE_UPLOAD_ITEM_LABELS: FileUploadItemLabels = {
   failed: 'Upload failed. Try again.', uploading: (name) => `Upload ${name}`, uploaded: 'Uploaded', remove: (name) => `Remove ${name}`,
   uploadedFile: (name) => `${name} uploaded`, failedFile: (name) => `${name}: upload failed`,
   processing: 'Checking file', processingFile: (name) => `Checking ${name}`,
+  checkedFile: (name, result) => `${name}: ${result}`,
 };
 export interface FileUploadItemProps {
   name: string;
   size?: string;
   progress?: number;
-  /** processing: the upload is done and the file is being checked or converted. */
-  status?: 'uploading' | 'processing' | 'complete' | 'error';
+  /**
+   * processing: the upload is done and the file is being checked or converted.
+   * warning: a check found something the user should know, the file can still be used. unknown: the check could not decide.
+   * Give a statusText with warning and unknown.
+   */
+  status?: 'uploading' | 'processing' | 'complete' | 'warning' | 'unknown' | 'error';
   error?: ReactNode;
+  /** One line under the file with an icon: what a check found. "Low resolution for this print size", "Checked by hand before print". Also with complete, for example "Ready to print". */
+  statusText?: ReactNode;
   onRemove?: () => void;
   /** Slot that replaces the icon, for example a thumbnail of the file. */
   media?: ReactNode;
@@ -266,20 +275,28 @@ export interface FileUploadItemProps {
   children?: ReactNode;
   labels?: Partial<FileUploadItemLabels>;
 }
-export function FileUploadItem({ name, size, progress = 0, status = 'uploading', error, onRemove, media, actions, children, labels }: FileUploadItemProps) {
+export function FileUploadItem({ name, size, progress = 0, status = 'uploading', error, statusText, onRemove, media, actions, children, labels }: FileUploadItemProps) {
   const l = useLabels('fileUploadItem', DEFAULT_FILE_UPLOAD_ITEM_LABELS, labels);
   const inList = useContext(FileListContext);
   const isErr = status === 'error';
+  const isWarn = status === 'warning';
+  const checked = isWarn || status === 'unknown';
+  const statusString = typeof statusText === 'string' ? statusText : '';
+  const StatusIcon = isWarn ? TriangleAlert : status === 'unknown' ? Info : status === 'complete' ? CircleCheck : null;
+  const announce = status === 'complete' ? l.uploadedFile(name) : isErr ? l.failedFile(name) : status === 'processing' ? l.processingFile(name) : checked && statusString ? l.checkedFile(name, statusString) : '';
   const main = (
     <>
       {/* L6: only the result is read out, not every step of the progress bar */}
-      <span className="rb-visually-hidden" role="status">{status === 'complete' ? l.uploadedFile(name) : isErr ? l.failedFile(name) : status === 'processing' ? l.processingFile(name) : ''}</span>
-      {media !== undefined && media !== null ? <span className="rb-file__media">{media}</span> : <FeaturedIcon color={isErr ? 'error' : 'brand'} size="md" icon={isErr ? <CircleAlert /> : <FileIcon />} />}
+      <span className="rb-visually-hidden" role="status">{announce}</span>
+      {media !== undefined && media !== null ? <span className="rb-file__media">{media}</span> : <FeaturedIcon color={isErr ? 'error' : isWarn ? 'warning' : 'brand'} size="md" icon={isErr ? <CircleAlert /> : isWarn ? <TriangleAlert /> : <FileIcon />} />}
       <div className="rb-file__content">
         <p className="rb-file__name">{name}</p>
         <p className="rb-file__meta">{isErr ? error ?? l.failed : size}</p>
         {status === 'processing' && <p className="rb-file__processing"><span className="rb-spinner rb-spinner--sm" aria-hidden="true" />{l.processing}</p>}
-        {!isErr && status !== 'processing' && <ProgressBar label={l.uploading(name)} value={status === 'complete' ? 100 : progress} />}
+        {statusText != null && statusText !== false && !isErr && status !== 'uploading' && status !== 'processing' && (
+          <p className={cx('rb-file__status', `rb-file__status--${status}`)}>{StatusIcon && <StatusIcon className="rb-file__status-icon" aria-hidden="true" />}<span>{statusText}</span></p>
+        )}
+        {(status === 'uploading' || (status === 'complete' && statusText == null)) && <ProgressBar label={l.uploading(name)} value={status === 'complete' ? 100 : progress} />}
       </div>
       <div className="rb-file__trailing">
         {actions}

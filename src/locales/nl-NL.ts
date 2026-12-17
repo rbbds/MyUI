@@ -80,6 +80,7 @@ export const nlNL: CompleteLocale = {
       failed: 'Uploaden is mislukt. Probeer het opnieuw.', uploading: (name) => `${name} uploaden`, uploaded: 'Geüpload',
       remove: (name) => `Verwijder ${name}`, uploadedFile: (name) => `${name} is geüpload`, failedFile: (name) => `${name}: uploaden is mislukt`,
       processing: 'Bestand controleren', processingFile: (name) => `${name} wordt gecontroleerd`,
+      checkedFile: (name, result) => `${name}: ${result}`,
     },
     tag: { remove: (label) => `Verwijder ${label}`.trim() },
     avatar: { online: 'Online', offline: 'Offline' },
