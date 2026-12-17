@@ -333,7 +333,6 @@
 --sizing-5:20px;
 --sizing-6:24px;
 --sizing-68:272px;
---sizing-7:28px;
 --sizing-70:280px;
 --sizing-8:32px;
 --sizing-80:320px;
@@ -1125,7 +1124,7 @@
 --step-list-indicator-foreground-warning:var(--color-foreground-warning);
 --step-list-indicator-icon-size:var(--icon-size-sm);
 --step-list-indicator-radius:var(--border-radius-full);
---step-list-indicator-size:var(--sizing-7);
+--step-list-indicator-size:28px;
 --step-list-indicator-surface-complete:var(--color-surface-brand-solid);
 --step-list-indicator-surface-current:var(--color-surface-brand-subtle);
 --step-list-indicator-surface-disabled:var(--color-surface-disabled);
