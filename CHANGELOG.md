@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **Project instructions** (`docs/PROJECT.md`): commits use the GitHub noreply address as author, so the private email address is no longer in new commits. No change to the packages.
+
 ## 1.16.0 (17 December 2026)
 
 ### Added
