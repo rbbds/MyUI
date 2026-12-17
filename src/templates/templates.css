@@ -59,3 +59,23 @@
 .rb-template__band{padding:var(--layout-responsive-spacings-template-spacings-margin-top-bottom) var(--layout-responsive-spacings-template-spacings-margin-left-right)}
 .rb-template__band:first-child{padding:0}
 .rb-template__band--alt{background:var(--base-color-surface-secondary)}
+
+/* Product configurator: gallery, steps and a price column that stays in view; below 900px one column with the Action bar */
+.rb-template__configurator{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,4fr);gap:var(--layout-responsive-spacings-template-spacings-gutter);align-items:start}
+.rb-template__configurator-main{display:flex;flex-direction:column;gap:var(--layout-responsive-spacings-component-spacings-l);min-width:0}
+.rb-template__configurator-main h1{margin:0}
+.rb-template__configurator-gallery{min-width:0}
+.rb-template__configurator-summary{display:flex;flex-direction:column;gap:var(--layout-responsive-spacings-component-spacings-m);min-width:0;position:sticky;top:var(--layout-responsive-spacings-template-spacings-margin-top-bottom)}
+.rb-template__configurator-intro,.rb-template__configurator-note{margin:0;color:var(--page-header-foreground-description);font-family:var(--text-body-paragraph-font-family);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
+.rb-template__configurator-note{font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height)}
+.rb-template__configurator--no-gallery{grid-template-columns:minmax(0,10fr) minmax(0,4fr)}
+@media (max-width:1199px) and (min-width:900px){
+  .rb-template__configurator{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .rb-template__configurator-gallery,.rb-template__configurator-main{grid-column:1}
+  .rb-template__configurator-summary{grid-column:2;grid-row:1 / span 2}
+}
+@media (max-width:899px){
+  .rb-template__configurator,.rb-template__configurator--no-gallery{grid-template-columns:minmax(0,1fr)}
+  .rb-template__configurator-summary{position:static}
+}
+@media (max-width:599px){.rb-template__configurator .rb-media-tile-group{--media-tile-min-width:calc(var(--layout-screen-size-container-size-card-min-width) / 2)}}

@@ -22,6 +22,9 @@ import { MediaTile, MediaTileGroup, MediaTileUpload } from '../../src/components
 import { PriceBreakdown, type PriceBreakdownStatus } from '../../src/components/Commerce/PriceBreakdown';
 import { ActionBar } from '../../src/components/Commerce/ActionBar';
 import { nlNL } from '../../src/locales/nl-NL';
+import '../../src/templates/templates.css';
+import { ProductConfigurator } from '../../src/templates/configurator/Configurator';
+import { tote, toteLogoFirst } from '../../src/templates/configurator/products.ts';
 
 /** One scenario per test, picked with ?s=name. Keep them small: one question each. */
 function InModal({ children, toast }: { children?: ReactNode; toast?: boolean }) {
@@ -209,6 +212,14 @@ const scenarios: Record<string, ReactNode> = {
       <FileUploadItem name="vector.svg" size="24 KB" status="complete" statusText="Ready to print" />
     </FileUpload>
   ),
+  'configurator': <ProductConfigurator product={tote} delay={50} urlParam="c" />,
+  'configurator-done': <ProductConfigurator product={tote} delay={50} initial={{ values: { colour: 'navy', print: '2', sides: 'single', quantity: 250, logo: 'logo-blue.svg' }, open: [] }} />,
+  'configurator-warning': <ProductConfigurator product={tote} delay={50} initial={{ values: { ...{ colour: 'navy', print: '2', sides: 'single', quantity: 250, logo: 'logo-blue.svg' }, logo: 'logo-photo.jpg' }, open: ['logo'] }} />,
+  'configurator-invalid': <ProductConfigurator product={tote} delay={50} initial={{ values: { ...{ colour: 'navy', print: '2', sides: 'single', quantity: 250, logo: 'logo-blue.svg' }, print: 'full', sides: 'double' }, open: ['sides'] }} />,
+  'configurator-unavailable': <ProductConfigurator product={tote} delay={50} initial={{ values: { ...{ colour: 'navy', print: '2', sides: 'single', quantity: 250, logo: 'logo-blue.svg' }, print: 'full', quantity: 1000 }, open: [] }} />,
+  'configurator-locked': <ProductConfigurator product={tote} delay={50} initial={{ values: { colour: 'navy', print: '2' }, locked: { colour: 'Fixed in your agreement.', print: 'Fixed in your agreement.' } }} />,
+  'configurator-logo-first': <ProductConfigurator product={toteLogoFirst} delay={50} />,
+  'configurator-slow': <ProductConfigurator product={tote} delay={1500} initial={{ values: { colour: 'navy', print: '2', sides: 'single', quantity: 250, logo: 'logo-blue.svg' }, open: [] }} />,
   'media-tile': <MediaTileCase />,
   'price-breakdown': <PriceBreakdownCase />,
   'action-bar': (
