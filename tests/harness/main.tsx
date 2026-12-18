@@ -13,7 +13,7 @@ import { ProductGallery } from '../../src/components/Commerce/Product';
 import { useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../../src/styles/index.css';
-import { AddToCart, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing, VariantPicker } from '../../src';
+import { AddToCart, Skeleton, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing, VariantPicker } from '../../src';
 import { Info } from 'lucide-react';
 import { Checkbox, Radio, RadioGroup, Toggle } from '../../src/components/Selection/Checkbox';
 import { List, ListItem } from '../../src/components/Display/List';
@@ -221,6 +221,7 @@ const scenarios: Record<string, ReactNode> = {
   'configurator-locked': <ProductConfigurator product={tote} delay={50} initial={{ values: { colour: 'navy', print: '2' }, locked: { colour: 'Fixed in your agreement.', print: 'Fixed in your agreement.' } }} />,
   'configurator-logo-first': <ProductConfigurator product={toteLogoFirst} delay={50} />,
   'configurator-slow': <ProductConfigurator product={tote} delay={1500} initial={{ values: { colour: 'navy', print: '2', sides: 'single', quantity: 250, logo: 'logo-blue.svg' }, open: [] }} />,
+  'motion': <div><div id="full"><Toggle label="Full" /></div><div id="reduced" data-motion="reduced"><Toggle label="Reduced" /><Skeleton width={120} height={16} /></div><div id="none" data-motion="none"><Toggle label="None" /><Spinner label="Busy" /></div></div>,
   'media-tile': <MediaTileCase />,
   'price-breakdown': <PriceBreakdownCase />,
   'action-bar': (

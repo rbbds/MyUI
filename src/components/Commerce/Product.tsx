@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, ShoppingCart, Truck } from 'lucide-react';
 import { cx } from '../../utils/cx';
+import { getMotionPreference } from '../../utils/motion';
 import { useLabels, useLocale, useText } from '../../utils/locale';
 import { useControlled } from '../../utils/useControlled';
 import { Button, ButtonIcon } from '../Button/Button';
@@ -40,7 +41,7 @@ export function ProductGallery({ images, label, labels, className }: ProductGall
     const el = track.current;
     if (!el) return;
     const rtl = getComputedStyle(el).direction === 'rtl';
-    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = getMotionPreference(el) !== 'full';
     const left = k * el.clientWidth;
     el.scrollTo({ left: rtl ? -left : left, behavior: smooth && !reduce ? 'smooth' : 'auto' });
   };

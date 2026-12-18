@@ -1,6 +1,6 @@
 .rb-check{display:inline-flex;align-items:flex-start;gap:var(--selection-sm-gap);cursor:pointer;color:var(--selection-foreground-label)}
 .rb-check--md{gap:var(--selection-md-gap)}
-.rb-check__control{position:relative;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:var(--selection-control-size);height:var(--selection-control-size);background:var(--selection-surface-default);border:var(--selection-border-width) solid var(--selection-border-default);border-radius:var(--selection-checkbox-sm-radius);color:var(--selection-foreground-indicator);transition:background-color .15s,border-color .15s,box-shadow .15s}
+.rb-check__control{position:relative;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:var(--selection-control-size);height:var(--selection-control-size);background:var(--selection-surface-default);border:var(--selection-border-width) solid var(--selection-border-default);border-radius:var(--selection-checkbox-sm-radius);color:var(--selection-foreground-indicator);transition:background-color var(--motion-duration-base) var(--motion-easing-standard),border-color var(--motion-duration-base) var(--motion-easing-standard),box-shadow var(--motion-duration-base) var(--motion-easing-standard)}
 .rb-check--md .rb-check__control{border-radius:var(--selection-checkbox-md-radius)}
 .rb-check--radio .rb-check__control{border-radius:var(--selection-radio-radius)}
 .rb-check__input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
@@ -27,8 +27,8 @@
 .rb-checkbox-group{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:var(--checkbox-group-gap)}
 .rb-checkbox-group__legend{padding:0;margin-bottom:var(--checkbox-group-legend-gap);color:var(--checkbox-group-legend-foreground);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
 
-.rb-toggle__track{position:relative;flex-shrink:0;display:inline-flex;align-items:center;width:var(--toggle-track-width);height:var(--toggle-track-height);padding:var(--toggle-padding);border-radius:var(--toggle-radius);background:var(--toggle-track-off);transition:background-color .15s,box-shadow .15s}
-.rb-toggle__knob{width:var(--toggle-knob-size);height:var(--toggle-knob-size);border-radius:50%;background:var(--toggle-knob);box-shadow:var(--shadow-sm);transition:transform .15s}
+.rb-toggle__track{position:relative;flex-shrink:0;display:inline-flex;align-items:center;width:var(--toggle-track-width);height:var(--toggle-track-height);padding:var(--toggle-padding);border-radius:var(--toggle-radius);background:var(--toggle-track-off);transition:background-color var(--motion-duration-base) var(--motion-easing-standard),box-shadow var(--motion-duration-base) var(--motion-easing-standard)}
+.rb-toggle__knob{width:var(--toggle-knob-size);height:var(--toggle-knob-size);border-radius:50%;background:var(--toggle-knob);box-shadow:var(--shadow-sm);transition:transform var(--motion-duration-move-base) var(--motion-easing-standard)}
 .rb-check:hover .rb-toggle__track{background:var(--toggle-track-off-hover)}
 .rb-toggle__track:has(.rb-check__input:checked){background:var(--toggle-track-on)}
 .rb-check:hover .rb-toggle__track:has(.rb-check__input:checked){background:var(--toggle-track-on-hover)}

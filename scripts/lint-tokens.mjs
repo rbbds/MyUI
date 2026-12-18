@@ -60,7 +60,7 @@ for (const d of decls) {
   }
 }
 
-// Rule 6: raw values without a Figma token (z-index, durations, percentage radius). Allowed only per kind and value in rawAllow.
+// Rule 6: raw values without a Figma token (z-index, durations, easings, percentage radius). Allowed only per kind and value in rawAllow.
 const rawAllowed = (kind, value) => config.rawAllow.some((a) => a.kind === kind && a.values.includes(value));
 for (const d of decls) {
   if (d.property.startsWith('--')) continue;
@@ -68,6 +68,7 @@ for (const d of decls) {
   const raw = [];
   if (d.property === 'z-index' && /^-?\d+$/.test(plain.trim())) raw.push(['z-index', plain.trim()]);
   if (/^(transition|animation)/.test(d.property)) for (const [t] of plain.matchAll(/(?<![\w.])\d*\.?\d+m?s\b/g)) raw.push(['duration', t]);
+  if (/^(transition|animation)$/.test(d.property)) for (const [t] of plain.matchAll(/(?<![\w-])(cubic-bezier\([^)]*\)|ease-in-out|ease-in|ease-out|ease|linear)(?![\w-])/g)) raw.push(['easing', t]);
   if (/radius/.test(d.property)) for (const [r] of plain.matchAll(/(?<![\w.])\d*\.?\d+%/g)) raw.push(['radius', r]);
   for (const [kind, value] of raw) if (!rawAllowed(kind, value)) findings.raw.push({ ...d, kind, raw: value });
 }

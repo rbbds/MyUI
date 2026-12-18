@@ -1,0 +1,96 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Motion and effects" />
+
+{/* Generated from docs/content/guides.mjs by scripts/docs/build-guides.mjs. Do not edit. */}
+
+# Motion and effects
+
+Motion in MyUI is small and has one job: show that something changed. Figma shows the states of a component, like Hover or Open. How a component moves between those states only exists in code, so this guide is where it is written down.
+
+## 1. Motion tokens
+
+Every transition in the library uses these tokens. They are in `tokens.css`. Figma has no variables for them, because Figma cannot bind a duration or an easing to a layer.
+
+```css
+.my-card {
+  transition:
+    box-shadow var(--motion-duration-base) var(--motion-easing-standard),
+    transform var(--motion-duration-move-base) var(--motion-easing-standard);
+}
+```
+
+<table>
+  <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use it for</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">--motion-duration-fast</th><td>120ms</td><td>Small changes: opacity, an indicator.</td></tr>
+    <tr><th scope="row">--motion-duration-base</th><td>150ms</td><td>Color, border and shadow. The default.</td></tr>
+    <tr><th scope="row">--motion-duration-moderate</th><td>220ms</td><td>Bigger changes of a surface.</td></tr>
+    <tr><th scope="row">--motion-duration-slow</th><td>320ms</td><td>Large areas and parts of a page.</td></tr>
+    <tr><th scope="row">--motion-duration-move-fast, -base, -moderate, -slow</th><td>Same values</td><td>Anything that moves, grows or turns: transform, width, height. These stop with data-motion="reduced".</td></tr>
+    <tr><th scope="row">--motion-easing-standard</th><td>ease</td><td>A state changes.</td></tr>
+    <tr><th scope="row">--motion-easing-enter</th><td>ease-out</td><td>Something comes into view.</td></tr>
+    <tr><th scope="row">--motion-easing-exit</th><td>ease-in</td><td>Something leaves.</td></tr>
+    <tr><th scope="row">--motion-distance-sm, --motion-distance-md</th><td>2px, 8px</td><td>How far something moves: a small lift, a panel that slides in.</td></tr>
+  </tbody>
+</table>
+
+## 2. Four patterns
+
+Components do not invent their own motion. They use one of these four.
+
+<table>
+  <thead><tr><th scope="col">Pattern</th><th scope="col">What changes</th><th scope="col">Tokens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">State</th><td>Hover, selected, focus: color, border, shadow.</td><td>duration-base, easing-standard</td></tr>
+    <tr><th scope="row">Appear</th><td>A panel, toast or message comes into view.</td><td>duration-move-moderate, easing-enter. Leaving: duration-fast, easing-exit.</td></tr>
+    <tr><th scope="row">Expand</th><td>An Accordion or Step list opens; a chevron turns.</td><td>duration-move-base or -moderate, easing-standard</td></tr>
+    <tr><th scope="row">Busy</th><td>A spinner or skeleton that keeps going.</td><td>Own fixed loop speed.</td></tr>
+  </tbody>
+</table>
+
+## 3. Less motion: data-motion
+
+Set data-motion on the root element, or on a part of the page, like data-theme. The default is full.
+
+The system setting of the user always wins. With "reduce motion" turned on in the operating system, transitions stop, whatever data-motion says. A site can lower motion, but never turn it back on for someone who asked for less.
+
+```html
+<html data-theme="light" data-motion="reduced">
+```
+
+<table>
+  <thead><tr><th scope="col">Value</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">full</th><td>Everything moves as designed.</td></tr>
+    <tr><th scope="row">reduced</th><td>Nothing moves, grows or slides. Color, border, shadow and opacity keep their short transition. A spinner keeps turning; the shine of a skeleton stops.</td></tr>
+    <tr><th scope="row">none</th><td>No transitions and no animations.</td></tr>
+  </tbody>
+</table>
+
+## 4. In your own components
+
+Use useReducedMotion for motion that CSS cannot handle, like smooth scrolling. It follows the system setting and data-motion. In an event handler, use getMotionPreference(element).
+
+```tsx
+import { useReducedMotion } from '@rbbds/ui';
+
+function BackToTop() {
+  const reduced = useReducedMotion();
+  return (
+    <button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}>
+      Back to top
+    </button>
+  );
+}
+```
+
+## 5. Rules
+
+- Motion is never needed to understand something. Every state also works without it.
+- Hover is never the only signal. Focus shows the same change, plus the focus ring.
+- A transition does not move text or change the layout around it.
+- No flashing, and nothing that keeps moving next to text someone is reading, except a short busy indicator.
+- A brand can change the pace by setting the motion tokens in its own brand file.
+
+> In Storybook, use the Motion button in the toolbar to see every component with full, reduced or no motion.

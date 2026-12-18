@@ -2,9 +2,10 @@
 // so both see the same tokens, layers and modes.
 // - tokens.css: generated from Figma variables (scripts/figma-export-tokens.js).
 // - effects.css: effect styles from Figma (--shadow-*, --focus-ring*).
+// - motion.css: motion tokens (--motion-*), kept by hand: Figma has no variables for durations and easings.
 import { readFileSync } from 'node:fs';
 
-export const TOKEN_FILES = ['src/styles/tokens.css', 'src/styles/effects.css'];
+export const TOKEN_FILES = ['src/styles/tokens.css', 'src/styles/effects.css', 'src/styles/motion.css'];
 
 // Names declared in the mapped block (`:root,[data-theme],[data-brand],[data-size]`, the Figma
 // collection "↳ mapped"). A mapped token whose value is a plain number is still a component token:
@@ -18,6 +19,7 @@ const modeOf = (sel, media) => {
   if (s.includes('data-theme="light"')) return 'default';
   if (s.includes('data-theme="dark"')) return 'theme:dark';
   if (/^\[data-size="(\w+)"\]$/.test(s)) return 'size:' + s.match(/data-size="(\w+)"/)[1];
+  if (/^\[data-motion="(\w+)"\]$/.test(s)) return 'motion:' + s.match(/data-motion="(\w+)"/)[1];
   return 'default';
 };
 

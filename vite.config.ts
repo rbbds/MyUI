@@ -10,9 +10,9 @@ export default defineConfig({
       name: 'copy-tokens',
       closeBundle() {
         mkdirSync('dist', { recursive: true });
-        // dist/tokens.css = Figma variables (tokens.css) plus Figma effect styles (effects.css: shadows, focus rings).
+        // dist/tokens.css = Figma variables (tokens.css) plus Figma effect styles (effects.css: shadows, focus rings) and the motion tokens (motion.css).
         const read = (f: string) => readFileSync(resolve(import.meta.dirname, 'src/styles', f), 'utf8').trimEnd();
-        writeFileSync(resolve(import.meta.dirname, 'dist/tokens.css'), `${read('tokens.css')}\n${read('effects.css')}\n`);
+        writeFileSync(resolve(import.meta.dirname, 'dist/tokens.css'), `${read('tokens.css')}\n${read('effects.css')}\n${read('motion.css')}\n`);
       },
     },
   ],

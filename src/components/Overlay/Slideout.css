@@ -2,7 +2,7 @@
 .rb-slideout--left{inset:0 auto 0 0}
 .rb-slideout--sm{width:var(--slideout-sm-width)}.rb-slideout--lg{width:var(--slideout-lg-width)}
 .rb-slideout::backdrop{background:var(--modal-backdrop)}
-.rb-slideout[open]{animation:rb-slide-in-right .22s ease-out}
+.rb-slideout[open]{animation:rb-slide-in-right var(--motion-duration-move-moderate) var(--motion-easing-enter)}
 .rb-slideout--left[open]{animation-name:rb-slide-in-left}
 @keyframes rb-slide-in-right{from{transform:translateX(100%)}to{transform:none}}
 @keyframes rb-slide-in-left{from{transform:translateX(-100%)}to{transform:none}}

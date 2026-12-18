@@ -12,7 +12,7 @@
 .rb-carousel__buttons{display:flex;gap:var(--carousel-button-gap);margin-inline-start:auto}
 .rb-carousel__dots{display:flex;gap:var(--carousel-dot-gap)}
 .rb-carousel__dot{display:grid;place-items:center;inline-size:var(--carousel-dot-hit-area);block-size:var(--carousel-dot-hit-area);padding:0;border:0;background:none;cursor:pointer}
-.rb-carousel__dot::before{content:"";inline-size:var(--carousel-dot-size);block-size:var(--carousel-dot-size);border-radius:var(--carousel-dot-radius);background:var(--carousel-dot-surface);transition:inline-size .15s,background-color .15s}
+.rb-carousel__dot::before{content:"";inline-size:var(--carousel-dot-size);block-size:var(--carousel-dot-size);border-radius:var(--carousel-dot-radius);background:var(--carousel-dot-surface);transition:inline-size var(--motion-duration-move-base) var(--motion-easing-standard),background-color var(--motion-duration-base) var(--motion-easing-standard)}
 .rb-carousel__dot:hover::before{background:var(--carousel-dot-surface-hover)}
 .rb-carousel__dot[aria-current]::before{inline-size:var(--carousel-dot-width-current);background:var(--carousel-dot-surface-current)}
 .rb-carousel__dot:focus-visible{outline:none}

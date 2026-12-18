@@ -1,7 +1,7 @@
 // Settings for scripts/lint-tokens.mjs. Keep the allowlist short and give every entry a reason.
 export default {
   // Token sources (generated from Figma). Not linted as component CSS.
-  tokenFiles: ['src/styles/tokens.css', 'src/styles/effects.css'],
+  tokenFiles: ['src/styles/tokens.css', 'src/styles/effects.css', 'src/styles/motion.css'],
 
   // Component CSS: rules 1 to 3 apply here.
   componentCss: ['src/components', 'src/flags', 'src/docs/brand/Logo.css'],
@@ -25,14 +25,15 @@ export default {
     { kind: 'z-index', values: ['1', '2', '3', '4', '5'], reason: 'Stacking inside one component, for example a focused or current item above the shared border of its neighbours.' },
     { kind: 'z-index', values: ['10'], reason: 'A bar fixed to the screen (Action bar): above the page, below every panel, menu and tooltip.' },
     { kind: 'z-index', values: ['20', '30', '40', '50', '60'], reason: 'Layer order without popover support (fallback): 20 date and combobox panels, 30 popover and notifications, 40 menu and header panel, 50 tooltip, 60 toasts. With popover support these panels sit in the top layer and z-index does not matter.' },
-    { kind: 'duration', values: ['.12s', '.15s', '.2s', '.22s'], reason: 'Short transitions (hover, open, slide). Figma has no motion tokens; base.css turns motion off with prefers-reduced-motion.' },
-    { kind: 'duration', values: ['.8s', '1s', '1.6s'], reason: 'Loop speed of Spinner (.8s), Button loading (1s) and Skeleton shimmer (1.6s).' },
+    { kind: 'duration', values: ['.8s', '1s', '1.6s'], reason: 'Loop speed of Spinner (.8s), Button loading (1s) and Skeleton shimmer (1.6s). Every other duration is a motion token (src/styles/motion.css).' },
+    { kind: 'easing', values: ['linear', 'ease-in-out'], reason: 'Loops only: a spinner turns at a constant speed (linear), the skeleton shine eases in and out. Every other easing is a motion token.' },
     { kind: 'radius', values: ['50%'], reason: 'A circle (status dot, slider thumb, radio, avatar ring). Figma draws these as an ellipse or with border/radius/full; 50% stays round at every size.' },
   ],
 
   // Tokens outside the component layer that component CSS may use.
   // text-*: text styles (Figma text styles). shadow-*, focus-ring*: effect styles.
-  allowedNonComponent: ['text', 'shadow', 'focus-ring'],
+  // motion-*: motion tokens (src/styles/motion.css).
+  allowedNonComponent: ['text', 'shadow', 'focus-ring', 'motion'],
   // A non-component token in one place, with a reason (technical, like pxAllow).
   layerAllow: [
     { selector: '\\.rb-control__input', token: 'font-size-400', reason: 'Inputs below 16 px make iOS zoom in on focus; small inputs keep 16 px on touch screens.' },

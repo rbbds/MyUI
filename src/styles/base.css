@@ -9,3 +9,6 @@
 :where([data-rb-layer]:popover-open){overflow:visible;padding:0;border:0;background:transparent;color:inherit}
 @keyframes rb-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){[class^="rb-"],[class*=" rb-"]{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+/* data-motion="none" also stops looping animations; reduced keeps a spinner but stops the moving shine of a skeleton. */
+[data-motion="none"] [class^="rb-"],[data-motion="none"] [class*=" rb-"],[data-motion="none"][class^="rb-"]{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+[data-motion="reduced"] .rb-skeleton{animation:none}

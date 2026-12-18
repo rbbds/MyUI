@@ -3,9 +3,14 @@
 ## Unreleased
 
 ### Added
+- **Motion tokens** (`src/styles/motion.css`, part of `tokens.css` and `tokens.json`): `--motion-duration-fast|base|moderate|slow`, the same four as `--motion-duration-move-*` for anything that moves, grows or turns, `--motion-easing-standard|enter|exit` and `--motion-distance-sm|md`. Kept in code: Figma cannot bind a duration or an easing.
+- **`data-motion="full | reduced | none"`** on the root or on a part of the page. `reduced` stops movement and keeps the short transitions of color, border, shadow and opacity; `none` stops everything. The system setting "reduce motion" still wins.
+- **`useReducedMotion()` and `getMotionPreference(element)`**: follow the system setting and `data-motion`. Carousel and Product gallery use them for smooth scrolling.
+- **Guide Motion and effects** (Getting started) and a **Motion** button in the Storybook toolbar.
 - **Variant picker**: `hideLabel` hides the label visually when a heading right above already names the group, for example the title of a step. The group keeps its name for screen readers and an `aside` stays visible. Figma: `Show label` on the base.
 
 ### Changed
+- **Transitions use the motion tokens** instead of fixed values (24 declarations in 20 files). Same look: 0.12s is fast, 0.15s is base. Chevrons, the progress bar and the slideout went from 0.2s to 0.22s (moderate). The token lint now rejects a fixed duration or easing outside a loop.
 - **Template Product configurator** (template code, not in the package): the colour step no longer shows its title twice, and several warnings on one file are one message with one set of actions ("Check your file"). Figma: the Next button in the template is Secondary, like in code.
 
 ## 1.17.0 (17 December 2026)

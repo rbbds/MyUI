@@ -3,7 +3,7 @@
 .rb-step-item{counter-increment:rb-step}
 .rb-step-item+.rb-step-item{border-top:var(--step-list-border-width) solid var(--step-list-divider)}
 .rb-step-item__heading{margin:0;font:inherit}
-.rb-step-item__trigger{box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--step-list-header-gap);width:100%;margin:0;padding:var(--step-list-header-padding-vertical) var(--step-list-header-padding-horizontal);border:0;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color .15s ease}
+.rb-step-item__trigger{box-sizing:border-box;display:flex;align-items:flex-start;gap:var(--step-list-header-gap);width:100%;margin:0;padding:var(--step-list-header-padding-vertical) var(--step-list-header-padding-horizontal);border:0;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color var(--motion-duration-base) var(--motion-easing-standard)}
 .rb-step-item__trigger:hover{background:var(--step-list-header-surface-hover)}
 .rb-step-item__trigger:focus-visible{outline:none;box-shadow:var(--focus-ring-inset)}
 .rb-step-item__trigger[aria-disabled="true"]{cursor:not-allowed}
@@ -26,7 +26,7 @@
 .rb-step-item--warning .rb-step-item__message,.rb-step-item--review .rb-step-item__message{color:var(--step-list-foreground-message-warning)}
 .rb-step-item--error .rb-step-item__message{color:var(--step-list-foreground-message-error)}
 .rb-step-item__aside{flex-shrink:0;display:flex;align-items:center;gap:var(--step-list-header-gap);padding-top:var(--step-list-text-padding-top)}
-.rb-step-item__chevron{flex-shrink:0;width:var(--step-list-toggle-icon-size);height:var(--step-list-toggle-icon-size);margin-top:calc((var(--step-list-indicator-size) - var(--step-list-toggle-icon-size)) / 2);color:var(--step-list-foreground-icon);transition:transform .15s ease}
+.rb-step-item__chevron{flex-shrink:0;width:var(--step-list-toggle-icon-size);height:var(--step-list-toggle-icon-size);margin-top:calc((var(--step-list-indicator-size) - var(--step-list-toggle-icon-size)) / 2);color:var(--step-list-foreground-icon);transition:transform var(--motion-duration-move-base) var(--motion-easing-standard)}
 .rb-step-item.is-open .rb-step-item__chevron{transform:rotate(180deg)}
 .rb-step-item--disabled :is(.rb-step-item__title,.rb-step-item__chevron){color:var(--step-list-foreground-disabled)}
 .rb-step-item__panel{padding:0 var(--step-list-panel-padding-horizontal) var(--step-list-panel-padding-bottom)}

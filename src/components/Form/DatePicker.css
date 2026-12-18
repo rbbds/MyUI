@@ -4,7 +4,7 @@
 .rb-calendar__switch{display:inline-flex;align-items:center;gap:var(--calendar-view-switch-gap);height:var(--calendar-switch-height);padding:0 var(--calendar-view-switch-padding-horizontal);border:0;border-radius:var(--calendar-switch-radius);background:transparent;cursor:pointer}
 .rb-calendar__switch:hover{background:var(--calendar-day-surface-hover)}
 .rb-calendar__switch:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.rb-calendar__switch-icon{width:var(--calendar-chevron-icon-size);height:var(--calendar-chevron-icon-size);color:var(--calendar-foreground-switch-icon);transition:transform .2s ease}
+.rb-calendar__switch-icon{width:var(--calendar-chevron-icon-size);height:var(--calendar-chevron-icon-size);color:var(--calendar-foreground-switch-icon);transition:transform var(--motion-duration-move-moderate) var(--motion-easing-standard)}
 .rb-calendar__switch-icon.is-open{transform:rotate(180deg)}
 .rb-calendar__arrows{display:flex;gap:var(--calendar-arrows-gap)}
 .rb-calendar__body{height:var(--calendar-body-height);overflow:hidden}
