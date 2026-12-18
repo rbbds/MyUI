@@ -4,4 +4,4 @@ import meta, * as S from './Content.cases';
 export default { ...meta, title: 'Content/Card' } as typeof meta;
 export const Default = S.Default;
 export const ClickableCard = S.ClickableCard;
-export const Elevated = S.Elevated;
+export const Elevation = S.Elevation;

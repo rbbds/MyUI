@@ -1,4 +1,4 @@
-/* Effect styles from Figma (Shadow/*, Focus ring/*). Declared on [data-theme] so colors follow the active theme. */
+/* Effect styles from Figma (Shadow/*, Focus ring/*) and the elevation levels. Declared on [data-theme] so colors follow the active theme. */
 :root,[data-theme]{
 --shadow-xs:0 1px 2px 0 var(--effects-shadows-subtle);
 --shadow-sm:0 1px 3px 0 var(--effects-shadows-subtle),0 1px 2px -1px var(--effects-shadows-faint);
@@ -6,6 +6,11 @@
 --shadow-lg:0 12px 16px -4px var(--effects-shadows-subtle),0 4px 6px -2px var(--effects-shadows-faint);
 --shadow-xl:0 20px 24px -4px var(--effects-shadows-subtle),0 8px 8px -4px var(--effects-shadows-faint);
 --shadow-2xl:0 24px 48px -12px var(--effects-shadows-strong);
+/* Elevation (Figma: Card Elevation, Shadow/* plus the overlay fill layer). The inset layer sits above the background and below the content,
+   like the fill layer in Figma: transparent in Light, in Dark it makes the surface lighter. */
+--elevation-sm:var(--shadow-xs),inset 0 0 0 100vmax var(--effect-elevation-overlay-sm);
+--elevation-md:var(--shadow-md),inset 0 0 0 100vmax var(--effect-elevation-overlay-md);
+--elevation-lg:var(--shadow-lg),inset 0 0 0 100vmax var(--effect-elevation-overlay-lg);
 --focus-ring:0 0 0 2px var(--color-surface-primary),0 0 0 4px var(--color-border-focus);
 --focus-ring-inset:inset 0 0 0 2px var(--color-border-focus);
 --focus-ring-error:0 0 0 2px var(--color-surface-primary),0 0 0 4px var(--color-border-focus-error);

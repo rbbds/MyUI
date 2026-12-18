@@ -32,7 +32,8 @@
 | href | string | Makes the whole card clickable through the title link. |
 | media / meta / description / actions | ReactNode | Actions stay clickable when href is set. action is deprecated. |
 | headingLevel | 2 \| 3 \| 4 | Default 3. |
-| elevated | boolean |  |
+| elevation | 'none' \| 'sm' \| 'md' \| 'lg' | Default sm. none: flat with a border. md: hover or a floating card. lg: highlighted. |
+| elevated | boolean | Deprecated: use elevation="lg". Removed in 2.0.0. |
 | children | ReactNode | Extra content. |
 
 ## Behaviour and states
@@ -60,12 +61,13 @@
 
 - `--card-{surface|border|radius|padding|gap|media}`
 - `--card-foreground-*`
+- `--elevation-{sm|md|lg}`
 
 ## Figma properties
 
 | Property | Values | Notes |
 | --- | --- | --- |
-| Type | Default, Elevated | Elevated has a shadow. |
+| Elevation | Sm, Md, Lg, None | Sm is the default. Each level is a Shadow effect style plus a light fill layer under the content, which makes the surface lighter in Dark. |
 | Show media / Show meta / Meta / Title / Supporting text / Show action | via _Card |  |
 | Content / Show content | slot / boolean | Off by default. |
 

@@ -24,9 +24,9 @@
   ],
   "figmaProps": [
     [
-      "Type",
-      "Default, Elevated",
-      "Elevated has a shadow."
+      "Elevation",
+      "Sm, Md, Lg, None",
+      "Sm is the default. Each level is a Shadow effect style plus a light fill layer under the content, which makes the surface lighter in Dark."
     ],
     [
       "Show media / Show meta / Meta / Title / Supporting text / Show action",
@@ -61,9 +61,14 @@
       "Default 3."
     ],
     [
+      "elevation",
+      "'none' | 'sm' | 'md' | 'lg'",
+      "Default sm. none: flat with a border. md: hover or a floating card. lg: highlighted."
+    ],
+    [
       "elevated",
       "boolean",
-      ""
+      "Deprecated: use elevation=\"lg\". Removed in 2.0.0."
     ],
     [
       "children",
@@ -89,7 +94,8 @@
   ],
   "tokens": [
     "--card-{surface|border|radius|padding|gap|media}",
-    "--card-foreground-*"
+    "--card-foreground-*",
+    "--elevation-{sm|md|lg}"
   ],
   "related": [
     "Table",

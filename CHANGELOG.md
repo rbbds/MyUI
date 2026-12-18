@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- **Elevation**: `elevation="none | sm | md | lg"` on Card (default `sm`, as before). New tokens `--elevation-sm|md|lg`: a shadow plus a light layer under the content (`--effect-elevation-overlay-*`), transparent in Light and 5, 8 and 10% white in Dark, so a lifted surface stays visible on a dark page. Figma: Card axis Elevation (Sm, Md, Lg, None), overlay tokens in `↳ theme` and `↳ mapped`, primitive `alpha/white-8`. The guide Motion and effects explains the levels.
 - **Motion tokens** (`src/styles/motion.css`, part of `tokens.css` and `tokens.json`): `--motion-duration-fast|base|moderate|slow`, the same four as `--motion-duration-move-*` for anything that moves, grows or turns, `--motion-easing-standard|enter|exit` and `--motion-distance-sm|md`. Kept in code: Figma cannot bind a duration or an easing.
 - **`data-motion="full | reduced | none"`** on the root or on a part of the page. `reduced` stops movement and keeps the short transitions of color, border, shadow and opacity; `none` stops everything. The system setting "reduce motion" still wins.
 - **`useReducedMotion()` and `getMotionPreference(element)`**: follow the system setting and `data-motion`. Carousel and Product gallery use them for smooth scrolling.
@@ -10,6 +11,8 @@
 - **Variant picker**: `hideLabel` hides the label visually when a heading right above already names the group, for example the title of a step. The group keeps its name for screen readers and an `aside` stays visible. Figma: `Show label` on the base.
 
 ### Changed
+- **Card**: the Figma axis Type (Default, Elevated) is now Elevation (Sm, Md, Lg, None). Existing instances keep their look. `elevated` still works as `elevation="lg"` and is deprecated (removed in 2.0.0).
+- **In Dark, lifted surfaces are lighter**: Card (all levels except none), Product card on hover and the featured Pricing card. Light is unchanged.
 - **Transitions use the motion tokens** instead of fixed values (24 declarations in 20 files). Same look: 0.12s is fast, 0.15s is base. Chevrons, the progress bar and the slideout went from 0.2s to 0.22s (moderate). The token lint now rejects a fixed duration or easing outside a loop.
 - **Template Product configurator** (template code, not in the package): the colour step no longer shows its title twice, and several warnings on one file are one message with one set of actions ("Check your file"). Figma: the Next button in the template is Secondary, like in code.
 

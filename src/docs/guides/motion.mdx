@@ -35,7 +35,30 @@ Every transition in the library uses these tokens. They are in `tokens.css`. Fig
   </tbody>
 </table>
 
-## 2. Four patterns
+## 2. Elevation
+
+Elevation says how far a surface lifts off the page. A component picks a level; the tokens decide how it looks. Card has the prop elevation. Product card (on hover) and the featured Pricing card use a fixed level.
+
+Each level is a shadow plus a light layer under the content. In Light that layer is transparent. In Dark a shadow is hard to see, so the layer makes the surface lighter. Images and text are not covered. In Figma the level is a Shadow effect style plus a second fill layer bound to effect-tokens/elevation/overlay-*.
+
+```css
+.my-panel {
+  background: var(--color-surface-primary);
+  box-shadow: var(--elevation-md);
+}
+```
+
+<table>
+  <thead><tr><th scope="col">Level</th><th scope="col">Use it for</th><th scope="col">CSS</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">none</th><td>A flat surface with only a border.</td><td>box-shadow: none</td></tr>
+    <tr><th scope="row">sm</th><td>A card in a list or grid. Default of Card.</td><td>var(--elevation-sm)</td></tr>
+    <tr><th scope="row">md</th><td>A card on hover, or one that floats.</td><td>var(--elevation-md)</td></tr>
+    <tr><th scope="row">lg</th><td>A highlighted card.</td><td>var(--elevation-lg)</td></tr>
+  </tbody>
+</table>
+
+## 3. Four patterns
 
 Components do not invent their own motion. They use one of these four.
 
@@ -49,7 +72,7 @@ Components do not invent their own motion. They use one of these four.
   </tbody>
 </table>
 
-## 3. Less motion: data-motion
+## 4. Less motion: data-motion
 
 Set data-motion on the root element, or on a part of the page, like data-theme. The default is full.
 
@@ -68,7 +91,7 @@ The system setting of the user always wins. With "reduce motion" turned on in th
   </tbody>
 </table>
 
-## 4. In your own components
+## 5. In your own components
 
 Use useReducedMotion for motion that CSS cannot handle, like smooth scrolling. It follows the system setting and data-motion. In an event handler, use getMotionPreference(element).
 
@@ -85,7 +108,7 @@ function BackToTop() {
 }
 ```
 
-## 5. Rules
+## 6. Rules
 
 - Motion is never needed to understand something. Every state also works without it.
 - Hover is never the only signal. Focus shows the same change, plus the focus ring.

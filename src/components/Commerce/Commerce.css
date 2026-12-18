@@ -55,7 +55,7 @@
 
 /* ---------- Product card ---------- */
 .rb-product-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:var(--product-card-border-width) solid var(--product-card-border);border-radius:var(--product-card-radius);background:var(--product-card-surface);transition:box-shadow var(--motion-duration-base) var(--motion-easing-standard)}
-.rb-product-card:hover{box-shadow:var(--shadow-md)}
+.rb-product-card:hover{box-shadow:var(--elevation-md)}
 .rb-product-card:has(.rb-product-card__title a:focus-visible){box-shadow:var(--focus-ring)}
 .rb-product-card__media{position:relative;aspect-ratio:1;background:var(--product-card-media)}
 .rb-product-card__media img{display:block;width:100%;height:100%;object-fit:cover}

@@ -17,6 +17,7 @@
 --alpha-white-5:rgba(255,255,255,0.05);
 --alpha-white-60:rgba(255,255,255,0.6);
 --alpha-white-80:rgba(255,255,255,0.8);
+--alpha-white-8:rgba(255,255,255,0.08);
 --base-black:#000000;
 --base-white:#ffffff;
 --error-100:#fee2e2;
@@ -568,6 +569,9 @@
 --color-surface-transparent:var(--alpha-transparent);
 --color-surface-warning-solid:var(--brand-color-warning-500);
 --color-surface-warning-subtle:var(--brand-color-warning-50);
+--effects-elevation-overlay-lg:var(--alpha-transparent);
+--effects-elevation-overlay-md:var(--alpha-transparent);
+--effects-elevation-overlay-sm:var(--alpha-transparent);
 --effects-shadows-faint:var(--alpha-shadow-4);
 --effects-shadows-strong:var(--alpha-shadow-18);
 --effects-shadows-subtle:var(--alpha-shadow-8);
@@ -637,6 +641,9 @@
 --color-surface-success-subtle:var(--brand-color-success-950);
 --color-surface-tertiary:var(--brand-color-neutral-800);
 --color-surface-warning-subtle:var(--brand-color-warning-950);
+--effects-elevation-overlay-lg:var(--alpha-white-10);
+--effects-elevation-overlay-md:var(--alpha-white-8);
+--effects-elevation-overlay-sm:var(--alpha-white-5);
 --effects-shadows-faint:var(--alpha-black-20);
 --effects-shadows-strong:var(--alpha-black-60);
 --effects-shadows-subtle:var(--alpha-black-40);
@@ -2343,6 +2350,9 @@
 --spinner-track:var(--color-surface-tertiary);
 --effect-border-focus:var(--color-border-focus);
 --effect-border-focus-error:var(--color-border-focus-error);
+--effect-elevation-overlay-lg:var(--effects-elevation-overlay-lg);
+--effect-elevation-overlay-md:var(--effects-elevation-overlay-md);
+--effect-elevation-overlay-sm:var(--effects-elevation-overlay-sm);
 --effect-shadow-faint:var(--effects-shadows-faint);
 --effect-shadow-strong:var(--effects-shadows-strong);
 --effect-shadow-subtle:var(--effects-shadows-subtle);
