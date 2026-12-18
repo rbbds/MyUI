@@ -38,7 +38,7 @@
 .rb-card__description{color:var(--card-foreground-text);font-family:var(--text-body-paragraph-font-family);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
 
 .rb-accordion{display:flex;flex-direction:column;gap:var(--accordion-item-gap);border-top:var(--accordion-border-width) solid var(--accordion-border)}
-.rb-accordion__item{border-bottom:var(--accordion-border-width) solid var(--accordion-border);border-radius:var(--accordion-item-radius);transition:background-color .15s ease}
+.rb-accordion__item{border-bottom:var(--accordion-border-width) solid var(--accordion-border);border-radius:var(--accordion-item-radius);transition:background-color var(--motion-duration-base) var(--motion-easing-standard)}
 /* Hover and focus cover the whole item (title + open panel), like Figma. Only the title is the button. */
 .rb-accordion__item:has(.rb-accordion__trigger:hover){background:var(--accordion-surface-hover)}
 .rb-accordion__item:has(.rb-accordion__trigger:focus-visible){box-shadow:var(--focus-ring)}
@@ -57,7 +57,7 @@
 .rb-empty__description{margin:0;color:var(--empty-state-foreground-text);font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height)}
 .rb-empty__actions{display:flex;gap:var(--empty-state-actions-gap);flex-wrap:wrap;justify-content:center}
 
-.rb-upload{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--file-upload-gap);padding:var(--file-upload-padding) var(--file-upload-padding-horizontal);border:var(--file-upload-border-width) dashed var(--file-upload-border);border-radius:var(--file-upload-radius);background:var(--file-upload-surface);text-align:center;cursor:pointer;transition:background-color .15s,border-color .15s}
+.rb-upload{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--file-upload-gap);padding:var(--file-upload-padding) var(--file-upload-padding-horizontal);border:var(--file-upload-border-width) dashed var(--file-upload-border);border-radius:var(--file-upload-radius);background:var(--file-upload-surface);text-align:center;cursor:pointer;transition:background-color var(--motion-duration-base) var(--motion-easing-standard),border-color var(--motion-duration-base) var(--motion-easing-standard)}
 .rb-upload:hover{background:var(--file-upload-surface-hover)}
 .rb-upload--active{--_shift:calc(var(--file-upload-border-width-active) - var(--file-upload-border-width));padding:calc(var(--file-upload-padding) - var(--_shift)) calc(var(--file-upload-padding-horizontal) - var(--_shift));border:var(--file-upload-border-width-active) solid var(--file-upload-border-active);background:var(--file-upload-surface-active)}
 .rb-upload:has(input:focus-visible){box-shadow:var(--focus-ring)}

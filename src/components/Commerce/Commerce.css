@@ -54,7 +54,7 @@
 .rb-stock--preorder{--_dot:var(--stock-dot-preorder)}
 
 /* ---------- Product card ---------- */
-.rb-product-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:var(--product-card-border-width) solid var(--product-card-border);border-radius:var(--product-card-radius);background:var(--product-card-surface);transition:box-shadow .15s ease}
+.rb-product-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:var(--product-card-border-width) solid var(--product-card-border);border-radius:var(--product-card-radius);background:var(--product-card-surface);transition:box-shadow var(--motion-duration-base) var(--motion-easing-standard)}
 .rb-product-card:hover{box-shadow:var(--shadow-md)}
 .rb-product-card:has(.rb-product-card__title a:focus-visible){box-shadow:var(--focus-ring)}
 .rb-product-card__media{position:relative;aspect-ratio:1;background:var(--product-card-media)}
@@ -185,7 +185,7 @@
 .rb-filter__heading{margin:0}
 .rb-filter__trigger{display:flex;align-items:center;justify-content:space-between;width:100%;padding:var(--filter-trigger-padding-vertical)var(--filter-trigger-padding-horizontal);border:0;background:transparent;color:var(--filter-foreground-title);text-align:left;cursor:pointer;font-family:var(--text-body-sub-text-semibold-font-family);font-size:var(--text-body-sub-text-semibold-font-size);line-height:var(--text-body-sub-text-semibold-line-height);font-weight:var(--text-body-sub-text-semibold-font-weight)}
 .rb-filter__trigger:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--focus-radius-inline)}
-.rb-filter__trigger svg{width:var(--filter-chevron-icon-size);height:var(--filter-chevron-icon-size);color:var(--filter-foreground-icon);transition:transform .2s ease}
+.rb-filter__trigger svg{width:var(--filter-chevron-icon-size);height:var(--filter-chevron-icon-size);color:var(--filter-foreground-icon);transition:transform var(--motion-duration-move-moderate) var(--motion-easing-standard)}
 .rb-filter__trigger svg.is-open{transform:rotate(180deg)}
 .rb-filter__selected{color:var(--filter-foreground-count)}
 .rb-filter__panel{padding-bottom:var(--filter-panel-padding-bottom)}

@@ -349,6 +349,81 @@ export const guides = [
     ],
   },
   {
+    id: 'motion',
+    title: 'Motion and effects',
+    codeOnly: true,
+    intro: 'Motion in MyUI is small and has one job: show that something changed. Figma shows the states of a component, like Hover or Open. How a component moves between those states only exists in code, so this guide is where it is written down.',
+    sections: [
+      {
+        heading: '1. Motion tokens',
+        paragraphs: ['Every transition in the library uses these tokens. They are in tokens.css. Figma has no variables for them, because Figma cannot bind a duration or an easing to a layer.'],
+        table: {
+          head: ['Token', 'Value', 'Use it for'],
+          rows: [
+            ['--motion-duration-fast', '120ms', 'Small changes: opacity, an indicator.'],
+            ['--motion-duration-base', '150ms', 'Color, border and shadow. The default.'],
+            ['--motion-duration-moderate', '220ms', 'Bigger changes of a surface.'],
+            ['--motion-duration-slow', '320ms', 'Large areas and parts of a page.'],
+            ['--motion-duration-move-fast, -base, -moderate, -slow', 'Same values', 'Anything that moves, grows or turns: transform, width, height. These stop with data-motion="reduced".'],
+            ['--motion-easing-standard', 'ease', 'A state changes.'],
+            ['--motion-easing-enter', 'ease-out', 'Something comes into view.'],
+            ['--motion-easing-exit', 'ease-in', 'Something leaves.'],
+            ['--motion-distance-sm, --motion-distance-md', '2px, 8px', 'How far something moves: a small lift, a panel that slides in.'],
+          ],
+        },
+        lang: 'css',
+        code: ".my-card {\n  transition:\n    box-shadow var(--motion-duration-base) var(--motion-easing-standard),\n    transform var(--motion-duration-move-base) var(--motion-easing-standard);\n}",
+      },
+      {
+        heading: '2. Four patterns',
+        paragraphs: ['Components do not invent their own motion. They use one of these four.'],
+        table: {
+          head: ['Pattern', 'What changes', 'Tokens'],
+          rows: [
+            ['State', 'Hover, selected, focus: color, border, shadow.', 'duration-base, easing-standard'],
+            ['Appear', 'A panel, toast or message comes into view.', 'duration-move-moderate, easing-enter. Leaving: duration-fast, easing-exit.'],
+            ['Expand', 'An Accordion or Step list opens; a chevron turns.', 'duration-move-base or -moderate, easing-standard'],
+            ['Busy', 'A spinner or skeleton that keeps going.', 'Own fixed loop speed.'],
+          ],
+        },
+      },
+      {
+        heading: '3. Less motion: data-motion',
+        paragraphs: [
+          'Set data-motion on the root element, or on a part of the page, like data-theme. The default is full.',
+          'The system setting of the user always wins. With "reduce motion" turned on in the operating system, transitions stop, whatever data-motion says. A site can lower motion, but never turn it back on for someone who asked for less.',
+        ],
+        table: {
+          head: ['Value', 'What happens'],
+          rows: [
+            ['full', 'Everything moves as designed.'],
+            ['reduced', 'Nothing moves, grows or slides. Color, border, shadow and opacity keep their short transition. A spinner keeps turning; the shine of a skeleton stops.'],
+            ['none', 'No transitions and no animations.'],
+          ],
+        },
+        lang: 'html',
+        code: '<html data-theme="light" data-motion="reduced">',
+      },
+      {
+        heading: '4. In your own components',
+        paragraphs: ['Use useReducedMotion for motion that CSS cannot handle, like smooth scrolling. It follows the system setting and data-motion. In an event handler, use getMotionPreference(element).'],
+        lang: 'tsx',
+        code: "import { useReducedMotion } from '@rbbds/ui';\n\nfunction BackToTop() {\n  const reduced = useReducedMotion();\n  return (\n    <button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}>\n      Back to top\n    </button>\n  );\n}",
+      },
+      {
+        heading: '5. Rules',
+        bullets: [
+          'Motion is never needed to understand something. Every state also works without it.',
+          'Hover is never the only signal. Focus shows the same change, plus the focus ring.',
+          'A transition does not move text or change the layout around it.',
+          'No flashing, and nothing that keeps moving next to text someone is reading, except a short busy indicator.',
+          'A brand can change the pace by setting the motion tokens in its own brand file.',
+        ],
+        note: 'In Storybook, use the Motion button in the toolbar to see every component with full, reduced or no motion.',
+      },
+    ],
+  },
+  {
     id: 'configurator',
     title: 'Product configurator',
     codeOnly: true,

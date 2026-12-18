@@ -1,0 +1,39 @@
+/* Motion tokens. Kept by hand, like effects.css: Figma cannot bind a duration or an easing, so these live in code and in the docs (guide Motion and effects).
+   A brand may override them in its own brand file. data-motion on the root or on a part of the page sets how much moves. */
+:root,[data-motion="full"]{
+--motion-duration-fast:120ms;
+--motion-duration-base:150ms;
+--motion-duration-moderate:220ms;
+--motion-duration-slow:320ms;
+--motion-duration-move-fast:120ms;
+--motion-duration-move-base:150ms;
+--motion-duration-move-moderate:220ms;
+--motion-duration-move-slow:320ms;
+--motion-easing-standard:ease;
+--motion-easing-enter:ease-out;
+--motion-easing-exit:ease-in;
+--motion-distance-sm:2px;
+--motion-distance-md:8px;
+}
+/* reduced: nothing moves, grows or slides. Changes of color, border, shadow and opacity keep their short transition. */
+[data-motion="reduced"]{
+--motion-duration-move-fast:0.01ms;
+--motion-duration-move-base:0.01ms;
+--motion-duration-move-moderate:0.01ms;
+--motion-duration-move-slow:0.01ms;
+--motion-distance-sm:0px;
+--motion-distance-md:0px;
+}
+/* none: no transitions at all. */
+[data-motion="none"]{
+--motion-duration-fast:0.01ms;
+--motion-duration-base:0.01ms;
+--motion-duration-moderate:0.01ms;
+--motion-duration-slow:0.01ms;
+--motion-duration-move-fast:0.01ms;
+--motion-duration-move-base:0.01ms;
+--motion-duration-move-moderate:0.01ms;
+--motion-duration-move-slow:0.01ms;
+--motion-distance-sm:0px;
+--motion-distance-md:0px;
+}

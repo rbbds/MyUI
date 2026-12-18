@@ -1,6 +1,7 @@
 import './styles/index.css';
 
 export { cx } from './utils/cx';
+export { getMotionPreference, useReducedMotion, type MotionPreference } from './utils/motion';
 export { useControlled, type HeadingLevel, type AccessibleName } from './utils/useControlled';
 export * from './components/Button/Button';
 export * from './components/Button/ButtonGroup';

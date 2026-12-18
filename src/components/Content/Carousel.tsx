@@ -1,6 +1,7 @@
 import { Children, useCallback, useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cx } from '../../utils/cx';
+import { getMotionPreference } from '../../utils/motion';
 import { useLabels } from '../../utils/locale';
 import type { HeadingLevel } from '../../utils/useControlled';
 import { ButtonIcon } from '../Button/Button';
@@ -126,7 +127,7 @@ export function Carousel({ children, title, headingLevel = 2, controls, indicato
     const el = track.current;
     if (!el) return;
     const rtl = getComputedStyle(el).direction === 'rtl';
-    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = getMotionPreference(el) !== 'full';
     aim.current = left;
     el.scrollTo({ left: rtl ? -left : left, behavior: reduce ? 'auto' : 'smooth' });
   };
