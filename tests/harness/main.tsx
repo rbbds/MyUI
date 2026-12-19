@@ -20,6 +20,7 @@ function FieldLive() {
 import '../../src/styles/index.css';
 import { AddToCart, Skeleton, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing, VariantPicker } from '../../src';
 import { Info } from 'lucide-react';
+import { ProductCard as ProductCardH } from '../../src/components/Commerce/ProductCard';
 import { Text, TextLink } from '../../src/components/Content/Text';
 import { Checkbox, Radio, RadioGroup, Toggle } from '../../src/components/Selection/Checkbox';
 import { List, ListItem } from '../../src/components/Display/List';
@@ -257,6 +258,11 @@ const scenarios: Record<string, ReactNode> = {
         <p id="spec">Print method: screen print</p>
       </CartItem>
       <CartItem id="plain" title="Plain" price={10} quantity={1} onQuantityChange={() => {}} />
+    </div>
+  ),
+  'product-card-b2b': (
+    <div style={{ width: 280 }}>
+      <ProductCardH id="pc" title="Tote bag" href="#" description="Delivered within 10 working days" badge={<><Badge id="b1">One</Badge><Badge id="b2">Two</Badge></>} price={2.45} pricePrefix="From" priceSuffix="per piece" vat="excl" />
     </div>
   ),
   'shader-hero': <Hero id="hero" titleId="hh" title="Hero title" actions={<button>Hero action</button>} background={<ShaderBackground />} />,

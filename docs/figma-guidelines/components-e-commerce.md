@@ -17,7 +17,10 @@ Properties
 - Layout: Vertical, Horizontal. Horizontal for lists and search results.
 - State: Default, Hover, Focus, Sold out. Hover: elevation md and the title underlined. Focus: the focus ring with the same surface and underline. Sold out: button off, image dimmed, stock status visible.
 - Title, Meta: text
+- Description / Show description: text / boolean. A short line under the title, like a delivery time.
+- Show badge / Show second badge: boolean. Two labels stack in the top left corner.
 - Show badge / wishlist / rating / swatches / stock / button: boolean. Replace the image with an image fill on Media.
+- Price: Show prefix, Show suffix, Show VAT: boolean. On the nested _Price (base): "From", "per piece" and "excl. VAT".
 
 States and behaviour
 - A click on the card opens the product page. The wishlist and cart buttons sit on top and work on their own.

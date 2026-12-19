@@ -6,3 +6,4 @@ export const ProductCards = S.ProductCards;
 export const ProductCardHorizontal = S.ProductCardHorizontal;
 export const ProductCardSoldOut = S.ProductCardSoldOut;
 export const ProductCardHover = S.ProductCardHover;
+export const ProductCardB2B = S.ProductCardB2B;
