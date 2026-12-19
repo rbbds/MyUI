@@ -673,6 +673,17 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.18.0',
+    items: [
+      'Card: the axis Type (Default, Elevated) is now Elevation (Sm, Md, Lg, None), and there is a new axis State (Default, Hover, Focus). Existing instances keep their look. Hover lifts one level and underlines the title; Focus shows the focus ring with the same surface.',
+      'Elevation: each level is a Shadow effect style plus a light fill layer under the content. The layer is transparent in Light and makes the surface lighter in Dark, where a shadow is hard to see. Product card Hover and Focus and the featured Pricing card use it too.',
+      'Variant picker: new boolean Show label on the base, to hide the label row when a heading above already names the group.',
+      'Product configurator template: the Next button in the steps is Secondary.',
+      'New variables: effect-tokens/elevation/overlay-sm, md and lg (mapped), effects/elevation/overlay-* (theme) and the primitive alpha/white-8.',
+      'Motion, hover effects such as lift and image zoom, and shaders only exist in code. The guide Motion and effects in Storybook explains them.',
+    ],
+  },
+  {
     version: '1.17.0',
     items: [
       'New component Price breakdown (E-commerce): what a configured product costs and what the price is made of. Status Indicative, Calculating, Final and Unavailable. A slot for the lines, price per piece, the total with and without VAT, and a slot for the actions. With _Price breakdown line and an Example in Light and Dark.',
