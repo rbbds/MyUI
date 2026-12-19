@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.18.0 (19 December 2026)
+
 ### Added
 - **Docs: Motion and effects per component** for the 23 components where something moves or has an effect prop: effect props, what moves, what stays with less motion and what Figma shows. Text in `docs/content/motion.mjs`, shown in Storybook, `llms.txt` pages and (on the next payload run) the Figma Docs frames.
 - **Hover effects** on Card (with `href`) and Product card: `hoverEffect="shadow | lift | none"` (default `shadow`: one elevation level up) and `mediaHover="none | zoom | dim"` (default `none`). New tokens `--motion-scale-media`, `--media-hover-dim` and `--focus-ring-elevated-sm|md|lg`. Figma: Card axis State (Default, Hover, Focus). Lift, zoom and dim only exist in code; the guide Motion and effects has a section Hover and focus.

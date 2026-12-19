@@ -1,6 +1,6 @@
 # MyUI (@rbbds/ui): projectoverzicht
 
-Stand: 17 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
+Stand: 19 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
 
 Eigen white-label design system van Robert Trimp: een Figma-library plus een React-library met Storybook, om te hergebruiken in eigen projecten en voor klanten. Los van PGGM.
 
@@ -356,6 +356,13 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #153 | Toestandsmodel voor het template Product configurator (`src/templates/configurator/model.ts`, `npm run test:unit`) |
 | #154 | Template Product configurator, mockdata, scenario's en gids; gidsen met `codeOnly` komen niet in Figma |
 | #155 | Release 1.17.0 |
+| #156 | Variant picker `hideLabel`; configurator: one message for several warnings |
+| #157 | Motion tokens, `data-motion`, `useReducedMotion`, guide Motion and effects |
+| #158 | Elevation: Card `elevation`, `--elevation-*`, lighter surface in Dark |
+| #159 | Hover effects: `hoverEffect` and `mediaHover` on Card and Product card |
+| #160 | Docs block Motion and effects per component (`docs/content/motion.mjs`) |
+| #161 | Storybook docs: contrast of the Figma link |
+| #162 | Release 1.18.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |
