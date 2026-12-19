@@ -54,9 +54,15 @@
 .rb-stock--preorder{--_dot:var(--stock-dot-preorder)}
 
 /* ---------- Product card ---------- */
-.rb-product-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:var(--product-card-border-width) solid var(--product-card-border);border-radius:var(--product-card-radius);background:var(--product-card-surface);transition:box-shadow var(--motion-duration-base) var(--motion-easing-standard)}
-.rb-product-card:hover{box-shadow:var(--elevation-md)}
-.rb-product-card:has(.rb-product-card__title a:focus-visible){box-shadow:var(--focus-ring)}
+.rb-product-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:var(--product-card-border-width) solid var(--product-card-border);border-radius:var(--product-card-radius);background:var(--product-card-surface);transition:box-shadow var(--motion-duration-base) var(--motion-easing-standard),transform var(--motion-duration-move-base) var(--motion-easing-standard)}
+.rb-product-card--hover-shadow:hover,.rb-product-card--hover-lift:hover{box-shadow:var(--elevation-md)}
+.rb-product-card--hover-lift:hover{transform:translateY(calc(var(--motion-distance-sm) * -1))}
+.rb-product-card:has(.rb-product-card__title a:focus-visible){box-shadow:var(--focus-ring-elevated-md)}
+.rb-product-card--hover-none:has(.rb-product-card__title a:focus-visible){box-shadow:var(--focus-ring)}
+.rb-product-card--media-zoom .rb-product-card__media,.rb-product-card--media-dim .rb-product-card__media{overflow:hidden}
+.rb-product-card--media-zoom .rb-product-card__media img,.rb-product-card--media-dim .rb-product-card__media img{transition:transform var(--motion-duration-move-moderate) var(--motion-easing-standard),filter var(--motion-duration-base) var(--motion-easing-standard)}
+.rb-product-card--media-zoom:hover .rb-product-card__media img,.rb-product-card--media-zoom:has(.rb-product-card__title a:focus-visible) .rb-product-card__media img{transform:scale(var(--motion-scale-media))}
+.rb-product-card--media-dim:hover .rb-product-card__media img,.rb-product-card--media-dim:has(.rb-product-card__title a:focus-visible) .rb-product-card__media img{filter:brightness(var(--media-hover-dim))}
 .rb-product-card__media{position:relative;aspect-ratio:1;background:var(--product-card-media)}
 .rb-product-card__media img{display:block;width:100%;height:100%;object-fit:cover}
 .rb-product-card__placeholder{display:block;width:100%;height:100%;background:var(--product-card-media)}
@@ -68,7 +74,7 @@
 .rb-product-card__title a{color:inherit;text-decoration:none}
 .rb-product-card__title a::after{content:"";position:absolute;inset:0}
 .rb-product-card__title a:focus-visible{outline:none}
-.rb-product-card:hover .rb-product-card__title a{text-decoration:underline;text-underline-offset:3px}
+.rb-product-card:hover .rb-product-card__title a,.rb-product-card:has(.rb-product-card__title a:focus-visible) .rb-product-card__title a{text-decoration:underline;text-underline-offset:3px}
 .rb-product-card__swatches{display:flex;align-items:center;gap:var(--product-card-swatches-gap);margin:0;color:var(--product-card-foreground-meta);font-size:var(--text-body-description-font-size)}
 .rb-product-card__swatch{width:var(--product-card-swatch-size);height:var(--product-card-swatch-size);border-radius:50%;box-shadow:inset 0 0 0 var(--product-card-swatch-border-width) var(--product-card-swatch-border)}
 .rb-product-card__footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--product-card-gap);margin-top:auto}
@@ -76,7 +82,6 @@
 .rb-product-card--horizontal{flex-direction:row}
 .rb-product-card--horizontal .rb-product-card__media{flex:0 0 40%;aspect-ratio:auto}
 .rb-product-card--out .rb-product-card__media img{opacity:.6}
-@media (prefers-reduced-motion:reduce){.rb-product-card{transition:none}}
 
 /* ---------- Product grid ---------- */
 .rb-product-grid__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(var(--_min,var(--product-grid-card-min-width)),100%),1fr));gap:var(--product-grid-gap);margin:0;padding:0;list-style:none}

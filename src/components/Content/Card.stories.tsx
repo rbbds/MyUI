@@ -5,3 +5,4 @@ export default { ...meta, title: 'Content/Card' } as typeof meta;
 export const Default = S.Default;
 export const ClickableCard = S.ClickableCard;
 export const Elevation = S.Elevation;
+export const HoverEffects = S.HoverEffects;

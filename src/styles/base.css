@@ -12,3 +12,5 @@
 /* data-motion="none" also stops looping animations; reduced keeps a spinner but stops the moving shine of a skeleton. */
 [data-motion="none"] [class^="rb-"],[data-motion="none"] [class*=" rb-"],[data-motion="none"][class^="rb-"]{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
 [data-motion="reduced"] .rb-skeleton{animation:none}
+/* The system setting "reduce motion" always wins: nothing moves or grows, whatever data-motion says. */
+@media (prefers-reduced-motion:reduce){:root,[data-motion]{--motion-distance-sm:0px;--motion-distance-md:0px;--motion-scale-media:1}}

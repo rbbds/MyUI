@@ -33,7 +33,8 @@ export default {
   // Tokens outside the component layer that component CSS may use.
   // text-*: text styles (Figma text styles). shadow-*, focus-ring*: effect styles.
   // motion-*: motion tokens (src/styles/motion.css).
-  allowedNonComponent: ['text', 'shadow', 'focus-ring', 'motion'],
+  // media-hover-*: image hover effects in effects.css (only in code).
+  allowedNonComponent: ['text', 'shadow', 'focus-ring', 'motion', 'media-hover'],
   // A non-component token in one place, with a reason (technical, like pxAllow).
   layerAllow: [
     { selector: '\\.rb-control__input', token: 'font-size-400', reason: 'Inputs below 16 px make iOS zoom in on focus; small inputs keep 16 px on touch screens.' },

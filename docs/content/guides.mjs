@@ -369,6 +369,7 @@ export const guides = [
             ['--motion-easing-enter', 'ease-out', 'Something comes into view.'],
             ['--motion-easing-exit', 'ease-in', 'Something leaves.'],
             ['--motion-distance-sm, --motion-distance-md', '2px, 8px', 'How far something moves: a small lift, a panel that slides in.'],
+            ['--motion-scale-media', '1.04', 'How much an image grows on hover (mediaHover="zoom").'],
           ],
         },
         lang: 'css',
@@ -393,7 +394,24 @@ export const guides = [
         code: ".my-panel {\n  background: var(--color-surface-primary);\n  box-shadow: var(--elevation-md);\n}",
       },
       {
-        heading: '3. Four patterns',
+        heading: '3. Hover and focus',
+        paragraphs: [
+          'Card (with href) and Product card react the same way to hover and focus, so hover is never the only signal. Figma shows State Hover and Focus; the other effects below only exist in code.',
+        ],
+        table: {
+          head: ['Prop', 'Value', 'What happens'],
+          rows: [
+            ['hoverEffect', 'shadow (default)', 'One elevation level up, the title is underlined. Focus: the focus ring with the same surface.'],
+            ['hoverEffect', 'lift', 'The same, and the card moves up 2px (--motion-distance-sm). With reduced motion it does not move.'],
+            ['hoverEffect', 'none', 'Only the underline of the title, and the focus ring on focus.'],
+            ['mediaHover', 'zoom', 'The image grows a little inside its frame (--motion-scale-media). Stops with reduced motion.'],
+            ['mediaHover', 'dim', 'The image gets a little darker (--media-hover-dim). Stays with reduced motion: it does not move.'],
+          ],
+        },
+        note: 'Use one image effect per page. Zoom draws the eye; dim helps when text sits on or near the image.',
+      },
+      {
+        heading: '4. Four patterns',
         paragraphs: ['Components do not invent their own motion. They use one of these four.'],
         table: {
           head: ['Pattern', 'What changes', 'Tokens'],
@@ -406,7 +424,7 @@ export const guides = [
         },
       },
       {
-        heading: '4. Less motion: data-motion',
+        heading: '5. Less motion: data-motion',
         paragraphs: [
           'Set data-motion on the root element, or on a part of the page, like data-theme. The default is full.',
           'The system setting of the user always wins. With "reduce motion" turned on in the operating system, transitions stop, whatever data-motion says. A site can lower motion, but never turn it back on for someone who asked for less.',
@@ -415,7 +433,7 @@ export const guides = [
           head: ['Value', 'What happens'],
           rows: [
             ['full', 'Everything moves as designed.'],
-            ['reduced', 'Nothing moves, grows or slides. Color, border, shadow and opacity keep their short transition. A spinner keeps turning; the shine of a skeleton stops.'],
+            ['reduced', 'Nothing moves, grows or slides (distances 0, scale 1). Color, border, shadow and opacity keep their short transition. A spinner keeps turning; the shine of a skeleton stops.'],
             ['none', 'No transitions and no animations.'],
           ],
         },
@@ -423,13 +441,13 @@ export const guides = [
         code: '<html data-theme="light" data-motion="reduced">',
       },
       {
-        heading: '5. In your own components',
+        heading: '6. In your own components',
         paragraphs: ['Use useReducedMotion for motion that CSS cannot handle, like smooth scrolling. It follows the system setting and data-motion. In an event handler, use getMotionPreference(element).'],
         lang: 'tsx',
         code: "import { useReducedMotion } from '@rbbds/ui';\n\nfunction BackToTop() {\n  const reduced = useReducedMotion();\n  return (\n    <button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}>\n      Back to top\n    </button>\n  );\n}",
       },
       {
-        heading: '6. Rules',
+        heading: '7. Rules',
         bullets: [
           'Motion is never needed to understand something. Every state also works without it.',
           'Hover is never the only signal. Focus shows the same change, plus the focus ring.',

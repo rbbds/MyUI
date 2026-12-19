@@ -33,8 +33,23 @@
 .rb-card__title a{color:inherit;text-decoration:none}
 .rb-card__title a::after{content:"";position:absolute;inset:0}
 .rb-card--link{position:relative}
-.rb-card--link:has(a:focus-visible){box-shadow:var(--focus-ring)}
 .rb-card__title a:focus-visible{outline:none}
+/* Hover and focus of a clickable card: one elevation level up (none→sm, sm→md, md→lg, lg stays), the title is underlined.
+   lift also moves the card up a little. Focus shows the focus ring with the same surface. mediaHover changes the image. */
+.rb-card{transition:box-shadow var(--motion-duration-base) var(--motion-easing-standard),transform var(--motion-duration-move-base) var(--motion-easing-standard)}
+.rb-card--link:hover .rb-card__title a,.rb-card--link:has(a:focus-visible) .rb-card__title a{text-decoration:underline;text-underline-offset:3px}
+.rb-card--hover-shadow:hover,.rb-card--hover-lift:hover{box-shadow:var(--elevation-md)}
+.rb-card--elevation-none.rb-card--hover-shadow:hover,.rb-card--elevation-none.rb-card--hover-lift:hover{box-shadow:var(--elevation-sm)}
+.rb-card--elevation-md.rb-card--hover-shadow:hover,.rb-card--elevation-md.rb-card--hover-lift:hover,.rb-card--elevation-lg.rb-card--hover-shadow:hover,.rb-card--elevation-lg.rb-card--hover-lift:hover{box-shadow:var(--elevation-lg)}
+.rb-card--hover-lift:hover{transform:translateY(calc(var(--motion-distance-sm) * -1))}
+.rb-card--link:has(a:focus-visible){box-shadow:var(--focus-ring-elevated-md)}
+.rb-card--link.rb-card--elevation-none:has(a:focus-visible){box-shadow:var(--focus-ring-elevated-sm)}
+.rb-card--link.rb-card--elevation-md:has(a:focus-visible),.rb-card--link.rb-card--elevation-lg:has(a:focus-visible){box-shadow:var(--focus-ring-elevated-lg)}
+.rb-card--link.rb-card--hover-none:has(a:focus-visible){box-shadow:var(--focus-ring)}
+.rb-card__media-frame{display:block;overflow:hidden}
+.rb-card__media-frame>*{transition:transform var(--motion-duration-move-moderate) var(--motion-easing-standard),filter var(--motion-duration-base) var(--motion-easing-standard)}
+.rb-card--media-zoom:hover .rb-card__media-frame>*,.rb-card--media-zoom:has(a:focus-visible) .rb-card__media-frame>*{transform:scale(var(--motion-scale-media))}
+.rb-card--media-dim:hover .rb-card__media-frame>*,.rb-card--media-dim:has(a:focus-visible) .rb-card__media-frame>*{filter:brightness(var(--media-hover-dim))}
 .rb-card__text p{margin:0}
 .rb-card__body>.rb-button{align-self:flex-start}
 .rb-card__description{color:var(--card-foreground-text);font-family:var(--text-body-paragraph-font-family);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}

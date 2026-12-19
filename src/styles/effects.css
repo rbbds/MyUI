@@ -11,6 +11,12 @@
 --elevation-sm:var(--shadow-xs),inset 0 0 0 100vmax var(--effect-elevation-overlay-sm);
 --elevation-md:var(--shadow-md),inset 0 0 0 100vmax var(--effect-elevation-overlay-md);
 --elevation-lg:var(--shadow-lg),inset 0 0 0 100vmax var(--effect-elevation-overlay-lg);
+/* Focus of a clickable card: the focus ring with the surface of its hover level. */
+--focus-ring-elevated-sm:var(--focus-ring),inset 0 0 0 100vmax var(--effect-elevation-overlay-sm);
+--focus-ring-elevated-md:var(--focus-ring),inset 0 0 0 100vmax var(--effect-elevation-overlay-md);
+--focus-ring-elevated-lg:var(--focus-ring),inset 0 0 0 100vmax var(--effect-elevation-overlay-lg);
+/* Image hover (mediaHover="dim"): how dark an image gets. Only in code: Figma shows the image as it is. */
+--media-hover-dim:0.88;
 --focus-ring:0 0 0 2px var(--color-surface-primary),0 0 0 4px var(--color-border-focus);
 --focus-ring-inset:inset 0 0 0 2px var(--color-border-focus);
 --focus-ring-error:0 0 0 2px var(--color-surface-primary),0 0 0 4px var(--color-border-focus-error);

@@ -18,6 +18,7 @@ test.describe('Card elevation', () => {
   test('Dark: the overlay makes the surface lighter with each level', async ({ page }) => {
     await page.goto('/?s=card-elevation');
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
+    await page.waitForTimeout(400); // the card now has a short transition on box-shadow
     const a = await Promise.all(['sm', 'md', 'lg'].map(async (k) => overlayAlpha(await shadow(page, 'c-' + k))));
     expect(a).toEqual([0.05, 0.08, 0.1]);
   });

@@ -39,6 +39,8 @@
 | wishlisted, onToggleWishlist | boolean, () => void | Button with aria-pressed. |
 | onAddToCart, addToCartLabel | () => void, string | Shows the button. |
 | layout | 'vertical' \| 'horizontal' |  |
+| hoverEffect | 'shadow' \| 'lift' \| 'none' | Default shadow: elevation md and the title underlined. lift also moves up 2px. Only in code: lift. |
+| mediaHover | 'none' \| 'zoom' \| 'dim' | Default none. Only in code. Zoom stops with reduced motion. |
 | labels | { wishlist(title), colors(n) } | Defaults in DEFAULT_PRODUCT_CARD_LABELS. |
 
 ## Behaviour and states
@@ -76,7 +78,7 @@
 | Property | Values | Notes |
 | --- | --- | --- |
 | Layout | Vertical, Horizontal | Horizontal for lists and search results. |
-| State | Default, Hover, Focus, Sold out | Sold out: button off, image dimmed, stock status visible. |
+| State | Default, Hover, Focus, Sold out | Hover: elevation md and the title underlined. Focus: the focus ring with the same surface and underline. Sold out: button off, image dimmed, stock status visible. |
 | Title, Meta | text |  |
 | Show badge / wishlist / rating / swatches / stock / button | boolean | Replace the image with an image fill on Media. |
 

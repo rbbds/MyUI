@@ -5,14 +5,14 @@ const f = 'Commerce/';
 export const docs = [
   {
     id: 'product-card', name: 'Product card', page: P, figma: { node: '17033:766', base: '_Product card' }, react: 'ProductCard',
-    stories: { file: f + 'ProductCard.stories', items: ['ProductCards', 'ProductCardHorizontal', 'ProductCardSoldOut'] },
+    stories: { file: f + 'ProductCard.stories', items: ['ProductCards', 'ProductCardHorizontal', 'ProductCardSoldOut', 'ProductCardHover'] },
     summary: 'Product tile for overviews and carousels: image, brand, title, rating, colors, price and an optional button. The whole card is clickable through the title.',
     use: ['Product overviews, search results, "You may also like".'],
     avoid: ['Long descriptions: they belong on the product page.', 'More than one primary action per card.'],
     anatomy: ['Media (square) with a badge on the left and a wishlist button on the right.', 'Brand or category (meta).', 'Title (link to the product page).', 'Rating (sm).', 'Color dots (4 at most plus "+n").', 'Price and an optional stock status.', 'Optional: "Add to cart" button.'],
     figmaProps: [
       ['Layout', 'Vertical, Horizontal', 'Horizontal for lists and search results.'],
-      ['State', 'Default, Hover, Focus, Sold out', 'Sold out: button off, image dimmed, stock status visible.'],
+      ['State', 'Default, Hover, Focus, Sold out', 'Hover: elevation md and the title underlined. Focus: the focus ring with the same surface and underline. Sold out: button off, image dimmed, stock status visible.'],
       ['Title, Meta', 'text', ''],
       ['Show badge / wishlist / rating / swatches / stock / button', 'boolean', 'Replace the image with an image fill on Media.'],
     ],
@@ -27,6 +27,8 @@ export const docs = [
       ['wishlisted, onToggleWishlist', 'boolean, () => void', 'Button with aria-pressed.'],
       ['onAddToCart, addToCartLabel', '() => void, string', 'Shows the button.'],
       ['layout', "'vertical' | 'horizontal'", ''],
+      ['hoverEffect', "'shadow' | 'lift' | 'none'", 'Default shadow: elevation md and the title underlined. lift also moves up 2px. Only in code: lift.'],
+      ['mediaHover', "'none' | 'zoom' | 'dim'", 'Default none. Only in code. Zoom stops with reduced motion.'],
       ['labels', '{ wishlist(title), colors(n) }', 'Defaults in DEFAULT_PRODUCT_CARD_LABELS.'],
     ],
     behaviour: ['A click on the card opens the product page. The wishlist and cart buttons sit on top and work on their own.', 'On hover: a shadow and an underlined title. On keyboard focus: a focus ring around the whole card.'],

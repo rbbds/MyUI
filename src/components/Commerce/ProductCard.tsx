@@ -1,6 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { Link } from '../../utils/link';
 import { Heart, ShoppingCart } from 'lucide-react';
+import type { CardHoverEffect, MediaHoverEffect } from '../Content/Content';
 import { cx } from '../../utils/cx';
 import { useLabels } from '../../utils/locale';
 import { Button, ButtonIcon } from '../Button/Button';
@@ -30,6 +31,10 @@ export interface ProductCardProps extends Omit<HTMLAttributes<HTMLElement>, 'tit
   /** @deprecated Use labels.addToCart. Removed in 2.0.0. */
   addToCartLabel?: string;
   layout?: 'vertical' | 'horizontal';
+  /** Hover and focus. shadow (default): lifts to elevation md. lift: the same, and it moves up a little. none: only the underline of the title. */
+  hoverEffect?: CardHoverEffect;
+  /** Hover and focus of the image. zoom: grows a little inside its frame. dim: gets a little darker. Default none. Stops with reduced motion. */
+  mediaHover?: MediaHoverEffect;
   labels?: Partial<ProductCardLabels>;
 }
 export interface ProductCardLabels { wishlist: (title: string) => string; colors: (count: number) => string; addToCart: string }
@@ -42,12 +47,12 @@ export const DEFAULT_PRODUCT_CARD_LABELS: ProductCardLabels = {
 /** Product tile for grids and carousels. */
 export function ProductCard({
   title, href, image, meta, price, compareAt, currency, rating, reviewCount, badge, swatches, stock,
-  wishlisted, onToggleWishlist, onAddToCart, addToCartLabel, layout = 'vertical', labels, className, ...rest
+  wishlisted, onToggleWishlist, onAddToCart, addToCartLabel, layout = 'vertical', hoverEffect = 'shadow', mediaHover = 'none', labels, className, ...rest
 }: ProductCardProps) {
   const l = useLabels('productCard', DEFAULT_PRODUCT_CARD_LABELS, labels, { addToCart: addToCartLabel });
   const shown = swatches?.slice(0, 4) ?? [];
   return (
-    <article className={cx('rb-product-card', `rb-product-card--${layout}`, stock === 'out' && 'rb-product-card--out', className)} {...rest}>
+    <article className={cx('rb-product-card', `rb-product-card--${layout}`, 'rb-product-card--hover-' + hoverEffect, mediaHover !== 'none' && 'rb-product-card--media-' + mediaHover, stock === 'out' && 'rb-product-card--out', className)} {...rest}>
       <div className="rb-product-card__media">
         {image ? <img src={image.src} alt={image.alt ?? ''} loading="lazy" /> : <span className="rb-product-card__placeholder" />}
         {badge && <span className="rb-product-card__badge">{badge}</span>}
