@@ -50,4 +50,15 @@ test.describe('Shader effects', () => {
     await expect.poll(() => canvasHidden(page, '.rb-shader-image')).toBe(false);
     await expect(page.getByRole('img', { name: 'A pattern' })).toBeAttached();
   });
+
+  test('background slot of Hero: the layer fills the hero, is hidden from assistive technology and the action works', async ({ page }) => {
+    await page.goto('/?s=shader-hero');
+    const hero = await page.locator('#hero').boundingBox();
+    const layer = await page.locator('#hero .rb-section-background').boundingBox();
+    expect(Math.round(layer!.height)).toBe(Math.round(hero!.height));
+    expect(Math.round(layer!.width)).toBe(Math.round(hero!.width));
+    await expect(page.locator('#hero .rb-section-background')).toHaveAttribute('aria-hidden', 'true');
+    await page.getByRole('button', { name: 'Hero action' }).click();
+    await expect(page.getByRole('heading', { name: 'Hero title' })).toBeVisible();
+  });
 });

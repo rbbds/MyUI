@@ -20,6 +20,18 @@ export const motion = {
     reduced: 'Shadow, surface, underline and dim stay. Lift and zoom do not move.',
     figma: 'Figma shows State Hover and Focus (the shadow effect). Lift, zoom and dim exist only in code.',
   },
+  hero: {
+    effects: 'background: a layer behind the hero, for example a ShaderBackground from @rbbds/ui/effects.',
+    moves: 'Nothing by itself. A ShaderBackground in the background slot drifts slowly.',
+    reduced: 'A shader shows one still frame with reduced motion, and a still gradient with data-motion="none" or without WebGL2.',
+    figma: 'Figma shows the hero without a background layer. Shaders exist only in code.',
+  },
+  'cta-section': {
+    effects: 'background: a layer behind the section, for example a ShaderBackground from @rbbds/ui/effects.',
+    moves: 'Nothing by itself. A ShaderBackground in the background slot drifts slowly.',
+    reduced: 'A shader shows one still frame with reduced motion, and a still gradient with data-motion="none" or without WebGL2.',
+    figma: 'Figma shows the section without a background layer. Shaders exist only in code.',
+  },
   'pricing-card': {
     effects: 'The featured card uses elevation lg: a shadow, and in Dark a lighter surface.',
     moves: 'Nothing moves.',

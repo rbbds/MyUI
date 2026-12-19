@@ -103,3 +103,8 @@
 .rb-cta__extra{width:100%;max-width:var(--cta-section-content-max-width);text-align:start}
 .rb-cta__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--cta-section-actions-gap)}
 @media (max-width:599px){.rb-cta{padding:var(--cta-section-padding-vertical-mobile) var(--cta-section-padding-horizontal-mobile)}}
+/* background slot of Hero and CTA section: a decorative layer behind the content. The content sits above it. */
+.rb-section-background-host{position:relative;isolation:isolate;overflow:hidden}
+.rb-section-background{position:absolute;inset:0;pointer-events:none}
+.rb-section-background>*{width:100%;height:100%;object-fit:cover}
+.rb-section-background-host>:not(.rb-section-background){position:relative;z-index:1}

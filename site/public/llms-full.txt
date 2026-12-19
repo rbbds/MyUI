@@ -13,6 +13,7 @@ This file is for AI assistants and tools. It says how MyUI is built and how to u
 - Style: `data-brand="forest"` or `data-brand="berry"` on `<html>` (Iris is the default). Theme: `data-theme="dark"` on `<html>` or on a section.
 - Routing: MyUI links render a plain `<a href>`. Wrap the app in `<LinkProvider component={NextLink}>` (Next.js: inside a file of your own that starts with `'use client'`, never directly in a server layout) or `<LinkProvider component={({ href, ...p }) => <RouterLink to={href} {...p} />}>` (React Router) so NavItem, Header, Mega menu, Breadcrumbs, Card and the other links use your router. Downloads stay a plain `<a download>`.
 - Language: built-in texts are English and formats are en-US. Wrap the app in `<LocaleProvider locale="nl-NL" labels={{ cartSummary: { total: 'Totaal' } }} texts={{ 'cartSummary.title': 'Overzicht' }}>` to set the locale (Intl formats) and the texts for every component. `labels` is keyed by component (camelCase, see the `LabelSets` type), `texts` by `component.prop` (see `DEFAULT_TEXT_LABELS`). A `locale` or `labels` prop on a component wins. Dutch is included: `import { nlNL } from '@rbbds/ui/locales/nl-NL'` and `<LocaleProvider locale={nlNL}>`.
+- Shader effects: `import { ShaderBackground, ShaderImage } from '@rbbds/ui/effects'`. Decoration only, with a still fallback. `<Hero background={<ShaderBackground />} />` and `<CtaSection background={...} />` take one as a layer behind the content. Do not put a shader on a control.
 - Next.js App Router: every file in the package starts with `'use client'`, so you can import components in a server component without a wrapper.
 - Built-in labels are English. Every text a user sees or hears is a prop: a single prop such as `closeLabel`, or a `labels` prop with the English defaults in an exported `DEFAULT_<COMPONENT>_LABELS` object, for example `<CartButton labels={{ count: (n) => `${n} artikelen` }} />`. Dates and amounts have a `locale` prop. CI fails on fixed text in component JSX (`npm run check:strings`).
 
@@ -7285,6 +7286,7 @@ Input, Button
 | title | ReactNode | Required. |
 | description, badge, actions, media | ReactNode |  |
 | children | ReactNode | Extra content under the actions. |
+| background | ReactNode | A layer behind the whole hero: an image, a gradient or a ShaderBackground from @rbbds/ui/effects. Decoration only. Only in code. |
 | layout | 'centered' \| 'split' | Default 'centered'. |
 | headingLevel | 1 \| 2 | Default 1. |
 | titleId | string | The section gets aria-labelledby with it. |
@@ -7294,6 +7296,13 @@ Input, Button
 - An img, video or picture as media fills a frame with a fixed height: 560 px on a wide screen, 240 px on a phone (--hero-media-height). Other content keeps its own height.
 - Split: text and media next to each other from 900 px, below that the media goes under the text.
 - Centered: the text is at most 600 px wide.
+
+### Motion and effects
+
+- Effect props: background: a layer behind the hero, for example a ShaderBackground from @rbbds/ui/effects.
+- What moves: Nothing by itself. A ShaderBackground in the background slot drifts slowly.
+- Less motion: A shader shows one still frame with reduced motion, and a still gradient with data-motion="none" or without WebGL2.
+- In Figma: Figma shows the hero without a background layer. Shaders exist only in code.
 
 ### Accessibility
 
@@ -7736,12 +7745,20 @@ Pricing card, Checklist, Feature item
 | description, actions | ReactNode |  |
 | children | ReactNode | Extra content between text and actions. |
 | tone | 'default' \| 'dark' | dark sets data-theme="dark" on the section. |
+| background | ReactNode | A layer behind the whole section: an image, a gradient or a ShaderBackground from @rbbds/ui/effects. Decoration only. Only in code. |
 | headingLevel | 2 \| 3 \| 4 | Default 2. |
 | titleId | string |  |
 
 ### Behaviour and states
 
 - Dark uses the Dark theme inside the section, also on a light page. Every component inside follows.
+
+### Motion and effects
+
+- Effect props: background: a layer behind the section, for example a ShaderBackground from @rbbds/ui/effects.
+- What moves: Nothing by itself. A ShaderBackground in the background slot drifts slowly.
+- Less motion: A shader shows one still frame with reduced motion, and a still gradient with data-motion="none" or without WebGL2.
+- In Figma: Figma shows the section without a background layer. Shaders exist only in code.
 
 ### Accessibility
 

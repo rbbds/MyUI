@@ -60,6 +60,11 @@
       "Extra content under the actions."
     ],
     [
+      "background",
+      "ReactNode",
+      "A layer behind the whole hero: an image, a gradient or a ShaderBackground from @rbbds/ui/effects. Decoration only. Only in code."
+    ],
+    [
       "layout",
       "'centered' | 'split'",
       "Default 'centered'."
@@ -107,5 +112,11 @@
   ],
   "open": [
     "No video controls of its own: use a video element with controls."
-  ]
+  ],
+  "motion": {
+    "effects": "background: a layer behind the hero, for example a ShaderBackground from @rbbds/ui/effects.",
+    "moves": "Nothing by itself. A ShaderBackground in the background slot drifts slowly.",
+    "reduced": "A shader shows one still frame with reduced motion, and a still gradient with data-motion=\"none\" or without WebGL2.",
+    "figma": "Figma shows the hero without a background layer. Shaders exist only in code."
+  }
 }
