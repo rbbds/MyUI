@@ -21,6 +21,7 @@
 2. Field: optional leading icon, value or placeholder.
 3. Hint: extra explanation below the field.
 4. Error message: replaces the hint when State=Error.
+5. Success message: replaces the hint when State=Success.
 
 ## React props
 
@@ -30,6 +31,9 @@
 | hideLabel | boolean | Hidden visually, still there for screen readers. |
 | hint | ReactNode |  |
 | error | ReactNode | Sets aria-invalid and links the message. |
+| success | ReactNode | Message after a check the user cannot see. Replaces the hint, shows a check icon (Input) and has role="status". error wins. |
+| orientation | 'vertical' \| 'horizontal' | horizontal: label to the left. Below 600px form width the label goes back on top. |
+| readOnly | boolean | Native. No border, fill or shadow; the required mark is hidden. |
 | required | boolean |  |
 | size | 'sm' \| 'md' \| 'lg' |  |
 | iconLeading | ReactNode |  |
@@ -42,6 +46,9 @@
 - Focus: a blue border plus a focus ring. When a button in the field (clear, help, calendar) has focus, only that button gets the ring.
 - Error: red border and error message. Stays until the input is correct.
 - Disabled: you cannot edit it, lower contrast colors.
+- Success: green border, check icon and message. Focus shows the normal focus ring.
+- Read-only: you can select and copy the value, not change it. It can still get focus.
+- Horizontal: the label sits on the same text line as the value. When the form is narrower than 600px, the label goes on top. Figma does not show this.
 
 ## Accessibility
 
@@ -49,6 +56,8 @@
 - With an error: aria-invalid="true".
 - A placeholder is not a label and disappears when you type.
 - Use autocomplete for personal data (WCAG 1.3.5).
+- The success message is linked with aria-describedby and has role="status", so screen readers announce it when it appears. Fields without success are unchanged.
+- Read-only is not disabled: the field stays in the tab order and screen readers say it is read-only.
 
 ## Text and content
 
@@ -60,15 +69,26 @@
 
 - Validate when the user leaves the field or submits, not on every key press.
 - Mark optional fields if most fields are required (or the other way round).
+- Use success only after a check the user cannot see: a discount code, a VAT number, an address lookup.
+- For a whole block of read-only data (an account overview), use Description list.
 
 ## Don't
 
 - A placeholder as the only label.
 - Error messages without a solution ("Invalid input").
+- A success message on every valid field.
+- Disabled for data the user may read and copy: use readOnly.
 
 ## Tokens
 
 - `--input-{surface|border|foreground}-*`
+- `--input-border-success`
+- `--input-foreground-success`
+- `--input-success-icon-size`
+- `--input-surface-readonly`
+- `--input-border-readonly`
+- `--field-horizontal-label-width`
+- `--field-horizontal-gap`
 - `--input-addon-foreground`
 - `--input-{size}-padding-*`
 - `--input-radius`
@@ -80,7 +100,9 @@
 | Property | Values | Notes |
 | --- | --- | --- |
 | Size | sm, md, lg |  |
-| State | Placeholder, Filled, Hover, Focus, Error, Error empty, Error focus, Disabled | Error: invalid input, the value stays dark. Error empty: a required field left empty, the placeholder stays. |
+| State | Placeholder, Filled, Hover, Focus, Error, Error empty, Error focus, Disabled, Success, Read-only | Error: invalid input, the value stays dark. Error empty: a required field left empty, the placeholder stays. Success: after a check the user cannot see. Read-only: no border or fill, the padding stays. |
+| Orientation (on _Input (base)) | Vertical, Horizontal | Horizontal puts the label to the left, 200px wide. Select the nested base in the instance to change it. |
+| Success text | text | Visible with Success. |
 | Label / Show label | text / boolean | Only hide the label visually, never in code. |
 | Hint text / Show hint | text / boolean |  |
 | Error text | text | Visible with Error. |

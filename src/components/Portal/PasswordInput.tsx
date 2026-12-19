@@ -57,7 +57,7 @@ const KEYS = ['empty', 'weak', 'fair', 'good', 'strong'] as const;
 
 /** Password field with show/hide. With showStrength: strength meter and requirement list for a new password. */
 export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(function PasswordInput(
-  { label, hideLabel, hint, error, required, size = 'md', value, defaultValue = '', onValueChange, onChange, showStrength, requirements: requirementsProp, showLabel, hideLabelText, labels, disabled, id, className, autoComplete, ...rest },
+  { label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = '', onValueChange, onChange, showStrength, requirements: requirementsProp, showLabel, hideLabelText, labels, disabled, id, className, autoComplete, ...rest },
   ref,
 ) {
   /* The default rules follow the language of the LocaleProvider. */
@@ -70,10 +70,10 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
   const count = met.filter(Boolean).length;
   const level = !v ? 0 : Math.max(1, Math.min(4, count + (v.length >= 16 && count === requirements.length ? 1 : 0)));
   return (
-    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} disabled={disabled} className={cx('rb-password', className)}>
+    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} success={success} orientation={orientation} required={required} disabled={disabled} className={cx('rb-password', className)}>
       {({ id: fieldId, describedBy, invalid }) => (
         <>
-          <div className={cx('rb-control', `rb-control--${size}`, invalid && 'rb-control--error', disabled && 'rb-control--disabled')}>
+          <div className={cx('rb-control', `rb-control--${size}`, invalid && 'rb-control--error', !!success && !invalid && 'rb-control--success', disabled && 'rb-control--disabled')}>
             <input ref={ref} id={fieldId} type={visible ? 'text' : 'password'} className="rb-control__input" value={v} disabled={disabled} required={required}
               autoComplete={autoComplete ?? (showStrength ? 'new-password' : 'current-password')} spellCheck={false}
               aria-invalid={invalid || undefined} aria-describedby={[describedBy, showStrength && `${fieldId}-req`].filter(Boolean).join(' ') || undefined}

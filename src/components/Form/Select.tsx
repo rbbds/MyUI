@@ -14,13 +14,13 @@ export interface SelectProps extends Omit<SelectHTMLAttributes<HTMLSelectElement
 
 /** Native select, styled. Native keeps mobile pickers and full keyboard/screen reader support. */
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { label, hideLabel, hint, error, required, size = 'md', options, placeholder, iconLeading, disabled, className, id, value, defaultValue, 'aria-describedby': describedByProp, ...rest },
+  { label, hideLabel, hint, error, success, orientation, required, size = 'md', options, placeholder, iconLeading, disabled, className, id, value, defaultValue, 'aria-describedby': describedByProp, ...rest },
   ref,
 ) {
   return (
-    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} disabled={disabled} className={className}>
-      {({ id, describedBy, invalid }) => (
-        <div className={cx('rb-control', 'rb-control--select', `rb-control--${size}`, Boolean(iconLeading) && 'rb-control--has-icon', invalid && 'rb-control--error', disabled && 'rb-control--disabled')}>
+    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} success={success} orientation={orientation} required={required} disabled={disabled} className={className}>
+      {({ id, describedBy, invalid, success }) => (
+        <div className={cx('rb-control', 'rb-control--select', `rb-control--${size}`, Boolean(iconLeading) && 'rb-control--has-icon', invalid && 'rb-control--error', !!success && !invalid && 'rb-control--success', disabled && 'rb-control--disabled')}>
           {iconLeading && <span className="rb-control__icon" aria-hidden="true">{iconLeading}</span>}
           <select
             ref={ref}

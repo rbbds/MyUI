@@ -53,7 +53,7 @@ const TAG_SIZE = { sm: 'sm', md: 'md', lg: 'md' } as const;
  * Choose more than one option from a list with search (APG combobox with a multi-select listbox).
  * Chosen options show as tags in the field. The list stays open after a choice, so you can pick several in a row.
  */
-export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(function MultiSelect({ label, hideLabel, hint, error, required, size = 'md', options, value, defaultValue = [], onValueChange, placeholder: placeholderProp, disabled, name, id, emptyText: emptyTextProp, labels, className }, ref) {
+export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(function MultiSelect({ label, hideLabel, hint, error, success, orientation, required, size = 'md', options, value, defaultValue = [], onValueChange, placeholder: placeholderProp, disabled, name, id, emptyText: emptyTextProp, labels, className }, ref) {
   const placeholder = useText('multiSelect.placeholder', placeholderProp);
   const emptyText = useText('multiSelect.emptyText', emptyTextProp);
   const l = useLabels('multiSelect', DEFAULT_MULTI_SELECT_LABELS, labels);
@@ -117,10 +117,10 @@ export const MultiSelect = forwardRef<HTMLInputElement, MultiSelectProps>(functi
   const status = open && query ? (results.length ? l.count(results.length) : emptyText) : message;
 
   return (
-    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} disabled={disabled} className={cx('rb-combobox', 'rb-multiselect', className)}>
+    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} success={success} orientation={orientation} required={required} disabled={disabled} className={cx('rb-combobox', 'rb-multiselect', className)}>
       {({ id: fieldId, labelId, describedBy, invalid }) => (
         <div ref={root} className="rb-combobox__anchor">
-          <div ref={control} className={cx('rb-control', `rb-control--${size}`, 'rb-multiselect__control', invalid && 'rb-control--error', disabled && 'rb-control--disabled')} onMouseDown={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); input.current?.focus(); openList(); } }}>
+          <div ref={control} className={cx('rb-control', `rb-control--${size}`, 'rb-multiselect__control', invalid && 'rb-control--error', !!success && !invalid && 'rb-control--success', disabled && 'rb-control--disabled')} onMouseDown={(e) => { if (e.target === e.currentTarget) { e.preventDefault(); input.current?.focus(); openList(); } }}>
             <div className="rb-multiselect__values">
               {chosen.map((o) => (
                 <Tag key={o.value} size={TAG_SIZE[size]} className="rb-multiselect__tag" onRemove={disabled ? undefined : () => remove(o)} labels={{ remove: l.remove }}>{o.label}</Tag>

@@ -24,7 +24,8 @@
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| label, hint, error, required |  | Same as Input. No size prop. |
+| label, hint, error, success, orientation, required |  | Same as Input. No size prop. |
+| readOnly | boolean | Same as Input. |
 | rows / maxLength | native |  |
 
 ## Behaviour and states
@@ -57,8 +58,9 @@
 
 | Property | Values | Notes |
 | --- | --- | --- |
-| State | Placeholder, Filled, Focus, Error, Disabled | One size. |
-| Label, hint, error | via _Textarea |  |
+| State | Placeholder, Filled, Focus, Error, Disabled, Success, Read-only | One size. |
+| Label, hint, error, success | via _Textarea |  |
+| Orientation (on _Textarea (base)) | Vertical, Horizontal |  |
 
 ## Related
 

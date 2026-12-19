@@ -412,7 +412,7 @@ export const DEFAULT_DATE_PICKER_LABELS: DatePickerLabels = {
 };
 
 /** Text input (date in the order of the locale) with a calendar popover. Typing always works; the calendar is an extra. */
-export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function DatePicker({ label, hideLabel, hint, error, required, size = 'md', value, defaultValue = null, onValueChange, onChange, min, max, disabled, name, id, locale: localeProp, placeholder, hideFormat, labels, calendarLabel, calendarProps, className }, ref) {
+export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function DatePicker({ label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = null, onValueChange, onChange, min, max, disabled, name, id, locale: localeProp, placeholder, hideFormat, labels, calendarLabel, calendarProps, className }, ref) {
   const locale = useLocale(localeProp);
   const l = useLabels('datePicker', DEFAULT_DATE_PICKER_LABELS, labels, { calendar: calendarLabel });
   const [date, commit] = useControlled<Date | null>(value, defaultValue);
@@ -462,10 +462,10 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   const fullHint = hint && formatNode ? <>{hint} {formatNode}</> : hint ?? formatNode;
 
   return (
-    <Field id={id} label={label} hideLabel={hideLabel} hint={fullHint} error={error ?? builtIn} required={required} disabled={disabled} className={cx('rb-datepicker', className)}>
+    <Field id={id} label={label} hideLabel={hideLabel} hint={fullHint} error={error ?? builtIn} success={success} orientation={orientation} required={required} disabled={disabled} className={cx('rb-datepicker', className)}>
       {({ id: fieldId, describedBy, invalid }) => (
         <div ref={root} className="rb-datepicker__anchor">
-          <div ref={control} className={cx('rb-control', `rb-control--${size}`, invalid && 'rb-control--error', disabled && 'rb-control--disabled')}>
+          <div ref={control} className={cx('rb-control', `rb-control--${size}`, invalid && 'rb-control--error', !!success && !invalid && 'rb-control--success', disabled && 'rb-control--disabled')}>
             <button
               ref={trigger}
               type="button"

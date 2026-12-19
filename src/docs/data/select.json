@@ -29,8 +29,13 @@
     ],
     [
       "State",
-      "Placeholder, Filled, Hover, Focus, Error, Disabled",
-      ""
+      "Placeholder, Filled, Hover, Focus, Error, Disabled, Success",
+      "Success: green border and message, no icon (like Error)."
+    ],
+    [
+      "Orientation (on _Select (base))",
+      "Vertical, Horizontal",
+      "Horizontal puts the label to the left."
     ],
     [
       "Label, hint, error",
@@ -70,14 +75,16 @@
   ],
   "a11y": [
     "Native <select>: arrow keys and typing to search work out of the box.",
-    "Label, hint and error are linked like in Input."
+    "Label, hint, error and success are linked like in Input."
   ],
   "content": [
     "Placeholder as an instruction: \"Choose a country\".",
     "Sort options in a logical way: alphabetical, or the most chosen at the top."
   ],
   "do": [
-    "Choose a sensible default value if there is one."
+    "Choose a sensible default value if there is one.",
+    "success and orientation work like in Input.",
+    "No read-only: show the value as a read-only Input."
   ],
   "dont": [
     "A Select with two options like Yes/No."

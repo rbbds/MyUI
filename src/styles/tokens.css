@@ -1672,6 +1672,8 @@
 --date-range-presets-padding-vertical:var(--spacing-3);
 --date-range-presets-width:184px;
 --date-range-summary-foreground:var(--color-foreground-secondary);
+--field-horizontal-gap:var(--spacing-4);
+--field-horizontal-label-width:200px;
 --flag-border:var(--color-border-secondary);
 --flag-radius:var(--border-radius-control-xxs);
 --flag-surface-placeholder:var(--color-surface-tertiary);
@@ -1686,6 +1688,8 @@
 --input-border-error:var(--color-border-error);
 --input-border-focus:var(--color-border-focus);
 --input-border-hover:var(--color-border-control-hover);
+--input-border-readonly:var(--color-surface-transparent);
+--input-border-success:var(--color-foreground-success);
 --input-border-width:var(--border-width-default);
 --input-error-icon-size:var(--icon-size-sm);
 --input-field-gap:var(--spacing-1-5);
@@ -1695,6 +1699,7 @@
 --input-foreground-icon:var(--color-foreground-quaternary);
 --input-foreground-label:var(--color-foreground-secondary);
 --input-foreground-placeholder:var(--color-foreground-quaternary);
+--input-foreground-success:var(--color-foreground-success);
 --input-foreground-value:var(--color-foreground-primary);
 --input-gap:var(--spacing-2);
 --input-help-icon-size:var(--icon-size-sm);
@@ -1708,8 +1713,10 @@
 --input-required-gap:var(--spacing-0-5);
 --input-sm-padding-horizontal:var(--spacing-3);
 --input-sm-padding-vertical:var(--spacing-2);
+--input-success-icon-size:var(--icon-size-sm);
 --input-surface-default:var(--color-surface-primary);
 --input-surface-disabled:var(--color-surface-disabled);
+--input-surface-readonly:var(--color-surface-transparent);
 --multi-select-row-gap:var(--base-spacing-1);
 --multi-select-tag-gap:var(--base-spacing-1);
 --password-input-gap:var(--spacing-3);

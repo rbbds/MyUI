@@ -39,7 +39,7 @@
 ## Accessibility
 
 - Native <select>: arrow keys and typing to search work out of the box.
-- Label, hint and error are linked like in Input.
+- Label, hint, error and success are linked like in Input.
 
 ## Text and content
 
@@ -49,6 +49,8 @@
 ## Do
 
 - Choose a sensible default value if there is one.
+- success and orientation work like in Input.
+- No read-only: show the value as a read-only Input.
 
 ## Don't
 
@@ -63,7 +65,8 @@
 | Property | Values | Notes |
 | --- | --- | --- |
 | Size | sm, md, lg |  |
-| State | Placeholder, Filled, Hover, Focus, Error, Disabled |  |
+| State | Placeholder, Filled, Hover, Focus, Error, Disabled, Success | Success: green border and message, no icon (like Error). |
+| Orientation (on _Select (base)) | Vertical, Horizontal | Horizontal puts the label to the left. |
 | Label, hint, error | via _Select | Same as Input. |
 | Icon leading / Leading icon | boolean / instance swap | Off by default. Turn it on and swap to an Icon or a Flag/XX for a country choice. |
 

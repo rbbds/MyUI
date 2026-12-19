@@ -57,7 +57,7 @@ const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').to
  * Select with search and a visual per option (APG "combobox with listbox popup").
  * Use it when a native select is not enough: long lists that need filtering, or options that need a flag or avatar.
  */
-export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox({ label, hideLabel, hint, error, required, size = 'md', options, value, defaultValue = null, onValueChange, onChange, placeholder: placeholderProp, disabled, name, id, emptyText: emptyTextProp, toggleLabel, labels, className }, ref) {
+export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox({ label, hideLabel, hint, error, success, orientation, required, size = 'md', options, value, defaultValue = null, onValueChange, onChange, placeholder: placeholderProp, disabled, name, id, emptyText: emptyTextProp, toggleLabel, labels, className }, ref) {
   const placeholder = useText('combobox.placeholder', placeholderProp);
   const emptyText = useText('combobox.emptyText', emptyTextProp);
   const l = useLabels('combobox', DEFAULT_COMBOBOX_LABELS, labels, { toggle: toggleLabel });
@@ -128,10 +128,10 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   }, []);
 
   return (
-    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} disabled={disabled} className={cx('rb-combobox', className)}>
+    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} success={success} orientation={orientation} required={required} disabled={disabled} className={cx('rb-combobox', className)}>
       {({ id: fieldId, labelId, describedBy, invalid }) => (
         <div ref={root} className="rb-combobox__anchor">
-          <div ref={control} className={cx('rb-control', `rb-control--${size}`, Boolean(selected?.icon) && 'rb-control--has-icon', invalid && 'rb-control--error', disabled && 'rb-control--disabled')}>
+          <div ref={control} className={cx('rb-control', `rb-control--${size}`, Boolean(selected?.icon) && 'rb-control--has-icon', invalid && 'rb-control--error', !!success && !invalid && 'rb-control--success', disabled && 'rb-control--disabled')}>
             {selected?.icon && query === null && <span className="rb-control__icon rb-combobox__value-icon" aria-hidden="true">{selected.icon}</span>}
             <input
               ref={input}

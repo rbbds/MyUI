@@ -63,6 +63,7 @@
 
 - Say in the hint how many people can choose, if there is a limit.
 - Add keywords for other names or abbreviations.
+- success and orientation work like in Input.
 
 ## Don't
 
@@ -81,7 +82,8 @@
 
 | Property | Values | Notes |
 | --- | --- | --- |
-| State | Placeholder, Filled, Focus, Open, Error, Disabled | Same field look as Input md. |
+| State | Placeholder, Filled, Focus, Open, Error, Disabled, Success | Same field look as Input md. |
+| Orientation (on _Multi-select (base)) | Vertical, Horizontal | Horizontal puts the label to the left. |
 | Show tag 1 / 2 / 3 | boolean | The tags are exposed instances: change their text in the instance. |
 | Search text / Show search text | text / boolean | The placeholder, or what you type. |
 | Label, Hint text, Show hint, Error text, Required | text / boolean | Same as Input. |

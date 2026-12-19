@@ -173,7 +173,9 @@ Do not use for
 
 Properties
 - Size: sm, md, lg
-- State: Placeholder, Filled, Hover, Focus, Error, Error empty, Error focus, Disabled. Error: invalid input, the value stays dark. Error empty: a required field left empty, the placeholder stays.
+- State: Placeholder, Filled, Hover, Focus, Error, Error empty, Error focus, Disabled, Success, Read-only. Error: invalid input, the value stays dark. Error empty: a required field left empty, the placeholder stays. Success: after a check the user cannot see. Read-only: no border or fill, the padding stays.
+- Orientation (on _Input (base)): Vertical, Horizontal. Horizontal puts the label to the left, 200px wide. Select the nested base in the instance to change it.
+- Success text: text. Visible with Success.
 - Label / Show label: text / boolean. Only hide the label visually, never in code.
 - Hint text / Show hint: text / boolean
 - Error text: text. Visible with Error.
@@ -185,6 +187,9 @@ States and behaviour
 - Focus: a blue border plus a focus ring. When a button in the field (clear, help, calendar) has focus, only that button gets the ring.
 - Error: red border and error message. Stays until the input is correct.
 - Disabled: you cannot edit it, lower contrast colors.
+- Success: green border, check icon and message. Focus shows the normal focus ring.
+- Read-only: you can select and copy the value, not change it. It can still get focus.
+- Horizontal: the label sits on the same text line as the value. When the form is narrower than 600px, the label goes on top. Figma does not show this.
 
 Text and content
 - Label: a short noun ("Email address").
@@ -194,10 +199,14 @@ Text and content
 Do
 - Validate when the user leaves the field or submits, not on every key press.
 - Mark optional fields if most fields are required (or the other way round).
+- Use success only after a check the user cannot see: a discount code, a VAT number, an address lookup.
+- For a whole block of read-only data (an account overview), use Description list.
 
 Don't
 - A placeholder as the only label.
 - Error messages without a solution ("Invalid input").
+- A success message on every valid field.
+- Disabled for data the user may read and copy: use readOnly.
 
 Accessibility
 - A placeholder is not a label and disappears when you type.
@@ -220,7 +229,8 @@ Do not use for
 
 Properties
 - Size: sm, md, lg
-- State: Placeholder, Filled, Hover, Focus, Error, Disabled
+- State: Placeholder, Filled, Hover, Focus, Error, Disabled, Success. Success: green border and message, no icon (like Error).
+- Orientation (on _Select (base)): Vertical, Horizontal. Horizontal puts the label to the left.
 - Label, hint, error: via _Select. Same as Input.
 - Icon leading / Leading icon: boolean / instance swap. Off by default. Turn it on and swap to an Icon or a Flag/XX for a country choice.
 
@@ -233,12 +243,14 @@ Text and content
 
 Do
 - Choose a sensible default value if there is one.
+- success and orientation work like in Input.
+- No read-only: show the value as a read-only Input.
 
 Don't
 - A Select with two options like Yes/No.
 
 Accessibility
-- Label, hint and error are linked like in Input.
+- Label, hint, error and success are linked like in Input.
 
 Related: Input, Radio, Dropdown menu
 
@@ -253,8 +265,9 @@ Do not use for
 - Short values: use Input.
 
 Properties
-- State: Placeholder, Filled, Focus, Error, Disabled. One size.
-- Label, hint, error: via _Textarea
+- State: Placeholder, Filled, Focus, Error, Disabled, Success, Read-only. One size.
+- Label, hint, error, success: via _Textarea
+- Orientation (on _Textarea (base)): Vertical, Horizontal
 
 States and behaviour
 - The user can make the field taller.
@@ -573,7 +586,8 @@ Do not use for
 - Free input that is not in the list: this component only accepts options from the list.
 
 Properties
-- State: Placeholder, Filled, Focus, Open, Error, Disabled. Same field look as Input md.
+- State: Placeholder, Filled, Focus, Open, Error, Disabled, Success. Same field look as Input md.
+- Orientation (on _Multi-select (base)): Vertical, Horizontal. Horizontal puts the label to the left.
 - Show tag 1 / 2 / 3: boolean. The tags are exposed instances: change their text in the instance.
 - Search text / Show search text: text / boolean. The placeholder, or what you type.
 - Label, Hint text, Show hint, Error text, Required: text / boolean. Same as Input.
@@ -591,6 +605,7 @@ Text and content
 Do
 - Say in the hint how many people can choose, if there is a limit.
 - Add keywords for other names or abbreviations.
+- success and orientation work like in Input.
 
 Don't
 - Use it for a yes or no question.
