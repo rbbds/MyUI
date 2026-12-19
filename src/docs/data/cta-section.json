@@ -58,6 +58,11 @@
       "dark sets data-theme=\"dark\" on the section."
     ],
     [
+      "background",
+      "ReactNode",
+      "A layer behind the whole section: an image, a gradient or a ShaderBackground from @rbbds/ui/effects. Decoration only. Only in code."
+    ],
+    [
       "headingLevel",
       "2 | 3 | 4",
       "Default 2."
@@ -94,5 +99,11 @@
   ],
   "open": [
     "A glow or other decoration on the band belongs to your own site."
-  ]
+  ],
+  "motion": {
+    "effects": "background: a layer behind the section, for example a ShaderBackground from @rbbds/ui/effects.",
+    "moves": "Nothing by itself. A ShaderBackground in the background slot drifts slowly.",
+    "reduced": "A shader shows one still frame with reduced motion, and a still gradient with data-motion=\"none\" or without WebGL2.",
+    "figma": "Figma shows the section without a background layer. Shaders exist only in code."
+  }
 }

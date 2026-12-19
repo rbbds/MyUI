@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- **Hero and CTA section**: new prop `background`, a decorative layer behind the content (an image, a gradient or a `ShaderBackground`).
+- **Shader effects**: new entry `@rbbds/ui/effects` with `ShaderBackground` (presets `mesh` and `grain`) and `ShaderImage` (preset `ripple`). WebGL2, no dependencies, about 3.7 kB gzipped, and not part of the main entry. Colors come from the new tokens `--shader-color-1` to `-4` (follow brand and theme; text and links stay at 4.5:1). Always with a fallback: a still gradient without WebGL2 or with `data-motion="none"`, one still frame with reduced motion. Paused off screen and on a hidden tab. Storybook: Effects / Shaders. The guide Motion and effects has a section Shader effects.
 - **Guides**: For designers has a section Design with the Figma agent, and Build with AI a section In Figma. Main step: check MyUI in the agent's Libraries menu; turning the library on in Assets is not enough.
 - **Figma guidelines**: new section "Page parts: always these components" in `myui-rules.md`, after a first test where the Figma agent built a sidebar, breadcrumb, gallery, rating and footer from loose frames.
 - **Figma library guidelines**: `npm run docs:build` now also writes `docs/figma-guidelines/*.md` (8 files, 128 kB): the rules the Figma agent reads when it designs with the MyUI library. `myui-rules.md` (hand-written in `docs/content/figma-guidelines.mjs`), `choosing-components.md` and one file per group of components, generated from the component docs without the lines about code. Upload them in Figma with Library > Manage guidelines. CI fails when they are out of date. Sentences for the maintainer of the library (about base components or code) are cut from the summaries.

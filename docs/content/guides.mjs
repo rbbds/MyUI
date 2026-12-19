@@ -431,7 +431,29 @@ export const guides = [
         note: 'Use one image effect per page. Zoom draws the eye; dim helps when text sits on or near the image.',
       },
       {
-        heading: '4. Four patterns',
+        heading: '4. Shader effects',
+        paragraphs: [
+          'Shaders are small programs that draw on the graphics chip. MyUI has two, in a separate entry: @rbbds/ui/effects. An app that does not import it ships none of the code (about 4 kB gzipped when you do). Shaders exist only in code; Figma shows the still version.',
+          'They are decoration. The canvas is hidden from assistive technology and takes no clicks. There is always a fallback: a still gradient from the same tokens without WebGL2 or with data-motion="none", and one still frame with reduced motion. A shader pauses when it is off screen or the tab is hidden.',
+        ],
+        table: {
+          head: ['Component', 'What it does', 'Props'],
+          rows: [
+            ['ShaderBackground', 'A soft background that drifts slowly, behind your content or in the background slot of Hero and CTA section.', 'preset (mesh, grain), intensity (0 to 1), speed (0 stands still), colors (four CSS colors)'],
+            ['ShaderImage', 'An image with a soft wave from the pointer on hover. The real img stays in the page. No effect on touch screens.', 'src, alt, preset (ripple), intensity'],
+          ],
+        },
+        lang: 'tsx',
+        code: "import { Hero } from '@rbbds/ui';\nimport { ShaderBackground } from '@rbbds/ui/effects';\n\n<Hero\n  title=\"One system, every brand\"\n  background={<ShaderBackground preset=\"mesh\" />}\n/>",
+        bullets: [
+          'The default colors are the tokens --shader-color-1 to --shader-color-4. They follow brand and theme and are soft on purpose: body text and brand-colored links keep a contrast of 4.5:1 on each of them.',
+          'With your own colors you check the contrast of the text yourself.',
+          'Use at most two shaders on a page, and never on a button, a field or another control.',
+          'An image from another site only gets the effect when that site allows it (CORS). Otherwise you see the plain image.',
+        ],
+      },
+      {
+        heading: '5. Four patterns',
         paragraphs: ['Components do not invent their own motion. They use one of these four.'],
         table: {
           head: ['Pattern', 'What changes', 'Tokens'],
@@ -444,7 +466,7 @@ export const guides = [
         },
       },
       {
-        heading: '5. Less motion: data-motion',
+        heading: '6. Less motion: data-motion',
         paragraphs: [
           'Set data-motion on the root element, or on a part of the page, like data-theme. The default is full.',
           'The system setting of the user always wins. With "reduce motion" turned on in the operating system, transitions stop, whatever data-motion says. A site can lower motion, but never turn it back on for someone who asked for less.',
@@ -461,13 +483,13 @@ export const guides = [
         code: '<html data-theme="light" data-motion="reduced">',
       },
       {
-        heading: '6. In your own components',
+        heading: '7. In your own components',
         paragraphs: ['Use useReducedMotion for motion that CSS cannot handle, like smooth scrolling. It follows the system setting and data-motion. In an event handler, use getMotionPreference(element).'],
         lang: 'tsx',
         code: "import { useReducedMotion } from '@rbbds/ui';\n\nfunction BackToTop() {\n  const reduced = useReducedMotion();\n  return (\n    <button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}>\n      Back to top\n    </button>\n  );\n}",
       },
       {
-        heading: '7. Rules',
+        heading: '8. Rules',
         bullets: [
           'Motion is never needed to understand something. Every state also works without it.',
           'Hover is never the only signal. Focus shows the same change, plus the focus ring.',

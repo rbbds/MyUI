@@ -15,6 +15,11 @@
 --focus-ring-elevated-sm:var(--focus-ring),inset 0 0 0 100vmax var(--effect-elevation-overlay-sm);
 --focus-ring-elevated-md:var(--focus-ring),inset 0 0 0 100vmax var(--effect-elevation-overlay-md);
 --focus-ring-elevated-lg:var(--focus-ring),inset 0 0 0 100vmax var(--effect-elevation-overlay-lg);
+/* Shader backgrounds (@rbbds/ui/effects): the base and three soft accents. Semantic colors, so they follow brand and theme. Soft on purpose: body text and brand-colored links stay at 4.5:1 on each of them (scripts/check-contrast.mjs). */
+--shader-color-1:var(--color-surface-primary);
+--shader-color-2:var(--color-surface-brand-subtle);
+--shader-color-3:var(--color-surface-secondary);
+--shader-color-4:var(--color-surface-brand-subtle);
 /* Image hover (mediaHover="dim"): how dark an image gets. Only in code: Figma shows the image as it is. */
 --media-hover-dim:0.88;
 --focus-ring:0 0 0 2px var(--color-surface-primary),0 0 0 4px var(--color-border-focus);

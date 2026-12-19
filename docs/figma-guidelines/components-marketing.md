@@ -39,6 +39,8 @@ Accessibility
 - Give a decorative image alt="". An image that shows something people need gets a real alt text.
 - With titleId the section is a landmark with a name.
 
+Only in code: Figma shows the hero without a background layer. Shaders exist only in code.
+
 Related: Feature item, CTA section, Section header
 
 ## Feature item
@@ -235,5 +237,7 @@ Don't
 Accessibility
 - With titleId the section is a landmark with a name.
 - Every text has enough contrast in Dark too: the section uses the same tokens.
+
+Only in code: Figma shows the section without a background layer. Shaders exist only in code.
 
 Related: Hero, Button

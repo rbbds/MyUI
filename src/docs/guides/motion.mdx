@@ -76,7 +76,36 @@ Card (with href) and Product card react the same way to hover and focus, so hove
 
 > Use one image effect per page. Zoom draws the eye; dim helps when text sits on or near the image.
 
-## 4. Four patterns
+## 4. Shader effects
+
+Shaders are small programs that draw on the graphics chip. MyUI has two, in a separate entry: @rbbds/ui/effects. An app that does not import it ships none of the code (about 4 kB gzipped when you do). Shaders exist only in code; Figma shows the still version.
+
+They are decoration. The canvas is hidden from assistive technology and takes no clicks. There is always a fallback: a still gradient from the same tokens without WebGL2 or with `data-motion="none"`, and one still frame with reduced motion. A shader pauses when it is off screen or the tab is hidden.
+
+- The default colors are the tokens `--shader-color-1` to `--shader-color-4`. They follow brand and theme and are soft on purpose: body text and brand-colored links keep a contrast of 4.5:1 on each of them.
+- With your own colors you check the contrast of the text yourself.
+- Use at most two shaders on a page, and never on a button, a field or another control.
+- An image from another site only gets the effect when that site allows it (CORS). Otherwise you see the plain image.
+
+```tsx
+import { Hero } from '@rbbds/ui';
+import { ShaderBackground } from '@rbbds/ui/effects';
+
+<Hero
+  title="One system, every brand"
+  background={<ShaderBackground preset="mesh" />}
+/>
+```
+
+<table>
+  <thead><tr><th scope="col">Component</th><th scope="col">What it does</th><th scope="col">Props</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">ShaderBackground</th><td>A soft background that drifts slowly, behind your content or in the background slot of Hero and CTA section.</td><td>preset (mesh, grain), intensity (0 to 1), speed (0 stands still), colors (four CSS colors)</td></tr>
+    <tr><th scope="row">ShaderImage</th><td>An image with a soft wave from the pointer on hover. The real img stays in the page. No effect on touch screens.</td><td>src, alt, preset (ripple), intensity</td></tr>
+  </tbody>
+</table>
+
+## 5. Four patterns
 
 Components do not invent their own motion. They use one of these four.
 
@@ -90,7 +119,7 @@ Components do not invent their own motion. They use one of these four.
   </tbody>
 </table>
 
-## 5. Less motion: data-motion
+## 6. Less motion: data-motion
 
 Set data-motion on the root element, or on a part of the page, like data-theme. The default is full.
 
@@ -109,7 +138,7 @@ The system setting of the user always wins. With "reduce motion" turned on in th
   </tbody>
 </table>
 
-## 6. In your own components
+## 7. In your own components
 
 Use useReducedMotion for motion that CSS cannot handle, like smooth scrolling. It follows the system setting and data-motion. In an event handler, use getMotionPreference(element).
 
@@ -126,7 +155,7 @@ function BackToTop() {
 }
 ```
 
-## 7. Rules
+## 8. Rules
 
 - Motion is never needed to understand something. Every state also works without it.
 - Hover is never the only signal. Focus shows the same change, plus the focus ring.

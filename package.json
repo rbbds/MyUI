@@ -46,6 +46,10 @@
       "types": "./dist/types/flags/index.d.ts",
       "import": "./dist/flags.js"
     },
+    "./effects": {
+      "types": "./dist/types/effects/index.d.ts",
+      "import": "./dist/effects.js"
+    },
     "./locales/nl-NL": {
       "types": "./dist/types/locales/nl-NL.d.ts",
       "import": "./dist/locales/nl-NL.js"

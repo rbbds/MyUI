@@ -30,6 +30,7 @@
 | title | ReactNode | Required. |
 | description, badge, actions, media | ReactNode |  |
 | children | ReactNode | Extra content under the actions. |
+| background | ReactNode | A layer behind the whole hero: an image, a gradient or a ShaderBackground from @rbbds/ui/effects. Decoration only. Only in code. |
 | layout | 'centered' \| 'split' | Default 'centered'. |
 | headingLevel | 1 \| 2 | Default 1. |
 | titleId | string | The section gets aria-labelledby with it. |
@@ -39,6 +40,13 @@
 - An img, video or picture as media fills a frame with a fixed height: 560 px on a wide screen, 240 px on a phone (--hero-media-height). Other content keeps its own height.
 - Split: text and media next to each other from 900 px, below that the media goes under the text.
 - Centered: the text is at most 600 px wide.
+
+## Motion and effects
+
+- Effect props: background: a layer behind the hero, for example a ShaderBackground from @rbbds/ui/effects.
+- What moves: Nothing by itself. A ShaderBackground in the background slot drifts slowly.
+- Less motion: A shader shows one still frame with reduced motion, and a still gradient with data-motion="none" or without WebGL2.
+- In Figma: Figma shows the hero without a background layer. Shaders exist only in code.
 
 ## Accessibility
 

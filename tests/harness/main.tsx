@@ -23,6 +23,7 @@ import { PriceBreakdown, type PriceBreakdownStatus } from '../../src/components/
 import { ActionBar } from '../../src/components/Commerce/ActionBar';
 import { nlNL } from '../../src/locales/nl-NL';
 import '../../src/templates/templates.css';
+import { ShaderBackground, ShaderImage } from '../../src/effects';
 import { ProductConfigurator } from '../../src/templates/configurator/Configurator';
 import { tote, toteLogoFirst } from '../../src/templates/configurator/products.ts';
 
@@ -223,6 +224,9 @@ const scenarios: Record<string, ReactNode> = {
   'configurator-slow': <ProductConfigurator product={tote} delay={1500} initial={{ values: { colour: 'navy', print: '2', sides: 'single', quantity: 250, logo: 'logo-blue.svg' }, open: [] }} />,
   'card-elevation': <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 200px)', gap: 16 }}>{(['none', 'sm', 'md', 'lg'] as const).map((k) => <Card key={k} id={'c-' + k} title={k} elevation={k} />)}<Card id="c-old" title="old" elevated /></div>,
   'card-hover': <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 220px)', gap: 24, padding: 24 }}>{(['shadow', 'lift', 'none'] as const).map((h) => <Card key={h} id={'h-' + h} title={h} href="#" hoverEffect={h} />)}<Card id="h-zoom" title="zoom" href="#" mediaHover="zoom" media={<img className="rb-card__media" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'/%3E" />} /><Card id="h-static" title="static" /></div>,
+  'shader-none': <div data-motion="none"><ShaderBackground style={{ height: 200 }}><p>Still</p></ShaderBackground><ShaderImage alt="A pattern" style={{ width: 320, height: 200 }} src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%236d5dfc'/%3E%3C/svg%3E" /></div>,
+  'shader-hero': <Hero id="hero" titleId="hh" title="Hero title" actions={<button>Hero action</button>} background={<ShaderBackground />} />,
+  'shader': <div><ShaderBackground id="bg" style={{ height: 320, padding: 32 }}><h1 className="rb-text-h2">Text on a shader</h1><button>Click me</button></ShaderBackground><ShaderImage id="img" alt="A pattern" style={{ width: 320, height: 200 }} src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%236d5dfc'/%3E%3Ccircle cx='160' cy='100' r='60' fill='%23fff'/%3E%3C/svg%3E" /></div>,
   'motion': <div><div id="full"><Toggle label="Full" /></div><div id="reduced" data-motion="reduced"><Toggle label="Reduced" /><Skeleton width={120} height={16} /></div><div id="none" data-motion="none"><Toggle label="None" /><Spinner label="Busy" /></div></div>,
   'media-tile': <MediaTileCase />,
   'price-breakdown': <PriceBreakdownCase />,
