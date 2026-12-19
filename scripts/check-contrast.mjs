@@ -2,7 +2,7 @@
 // and for button labels on their fill in every state (WCAG 1.4.3).
 // Resolves the tokens from tokens.css for every style (Iris, Forest, Berry) and theme (Light, Dark).
 //   node scripts/check-contrast.mjs   fails (exit 1) when a pair is below its minimum
-// Pairs live in PAIRS below. Add a pair when a part only shows itself through a color.
+// Pairs live in PAIRS below. A background can be layered: 'a+b' is b over a over the page. Add a pair when a part only shows itself through a color.
 import { readTokens } from './lib/tokens.mjs';
 
 const MIN = 3, TEXT = 4.5;
@@ -62,6 +62,10 @@ const PAIRS = [
   // Action bar: label, hint, amount and the greyed amount while calculating (4.5:1); the spinner (3:1).
   ...['action-bar-foreground-label', 'action-bar-foreground-hint', 'action-bar-foreground-amount', 'action-bar-foreground-pending'].map((fg) => [fg, 'action-bar-surface', TEXT]),
   ['action-bar-icon', 'action-bar-surface'],
+  // Elevation: texts on a lifted surface, with the overlay that makes it lighter in Dark (bg 'a+b' = b over a), 4.5:1.
+  ...['card-foreground-title', 'card-foreground-text', 'card-foreground-meta', 'button-link-foreground-default'].flatMap((fg) => ['sm', 'md', 'lg'].map((k) => [fg, `card-surface+effect-elevation-overlay-${k}`, TEXT])),
+  ...['product-card-foreground-title', 'product-card-foreground-meta'].map((fg) => [fg, 'product-card-surface+effect-elevation-overlay-md', TEXT]),
+  ...['pricing-card-foreground-name', 'pricing-card-foreground-description', 'pricing-card-foreground-feature', 'pricing-card-foreground-period', 'pricing-card-foreground-price', 'pricing-card-foreground-list-title'].map((fg) => [fg, 'pricing-card-surface+effect-elevation-overlay-lg', TEXT]),
 ];
 
 const { values } = readTokens();
@@ -93,7 +97,7 @@ for (const [fg, bg, min = MIN] of PAIRS) {
   const cells = [];
   for (const theme of THEMES) for (const brand of BRANDS) {
     const page = parse(resolve('color-surface-primary', brand, theme));
-    const b = over(parse(resolve(bg, brand, theme)), page);
+    const b = bg.split('+').reduce((under, layer) => over(parse(resolve(layer, brand, theme)), under), page);
     const f = over(parse(resolve(fg, brand, theme)), b);
     const r = ratio(f, b);
     cells.push(r);

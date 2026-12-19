@@ -46,7 +46,7 @@
 
 /* Pricing card */
 .rb-pricing{display:flex;flex-direction:column;gap:var(--pricing-card-gap);box-sizing:border-box;height:100%;padding:var(--pricing-card-padding);border:var(--pricing-card-border-width) solid var(--pricing-card-border);border-radius:var(--pricing-card-radius);background:var(--pricing-card-surface)}
-.rb-pricing--featured{border-color:var(--pricing-card-border-featured);box-shadow:var(--shadow-lg)}
+.rb-pricing--featured{border-color:var(--pricing-card-border-featured);box-shadow:var(--elevation-lg)}
 .rb-pricing__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--pricing-card-head-gap)}
 .rb-pricing__name{margin:0;color:var(--pricing-card-foreground-name);font-family:var(--text-headings-h5-font-family);font-size:var(--text-headings-h5-font-size);line-height:var(--text-headings-h5-line-height);font-weight:var(--text-headings-h5-font-weight)}
 .rb-pricing__description{margin:0;color:var(--pricing-card-foreground-description);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}

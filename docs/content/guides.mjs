@@ -375,7 +375,25 @@ export const guides = [
         code: ".my-card {\n  transition:\n    box-shadow var(--motion-duration-base) var(--motion-easing-standard),\n    transform var(--motion-duration-move-base) var(--motion-easing-standard);\n}",
       },
       {
-        heading: '2. Four patterns',
+        heading: '2. Elevation',
+        paragraphs: [
+          'Elevation says how far a surface lifts off the page. A component picks a level; the tokens decide how it looks. Card has the prop elevation. Product card (on hover) and the featured Pricing card use a fixed level.',
+          'Each level is a shadow plus a light layer under the content. In Light that layer is transparent. In Dark a shadow is hard to see, so the layer makes the surface lighter. Images and text are not covered. In Figma the level is a Shadow effect style plus a second fill layer bound to effect-tokens/elevation/overlay-*.',
+        ],
+        table: {
+          head: ['Level', 'Use it for', 'CSS'],
+          rows: [
+            ['none', 'A flat surface with only a border.', 'box-shadow: none'],
+            ['sm', 'A card in a list or grid. Default of Card.', 'var(--elevation-sm)'],
+            ['md', 'A card on hover, or one that floats.', 'var(--elevation-md)'],
+            ['lg', 'A highlighted card.', 'var(--elevation-lg)'],
+          ],
+        },
+        lang: 'css',
+        code: ".my-panel {\n  background: var(--color-surface-primary);\n  box-shadow: var(--elevation-md);\n}",
+      },
+      {
+        heading: '3. Four patterns',
         paragraphs: ['Components do not invent their own motion. They use one of these four.'],
         table: {
           head: ['Pattern', 'What changes', 'Tokens'],
@@ -388,7 +406,7 @@ export const guides = [
         },
       },
       {
-        heading: '3. Less motion: data-motion',
+        heading: '4. Less motion: data-motion',
         paragraphs: [
           'Set data-motion on the root element, or on a part of the page, like data-theme. The default is full.',
           'The system setting of the user always wins. With "reduce motion" turned on in the operating system, transitions stop, whatever data-motion says. A site can lower motion, but never turn it back on for someone who asked for less.',
@@ -405,13 +423,13 @@ export const guides = [
         code: '<html data-theme="light" data-motion="reduced">',
       },
       {
-        heading: '4. In your own components',
+        heading: '5. In your own components',
         paragraphs: ['Use useReducedMotion for motion that CSS cannot handle, like smooth scrolling. It follows the system setting and data-motion. In an event handler, use getMotionPreference(element).'],
         lang: 'tsx',
         code: "import { useReducedMotion } from '@rbbds/ui';\n\nfunction BackToTop() {\n  const reduced = useReducedMotion();\n  return (\n    <button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })}>\n      Back to top\n    </button>\n  );\n}",
       },
       {
-        heading: '5. Rules',
+        heading: '6. Rules',
         bullets: [
           'Motion is never needed to understand something. Every state also works without it.',
           'Hover is never the only signal. Focus shows the same change, plus the focus ring.',

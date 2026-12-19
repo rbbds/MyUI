@@ -221,6 +221,7 @@ const scenarios: Record<string, ReactNode> = {
   'configurator-locked': <ProductConfigurator product={tote} delay={50} initial={{ values: { colour: 'navy', print: '2' }, locked: { colour: 'Fixed in your agreement.', print: 'Fixed in your agreement.' } }} />,
   'configurator-logo-first': <ProductConfigurator product={toteLogoFirst} delay={50} />,
   'configurator-slow': <ProductConfigurator product={tote} delay={1500} initial={{ values: { colour: 'navy', print: '2', sides: 'single', quantity: 250, logo: 'logo-blue.svg' }, open: [] }} />,
+  'card-elevation': <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 200px)', gap: 16 }}>{(['none', 'sm', 'md', 'lg'] as const).map((k) => <Card key={k} id={'c-' + k} title={k} elevation={k} />)}<Card id="c-old" title="old" elevated /></div>,
   'motion': <div><div id="full"><Toggle label="Full" /></div><div id="reduced" data-motion="reduced"><Toggle label="Reduced" /><Skeleton width={120} height={16} /></div><div id="none" data-motion="none"><Toggle label="None" /><Spinner label="Busy" /></div></div>,
   'media-tile': <MediaTileCase />,
   'price-breakdown': <PriceBreakdownCase />,

@@ -12,7 +12,7 @@ import { nlNL } from '../../locales/nl-NL';
 const meta: Meta<typeof Card> = {
   title: 'Components/Content/Card',
   component: Card,
-  args: { meta: 'Design · 5 min read', title: 'A design system that grows with you', description: 'How tokens, components and documentation work together for consistent products.', elevated: false },
+  args: { meta: 'Design · 5 min read', title: 'A design system that grows with you', description: 'How tokens, components and documentation work together for consistent products.', elevation: 'sm' },
 };
 export default meta;
 const narrow = [(S: React.ComponentType) => <div style={{ maxWidth: 360 }}><S /></div>];
@@ -20,7 +20,14 @@ type Story = StoryObj<typeof Card>;
 
 export const Default: Story = { decorators: narrow, args: { media: <div className="rb-card__media" role="presentation" />, actions: <Button hierarchy="link" iconTrailing={<ArrowUpRight aria-hidden />}>Read more</Button> } };
 export const ClickableCard: Story = { decorators: narrow, args: { href: '#', media: <div className="rb-card__media" role="presentation" /> } };
-export const Elevated: Story = { decorators: narrow, args: { elevated: true } };
+/** Every level next to each other. In Dark a shadow is hard to see, so the surface gets lighter with each level. */
+export const Elevation: Story = {
+  render: (args) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 24 }}>
+      {(['none', 'sm', 'md', 'lg'] as const).map((level) => <Card key={level} {...args} elevation={level} meta={'elevation="' + level + '"'} />)}
+    </div>
+  ),
+};
 
 const people = [
   { name: 'Anne de Vries', email: 'anne@example.com', role: 'Designer', active: true },

@@ -85,6 +85,7 @@ export function PersonCell({ avatar, name, secondary }: { avatar?: ReactNode; na
 }
 
 /* ---------- Card ---------- */
+export type CardElevation = 'none' | 'sm' | 'md' | 'lg';
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   media?: ReactNode;
   meta?: ReactNode;
@@ -96,15 +97,19 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   actions?: ReactNode;
   /** @deprecated Use actions. Removed in 2.0.0. */
   action?: ReactNode;
+  /** How far the card lifts off the page: none (flat, border only), sm (default), md (hover or floating), lg (highlighted). In Dark the surface gets lighter with each level. */
+  elevation?: CardElevation;
+  /** @deprecated Use elevation="lg". Removed in 2.0.0. */
   elevated?: boolean;
   /** Level of the title. Default 3. */
   headingLevel?: HeadingLevel;
 }
-export function Card({ media, meta, title, href, description, actions, action, elevated, headingLevel = 3, className, children, ...rest }: CardProps) {
+export function Card({ media, meta, title, href, description, actions, action, elevation, elevated, headingLevel = 3, className, children, ...rest }: CardProps) {
+  const level = elevation ?? (elevated ? 'lg' : 'sm');
   const H = `h${headingLevel}` as 'h3';
   const act = actions ?? action;
   return (
-    <article className={cx('rb-card', elevated && 'rb-card--elevated', href && 'rb-card--link', className)} {...rest}>
+    <article className={cx('rb-card', level !== 'sm' && 'rb-card--elevation-' + level, href && 'rb-card--link', className)} {...rest}>
       {media}
       <div className="rb-card__body">
         <div className="rb-card__text">

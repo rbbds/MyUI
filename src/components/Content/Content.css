@@ -20,8 +20,10 @@
 .rb-cell-person__primary{color:var(--table-foreground-primary);font-weight:var(--text-body-sub-text-medium-font-weight)}
 .rb-cell-person__secondary{color:var(--table-foreground-secondary)}
 
-.rb-card{display:flex;flex-direction:column;overflow:hidden;border:var(--card-border-width) solid var(--card-border);border-radius:var(--card-radius);background:var(--card-surface);box-shadow:var(--shadow-xs)}
-.rb-card--elevated{box-shadow:var(--shadow-lg)}
+.rb-card{display:flex;flex-direction:column;overflow:hidden;border:var(--card-border-width) solid var(--card-border);border-radius:var(--card-radius);background:var(--card-surface);box-shadow:var(--elevation-sm)}
+.rb-card--elevation-none{box-shadow:none}
+.rb-card--elevation-md{box-shadow:var(--elevation-md)}
+.rb-card--elevation-lg{box-shadow:var(--elevation-lg)}
 .rb-card__media{display:block;background:var(--card-media);aspect-ratio:16/9;object-fit:cover;width:100%}
 .rb-card__body{display:flex;flex-direction:column;gap:var(--card-gap);padding:var(--card-padding)}
 .rb-card__content{display:flex;flex-direction:column;gap:var(--card-content-gap)}
