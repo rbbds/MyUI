@@ -70,7 +70,20 @@ export const guides = [
         ],
       },
       {
-        heading: '7. Updates',
+        heading: '7. Design with the Figma agent',
+        paragraphs: [
+          'The MyUI library comes with guidelines: rules the Figma agent reads when it designs with MyUI. It then uses the real components, variables and text styles, instead of drawing its own.',
+        ],
+        steps: [
+          'Turn the library on in your file: Assets panel > Libraries > MyUI.',
+          'Open the agent. Click + below the prompt field, go to Libraries and check MyUI. Turning the library on in Assets is not enough: the agent only uses the libraries you check here.',
+          'Start on an empty page. The agent copies what is already on the canvas, so old drafts lead to old mistakes.',
+          'Write what you need, not how. For example: "Design a settings page for a project management app." You do not have to name MyUI or its components.',
+        ],
+        note: 'The agent keeps the MyUI name and logo, because the library is white label. In your own copy, put your logo in the components once, and the agent uses it from then on.',
+      },
+      {
+        heading: '8. Updates',
         paragraphs: [
           'Each update comes with a version number and a changelog. Read the changelog first: it says what changed and if you need to do something.',
           'Your copy does not update by itself. Open the new version on Figma Community, move it to your team and publish it.',
@@ -80,7 +93,7 @@ export const guides = [
         ],
       },
       {
-        heading: '8. Share your feedback',
+        heading: '9. Share your feedback',
         paragraphs: [
           'MyUI is free. Does it help you? Tell us how you use it in GitHub Discussions, in the category Testimonials (github.com/rbbds/MyUI). With your permission, we show your words on myui.nl.',
           'Found a bug or missing something? Open an issue on GitHub. Want to say thanks? You can sponsor the work on GitHub Sponsors. Sponsors do not get extra features or support.',
@@ -246,19 +259,26 @@ export const guides = [
         ],
       },
       {
-        heading: '5. Tools that build a whole app',
+        heading: '5. In Figma: the Figma agent',
+        paragraphs: [
+          'The MyUI library in Figma has guidelines for the Figma agent: when to use which component, and the rules for variables, text styles, states and layout. They are generated from the same docs, so Figma, code and your AI tool follow the same rules.',
+          'Check the library in the agent itself: click + below the prompt field > Libraries > MyUI. Turning it on in the Assets panel is not enough. Start on an empty page, so the agent does not copy older work on the canvas.',
+        ],
+      },
+      {
+        heading: '6. Tools that build a whole app',
         paragraphs: [
           'Some tools build an app from one prompt and have no rules file. Give them the link https://www.myui.nl/llms-full.txt in your first prompt and ask them to install @rbbds/ui. We have not tested every tool, so check the result.',
         ],
       },
       {
-        heading: '6. Your own brand',
+        heading: '7. Your own brand',
         paragraphs: [
           'The myui-brand skill sets up your brand: it reads a brand guide or moodboard and sets the --brand-* tokens, with a contrast check. In Figma it can also set the brand modes through a Figma MCP connection. You find it in node_modules/@rbbds/ui/skills/myui-brand.',
         ],
       },
       {
-        heading: '7. Check the result',
+        heading: '8. Check the result',
         steps: [
           'Search the code for hex colors (#) and px values in your own CSS. Replace them with tokens.',
           'Check that components come from @rbbds/ui and are not rebuilt.',
@@ -672,6 +692,13 @@ export const guides = [
 
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
+  {
+    version: '1.19.0',
+    items: [
+      'Library guidelines for the Figma agent: eight files with the rules of MyUI (Library > Manage guidelines). The agent uses them when MyUI is checked in its Libraries menu.',
+      'Component descriptions are now all in English (43 were in Dutch, Pagination had none). Descriptions of page parts start with when to use them, so the agent picks the component instead of drawing its own.',
+    ],
+  },
   {
     version: '1.18.0',
     items: [
