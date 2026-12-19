@@ -109,15 +109,17 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   hoverEffect?: CardHoverEffect;
   /** Hover and focus of the media of a clickable card (with href). Default none. Stops with reduced motion. */
   mediaHover?: MediaHoverEffect;
+  /** start (default) or center: centers the text and actions, for category and image cards. Keep long text left-aligned. */
+  align?: 'start' | 'center';
   /** Level of the title. Default 3. */
   headingLevel?: HeadingLevel;
 }
-export function Card({ media, meta, title, href, description, actions, action, elevation, elevated, hoverEffect = 'shadow', mediaHover = 'none', headingLevel = 3, className, children, ...rest }: CardProps) {
+export function Card({ media, meta, title, href, description, actions, action, elevation, elevated, hoverEffect = 'shadow', mediaHover = 'none', align = 'start', headingLevel = 3, className, children, ...rest }: CardProps) {
   const level = elevation ?? (elevated ? 'lg' : 'sm');
   const H = `h${headingLevel}` as 'h3';
   const act = actions ?? action;
   return (
-    <article className={cx('rb-card', level !== 'sm' && 'rb-card--elevation-' + level, href && 'rb-card--link', href && 'rb-card--hover-' + hoverEffect, href && !!media && mediaHover !== 'none' && 'rb-card--media-' + mediaHover, className)} {...rest}>
+    <article className={cx('rb-card', level !== 'sm' && 'rb-card--elevation-' + level, href && 'rb-card--link', href && 'rb-card--hover-' + hoverEffect, href && !!media && mediaHover !== 'none' && 'rb-card--media-' + mediaHover, align === 'center' && 'rb-card--center', className)} {...rest}>
       {media && href && mediaHover !== 'none' ? <div className="rb-card__media-frame">{media}</div> : media}
       <div className="rb-card__body">
         <div className="rb-card__text">

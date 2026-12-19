@@ -28,6 +28,7 @@
 
 | Prop | Type | Notes |
 | --- | --- | --- |
+| align | 'start' \| 'center' | center centers the text and actions. Default start. |
 | title | ReactNode | Required. |
 | href | string | Makes the whole card clickable through the title link. |
 | media / meta / description / actions | ReactNode | Actions stay clickable when href is set. action is deprecated. |
@@ -81,6 +82,7 @@
 | Property | Values | Notes |
 | --- | --- | --- |
 | State | Default, Hover, Focus | Hover and Focus are for a clickable card only. Hover lifts one level and underlines the title; Focus shows the focus ring with the same surface. Show action is off: a clickable card has no separate action. |
+| Align | Left, Center | Center for category and image cards with a short title. Keep long text left-aligned. |
 | Elevation | Sm, Md, Lg, None | Sm is the default. Each level is a Shadow effect style plus a light fill layer under the content, which makes the surface lighter in Dark. |
 | Show media / Show meta / Meta / Title / Supporting text / Show action | via _Card |  |
 | Content / Show content | slot / boolean | Off by default. |

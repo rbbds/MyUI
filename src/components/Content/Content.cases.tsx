@@ -39,6 +39,14 @@ export const HoverEffects: Story = {
     </div>
   ),
 };
+/** Centered: for category and image cards with a short title. Keep long text left-aligned. */
+export const Centered: Story = {
+  render: (args) => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 24 }}>
+      {['Bags', 'Mugs', 'Notebooks'].map((t) => <Card key={t} {...args} href="#" align="center" meta={undefined} title={t} description="Print your logo from 50 pieces." media={<img className="rb-card__media" src={MEDIA} alt="" />} />)}
+    </div>
+  ),
+};
 const MEDIA = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='640' height='360'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6d5dfc'/><stop offset='1' stop-color='#22c3a6'/></linearGradient></defs><rect width='640' height='360' fill='url(#g)'/><circle cx='470' cy='120' r='70' fill='#ffffff' fill-opacity='.35'/></svg>");
 
 const people = [

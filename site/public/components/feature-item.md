@@ -26,6 +26,7 @@
 
 | Prop | Type | Notes |
 | --- | --- | --- |
+| align | 'start' \| 'center' | center only works with layout vertical. Default start. |
 | title | ReactNode | Required. |
 | children | ReactNode | The text. |
 | icon | ReactNode | Usually a FeaturedIcon. |
@@ -69,6 +70,7 @@
 | Property | Values | Notes |
 | --- | --- | --- |
 | Layout | Vertical, Horizontal | Icon on top or on the left. |
+| Align | Left, Center | Center only with Layout Vertical, for a row under a centered section header. |
 | Style | Plain, Card | Card puts the item in a frame. |
 | Show icon / number / text / link | boolean | Number replaces the icon for steps. |
 

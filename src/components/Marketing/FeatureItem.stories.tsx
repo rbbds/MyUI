@@ -31,6 +31,11 @@ export const Cards: Story = {
   render: () => <FeatureGrid aria-label="Features">{items.map(([i, t, x]) => <FeatureItem key={t} variant="card" icon={<FeaturedIcon icon={i} />} title={t}><p>{x}</p></FeatureItem>)}</FeatureGrid>,
 };
 
+/** Centered, for a row of three or four features under a centered section header. */
+export const Centered: Story = {
+  render: () => <FeatureGrid aria-label="Features">{items.slice(0, 3).map(([i, t, x]) => <FeatureItem key={t} align="center" icon={<FeaturedIcon icon={i} />} title={t}><p>{x}</p></FeatureItem>)}</FeatureGrid>,
+};
+
 /** Icon on the left, with a link. */
 export const Horizontal: Story = {
   render: () => <FeatureGrid columns={2} aria-label="Features">{items.slice(0, 4).map(([i, t, x]) => <FeatureItem key={t} layout="horizontal" icon={<FeaturedIcon icon={i} />} title={t} action={<LinkButton href="#" hierarchy="link">Learn more</LinkButton>}><p>{x}</p></FeatureItem>)}</FeatureGrid>,

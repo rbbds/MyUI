@@ -52,6 +52,9 @@
 .rb-card--media-dim:hover .rb-card__media-frame>*,.rb-card--media-dim:has(a:focus-visible) .rb-card__media-frame>*{filter:brightness(var(--media-hover-dim))}
 .rb-card__text p{margin:0}
 .rb-card__body>.rb-button{align-self:flex-start}
+.rb-card--center .rb-card__body{align-items:center;text-align:center}
+.rb-card--center .rb-card__text{align-items:center}
+.rb-card--center .rb-card__body>.rb-button{align-self:center}
 .rb-card__description{color:var(--card-foreground-text);font-family:var(--text-body-paragraph-font-family);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
 
 .rb-accordion{display:flex;flex-direction:column;gap:var(--accordion-item-gap);border-top:var(--accordion-border-width) solid var(--accordion-border)}

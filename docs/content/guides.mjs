@@ -724,6 +724,7 @@ export const figmaChangelog = [
       'Every variant where the choice matters now says when to choose it (Selected variant > Description). Every component links to its Storybook docs page.',
       'Cart item: slots Status, Details and Extra actions, texts Meta and Price note, each with a Show boolean (off by default). For a configured product.',
       'Product card: Description under the title and a second badge. Price shows "From", "per piece" and "excl. VAT" through the nested _Price (base).',
+      'Card and Feature item: new variant property Align (Left, Center).',
     ],
   },
   {
