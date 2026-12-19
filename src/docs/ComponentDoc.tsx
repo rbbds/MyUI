@@ -72,7 +72,7 @@ export function DocHeader({ doc }: { doc: DocData }) {
     <>
       <h1>{doc.name}</h1>
       <p style={{ fontSize: 18 }}>{doc.summary}</p>
-      <p style={{ fontSize: 13, opacity: 0.8 }}>
+      <p style={{ fontSize: 13 }}>
         React: <code>{`<${doc.react}>`}</code> · Figma:{' '}
         <a href={`${FIGMA_FILE}?node-id=${node}`} target="_blank" rel="noreferrer">
           {doc.page} / {doc.name}
