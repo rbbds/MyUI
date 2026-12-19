@@ -10,7 +10,7 @@ const LIMIT = 180_000; // Figma allows 200 kB; keep room.
 // Lines about code (ARIA, keyboard handling, props, tokens) do not help someone who designs a screen.
 const CODE = /aria-|role=|<[a-z]|`|--[a-z]|\b(Enter|Escape|Esc|Tab|Space|Arrow|Home|End)\b|keyboard|screen reader|read out|announce|focus (moves|returns|trap|stays)|\bprops?\b|\bonc[a-z]+|href|React|callback|DOM|label(led)?by|tabindex|native (input|button|element)/i;
 // Sentences for the maintainer of the library or about code: cut them out of a text, keep the rest.
-const MAINTAINER = /base component|\(_[A-Z]|Same base|tokens? are|\bIn (code|React)\b|<[a-z]/;
+const MAINTAINER = /base component|variants follow|is the opposite|\(_[A-Z]|Same base|tokens? are|\bIn (code|React)\b|<[a-z]/;
 const clean = (text) => text.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((s) => !MAINTAINER.test(s)).join(' ');
 const cleanAll = (lines) => (lines ?? []).map(clean).filter(Boolean);
 const design = (lines) => (lines ?? []).filter((l) => !CODE.test(l));

@@ -4,7 +4,7 @@ One line per component. Details are in the components-*.md files.
 
 ## Buttons, form inputs and selection controls
 
-- Button: Starts an action: send a form, confirm a choice or go to the next step. Change spacing, radius or typography there, and all 75 variants follow.
+- Button: Starts an action: send a form, confirm a choice or go to the next step.
 - Button destructive: Red variant of Button for actions that delete data or that you cannot undo.
 - Button icon: Square button with only an icon, for compact actions like close, edit or more options. Has no Link hierarchy.
 - Button group: Row of joined buttons where one is active, like a period choice (Day, Week, Month). Also called a segmented control or toggle button group. Built from Button group items.

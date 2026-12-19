@@ -4,14 +4,14 @@ Rules per component. Component names are the names in the Assets panel.
 
 ## Button
 
-Starts an action: send a form, confirm a choice or go to the next step. Change spacing, radius or typography there, and all 75 variants follow.
+Starts an action: send a form, confirm a choice or go to the next step.
 
 Use for
 - For actions that do something on the current page or in the system.
 - Choose Hierarchy by importance, and Size by space and density.
 
 Do not use for
-- Going to another page: use a link. Hierarchy=Link is the opposite: a button that looks like a link.
+- Going to another page: use a link.
 - Actions you cannot undo, like delete: use Button destructive.
 - On/off settings that stay on: use Toggle.
 
