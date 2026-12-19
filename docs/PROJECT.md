@@ -135,6 +135,7 @@ scripts/
   docs/build-figma-payload.mjs docs naar Figma-script (npm run docs:figma)
   docs/figma-builder.js        bouwt de Docs-frames in Figma
   docs/build-llms.mjs          llms.txt op de site, llms-full.txt en een .md per component (onderdeel van docs:build)
+  docs/build-figma-guidelines.mjs  docs/figma-guidelines/*.md: de guidelines van de Figma-library voor de Figma-agent (onderdeel van docs:build; regels in docs/content/figma-guidelines.mjs; uploaden bij elke release, max 200 kB)
   build-mcp-data.mjs           packages/mcp/data.json voor de MCP-server (npm run mcp:build)
   check-mcp-version.mjs        @rbbds/ui en @rbbds/mcp hebben dezelfde versie
 src/templates/configurator/

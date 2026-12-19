@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- **Figma library guidelines**: `npm run docs:build` now also writes `docs/figma-guidelines/*.md` (8 files, 128 kB): the rules the Figma agent reads when it designs with the MyUI library. `myui-rules.md` (hand-written in `docs/content/figma-guidelines.mjs`), `choosing-components.md` and one file per group of components, generated from the component docs without the lines about code. Upload them in Figma with Library > Manage guidelines. CI fails when they are out of date.
+
 ## 1.18.0 (19 December 2026)
 
 ### Added
