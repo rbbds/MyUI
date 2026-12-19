@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- Test: the Text focus test waits for the page before it presses Tab, so it no longer fails now and then in CI.
+
 ### Added
 - **Cart item for a configured product.** New optional props: `status` (StockIndicator or Badge under the title), `meta` (one line, like a delivery date), `children` (the specs), `actions` (like Edit, also when `readOnly`) and `priceNote` (like the price per piece). Below 480px the details collapse behind a Details button (`detailsCollapsible`, default true; label `labels.details`, Dutch in `nl-NL`). Without these props the row renders exactly as before. New token `--cart-item-price-gap`. Figma: slots Status, Details and Extra actions, texts Meta and Price note, each with a Show boolean (off by default), and an example of a configured product. Story: Cart item / Configured product.
 - **Figma: when to choose a variant.** 750 of the 770 variants in 80 component sets have a description in Figma (Selected variant) that says when to choose that option: Hierarchy, Size, Color, Type, Layout, Breakpoint and the field states Error, Success and Read-only. Interaction states such as Hover and Focus get no text. Source: `docs/content/figma-variants.mjs`; `npm run docs:figma-variants` writes the script for Figma. Every component set also links to its Storybook docs page (Link to documentation).
