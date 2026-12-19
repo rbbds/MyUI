@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Heart, Search } from 'lucide-react';
 import { Badge } from '../Display/Display';
+import { Text } from '../Content/Text';
 import { Button, ButtonIcon } from '../Button/Button';
 import { Select } from '../Form/Select';
 import { RangeSlider } from '../Form/RangeSlider';
@@ -143,6 +144,33 @@ const cartLines = [
   { id: 'sweater', title: products[0].title, image: { src: products[0].image }, options: ['Color: blue', 'Size: M'], price: 79.95, compareAt: 99.95, quantity: 1 },
   { id: 'mok', title: products[1].title, image: { src: products[1].image }, options: ['Color: terracotta'], price: 14.5, quantity: 2 },
 ];
+/** A configured product: status, delivery date, the chosen specs, an Edit action and the price per piece. Below 480px the details collapse behind a Details button. */
+export const ConfiguredProduct: Story = {
+  render: () => {
+    const [qty, setQty] = useState(100);
+    const specs = (
+      <>
+        <Text variant="caption-regular">Print method: screen print, 1 colour</Text>
+        <Text variant="caption-regular">Position: front, centred</Text>
+        <Text variant="caption-regular">Logo: northwind-logo.svg</Text>
+      </>
+    );
+    return (
+      <div style={{ display: 'grid', gap: 32, maxWidth: 640 }}>
+        <CartItem title="Tote bag with logo" href="#" options={['Natural', '100 pieces']} price={2.45} quantity={qty} minQuantity={50} quantityStep={50} maxQuantity={5000}
+          onQuantityChange={setQty} onRemove={() => {}} status={<StockIndicator status="in-stock" />} meta="Delivered Thursday 9 January"
+          actions={<Button hierarchy="link" size="sm">Edit</Button>} priceNote="€2.45 per piece">
+          {specs}
+        </CartItem>
+        <CartItem title="Tote bag with logo" options={['Natural', '100 pieces']} price={2.45} quantity={100} readOnly status={<Badge color="warning">Proof needed</Badge>}
+          meta="Delivered Thursday 9 January" actions={<Button hierarchy="link" size="sm">Edit</Button>} priceNote="€2.45 per piece">
+          {specs}
+        </CartItem>
+      </div>
+    );
+  },
+};
+
 export const CartItems: Story = {
   render: () => {
     const [lines, setLines] = useState(cartLines);

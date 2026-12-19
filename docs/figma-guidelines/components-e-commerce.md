@@ -424,21 +424,38 @@ Product row in the cart, the Mini cart and the order summary. The price is unit 
 
 Use for
 - Cart page (md), Mini cart (sm), checkout summary (sm, read-only).
+- A configured product: show the chosen specs, the delivery date and a way back to the configurator (Edit).
+
+Do not use for
+- A full order overview with addresses and payment: use Description list and Cart summary.
 
 Properties
 - Size: md, sm
 - Mode: Editable, Read-only
 - Title, Options, Quantity text: text
+- Status / Show status: slot / boolean. A Stock indicator or Badge under the title.
+- Meta / Show meta: text / boolean. One line, like a delivery date.
+- Details / Show details: slot / boolean. The specs, like a Description list or Caption lines.
+- Extra actions / Show extra actions: slot / boolean. For example a Button link "Edit". Also visible in Read-only.
+- Price note / Show price note: text / boolean. For example the price per piece.
 
 States and behaviour
+- Without status, meta, details, actions and priceNote the row looks and renders exactly as before.
 - Changing the quantity works straight away, and so does removing. After removing you can show a Toast with "Undo".
 - A typed quantity below the minimum or outside the order unit is corrected. The message sits below the stepper and the remove button, which stay in place.
+
+Text and content
+- Meta: one short line. Price note: "€2.45 per piece".
+
+Do
+- Show the specs a buyer needs to check before paying, and an Edit action that opens the configurator with the same choices.
 
 Don't
 - Remove without a visible confirmation or a way to undo.
 
 Accessibility
 - Remove button: "Remove {title}". Quantity field: "Quantity {title}".
+- Status says it in text, not only with a color.
 
 Related: Cart summary, Mini cart
 

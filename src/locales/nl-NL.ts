@@ -36,7 +36,7 @@ export const nlNL: CompleteLocale = {
       lowestPrice: 'Je hebt de laagste stukprijs',
     },
     stock: { 'in-stock': 'Op voorraad', low: 'Bijna uitverkocht', out: 'Uitverkocht', preorder: 'Pre-order' },
-    cartItem: { quantity: (quantity) => `Aantal: ${quantity}`, quantityOf: (title) => `Aantal ${title}`, remove: (title) => `Verwijder ${title}` },
+    cartItem: { quantity: (quantity) => `Aantal: ${quantity}`, quantityOf: (title) => `Aantal ${title}`, remove: (title) => `Verwijder ${title}`, details: 'Details' },
     cartSummary: { subtotal: 'Subtotaal', total: 'Totaal' },
     actionBar: { region: 'Totaal en actie', ready: 'Totaal excl. btw', incomplete: 'Indicatief totaal', calculating: 'Berekenen…', unavailable: 'Geen prijs voor deze combinatie' },
     priceBreakdown: { title: 'Prijs', calculating: 'Prijs wordt berekend…', indicative: 'Indicatieve prijs', final: 'Definitieve prijs', unavailable: 'Geen prijs voor deze combinatie', perPiece: 'Per stuk', total: 'Totaal excl. btw', totalSecondary: (amount) => `${amount} incl. btw`, announce: (status, total) => (total ? `${status}: ${total}` : status) },

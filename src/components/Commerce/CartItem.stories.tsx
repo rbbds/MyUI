@@ -3,3 +3,4 @@ import meta, * as S from './Commerce.cases';
 
 export default { ...meta, title: 'E-commerce/Cart item' } as typeof meta;
 export const CartItems = S.CartItems;
+export const ConfiguredProduct = S.ConfiguredProduct;

@@ -1365,6 +1365,7 @@
 --cart-item-main-gap:var(--spacing-3);
 --cart-item-media-radius:var(--border-radius-containers-sm);
 --cart-item-media-size:var(--size-cart-item-media);
+--cart-item-price-gap:var(--spacing-0-5);
 --cart-item-text-gap:var(--spacing-1);
 --cart-summary-border:var(--color-border-secondary);
 --cart-summary-border-width:var(--border-width-containers-default);
