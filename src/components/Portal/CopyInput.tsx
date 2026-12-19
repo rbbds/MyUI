@@ -28,7 +28,7 @@ export interface CopyInputLabels {
 export const DEFAULT_COPY_INPUT_LABELS: CopyInputLabels = { copy: 'Copy', copied: 'Copied', copiedMessage: 'Copied to the clipboard.' };
 
 /** Read-only value with a copy button, e.g. an account ID or an API key. */
-export function CopyInput({ label, hideLabel, hint, error, size = 'md', value, labels, copyLabel, copiedLabel, copiedMessage, id, className }: CopyInputProps) {
+export function CopyInput({ label, hideLabel, hint, error, success, orientation, size = 'md', value, labels, copyLabel, copiedLabel, copiedMessage, id, className }: CopyInputProps) {
   const l = useLabels('copyInput', DEFAULT_COPY_INPUT_LABELS, labels, { copy: copyLabel, copied: copiedLabel, copiedMessage });
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -41,7 +41,7 @@ export function CopyInput({ label, hideLabel, hint, error, size = 'md', value, l
     timer.current = window.setTimeout(() => setCopied(false), 2000);
   };
   return (
-    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} className={cx('rb-copy', className)}>
+    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} success={success} orientation={orientation} className={cx('rb-copy', className)}>
       {({ id: fieldId, describedBy }) => (
         <div className="rb-copy__row">
           <div className={cx('rb-control', `rb-control--${size}`)}>

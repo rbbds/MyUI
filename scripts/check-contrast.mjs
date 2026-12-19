@@ -68,6 +68,8 @@ const PAIRS = [
   ...['pricing-card-foreground-name', 'pricing-card-foreground-description', 'pricing-card-foreground-feature', 'pricing-card-foreground-period', 'pricing-card-foreground-price', 'pricing-card-foreground-list-title'].map((fg) => [fg, 'pricing-card-surface+effect-elevation-overlay-lg', TEXT]),
   // Shader backgrounds only mix these four colors, so text that is readable on each of them is readable on the shader (4.5:1).
   ...['color-foreground-primary', 'color-foreground-secondary', 'button-link-foreground-default'].flatMap((fg) => [1, 2, 3, 4].map((n) => [fg, `shader-color-${n}`, TEXT])),
+  // Field: the success message on the page and the value of a read-only field, 4.5:1. The success border 3:1.
+  ...SURFACES.flatMap((bg) => [['input-foreground-success', bg, TEXT], ['input-foreground-value', `${bg}+input-surface-readonly`, TEXT], ['input-border-success', bg]]),
 ];
 
 const { values } = readTokens();

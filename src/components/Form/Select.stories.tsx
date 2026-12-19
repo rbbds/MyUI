@@ -4,6 +4,7 @@ import meta, * as S from './Form.cases';
 export default { ...meta, title: 'Form inputs/Select' } as typeof meta;
 export const SelectField = S.SelectField;
 export const SelectError = S.SelectError;
+export const SelectSuccess = S.SelectSuccess;
 
 /* Flag in the leading slot: same as Figma (Select › Icon leading on, Leading icon swapped to Flag/XX).
    A native select cannot show images inside the options, so only the chosen country shows a flag.

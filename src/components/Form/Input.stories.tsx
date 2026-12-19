@@ -10,3 +10,7 @@ export const ErrorEmpty = S.ErrorEmpty;
 export const Disabled = S.Disabled;
 export const Required = S.Required;
 export const WithHelp = S.WithHelp;
+export const WithSuccess = S.WithSuccess;
+export const ReadOnly = S.ReadOnly;
+export const Horizontal = S.Horizontal;
+export const CheckOnServer = S.CheckOnServer;

@@ -715,6 +715,13 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.20.0',
+    items: [
+      'Form fields: new state Success (Input, Select, Textarea, Multi-select) and Read-only (Input, Textarea). Password input and Copy input get them through their Input.',
+      'Form fields: Orientation on the base of each field (Vertical, Horizontal). Horizontal puts the label to the left, 200px wide. Select the nested base in an instance to change it.',
+    ],
+  },
+  {
     version: '1.19.0',
     items: [
       'Library guidelines for the Figma agent: eight files with the rules of MyUI (Library > Manage guidelines). The agent uses them when MyUI is checked in its Libraries menu.',

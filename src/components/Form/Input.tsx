@@ -1,5 +1,5 @@
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react';
-import { CircleAlert, CircleHelp } from 'lucide-react';
+import { CircleAlert, CircleCheck, CircleHelp } from 'lucide-react';
 import { cx } from '../../utils/cx';
 import { useLabels } from '../../utils/locale';
 import { Tooltip } from '../Display/Display';
@@ -23,19 +23,20 @@ export interface InputLabels {
 export const DEFAULT_INPUT_LABELS: InputLabels = { help: 'More information' };
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { label, hideLabel, hint, error, required, size = 'md', iconLeading, prefix, suffix, help, labels, disabled, className, id, 'aria-describedby': describedByProp, ...rest },
+  { label, hideLabel, hint, error, success, orientation, required, size = 'md', iconLeading, prefix, suffix, help, labels, disabled, className, id, 'aria-describedby': describedByProp, ...rest },
   ref,
 ) {
   const l = useLabels('input', DEFAULT_INPUT_LABELS, labels);
   return (
-    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} disabled={disabled} className={className}>
-      {({ id, describedBy, invalid }) => (
-        <div className={cx('rb-control', `rb-control--${size}`, invalid && 'rb-control--error', disabled && 'rb-control--disabled')}>
+    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} success={success} orientation={orientation} required={required} disabled={disabled} readOnly={rest.readOnly} className={className}>
+      {({ id, describedBy, invalid, success }) => (
+        <div className={cx('rb-control', `rb-control--${size}`, invalid && 'rb-control--error', !!success && !invalid && 'rb-control--success', disabled && 'rb-control--disabled', rest.readOnly && !disabled && 'rb-control--readonly')}>
           {iconLeading && <span className="rb-control__icon" aria-hidden="true">{iconLeading}</span>}
           {prefix && <span id={`${id}-prefix`} className="rb-control__addon">{prefix}</span>}
           <input ref={ref} id={id} className="rb-control__input" disabled={disabled} required={required} aria-invalid={invalid || undefined} aria-describedby={[prefix && `${id}-prefix`, suffix && `${id}-suffix`, describedBy, describedByProp].filter(Boolean).join(' ') || undefined} {...rest} />
           {suffix && <span id={`${id}-suffix`} className="rb-control__addon">{suffix}</span>}
           {invalid && <span className="rb-control__status" aria-hidden="true"><CircleAlert /></span>}
+          {success && !invalid && <span className="rb-control__status rb-control__status--success" aria-hidden="true"><CircleCheck /></span>}
           {help && (
             <Tooltip title={help}>
               <button type="button" className="rb-control__trigger rb-control__help" aria-label={l.help} disabled={disabled}><CircleHelp aria-hidden="true" /></button>

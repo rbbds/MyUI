@@ -12,6 +12,11 @@ import { MetricCard } from '../../src/components/Portal/MetricCard';
 import { ProductGallery } from '../../src/components/Commerce/Product';
 import { useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
+
+function FieldLive() {
+  const [ok, setOk] = useState(false);
+  return <div style={{ width: 360 }}><Input id="live" label="Discount code" hint="Try it." success={ok ? 'Code applied.' : undefined} defaultValue="WELCOME10" /><button id="check" onClick={() => setOk(true)}>Check</button></div>;
+}
 import '../../src/styles/index.css';
 import { AddToCart, Skeleton, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing, VariantPicker } from '../../src';
 import { Info } from 'lucide-react';
@@ -225,6 +230,16 @@ const scenarios: Record<string, ReactNode> = {
   'card-elevation': <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 200px)', gap: 16 }}>{(['none', 'sm', 'md', 'lg'] as const).map((k) => <Card key={k} id={'c-' + k} title={k} elevation={k} />)}<Card id="c-old" title="old" elevated /></div>,
   'card-hover': <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 220px)', gap: 24, padding: 24 }}>{(['shadow', 'lift', 'none'] as const).map((h) => <Card key={h} id={'h-' + h} title={h} href="#" hoverEffect={h} />)}<Card id="h-zoom" title="zoom" href="#" mediaHover="zoom" media={<img className="rb-card__media" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'/%3E" />} /><Card id="h-static" title="static" /></div>,
   'shader-none': <div data-motion="none"><ShaderBackground style={{ height: 200 }}><p>Still</p></ShaderBackground><ShaderImage alt="A pattern" style={{ width: 320, height: 200 }} src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%236d5dfc'/%3E%3C/svg%3E" /></div>,
+  'field-states': (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <div id="wide" style={{ width: 720 }}><Input id="h" orientation="horizontal" label="Company name" defaultValue="Northwind" /></div>
+      <div id="narrow" style={{ width: 400 }}><Input id="hn" orientation="horizontal" label="Company name" defaultValue="Northwind" /></div>
+      <div style={{ width: 360 }}><Input id="ok" label="VAT number" hint="We check it." success="VAT number checked." defaultValue="NL123456789B01" /></div>
+      <div style={{ width: 360 }}><Input id="both" label="Code" success="Applied." error="Not valid." defaultValue="X" /></div>
+      <div style={{ width: 360 }}><Input id="ro" label="Customer number" required readOnly defaultValue="100482" /></div>
+      <FieldLive />
+    </div>
+  ),
   'shader-hero': <Hero id="hero" titleId="hh" title="Hero title" actions={<button>Hero action</button>} background={<ShaderBackground />} />,
   'shader': <div><ShaderBackground id="bg" style={{ height: 320, padding: 32 }}><h1 className="rb-text-h2">Text on a shader</h1><button>Click me</button></ShaderBackground><ShaderImage id="img" alt="A pattern" style={{ width: 320, height: 200 }} src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%236d5dfc'/%3E%3Ccircle cx='160' cy='100' r='60' fill='%23fff'/%3E%3C/svg%3E" /></div>,
   'motion': <div><div id="full"><Toggle label="Full" /></div><div id="reduced" data-motion="reduced"><Toggle label="Reduced" /><Skeleton width={120} height={16} /></div><div id="none" data-motion="none"><Toggle label="None" /><Spinner label="Busy" /></div></div>,

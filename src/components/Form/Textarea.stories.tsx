@@ -3,3 +3,4 @@ import meta, * as S from './Form.cases';
 
 export default { ...meta, title: 'Form inputs/Textarea' } as typeof meta;
 export const TextareaField = S.TextareaField;
+export const TextareaReadOnly = S.TextareaReadOnly;

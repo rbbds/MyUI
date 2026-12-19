@@ -21,20 +21,30 @@
   "figmaProps": [
     [
       "State",
-      "Placeholder, Filled, Focus, Error, Disabled",
+      "Placeholder, Filled, Focus, Error, Disabled, Success, Read-only",
       "One size."
     ],
     [
-      "Label, hint, error",
+      "Label, hint, error, success",
       "via _Textarea",
+      ""
+    ],
+    [
+      "Orientation (on _Textarea (base))",
+      "Vertical, Horizontal",
       ""
     ]
   ],
   "reactProps": [
     [
-      "label, hint, error, required",
+      "label, hint, error, success, orientation, required",
       "",
       "Same as Input. No size prop."
+    ],
+    [
+      "readOnly",
+      "boolean",
+      "Same as Input."
     ],
     [
       "rows / maxLength",

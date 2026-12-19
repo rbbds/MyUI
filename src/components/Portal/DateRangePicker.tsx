@@ -72,7 +72,7 @@ const days = (r: DateRange) => (r.start && r.end ? Math.round((day(r.end).getTim
 
 /** Pick a period: quick picks, two months side by side, confirm with Apply. */
 export function DateRangePicker({
-  label, hideLabel, hint, error, required, size = 'md', value, defaultValue = { start: null, end: null }, onValueChange, onChange,
+  label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = { start: null, end: null }, onValueChange, onChange,
   presets: presetsProp, min, max, disabled, id, placeholder: placeholderProp, locale: localeProp,
   dialogLabel, labels, className,
 }: DateRangePickerProps) {
@@ -135,10 +135,10 @@ export function DateRangePicker({
   const common = { rangeStart: shown.start, rangeEnd: shown.end, onValueChange: pick, onDayHover: setHover, min, max, locale, className: 'rb-calendar--plain', views: ['day' as const] };
 
   return (
-    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} disabled={disabled} className={cx('rb-daterange', className)}>
+    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} success={success} orientation={orientation} required={required} disabled={disabled} className={cx('rb-daterange', className)}>
       {({ id: fieldId, labelId, describedBy, invalid }) => (
         <div ref={root} className="rb-daterange__anchor">
-          <div ref={control} className={cx('rb-control', `rb-control--${size}`, invalid && 'rb-control--error', disabled && 'rb-control--disabled')}>
+          <div ref={control} className={cx('rb-control', `rb-control--${size}`, invalid && 'rb-control--error', !!success && !invalid && 'rb-control--success', disabled && 'rb-control--disabled')}>
             <CalendarIcon aria-hidden="true" className="rb-daterange__icon" />
             <button
               ref={trigger}

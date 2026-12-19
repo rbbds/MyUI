@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- **Form fields: success, read-only and label left.** Every field built on Field (Input, Select, Textarea, Combobox, Multi-select, Date picker, Date range picker, Password input, Copy input, Verification code) has two new props. `success` shows a message after a check the user cannot see (a discount code, a VAT number). It replaces the hint, has `role="status"` so screen readers announce it, and `error` wins. Fields without `success` render exactly as before. Input also shows a check icon. `orientation="horizontal"` puts the label to the left, 200px wide, on the same text line as the value; when the form is narrower than 600px, the label goes back on top (container query). `readOnly` on Input and Textarea now has its own style: no border, fill or shadow, the padding stays so values line up with editable fields, and the required mark is hidden. New tokens: `--input-border-success`, `--input-foreground-success`, `--input-success-icon-size`, `--input-surface-readonly`, `--input-border-readonly`, `--field-horizontal-label-width`, `--field-horizontal-gap`. Figma: states Success (Input, Select, Textarea, Multi-select) and Read-only (Input, Textarea), and Orientation on the base of each field. Stories: Input / WithSuccess, CheckOnServer, ReadOnly, Horizontal; Select / SelectSuccess; Textarea / TextareaReadOnly.
+
 ## 1.19.0 (19 December 2026)
 
 ### Added

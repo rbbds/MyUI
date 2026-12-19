@@ -1,9 +1,14 @@
 .rb-field{display:flex;flex-direction:column;gap:var(--input-field-gap);width:100%}
 .rb-field__label{color:var(--input-foreground-label);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
 .rb-field__required{color:var(--input-required-foreground);margin-left:var(--input-required-gap)}
-.rb-field__hint,.rb-field__error{margin:0;font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height);font-weight:var(--text-body-sub-text-font-weight)}
+.rb-field__hint,.rb-field__error,.rb-field__success{margin:0;font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height);font-weight:var(--text-body-sub-text-font-weight)}
 .rb-field__hint{color:var(--input-foreground-hint)}
 .rb-field__error{color:var(--input-foreground-error)}
+.rb-field__success{color:var(--input-foreground-success)}
+/* Label to the left. The field is its own container, so the layout follows the width of the form, not the screen. */
+.rb-field--horizontal{container-type:inline-size}
+.rb-field__row,.rb-field__body{display:flex;flex-direction:column;gap:var(--input-field-gap);min-width:0}
+@container (min-width:600px){.rb-field__row{display:grid;grid-template-columns:var(--field-horizontal-label-width) minmax(0,1fr);column-gap:var(--field-horizontal-gap);align-items:baseline}}
 
 .rb-control{display:flex;align-items:center;gap:var(--input-gap);padding:calc(var(--input-md-padding-vertical) - var(--input-border-width)) calc(var(--input-md-padding-horizontal) - var(--input-border-width));background:var(--input-surface-default);border:var(--input-border-width) solid var(--input-border-default);border-radius:var(--input-radius);box-shadow:var(--shadow-xs);color:var(--input-foreground-value);transition:border-color var(--motion-duration-base) var(--motion-easing-standard),box-shadow var(--motion-duration-base) var(--motion-easing-standard);cursor:text}
 .rb-control:hover{border-color:var(--input-border-hover)}
@@ -13,11 +18,16 @@
 .rb-control--error,.rb-control--error:hover{border-color:var(--input-border-error)}
 .rb-control--error:focus-within:not(:has(.rb-control__clear:focus-visible,.rb-control__trigger:focus-visible)){border-color:var(--input-border-error);box-shadow:var(--focus-ring-error)}
 .rb-control--disabled,.rb-control--disabled:hover{background:var(--input-surface-disabled);border-color:var(--input-border-disabled);box-shadow:none;cursor:not-allowed}
+.rb-control--success:not(:focus-within),.rb-control--success:not(:focus-within):hover{border-color:var(--input-border-success)}
+/* Read-only: no border, fill or shadow; the padding stays so values line up with editable fields. */
+.rb-control--readonly,.rb-control--readonly:hover{background:var(--input-surface-readonly);border-color:var(--input-border-readonly);box-shadow:none}
 .rb-control__icon{display:inline-flex;color:var(--input-foreground-icon);flex-shrink:0}
 .rb-control__icon svg{width:var(--input-leading-icon-size);height:var(--input-leading-icon-size)}
 .rb-control__addon{flex-shrink:0;color:var(--input-addon-foreground);font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height);white-space:nowrap;user-select:none}
 .rb-control__status{display:inline-flex;color:var(--input-foreground-error)}
+.rb-control__status--success{color:var(--input-foreground-success)}
 .rb-control__status svg{width:var(--input-error-icon-size);height:var(--input-error-icon-size)}
+.rb-control__status--success svg{width:var(--input-success-icon-size);height:var(--input-success-icon-size)}
 .rb-control__input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0;margin:0;color:inherit;font-family:var(--text-body-paragraph-font-family);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height);font-weight:var(--text-body-paragraph-font-weight)}
 .rb-control--sm .rb-control__input{font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height)}
 .rb-control__input::placeholder{color:var(--input-foreground-placeholder);opacity:1}

@@ -27,7 +27,7 @@ export interface VerificationCodeProps extends Omit<FieldBaseProps, 'size'> {
  * One-time code (2FA, e-mail check). One real input with autocomplete="one-time-code",
  * shown as boxes. Typing, pasting and SMS autofill all work.
  */
-export function VerificationCode({ label, hideLabel, hint, error, required, length = 6, value, defaultValue = '', onValueChange, onChange, onComplete, disabled, id, name, autoFocus, grouped, className }: VerificationCodeProps) {
+export function VerificationCode({ label, hideLabel, hint, error, success, orientation, required, length = 6, value, defaultValue = '', onValueChange, onChange, onComplete, disabled, id, name, autoFocus, grouped, className }: VerificationCodeProps) {
   const [v, setValue] = useControlled(value, defaultValue, (x) => { onValueChange?.(x); onChange?.(x); });
   const [focused, setFocused] = useState(false);
   const split = (grouped ?? length === 6) && length % 2 === 0 ? length / 2 : 0;
@@ -40,7 +40,7 @@ export function VerificationCode({ label, hideLabel, hint, error, required, leng
     if (next.length === length) onComplete?.(next);
   };
   return (
-    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} required={required} disabled={disabled} className={cx('rb-code', className)}>
+    <Field id={id} label={label} hideLabel={hideLabel} hint={hint} error={error} success={success} orientation={orientation} required={required} disabled={disabled} className={cx('rb-code', className)}>
       {({ id: fieldId, describedBy, invalid }) => (
         <div className={cx('rb-code__boxes', invalid && 'is-invalid', disabled && 'is-disabled')}>
           <input
