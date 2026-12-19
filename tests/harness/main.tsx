@@ -222,6 +222,7 @@ const scenarios: Record<string, ReactNode> = {
   'configurator-logo-first': <ProductConfigurator product={toteLogoFirst} delay={50} />,
   'configurator-slow': <ProductConfigurator product={tote} delay={1500} initial={{ values: { colour: 'navy', print: '2', sides: 'single', quantity: 250, logo: 'logo-blue.svg' }, open: [] }} />,
   'card-elevation': <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 200px)', gap: 16 }}>{(['none', 'sm', 'md', 'lg'] as const).map((k) => <Card key={k} id={'c-' + k} title={k} elevation={k} />)}<Card id="c-old" title="old" elevated /></div>,
+  'card-hover': <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 220px)', gap: 24, padding: 24 }}>{(['shadow', 'lift', 'none'] as const).map((h) => <Card key={h} id={'h-' + h} title={h} href="#" hoverEffect={h} />)}<Card id="h-zoom" title="zoom" href="#" mediaHover="zoom" media={<img className="rb-card__media" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'/%3E" />} /><Card id="h-static" title="static" /></div>,
   'motion': <div><div id="full"><Toggle label="Full" /></div><div id="reduced" data-motion="reduced"><Toggle label="Reduced" /><Skeleton width={120} height={16} /></div><div id="none" data-motion="none"><Toggle label="None" /><Spinner label="Busy" /></div></div>,
   'media-tile': <MediaTileCase />,
   'price-breakdown': <PriceBreakdownCase />,

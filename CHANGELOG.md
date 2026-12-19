@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- **Hover effects** on Card (with `href`) and Product card: `hoverEffect="shadow | lift | none"` (default `shadow`: one elevation level up) and `mediaHover="none | zoom | dim"` (default `none`). New tokens `--motion-scale-media`, `--media-hover-dim` and `--focus-ring-elevated-sm|md|lg`. Figma: Card axis State (Default, Hover, Focus). Lift, zoom and dim only exist in code; the guide Motion and effects has a section Hover and focus.
 - **Elevation**: `elevation="none | sm | md | lg"` on Card (default `sm`, as before). New tokens `--elevation-sm|md|lg`: a shadow plus a light layer under the content (`--effect-elevation-overlay-*`), transparent in Light and 5, 8 and 10% white in Dark, so a lifted surface stays visible on a dark page. Figma: Card axis Elevation (Sm, Md, Lg, None), overlay tokens in `↳ theme` and `↳ mapped`, primitive `alpha/white-8`. The guide Motion and effects explains the levels.
 - **Motion tokens** (`src/styles/motion.css`, part of `tokens.css` and `tokens.json`): `--motion-duration-fast|base|moderate|slow`, the same four as `--motion-duration-move-*` for anything that moves, grows or turns, `--motion-easing-standard|enter|exit` and `--motion-distance-sm|md`. Kept in code: Figma cannot bind a duration or an easing.
 - **`data-motion="full | reduced | none"`** on the root or on a part of the page. `reduced` stops movement and keeps the short transitions of color, border, shadow and opacity; `none` stops everything. The system setting "reduce motion" still wins.
@@ -11,6 +12,8 @@
 - **Variant picker**: `hideLabel` hides the label visually when a heading right above already names the group, for example the title of a step. The group keeps its name for screen readers and an `aside` stays visible. Figma: `Show label` on the base.
 
 ### Changed
+- **Clickable Card** now reacts to hover: one elevation level up and the title is underlined (before: no hover feedback). Focus shows the same surface and underline as hover, plus the focus ring, on Card and Product card (before: only the ring).
+- **Reduce motion** from the system now also sets `--motion-distance-*` to 0 and `--motion-scale-media` to 1, so nothing moves or grows.
 - **Card**: the Figma axis Type (Default, Elevated) is now Elevation (Sm, Md, Lg, None). Existing instances keep their look. `elevated` still works as `elevation="lg"` and is deprecated (removed in 2.0.0).
 - **In Dark, lifted surfaces are lighter**: Card (all levels except none), Product card on hover and the featured Pricing card. Light is unchanged.
 - **Transitions use the motion tokens** instead of fixed values (24 declarations in 20 files). Same look: 0.12s is fast, 0.15s is base. Chevrons, the progress bar and the slideout went from 0.2s to 0.22s (moderate). The token lint now rejects a fixed duration or easing outside a loop.

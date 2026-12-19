@@ -24,6 +24,11 @@
   ],
   "figmaProps": [
     [
+      "State",
+      "Default, Hover, Focus",
+      "Hover and Focus are for a clickable card only. Hover lifts one level and underlines the title; Focus shows the focus ring with the same surface. Show action is off: a clickable card has no separate action."
+    ],
+    [
       "Elevation",
       "Sm, Md, Lg, None",
       "Sm is the default. Each level is a Shadow effect style plus a light fill layer under the content, which makes the surface lighter in Dark."
@@ -71,13 +76,24 @@
       "Deprecated: use elevation=\"lg\". Removed in 2.0.0."
     ],
     [
+      "hoverEffect",
+      "'shadow' | 'lift' | 'none'",
+      "With href. Default shadow: one level up. lift also moves up 2px. none: only the underline. Only in code: lift."
+    ],
+    [
+      "mediaHover",
+      "'none' | 'zoom' | 'dim'",
+      "With href and media. Default none. Only in code. Zoom stops with reduced motion."
+    ],
+    [
       "children",
       "ReactNode",
       "Extra content."
     ]
   ],
   "behaviour": [
-    "With href the whole card is clickable. The link sits on the title and is stretched over the card. An action is then not shown."
+    "With href the whole card is clickable. The link sits on the title and is stretched over the card. An action is then not shown.",
+    "Hover and focus look the same: one elevation level up (none to sm, sm to md, md to lg; lg stays) and the title is underlined. Focus adds the focus ring. Hover is never the only signal."
   ],
   "a11y": [
     "One link per clickable card. No separate \"Read more\" link next to it.",
@@ -95,7 +111,10 @@
   "tokens": [
     "--card-{surface|border|radius|padding|gap|media}",
     "--card-foreground-*",
-    "--elevation-{sm|md|lg}"
+    "--elevation-{sm|md|lg}",
+    "--focus-ring-elevated-{sm|md|lg}",
+    "--motion-scale-media",
+    "--media-hover-dim"
   ],
   "related": [
     "Table",

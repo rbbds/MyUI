@@ -2335,11 +2335,14 @@ Pagination, Checkbox, Badge, Avatar
 | headingLevel | 2 \| 3 \| 4 | Default 3. |
 | elevation | 'none' \| 'sm' \| 'md' \| 'lg' | Default sm. none: flat with a border. md: hover or a floating card. lg: highlighted. |
 | elevated | boolean | Deprecated: use elevation="lg". Removed in 2.0.0. |
+| hoverEffect | 'shadow' \| 'lift' \| 'none' | With href. Default shadow: one level up. lift also moves up 2px. none: only the underline. Only in code: lift. |
+| mediaHover | 'none' \| 'zoom' \| 'dim' | With href and media. Default none. Only in code. Zoom stops with reduced motion. |
 | children | ReactNode | Extra content. |
 
 ### Behaviour and states
 
 - With href the whole card is clickable. The link sits on the title and is stretched over the card. An action is then not shown.
+- Hover and focus look the same: one elevation level up (none to sm, sm to md, md to lg; lg stays) and the title is underlined. Focus adds the focus ring. Hover is never the only signal.
 
 ### Accessibility
 
@@ -2363,11 +2366,15 @@ Pagination, Checkbox, Badge, Avatar
 - `--card-{surface|border|radius|padding|gap|media}`
 - `--card-foreground-*`
 - `--elevation-{sm|md|lg}`
+- `--focus-ring-elevated-{sm|md|lg}`
+- `--motion-scale-media`
+- `--media-hover-dim`
 
 ### Figma properties
 
 | Property | Values | Notes |
 | --- | --- | --- |
+| State | Default, Hover, Focus | Hover and Focus are for a clickable card only. Hover lifts one level and underlines the title; Focus shows the focus ring with the same surface. Show action is off: a clickable card has no separate action. |
 | Elevation | Sm, Md, Lg, None | Sm is the default. Each level is a Shadow effect style plus a light fill layer under the content, which makes the surface lighter in Dark. |
 | Show media / Show meta / Meta / Title / Supporting text / Show action | via _Card |  |
 | Content / Show content | slot / boolean | Off by default. |
@@ -4253,6 +4260,8 @@ Combobox, Tag, Checkbox
 | wishlisted, onToggleWishlist | boolean, () => void | Button with aria-pressed. |
 | onAddToCart, addToCartLabel | () => void, string | Shows the button. |
 | layout | 'vertical' \| 'horizontal' |  |
+| hoverEffect | 'shadow' \| 'lift' \| 'none' | Default shadow: elevation md and the title underlined. lift also moves up 2px. Only in code: lift. |
+| mediaHover | 'none' \| 'zoom' \| 'dim' | Default none. Only in code. Zoom stops with reduced motion. |
 | labels | { wishlist(title), colors(n) } | Defaults in DEFAULT_PRODUCT_CARD_LABELS. |
 
 ### Behaviour and states
@@ -4290,7 +4299,7 @@ Combobox, Tag, Checkbox
 | Property | Values | Notes |
 | --- | --- | --- |
 | Layout | Vertical, Horizontal | Horizontal for lists and search results. |
-| State | Default, Hover, Focus, Sold out | Sold out: button off, image dimmed, stock status visible. |
+| State | Default, Hover, Focus, Sold out | Hover: elevation md and the title underlined. Focus: the focus ring with the same surface and underline. Sold out: button off, image dimmed, stock status visible. |
 | Title, Meta | text |  |
 | Show badge / wishlist / rating / swatches / stock / button | boolean | Replace the image with an image fill on Media. |
 

@@ -32,6 +32,7 @@ Every transition in the library uses these tokens. They are in `tokens.css`. Fig
     <tr><th scope="row">--motion-easing-enter</th><td>ease-out</td><td>Something comes into view.</td></tr>
     <tr><th scope="row">--motion-easing-exit</th><td>ease-in</td><td>Something leaves.</td></tr>
     <tr><th scope="row">--motion-distance-sm, --motion-distance-md</th><td>2px, 8px</td><td>How far something moves: a small lift, a panel that slides in.</td></tr>
+    <tr><th scope="row">--motion-scale-media</th><td>1.04</td><td>How much an image grows on hover (mediaHover="zoom").</td></tr>
   </tbody>
 </table>
 
@@ -58,7 +59,24 @@ Each level is a shadow plus a light layer under the content. In Light that layer
   </tbody>
 </table>
 
-## 3. Four patterns
+## 3. Hover and focus
+
+Card (with href) and Product card react the same way to hover and focus, so hover is never the only signal. Figma shows State Hover and Focus; the other effects below only exist in code.
+
+<table>
+  <thead><tr><th scope="col">Prop</th><th scope="col">Value</th><th scope="col">What happens</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">hoverEffect</th><td>shadow (default)</td><td>One elevation level up, the title is underlined. Focus: the focus ring with the same surface.</td></tr>
+    <tr><th scope="row">hoverEffect</th><td>lift</td><td>The same, and the card moves up 2px (--motion-distance-sm). With reduced motion it does not move.</td></tr>
+    <tr><th scope="row">hoverEffect</th><td>none</td><td>Only the underline of the title, and the focus ring on focus.</td></tr>
+    <tr><th scope="row">mediaHover</th><td>zoom</td><td>The image grows a little inside its frame (--motion-scale-media). Stops with reduced motion.</td></tr>
+    <tr><th scope="row">mediaHover</th><td>dim</td><td>The image gets a little darker (--media-hover-dim). Stays with reduced motion: it does not move.</td></tr>
+  </tbody>
+</table>
+
+> Use one image effect per page. Zoom draws the eye; dim helps when text sits on or near the image.
+
+## 4. Four patterns
 
 Components do not invent their own motion. They use one of these four.
 
@@ -72,7 +90,7 @@ Components do not invent their own motion. They use one of these four.
   </tbody>
 </table>
 
-## 4. Less motion: data-motion
+## 5. Less motion: data-motion
 
 Set data-motion on the root element, or on a part of the page, like data-theme. The default is full.
 
@@ -86,12 +104,12 @@ The system setting of the user always wins. With "reduce motion" turned on in th
   <thead><tr><th scope="col">Value</th><th scope="col">What happens</th></tr></thead>
   <tbody>
     <tr><th scope="row">full</th><td>Everything moves as designed.</td></tr>
-    <tr><th scope="row">reduced</th><td>Nothing moves, grows or slides. Color, border, shadow and opacity keep their short transition. A spinner keeps turning; the shine of a skeleton stops.</td></tr>
+    <tr><th scope="row">reduced</th><td>Nothing moves, grows or slides (distances 0, scale 1). Color, border, shadow and opacity keep their short transition. A spinner keeps turning; the shine of a skeleton stops.</td></tr>
     <tr><th scope="row">none</th><td>No transitions and no animations.</td></tr>
   </tbody>
 </table>
 
-## 5. In your own components
+## 6. In your own components
 
 Use useReducedMotion for motion that CSS cannot handle, like smooth scrolling. It follows the system setting and data-motion. In an event handler, use getMotionPreference(element).
 
@@ -108,7 +126,7 @@ function BackToTop() {
 }
 ```
 
-## 6. Rules
+## 7. Rules
 
 - Motion is never needed to understand something. Every state also works without it.
 - Hover is never the only signal. Focus shows the same change, plus the focus ring.

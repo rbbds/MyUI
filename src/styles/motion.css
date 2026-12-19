@@ -14,9 +14,11 @@
 --motion-easing-exit:ease-in;
 --motion-distance-sm:2px;
 --motion-distance-md:8px;
+--motion-scale-media:1.04;
 }
 /* reduced: nothing moves, grows or slides. Changes of color, border, shadow and opacity keep their short transition. */
 [data-motion="reduced"]{
+--motion-scale-media:1;
 --motion-duration-move-fast:0.01ms;
 --motion-duration-move-base:0.01ms;
 --motion-duration-move-moderate:0.01ms;
@@ -26,6 +28,7 @@
 }
 /* none: no transitions at all. */
 [data-motion="none"]{
+--motion-scale-media:1;
 --motion-duration-fast:0.01ms;
 --motion-duration-base:0.01ms;
 --motion-duration-moderate:0.01ms;

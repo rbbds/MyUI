@@ -45,6 +45,17 @@ export const ProductCards: Story = {
     );
   },
 };
+/** Hover effects: shadow (default), lift and none, and image hover zoom and dim. Hover or tab to a card to see it. Image hover stops with reduced motion. */
+export const ProductCardHover: Story = {
+  render: () => (
+    <div style={grid(220)}>
+      {([['shadow', 'none'], ['lift', 'none'], ['none', 'none'], ['shadow', 'zoom'], ['shadow', 'dim']] as const).map(([h, m], i) => {
+        const p = products[i % products.length];
+        return <ProductCard key={h + m} href="#" title={p.title} meta={'hoverEffect="' + h + '" mediaHover="' + m + '"'} price={p.price} image={{ src: p.image, alt: '' }} hoverEffect={h} mediaHover={m} />;
+      })}
+    </div>
+  ),
+};
 export const ProductCardHorizontal: Story = {
   render: () => <div style={{ maxWidth: 520 }}><ProductCard layout="horizontal" href="#" title={products[3].title} meta={products[3].meta} price={products[3].price} rating={products[3].rating} reviewCount={products[3].reviewCount} image={{ src: products[3].image }} stock="low" /></div>,
 };

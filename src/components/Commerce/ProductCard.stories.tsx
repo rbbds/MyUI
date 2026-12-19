@@ -5,3 +5,4 @@ export default { ...meta, title: 'E-commerce/Product card' } as typeof meta;
 export const ProductCards = S.ProductCards;
 export const ProductCardHorizontal = S.ProductCardHorizontal;
 export const ProductCardSoldOut = S.ProductCardSoldOut;
+export const ProductCardHover = S.ProductCardHover;
