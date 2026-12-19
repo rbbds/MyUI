@@ -101,7 +101,15 @@
 .rb-cart-item__options{margin:0;color:var(--cart-item-foreground-options);font-family:var(--text-body-description-font-family);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}
 .rb-cart-item__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cart-item-actions-gap)}
 .rb-cart-item__price{flex-direction:column;align-items:flex-end;text-align:right;gap:0}
-@media (max-width:479px){.rb-cart-item{grid-template-columns:auto 1fr}.rb-cart-item__price{grid-column:2;align-items:flex-start;text-align:left}}
+.rb-cart-item__price-col{display:flex;flex-direction:column;align-items:flex-end;gap:var(--cart-item-price-gap);text-align:right}
+.rb-cart-item__price-note{white-space:nowrap}
+.rb-cart-item__status{display:flex;flex-wrap:wrap;gap:var(--cart-item-text-gap)}
+.rb-cart-item__details{display:flex;flex-direction:column;gap:var(--cart-item-text-gap);min-width:0}
+.rb-cart-item__extra{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cart-item-actions-gap)}
+.rb-cart-item .rb-cart-item__details-toggle{display:none}
+/* Above 480px the Details button is hidden; a row with only that button takes no space. */
+.rb-cart-item__extra:not(:has(>:not(.rb-cart-item__details-toggle))){display:none}
+@media (max-width:479px){.rb-cart-item{grid-template-columns:auto 1fr}.rb-cart-item__price,.rb-cart-item__price-col{grid-column:2;align-items:flex-start;text-align:left}.rb-cart-item__price-col .rb-cart-item__price{grid-column:auto}.rb-cart-item .rb-cart-item__details-toggle{display:inline-flex}.rb-cart-item__extra:not(:has(>:not(.rb-cart-item__details-toggle))){display:flex}.rb-cart-item__details--collapsible:not([data-open]){display:none}}
 
 /* ---------- Cart summary ---------- */
 .rb-cart-summary{display:flex;flex-direction:column;gap:var(--cart-summary-gap);padding:var(--cart-summary-padding);border:var(--cart-summary-border-width) solid var(--cart-summary-border);border-radius:var(--cart-summary-radius);background:var(--cart-summary-surface)}

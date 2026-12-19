@@ -31,38 +31,74 @@ export interface CartItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'tit
   onRemove?: () => void;
   /** Read-only version for the order summary in checkout. */
   readOnly?: boolean;
+  /** Slot under the title, e.g. a StockIndicator or a Badge ("Proof needed"). */
+  status?: ReactNode;
+  /** One line under the options, e.g. "Delivered Thursday 9 January". */
+  meta?: ReactNode;
+  /** Details of a configured product, e.g. a DescriptionList with the print method and position. Collapses behind a Details button below 480px. */
+  children?: ReactNode;
+  /** Below 480px the details collapse behind a Details button. Default true. */
+  detailsCollapsible?: boolean;
+  /** Extra actions, e.g. <Button hierarchy="link" size="sm">Edit</Button>. Also shown when readOnly. */
+  actions?: ReactNode;
+  /** Small text under the price, e.g. "€ 2.45 per piece". */
+  priceNote?: ReactNode;
   size?: 'sm' | 'md';
   currency?: string;
   labels?: Partial<CartItemLabels>;
 }
-export interface CartItemLabels { quantity: (quantity: number) => string; quantityOf: (title: string) => string; remove: (title: string) => string }
+export interface CartItemLabels { quantity: (quantity: number) => string; quantityOf: (title: string) => string; remove: (title: string) => string; /** Button that shows the details on small screens. */ details: string }
 export const DEFAULT_CART_ITEM_LABELS: CartItemLabels = {
   quantity: (quantity) => `Quantity: ${quantity}`,
   quantityOf: (title) => `Quantity ${title}`,
   remove: (title) => `Remove ${title}`,
+  details: 'Details',
 };
 
 /** Product line in the cart, mini cart or order summary. */
-export function CartItem({ title, href, image, options, price, compareAt, quantity, minQuantity = 1, maxQuantity = 99, quantityStep = 1, onQuantityChange, onRemove, readOnly, size = 'md', currency, labels, className, ...rest }: CartItemProps) {
+export function CartItem({ title, href, image, options, price, compareAt, quantity, minQuantity = 1, maxQuantity = 99, quantityStep = 1, onQuantityChange, onRemove, readOnly, size = 'md', currency, labels, status, meta, children, detailsCollapsible = true, actions, priceNote, className, ...rest }: CartItemProps) {
   const l = useLabels('cartItem', DEFAULT_CART_ITEM_LABELS, labels);
   const name = typeof title === 'string' ? title : '';
+  const detailsId = useId();
+  const [open, setOpen] = useState(false);
+  const hasDetails = children !== undefined && children !== null && children !== false;
   return (
     <div className={cx('rb-cart-item', `rb-cart-item--${size}`, className)} {...rest}>
       <div className="rb-cart-item__media" data-size={size}>{image ? <img src={image.src} alt={image.alt ?? ''} /> : <span className="rb-product-card__placeholder" />}</div>
       <div className="rb-cart-item__main">
         <div className="rb-cart-item__text">
           <p className="rb-cart-item__title">{href ? <Link href={href}>{title}</Link> : title}</p>
+          {status && <div className="rb-cart-item__status">{status}</div>}
           {options && options.length > 0 && <p className="rb-cart-item__options">{options.join(' · ')}</p>}
+          {meta && <p className="rb-cart-item__options rb-cart-item__meta">{meta}</p>}
           {readOnly && <p className="rb-cart-item__options">{l.quantity(quantity)}</p>}
         </div>
+        {hasDetails && (
+          <div id={detailsId} className={cx('rb-cart-item__details', detailsCollapsible && 'rb-cart-item__details--collapsible')} data-open={open || undefined}>{children}</div>
+        )}
         {!readOnly && (
           <div className="rb-cart-item__actions">
             <QuantityStepper size="sm" value={quantity} min={minQuantity} max={maxQuantity} step={quantityStep} onValueChange={onQuantityChange} label={l.quantityOf(name)} />
             {onRemove && <ButtonIcon hierarchy="tertiary" size="sm" icon={<Trash2 />} aria-label={l.remove(name)} onClick={onRemove} />}
           </div>
         )}
+        {(actions || (hasDetails && detailsCollapsible)) && (
+          <div className="rb-cart-item__extra">
+            {hasDetails && detailsCollapsible && (
+              <Button className="rb-cart-item__details-toggle" hierarchy="link" size="sm" aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen((o) => !o)}>{l.details}</Button>
+            )}
+            {actions}
+          </div>
+        )}
       </div>
-      <Price className="rb-cart-item__price" amount={price * quantity} compareAt={compareAt ? compareAt * quantity : undefined} currency={currency} size="sm" />
+      {priceNote ? (
+        <div className="rb-cart-item__price-col">
+          <Price className="rb-cart-item__price" amount={price * quantity} compareAt={compareAt ? compareAt * quantity : undefined} currency={currency} size="sm" />
+          <p className="rb-cart-item__options rb-cart-item__price-note">{priceNote}</p>
+        </div>
+      ) : (
+        <Price className="rb-cart-item__price" amount={price * quantity} compareAt={compareAt ? compareAt * quantity : undefined} currency={currency} size="sm" />
+      )}
     </div>
   );
 }

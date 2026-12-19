@@ -722,6 +722,7 @@ export const figmaChangelog = [
       'New component Text: one Style per text style (Display, H1–H5, Paragraph, Small, Caption, Link paragraph, Link small, Code). The text stays when you switch Style. Docs say when to use each style.',
       'Links: new text style Body/Link/Small and the color base-tokens › color › foreground › link. A link in a sentence: select the words, choose the link style, choose the link color. Example frame on the page Text.',
       'Every variant where the choice matters now says when to choose it (Selected variant > Description). Every component links to its Storybook docs page.',
+      'Cart item: slots Status, Details and Extra actions, texts Meta and Price note, each with a Show boolean (off by default). For a configured product.',
     ],
   },
   {
