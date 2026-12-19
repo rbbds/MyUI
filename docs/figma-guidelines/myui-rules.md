@@ -13,6 +13,28 @@ MyUI is a white label design system. One library, several brands, each in Light 
 - Keep everything on the 4px grid. Half steps (2px, 6px) exist only where a variable has them.
 - Write example text in plain English (B1 level) and keep it generic. No lorem ipsum. No real company or person.
 
+## Page parts: always these components
+
+Before you draw a frame for a part of a page, check this list. If the part is here, insert the component. Never rebuild it from frames, text and Nav items.
+
+- Side navigation of an app: Sidebar. Put Nav item instances in its slot. Do not build a sidebar from a frame.
+- Top bar of a website: Header. Bottom of a website: Footer.
+- Navigation on a phone: Bottom navigation or Mobile nav.
+- Path to the current page: Breadcrumbs.
+- Title of a page with its actions: Page header. Title of a section: Section header.
+- Switching views on one page: Tabs.
+- A group of settings: Settings section with Setting row.
+- A dialog: Modal on Modal backdrop. A side panel: Slideout.
+- Rows of data: Table. A list of items with an action: List.
+- A block of content in a grid: Card. A number with a trend: Metric card.
+- Product photos: Product gallery. Stars and review count: Rating. A price: Price. In stock or sold out: Stock indicator.
+- Color or size choice of a product: Variant picker. Amount: Quantity stepper. Buying: Add to cart.
+- A product in a grid: Product card inside Product grid.
+- Cart rows and totals: Cart item and Cart summary.
+- No content yet: Empty state. Loading: Skeleton or Spinner. A message: Alert, Banner or Toast.
+
+Only draw your own frame for layout: columns, sections and spacing around components.
+
 ## Brand and theme
 
 - Set the look with variable modes on the page or the top frame, not with overrides on layers.
@@ -30,7 +52,7 @@ MyUI is a white label design system. One library, several brands, each in Light 
 
 ## Layout
 
-- Start a full page from a template on the Templates page: dashboard, account, settings, shop, product configurator, form, log in, sign up, forgot password, 404 or marketing. Change the content, keep the structure.
+- Follow the page structure of the library examples: dashboard, account, settings, shop, product configurator, form, log in, sign up, forgot password, 404 and marketing. Same margins, columns and order of parts.
 - An app after log in uses Sidebar. A website uses Header and Footer.
 - One primary button per screen or per section. Other actions are secondary, tertiary or link.
 - A destructive action uses Button destructive, never a red-colored normal button.
@@ -74,4 +96,5 @@ MyUI is a white label design system. One library, several brands, each in Light 
 - Using Tabs for steps in a process. Use Stepper or Step list.
 - Using Modal for a long form or for a side task. Use a page, or Slideout.
 - Using Toast for an error the user must fix. Use Alert near the problem.
-- Building a page without a template, so margins and columns differ from the rest.
+- Building a sidebar, header, breadcrumb, gallery, rating or footer from loose frames. Insert the component.
+- Inventing your own page margins and columns. Follow the library examples.
