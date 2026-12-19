@@ -20,6 +20,9 @@
 - **Transitions use the motion tokens** instead of fixed values (24 declarations in 20 files). Same look: 0.12s is fast, 0.15s is base. Chevrons, the progress bar and the slideout went from 0.2s to 0.22s (moderate). The token lint now rejects a fixed duration or easing outside a loop.
 - **Template Product configurator** (template code, not in the package): the colour step no longer shows its title twice, and several warnings on one file are one message with one set of actions ("Check your file"). Figma: the Next button in the template is Secondary, like in code.
 
+### Fixed
+- **Storybook docs**: the Figma link at the top of every component page had too little contrast (3.48:1, faded by opacity). Now 4.5:1 or more.
+
 ## 1.17.0 (17 December 2026)
 
 ### Added
