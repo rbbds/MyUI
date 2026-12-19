@@ -9,7 +9,14 @@ import { Tag } from '../Display/Display';
 import './Commerce.css';
 
 /* ---------- Filter group ---------- */
-export interface FilterOption { value: string; label: string; count?: number; disabled?: boolean }
+export interface FilterOption {
+  value: string;
+  label: string;
+  count?: number;
+  disabled?: boolean;
+  /** A CSS color. When options have a swatch, the group shows color swatches (checkboxes) instead of a list. */
+  swatch?: string;
+}
 export interface FilterGroupLabels { showLess: string; showAll: (count: number) => string }
 export const DEFAULT_FILTER_GROUP_LABELS: FilterGroupLabels = { showLess: 'Show less', showAll: (count) => `Show all ${count}` };
 export interface FilterGroupProps {
@@ -52,7 +59,23 @@ export function FilterGroup({ title, options = [], value: valueProp, defaultValu
         </button>
       </H>
       <div id={id} className="rb-filter__panel" hidden={!open}>
-        {children ?? (
+        {children ?? (options.some((o) => o.swatch) ? (
+          <div className="rb-filter__list">
+            <fieldset className="rb-filter__swatches">
+              <legend className="rb-visually-hidden">{title}</legend>
+              {shown.map((o) => (
+                <label key={o.value} className={cx('rb-filter__swatch', o.disabled && 'is-disabled')}>
+                  <input type="checkbox" className="rb-filter__swatch-input" checked={value.includes(o.value)} disabled={o.disabled} onChange={() => toggle(o.value)} />
+                  <span className="rb-filter__swatch-color" style={{ ['--_c' as string]: o.swatch }} aria-hidden="true" />
+                  <span className="rb-filter__swatch-name">{o.label}{o.count !== undefined && <> <span className="rb-filter__count">{o.count}</span></>}</span>
+                </label>
+              ))}
+            </fieldset>
+            {options.length > limit && (
+              <Button hierarchy="link" size="sm" onClick={() => setAll(!all)}>{all ? l.showLess : l.showAll(options.length)}</Button>
+            )}
+          </div>
+        ) : (
           <div className="rb-filter__list">
             <CheckboxGroup legend={title} hideLegend>
               {shown.map((o) => (
@@ -69,7 +92,7 @@ export function FilterGroup({ title, options = [], value: valueProp, defaultValu
               <Button hierarchy="link" size="sm" onClick={() => setAll(!all)}>{all ? l.showLess : l.showAll(options.length)}</Button>
             )}
           </div>
-        )}
+        ))}
       </div>
     </div>
   );

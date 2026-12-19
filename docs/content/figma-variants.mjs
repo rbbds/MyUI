@@ -140,7 +140,7 @@ export const figmaVariants = {
   'Promo code': { State: { Applied: 'Applied: the code is valid and the discount is in the total.', Error: 'Error: the code is not valid.' } },
   'Mini cart': { State: { Empty: 'Empty: no products yet, with a way back to the shop.' } },
   'Address fields': { State: { Error: 'Error: one or more fields are wrong.' } },
-  'Filter group': { Type: { List: 'List: checkboxes, like brands.', Range: 'Range: a minimum and maximum, like price.' } },
+  'Filter group': { Type: { List: 'List: checkboxes, like brands.', Range: 'Range: a minimum and maximum, like price.', Color: 'Color: a swatch per color with its name. Several can be chosen.' } },
   'Active filters': { State: { 'No filters': 'No filters: the bar is hidden in code; here for a flow.' } },
   'Metric card': { Trend: { Up: 'Up: the value went up.', Down: 'Down: the value went down.', Neutral: 'Neutral: no change, or no comparison.' } },
   'Description list': { Breakpoint: BREAKPOINT },

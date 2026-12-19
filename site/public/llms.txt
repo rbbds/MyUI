@@ -213,7 +213,7 @@ One Markdown page per component, with when to use it, React props, behaviour, ac
 - [Mini cart](https://www.myui.nl/components/mini-cart.md): Cart in a Slideout. Opens from the Cart button in the header or after "Add to cart".
 - [Checkout options](https://www.myui.nl/components/checkout-options.md): A pattern, not a component: delivery and payment options as a Selection card group, with the price or a logo on the right (prop aside). Copy the example in Figma and change the texts.
 - [Address fields](https://www.myui.nl/components/address-fields.md): Dutch address: first postcode, house number and addition, then street and city. With autocomplete attributes and a postcode check.
-- [Filter group](https://www.myui.nl/components/filter-group.md): Filter section you can open and close, with checkboxes (with counts) or your own content like a price range. Several below each other form the filter panel.
+- [Filter group](https://www.myui.nl/components/filter-group.md): Filter section you can open and close, with checkboxes (with counts), color swatches or your own content like a price range. Several below each other form the filter panel.
 - [Active filters](https://www.myui.nl/components/active-filters.md): Number of results and the chosen filters as Tags you can remove, with "Clear all".
 
 ### Marketing

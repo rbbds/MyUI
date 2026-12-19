@@ -726,6 +726,7 @@ export const figmaChangelog = [
       'Product card: Description under the title and a second badge. Price shows "From", "per piece" and "excl. VAT" through the nested _Price (base).',
       'Card and Feature item: new variant property Align (Left, Center).',
       'Badge: new variant property Style (Subtle, Outline, Solid). Solid is for labels on a photo.',
+      'Filter group: new Type Color (Open, Closed). Each color is a Swatch option from Variant picker with its name below; set State=Selected on the swatch for a chosen color.',
     ],
   },
   {

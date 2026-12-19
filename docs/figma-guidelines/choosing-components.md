@@ -109,7 +109,7 @@ One line per component. Details are in the components-*.md files.
 - Mini cart: Cart in a Slideout. Opens from the Cart button in the header or after "Add to cart".
 - Checkout options: A pattern, not a component: delivery and payment options as a Selection card group, with the price or a logo on the right (prop aside). Copy the example in Figma and change the texts.
 - Address fields: Dutch address: first postcode, house number and addition, then street and city. With autocomplete attributes and a postcode check.
-- Filter group: Filter section you can open and close, with checkboxes (with counts) or your own content like a price range. Several below each other form the filter panel.
+- Filter group: Filter section you can open and close, with checkboxes (with counts), color swatches or your own content like a price range. Several below each other form the filter panel.
 - Active filters: Number of results and the chosen filters as Tags you can remove, with "Clear all".
 
 ## Marketing

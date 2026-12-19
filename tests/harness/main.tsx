@@ -10,6 +10,7 @@ import { SkipLink } from '../../src/components/Navigation/SkipLink';
 import { SectionHeader as SH2 } from '../../src/components/Portal/SectionHeader';
 import { MetricCard } from '../../src/components/Portal/MetricCard';
 import { ProductGallery } from '../../src/components/Commerce/Product';
+import { FilterGroup as FilterGroupH } from '../../src/components/Commerce/Filters';
 import { useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -279,6 +280,7 @@ const scenarios: Record<string, ReactNode> = {
       <Badge id="bd" color="error">Default</Badge>
     </div>
   ),
+  'filter-colors': <div style={{ maxWidth: 300 }}><FilterGroupH title="Color" limit={3} defaultValue={['navy']} options={[{ value: 'black', label: 'Black', swatch: '#1f2937' }, { value: 'navy', label: 'Navy', count: 18, swatch: '#1e3a8a' }, { value: 'pink', label: 'Pink', swatch: '#f9a8d4', disabled: true }, { value: 'red', label: 'Red', swatch: '#b91c1c' }]} /><FilterGroupH title="Brand" options={[{ value: 'a', label: 'Northlight' }]} /></div>,
   'shader-hero': <Hero id="hero" titleId="hh" title="Hero title" actions={<button>Hero action</button>} background={<ShaderBackground />} />,
   'shader': <div><ShaderBackground id="bg" style={{ height: 320, padding: 32 }}><h1 className="rb-text-h2">Text on a shader</h1><button>Click me</button></ShaderBackground><ShaderImage id="img" alt="A pattern" style={{ width: 320, height: 200 }} src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%236d5dfc'/%3E%3Ccircle cx='160' cy='100' r='60' fill='%23fff'/%3E%3C/svg%3E" /></div>,
   'motion': <div><div id="full"><Toggle label="Full" /></div><div id="reduced" data-motion="reduced"><Toggle label="Reduced" /><Skeleton width={120} height={16} /></div><div id="none" data-motion="none"><Toggle label="None" /><Spinner label="Busy" /></div></div>,
