@@ -90,15 +90,21 @@ Claude Code: run claude mcp add myui -- npx -y @rbbds/mcp in your project. Curso
 - Start from a template: "Use the MyUI Settings template as the starting point." The templates are in Storybook under Templates.
 - Ask for a check: "Check that every field has a label and that it works with the keyboard."
 
-## 5. Tools that build a whole app
+## 5. In Figma: the Figma agent
+
+The MyUI library in Figma has guidelines for the Figma agent: when to use which component, and the rules for variables, text styles, states and layout. They are generated from the same docs, so Figma, code and your AI tool follow the same rules.
+
+Check the library in the agent itself: click + below the prompt field \> Libraries \> MyUI. Turning it on in the Assets panel is not enough. Start on an empty page, so the agent does not copy older work on the canvas.
+
+## 6. Tools that build a whole app
 
 Some tools build an app from one prompt and have no rules file. Give them the link https://www.myui.nl/llms-full.txt in your first prompt and ask them to install @rbbds/ui. We have not tested every tool, so check the result.
 
-## 6. Your own brand
+## 7. Your own brand
 
 The myui-brand skill sets up your brand: it reads a brand guide or moodboard and sets the `--brand-*` tokens, with a contrast check. In Figma it can also set the brand modes through a Figma MCP connection. You find it in `node_modules/@rbbds/ui/skills/myui-brand.`
 
-## 7. Check the result
+## 8. Check the result
 
 1. Search the code for hex colors (#) and px values in your own CSS. Replace them with tokens.
 2. Check that components come from @rbbds/ui and are not rebuilt.

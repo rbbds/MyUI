@@ -3,8 +3,12 @@
 ## Unreleased
 
 ### Added
+- **Guides**: For designers has a section Design with the Figma agent, and Build with AI a section In Figma. Main step: check MyUI in the agent's Libraries menu; turning the library on in Assets is not enough.
 - **Figma guidelines**: new section "Page parts: always these components" in `myui-rules.md`, after a first test where the Figma agent built a sidebar, breadcrumb, gallery, rating and footer from loose frames.
 - **Figma library guidelines**: `npm run docs:build` now also writes `docs/figma-guidelines/*.md` (8 files, 128 kB): the rules the Figma agent reads when it designs with the MyUI library. `myui-rules.md` (hand-written in `docs/content/figma-guidelines.mjs`), `choosing-components.md` and one file per group of components, generated from the component docs without the lines about code. Upload them in Figma with Library > Manage guidelines. CI fails when they are out of date. Sentences for the maintainer of the library (about base components or code) are cut from the summaries.
+
+### Changed
+- **Figma component descriptions**: 43 were still in Dutch and Pagination had none. All are now in English; page parts (Sidebar, Page header, Settings section, Table, Product card, Rating and more) start with when to use them.
 
 ## 1.18.0 (19 December 2026)
 
