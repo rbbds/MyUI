@@ -1,0 +1,168 @@
+// When to choose a variant, per component and per variant property (Figma "Selected variant" description).
+// Only properties where the choice means something for the design. Interaction states (Hover, Focus, Pressed …)
+// have no text: you do not choose them, the browser shows them. Build: npm run docs:figma-variants, then run the
+// payload in Figma (see scripts/docs/build-figma-variant-descriptions.mjs).
+
+const SIZE_CONTROL = {
+  sm: 'sm: in dense areas, like tables, toolbars and filters.',
+  md: 'md: the default size.',
+  lg: 'lg: for a few important controls, like a search on a landing page.',
+};
+const SIZE_BUTTON = {
+  sm: 'sm: in dense areas, like tables, cards and toolbars.',
+  md: 'md: the default size.',
+  lg: 'lg: for the main action on a marketing page or a hero.',
+};
+const SIZE_SMALL_CONTROL = { sm: 'sm: in dense lists and tables.', md: 'md: the default size.' };
+const COLOR_STATUS = {
+  Gray: 'Gray: neutral information without a judgement.',
+  Brand: 'Brand: news or a highlight about your own product.',
+  Info: 'Info: useful to know, no action needed.',
+  Success: 'Success: something went well or is complete.',
+  Warning: 'Warning: needs attention soon, but nothing is broken.',
+  Error: 'Error: something went wrong or blocks the user.',
+};
+const BREAKPOINT = {
+  Desktop: 'Desktop: for screens of 600px and wider.',
+  Mobile: 'Mobile: for screens below 600px.',
+};
+const FIELD_STATE = {
+  Placeholder: 'Placeholder: empty field with an example of the format.',
+  Filled: 'Filled: the field has a value.',
+  Error: 'Error: the value is wrong. Say how to fix it.',
+  'Error empty': 'Error empty: a required field left empty.',
+  Success: 'Success: only after a check the user cannot see, like a discount code or VAT number.',
+  'Read-only': 'Read-only: the user can read and copy the value, not change it.',
+  Disabled: 'Disabled: not available now. Prefer to explain why, or hide the field.',
+};
+
+export const figmaVariants = {
+  Button: {
+    Hierarchy: {
+      Primary: 'Primary: the main action. One per screen or section.',
+      Secondary: 'Secondary: a normal action next to the main one.',
+      Tertiary: 'Tertiary: a light action, like Cancel or a tool in a toolbar.',
+      Link: 'Link: an action that looks like a link, inside text or a card.',
+      Accent: 'Accent: a highlight action in marketing, like a sign-up. Not in apps.',
+    },
+    Size: SIZE_BUTTON,
+    State: { Disabled: 'Disabled: the action is not available now. Prefer to explain why.', Loading: 'Loading: the action is running; the button keeps its width.' },
+  },
+  'Button destructive': {
+    Hierarchy: {
+      Primary: 'Primary: the final destructive action, like Delete in a confirmation dialog.',
+      Secondary: 'Secondary: a destructive action that is not the main one.',
+      Tertiary: 'Tertiary: a light destructive action, like Remove in a list.',
+      Link: 'Link: a destructive action inside text.',
+    },
+    Size: SIZE_BUTTON,
+    State: { Disabled: 'Disabled: not available now.', Loading: 'Loading: the action is running.' },
+  },
+  'Button icon': {
+    Hierarchy: {
+      Primary: 'Primary: an icon-only main action, rare.',
+      Secondary: 'Secondary: an icon-only action with a border, like in a toolbar.',
+      Tertiary: 'Tertiary: an icon-only light action, like Close or More.',
+    },
+    Size: SIZE_BUTTON,
+    State: { Disabled: 'Disabled: not available now.', Loading: 'Loading: the action is running.' },
+  },
+  Input: { Size: SIZE_CONTROL, State: FIELD_STATE },
+  Select: { Size: SIZE_CONTROL, State: FIELD_STATE },
+  Textarea: { State: FIELD_STATE },
+  'Search input': { Size: SIZE_CONTROL },
+  'Multi-select': { State: FIELD_STATE },
+  'Date picker': { State: { Error: FIELD_STATE.Error, Disabled: FIELD_STATE.Disabled, Open: 'Open: shows the calendar, for a flow or a prototype.' } },
+  Slider: {
+    Type: { Single: 'Single: choose one value, like an amount.', Range: 'Range: choose a minimum and a maximum, like a price filter.' },
+  },
+  Checkbox: {
+    Size: SIZE_SMALL_CONTROL,
+    Checked: {
+      False: 'Not checked.',
+      True: 'Checked.',
+      Indeterminate: 'Indeterminate: only for a parent checkbox when some of its children are checked.',
+    },
+  },
+  Radio: { Size: SIZE_SMALL_CONTROL },
+  Toggle: { Size: SIZE_SMALL_CONTROL, Pressed: { False: 'Off.', True: 'On. A toggle works at once, without a save button.' } },
+  Badge: { Size: { sm: 'sm: in tables and lists.', md: 'md: the default size.', lg: 'lg: next to a large title.' }, Color: COLOR_STATUS },
+  Tag: { Size: { sm: 'sm: in tables and dense filters.', md: 'md: the default size.', lg: 'lg: as large filter chips.' } },
+  Avatar: {
+    Size: { xs: 'xs: in dense lists and tables.', sm: 'sm: in comments and menus.', md: 'md: the default size.', lg: 'lg: in a card or profile header.', xl: 'xl: on a profile page.', '2xl': '2xl: as the main picture of a profile.' },
+    Type: { Initials: 'Initials: when there is no photo but a name.', Icon: 'Icon: when there is no photo and no name.' },
+  },
+  Divider: { Type: { Line: 'Line: separates two groups.', Label: 'Label: separates two groups with a word, like "or".' } },
+  'Featured icon': { Size: { sm: 'sm: in a list or a small card.', md: 'md: the default size.', lg: 'lg: in an empty state or a dialog.' }, Color: COLOR_STATUS },
+  Spinner: { Size: { sm: 'sm: inside a button or a field.', md: 'md: the default size.', lg: 'lg: for a whole area that is loading.' } },
+  Tooltip: { 'Supporting text': { False: 'A short label.', True: 'A label with one extra sentence.' } },
+  'Progress bar': { Label: { None: 'No label: the value is clear from the context.', Right: 'Label right: a short value next to the bar.', Bottom: 'Label bottom: a label and a value under the bar.' } },
+  Alert: { Color: COLOR_STATUS },
+  Toast: { Color: COLOR_STATUS },
+  Banner: { Color: COLOR_STATUS, Breakpoint: BREAKPOINT },
+  'Status indicator': { Color: COLOR_STATUS },
+  Modal: {
+    Size: { sm: 'sm: a short confirmation.', md: 'md: the default size, for a short form.', lg: 'lg: a larger form or content.' },
+    Type: { Default: 'Default: a normal dialog.', Destructive: 'Destructive: confirms something that cannot be undone, like deleting.' },
+  },
+  Tabs: { Type: { Underline: 'Underline: the default, for sections of a page.', Pill: 'Pill: for a compact switch between views, like in a card.' } },
+  'Nav item': { State: { Active: 'Active: the page the user is on now.' }, Collapsed: { True: 'Collapsed: icon only, in a narrow sidebar.', False: 'Icon and label.' } },
+  Table: { State: { Default: 'Default: rows with data.', Selected: 'Selected: one or more rows chosen for a bulk action.', Loading: 'Loading: rows are loading; the layout stays.', Empty: 'Empty: no rows yet, with an explanation and an action.' } },
+  Card: {
+    Elevation: { None: 'None: flat, on a colored area or inside another card.', Sm: 'Sm: the default.', Md: 'Md: a card that must stand out a little.', Lg: 'Lg: a card that floats above the rest, like a featured item.' },
+  },
+  Carousel: {
+    Controls: { Below: 'Controls below: the default.', Header: 'Controls in the header: next to a section title.' },
+    Breakpoint: BREAKPOINT,
+    Indicator: { Dots: 'Dots: a few slides.', Counter: 'Counter: many slides.', None: 'No indicator: the slides show that there is more.' },
+  },
+  'File upload': { State: { Disabled: 'Disabled: uploading is not possible now.', 'Drag over': 'Drag over: a file is dragged over the area, for a prototype.' } },
+  'Selection card': { Type: { Radio: 'Radio: choose one option.', Checkbox: 'Checkbox: choose one or more options.' } },
+  Skeleton: { Type: { Text: 'Text: one line of text.', Circle: 'Circle: an avatar or icon.', Rectangle: 'Rectangle: an image or a card.', Lines: 'Lines: a paragraph.' } },
+  Stepper: { Orientation: { Horizontal: 'Horizontal: a few steps at the top of a form.', Vertical: 'Vertical: many steps, or steps with a description.', Compact: 'Compact: on small screens, shows "Step 2 of 5".' } },
+  Header: { Type: { Desktop: 'Desktop: for screens of 900px and wider.', Mobile: 'Mobile: for smaller screens, with a menu button.' } },
+  Sidebar: { Type: { Single: 'Single: one column of navigation.', Dual: 'Dual: icons in a rail and the items of the chosen section next to it.' }, Collapsed: { True: 'Collapsed: icons only, to give the content more room.', False: 'Icons and labels.' } },
+  Slideout: { Size: { sm: 'sm: a short form or details.', md: 'md: the default size.', lg: 'lg: a larger form or a preview.' } },
+  'Product card': { Layout: { Vertical: 'Vertical: in a product grid.', Horizontal: 'Horizontal: in a list or on small screens.' }, State: { 'Sold out': 'Sold out: the product is not available now.' } },
+  Price: { Size: { sm: 'sm: in a card or list.', md: 'md: the default size.', lg: 'lg: on a product page.' }, Sale: { True: 'Sale: shows the old price crossed out next to the new one.', False: 'Normal price.' } },
+  Rating: { Size: SIZE_SMALL_CONTROL },
+  'Quantity stepper': { Size: SIZE_SMALL_CONTROL, State: { 'At minimum': 'At minimum: the minus button is off.', 'At maximum': 'At maximum: the plus button is off.', Disabled: 'Disabled: the quantity cannot change now.' } },
+  'Stock indicator': { Status: { 'In stock': 'In stock.', Low: 'Low: only a few left. Say how many if you know.', Out: 'Out of stock.', 'Pre-order': 'Pre-order: available later; say when.' } },
+  'Product gallery': { Thumbnails: { Below: 'Thumbnails below: more than one image.', None: 'No thumbnails: one image, or on small screens.' } },
+  'Variant picker': { Type: { Color: 'Color: swatches.', Size: 'Size: buttons with text.' }, Names: { True: 'Names: shows the name under each swatch, for colors that are hard to tell apart.', False: 'No names.' }, State: { Error: 'Error: no choice made yet when the user adds to cart.' } },
+  'Add to cart': { State: { 'Low stock': 'Low stock: shows that only a few are left.', 'Out of stock': 'Out of stock: the button is off; offer an alternative.' } },
+  'Tier pricing table': { Density: { Default: 'Default: on a product page.', Compact: 'Compact: in a narrow column or a card.' }, Saving: { True: 'Shows the saving per tier.', False: 'No saving column.' } },
+  'Price breakdown': { Status: { Indicative: 'Indicative: the price depends on choices still to come; show the assumptions.', Calculating: 'Calculating: a new price is on its way; amounts stay in place.', Final: 'Final: the price is complete.', Unavailable: 'Unavailable: no price possible with these choices; say why.' } },
+  'Action bar': { Status: { Ready: 'Ready: all choices are made.', Incomplete: 'Incomplete: a step is missing; the button opens it.', Calculating: 'Calculating: a new price is on its way.', Unavailable: 'Unavailable: this combination cannot be ordered.', Processing: 'Processing: the product is being added.' } },
+  'Cart item': { Size: { md: 'md: in the cart.', sm: 'sm: in a mini cart or order summary.' }, Mode: { Editable: 'Editable: quantity and remove, in the cart.', 'Read-only': 'Read-only: in checkout and order details.' } },
+  'Cart summary': { Type: { Cart: 'Cart: totals with the checkout button.', Order: 'Order: totals in an order confirmation.' } },
+  'Promo code': { State: { Applied: 'Applied: the code is valid and the discount is in the total.', Error: 'Error: the code is not valid.' } },
+  'Mini cart': { State: { Empty: 'Empty: no products yet, with a way back to the shop.' } },
+  'Address fields': { State: { Error: 'Error: one or more fields are wrong.' } },
+  'Filter group': { Type: { List: 'List: checkboxes, like brands.', Range: 'Range: a minimum and maximum, like price.' } },
+  'Active filters': { State: { 'No filters': 'No filters: the bar is hidden in code; here for a flow.' } },
+  'Metric card': { Trend: { Up: 'Up: the value went up.', Down: 'Down: the value went down.', Neutral: 'Neutral: no change, or no comparison.' } },
+  'Description list': { Breakpoint: BREAKPOINT },
+  'Page header': { Breakpoint: BREAKPOINT },
+  'Section header': { Breakpoint: BREAKPOINT, Divider: { True: 'Divider: a line under the header, in apps.', False: 'No divider: on marketing pages.' }, Align: { Left: 'Left: the default.', Center: 'Center: on marketing pages, above a centered section.' }, Size: { md: 'md: in apps and long pages.', lg: 'lg: on marketing pages.' } },
+  Footer: { Type: { Columns: 'Columns: a site with many pages.', Simple: 'Simple: an app or a small site.' }, Breakpoint: BREAKPOINT },
+  Chart: { Type: { Line: 'Line: change over time.', Area: 'Area: change over time, with the size of the total.', Bar: 'Bar: compare categories with long names.', 'Stacked bar': 'Stacked bar: parts of a total per category.', 'Stacked column': 'Stacked column: parts of a total over time.', Donut: 'Donut: parts of one total, at most five.', Pie: 'Pie: parts of one total, at most four.', Progress: 'Progress: one value against a goal.' } },
+  'Document list': { Breakpoint: BREAKPOINT },
+  List: { Style: { Card: 'Card: a list on its own on the page.', Plain: 'Plain: inside a card or panel that already has a border.' } },
+  'Activity item': { Marker: { Icon: 'Icon: a system event.', Avatar: 'Avatar: something a person did.', Dot: 'Dot: a compact timeline.' } },
+  'Notification panel': { State: { Empty: 'Empty: no notifications, with a short message.' } },
+  'Settings section': { Breakpoint: BREAKPOINT },
+  'Verification code': { State: { Error: 'Error: the code is wrong or expired.', Disabled: 'Disabled: wait before trying again.' } },
+  'Password input': { Strength: { Empty: 'Empty: nothing typed yet.', Weak: 'Weak.', Fair: 'Fair.', Good: 'Good.', Strong: 'Strong.' } },
+  'Copy input': { State: { Copied: 'Copied: confirms the copy for a moment.' } },
+  Hero: { Layout: { Centered: 'Centered: a short message without a large image.', Split: 'Split: text next to an image or video.' }, Breakpoint: BREAKPOINT },
+  'Feature item': { Layout: { Vertical: 'Vertical: in a grid of three or four.', Horizontal: 'Horizontal: in a list or a grid of two.' }, Style: { Plain: 'Plain: on the page.', Card: 'Card: when the items need to stand apart.' } },
+  'Pricing card': { Featured: { True: 'Featured: the plan you recommend. One per pricing section.', False: 'A normal plan.' } },
+  Testimonial: { Type: { Card: 'Card: several quotes in a grid.', Large: 'Large: one quote that gets the full width.' } },
+  Stat: { Align: { Center: 'Center: a row of stats on a marketing page.', Left: 'Left: next to text, or in an app.' } },
+  'Icon list item': { Size: { md: 'md: the default size.', sm: 'sm: in a card or pricing card.' }, Divided: { True: 'Divided: a line between items, for long lists.', False: 'No line.' } },
+  'CTA section': { Style: { Default: 'Default: on a light page.', Dark: 'Dark: a contrasting band at the end of a page.' }, Breakpoint: BREAKPOINT },
+  'Code block': { 'Show label': { True: 'With a label that says what the code does.', False: 'No label: the copy button sits in the corner.' } },
+  Pagination: { Breakpoint: BREAKPOINT },
+  'Command menu': { State: { 'No results': 'No results: says nothing was found, with a tip.' } },
+};

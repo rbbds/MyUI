@@ -69,6 +69,7 @@
     "mcp:build": "node scripts/build-tokens-json.mjs && node scripts/build-mcp-data.mjs",
     "mcp:test": "node scripts/check-mcp-version.mjs && npm run mcp:build && npm --prefix packages/mcp test",
     "docs:figma": "node scripts/docs/build-figma-payload.mjs",
+    "docs:figma-variants": "node scripts/docs/build-figma-variant-descriptions.mjs",
     "test:browser": "playwright test",
     "check:a11y": "node scripts/check-a11y-stories.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
