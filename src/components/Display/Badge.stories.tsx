@@ -4,3 +4,5 @@ import meta, * as S from './Display.cases';
 export default { ...meta, title: 'Badges & tags/Badge' } as typeof meta;
 export const Playground = S.Playground;
 export const AllColors = S.AllColors;
+export const Styles = S.Styles;
+export const OnAPhoto = S.OnAPhoto;

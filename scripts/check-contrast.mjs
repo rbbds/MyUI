@@ -72,6 +72,8 @@ const PAIRS = [
   ...SURFACES.flatMap((bg) => [['input-foreground-success', bg, TEXT], ['input-foreground-value', `${bg}+input-surface-readonly`, TEXT], ['input-border-success', bg]]),
   // Text link: link and hover colors on the page, 4.5:1. The underline marks the link, not only the color.
   ...SURFACES.flatMap((bg) => ['text-link-foreground-default', 'text-link-foreground-hover', 'text-link-focus-color'].map((fg) => [fg, bg, fg === 'text-link-focus-color' ? MIN : TEXT])),
+  // Badge: text on the solid fill 4.5:1; the outline text on the page 4.5:1 (the subtle text already has pairs on its own fill).
+  ...['gray', 'brand', 'error', 'warning', 'success', 'info'].flatMap((c) => [[`badge-${c}-solid-foreground`, `badge-${c}-solid-surface`, TEXT], ...SURFACES.map((bg) => [`badge-${c}-foreground`, bg, TEXT])]),
 ];
 
 const { values } = readTokens();

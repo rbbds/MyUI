@@ -725,6 +725,7 @@ export const figmaChangelog = [
       'Cart item: slots Status, Details and Extra actions, texts Meta and Price note, each with a Show boolean (off by default). For a configured product.',
       'Product card: Description under the title and a second badge. Price shows "From", "per piece" and "excl. VAT" through the nested _Price (base).',
       'Card and Feature item: new variant property Align (Left, Center).',
+      'Badge: new variant property Style (Subtle, Outline, Solid). Solid is for labels on a photo.',
     ],
   },
   {

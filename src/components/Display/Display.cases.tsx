@@ -11,13 +11,28 @@ const meta: Meta<typeof Badge> = {
   title: 'Components/Display/Badge',
   component: Badge,
   args: { children: 'Active', color: 'success', size: 'md', dot: true },
-  argTypes: { color: { control: 'select', options: colors }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
+  argTypes: { color: { control: 'select', options: colors }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] }, variant: { control: 'inline-radio', options: ['subtle', 'outline', 'solid'] } },
 };
 export default meta;
 type Story = StoryObj<typeof Badge>;
 
 export const Playground: Story = {};
 export const AllColors: Story = { render: () => <div style={{ display: 'grid', gap: 12 }}>{(['sm', 'md', 'lg'] as const).map((s) => <div key={s} style={row}>{colors.map((c) => <Badge key={c} color={c} size={s} dot>{c}</Badge>)}</div>)}</div> };
+
+/** Subtle (default), outline and solid. Solid is for labels on a photo; warning and success solid use dark text for contrast. */
+export const Styles: Story = { render: () => <div style={{ display: 'grid', gap: 12 }}>{(['subtle', 'outline', 'solid'] as const).map((v) => <div key={v} style={row}>{colors.map((c) => <Badge key={c} color={c} variant={v} dot>{c}</Badge>)}</div>)}</div> };
+
+/** Solid labels stay readable on a photo. */
+export const OnAPhoto: Story = {
+  render: () => (
+    <div style={{ position: 'relative', width: 280, aspectRatio: '4 / 3', borderRadius: 12, overflow: 'hidden', background: 'linear-gradient(135deg, #c9b8a3, #6f5b4b)' }}>
+      <div style={{ position: 'absolute', top: 12, left: 12, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+        <Badge variant="solid" color="error">Sale</Badge>
+        <Badge variant="solid" color="success">Eco</Badge>
+      </div>
+    </div>
+  ),
+};
 
 export const Tags: StoryObj<typeof Tag> = {
   render: () => {

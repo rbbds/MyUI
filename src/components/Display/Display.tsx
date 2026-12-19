@@ -12,14 +12,16 @@ export type StatusColor = 'gray' | 'brand' | 'error' | 'warning' | 'success' | '
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   color?: StatusColor;
   size?: 'sm' | 'md' | 'lg';
+  /** subtle (default): light fill. outline: border, no fill, for dense lists. solid: full color, for labels on a photo, like on a Product card. Figma: Style. */
+  variant?: 'subtle' | 'outline' | 'solid';
   dot?: boolean;
   iconLeading?: ReactNode;
   iconTrailing?: ReactNode;
 }
 /** Non-interactive status label. Text must state the status too: never rely on color alone. */
-export function Badge({ color = 'gray', size = 'md', dot, iconLeading, iconTrailing, className, children, ...rest }: BadgeProps) {
+export function Badge({ color = 'gray', size = 'md', variant = 'subtle', dot, iconLeading, iconTrailing, className, children, ...rest }: BadgeProps) {
   return (
-    <span className={cx('rb-badge', `rb-badge--${color}`, `rb-badge--${size}`, className)} {...rest}>
+    <span className={cx('rb-badge', `rb-badge--${color}`, `rb-badge--${size}`, variant !== 'subtle' && 'rb-badge--' + variant, className)} {...rest}>
       {dot && <span className="rb-badge__dot" aria-hidden="true" />}
       {iconLeading}
       {children}

@@ -272,6 +272,13 @@ const scenarios: Record<string, ReactNode> = {
       <FeatureItem id="fh" title="Fast" align="center" layout="horizontal">Text</FeatureItem>
     </div>
   ),
+  'badge-styles': (
+    <div>
+      <Badge id="bs" color="warning" variant="solid">Low stock</Badge>
+      <Badge id="bo" color="error" variant="outline">Error</Badge>
+      <Badge id="bd" color="error">Default</Badge>
+    </div>
+  ),
   'shader-hero': <Hero id="hero" titleId="hh" title="Hero title" actions={<button>Hero action</button>} background={<ShaderBackground />} />,
   'shader': <div><ShaderBackground id="bg" style={{ height: 320, padding: 32 }}><h1 className="rb-text-h2">Text on a shader</h1><button>Click me</button></ShaderBackground><ShaderImage id="img" alt="A pattern" style={{ width: 320, height: 200 }} src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%236d5dfc'/%3E%3Ccircle cx='160' cy='100' r='60' fill='%23fff'/%3E%3C/svg%3E" /></div>,
   'motion': <div><div id="full"><Toggle label="Full" /></div><div id="reduced" data-motion="reduced"><Toggle label="Reduced" /><Skeleton width={120} height={16} /></div><div id="none" data-motion="none"><Toggle label="None" /><Spinner label="Busy" /></div></div>,

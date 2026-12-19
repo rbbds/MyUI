@@ -28,6 +28,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | color | 'gray' \| 'brand' \| 'error' \| 'warning' \| 'success' \| 'info' | Default 'gray'. |
+| variant | 'subtle' \| 'outline' \| 'solid' | Default 'subtle'. Figma: Style. Solid warning and success use dark text, because white is below 4.5:1 on those fills. |
 | size | 'sm' \| 'md' \| 'lg' |  |
 | dot | boolean |  |
 | iconLeading / iconTrailing | ReactNode |  |
@@ -68,6 +69,7 @@
 | --- | --- | --- |
 | Size | sm, md, lg |  |
 | Color | Gray, Brand, Error, Warning, Success, Info |  |
+| Style | Subtle, Outline, Solid | Subtle is the default. Outline for dense lists and tables. Solid for labels on a photo, like on a Product card. |
 | Label / Dot / Icon leading / Icon trailing | via _Badge |  |
 
 ## Related
