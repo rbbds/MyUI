@@ -142,5 +142,10 @@
     "Button group",
     "Toggle"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "moves": "Colors change on hover and press (pattern State). Loading shows a turning icon (pattern Busy).",
+    "reduced": "Colors change in a short time. Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion=\"none\".",
+    "figma": "Figma shows each state and Loading; the icon does not turn in Figma."
+  }
 }

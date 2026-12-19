@@ -20,6 +20,8 @@ export interface DocData {
   tokens: string[];
   related: string[];
   open: string[];
+  /** Motion and effects: only for components where something moves or has an effect prop. */
+  motion?: { effects?: string; moves: string; reduced: string; figma: string };
 }
 
 const FIGMA_FILE = 'https://www.figma.com/design/mqQHUP1ghhd5oKnewIxuDk/MyUI-Design-System';
@@ -100,6 +102,13 @@ export function ComponentDoc({ doc }: { doc: DocData }) {
 
       <h2>Behaviour and states</h2>
       <List items={doc.behaviour} />
+
+      {doc.motion && (
+        <>
+          <h2>Motion and effects</h2>
+          <Table head={['Topic', 'Details']} rows={[...(doc.motion.effects ? [['Effect props', doc.motion.effects]] : []), ['What moves', doc.motion.moves], ['Less motion', doc.motion.reduced], ['In Figma', doc.motion.figma]]} codeCols={[]} />
+        </>
+      )}
 
       <h2>Accessibility</h2>
       <List items={doc.a11y} />

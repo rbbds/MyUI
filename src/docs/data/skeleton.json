@@ -67,5 +67,10 @@
     "Spinner",
     "Progress"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "moves": "A soft shine moves over the shape (pattern Busy).",
+    "reduced": "The shine stops; the shape stays.",
+    "figma": "Figma shows the shape without the shine."
+  }
 }

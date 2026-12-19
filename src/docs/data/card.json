@@ -120,5 +120,11 @@
     "Table",
     "Empty state"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "effects": "elevation (none, sm, md, lg). With href: hoverEffect (shadow, lift, none) and mediaHover (none, zoom, dim).",
+    "moves": "Hover and focus: the shadow changes (pattern State). lift moves the card up 2px, zoom grows the image a little inside its frame.",
+    "reduced": "Shadow, surface, underline and dim stay. Lift and zoom do not move.",
+    "figma": "Figma shows Elevation and State Hover and Focus (the shadow effect). Lift, zoom and dim exist only in code."
+  }
 }

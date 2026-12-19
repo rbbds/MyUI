@@ -106,5 +106,10 @@
   ],
   "open": [
     "Filter panel as a Slideout on mobile (a pattern, not a component yet)."
-  ]
+  ],
+  "motion": {
+    "moves": "The chevron turns when a group opens.",
+    "reduced": "The chevron turns at once.",
+    "figma": "Figma shows the states, not the movement."
+  }
 }

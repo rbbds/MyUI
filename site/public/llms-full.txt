@@ -127,6 +127,12 @@ Looking for a component by another name? Use these:
 - Disabled: lower contrast colors, no hover, cursor not-allowed.
 - Loading: the spinner replaces the leading icon and the label stays. You cannot click the button for a moment, but it keeps focus.
 
+### Motion and effects
+
+- What moves: Colors change on hover and press (pattern State). Loading shows a turning icon (pattern Busy).
+- Less motion: Colors change in a short time. Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows each state and Loading; the icon does not turn in Figma.
+
 ### Accessibility
 
 - Native <button> that works with Enter and Space. No div with onClick.
@@ -682,6 +688,12 @@ Input
 - Pressed: while the user holds the handle (mouse or touch), it grows from 24 to 32 px. Letting go makes it small again.
 - Arrow keys move one step. Home and End jump to min and max.
 
+### Motion and effects
+
+- What moves: The thumb grows a little on hover and focus.
+- Less motion: The thumb has its bigger size at once.
+- In Figma: Figma shows the states, not the movement.
+
 ### Accessibility
 
 - Native <input type="range">.
@@ -909,6 +921,12 @@ Checkbox, Select, Button group
 ### Behaviour and states
 
 - Switches straight away. Show the result without an extra confirmation.
+
+### Motion and effects
+
+- What moves: The knob slides to the other side (pattern Expand), the track changes color (pattern State).
+- Less motion: With data-motion="reduced" or the system setting "reduce motion" it does not move; the end state shows at once. The color change stays.
+- In Figma: Figma shows the states, not the movement.
 
 ### Accessibility
 
@@ -1394,6 +1412,12 @@ Alert, Modal, Empty state
 
 - Spins all the time. Respects prefers-reduced-motion.
 
+### Motion and effects
+
+- What moves: Turns (pattern Busy).
+- Less motion: Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows one frame of the spinner.
+
 ### Accessibility
 
 - role="status" with a text label, so screen readers announce the loading.
@@ -1464,6 +1488,12 @@ Progress, Button
 
 - Shows on hover and focus. Hides on leave, blur and Escape. The pointer can move onto the tooltip without hiding it.
 - Opens in the top layer, so a Modal or a table cannot clip it. It moves to the other side when there is no room.
+
+### Motion and effects
+
+- What moves: Fades in and out (pattern Appear).
+- Less motion: Fades in short; with data-motion="none" it appears at once.
+- In Figma: Figma shows the visible tooltip.
 
 ### Accessibility
 
@@ -1536,6 +1566,12 @@ Button icon
 ### Behaviour and states
 
 - The indicator grows with value.
+
+### Motion and effects
+
+- What moves: The bar grows to its new value.
+- Less motion: The bar shows the new value at once.
+- In Figma: Figma shows the states, not the movement.
 
 ### Accessibility
 
@@ -2344,6 +2380,13 @@ Pagination, Checkbox, Badge, Avatar
 - With href the whole card is clickable. The link sits on the title and is stretched over the card. An action is then not shown.
 - Hover and focus look the same: one elevation level up (none to sm, sm to md, md to lg; lg stays) and the title is underlined. Focus adds the focus ring. Hover is never the only signal.
 
+### Motion and effects
+
+- Effect props: elevation (none, sm, md, lg). With href: hoverEffect (shadow, lift, none) and mediaHover (none, zoom, dim).
+- What moves: Hover and focus: the shadow changes (pattern State). lift moves the card up 2px, zoom grows the image a little inside its frame.
+- Less motion: Shadow, surface, underline and dim stay. Lift and zoom do not move.
+- In Figma: Figma shows Elevation and State Hover and Focus (the shadow effect). Lift, zoom and dim exist only in code.
+
 ### Accessibility
 
 - One link per clickable card. No separate "Read more" link next to it.
@@ -2434,6 +2477,12 @@ Table, Empty state
 - Slides in one row get the same height.
 - With prefers-reduced-motion the row jumps and does not glide.
 
+### Motion and effects
+
+- What moves: Scrolls smoothly to the next slide. The current dot grows wider (pattern Expand).
+- Less motion: Jumps to the slide without scrolling. The dot changes at once.
+- In Figma: Figma shows the states, not the movement.
+
 ### Accessibility
 
 - The carousel is a section with a name (the title or aria-label) and the role description "carousel". Each slide is a group named "3 of 8".
@@ -2515,6 +2564,12 @@ Section header, Product card, Card, Product gallery, Product grid
 ### Behaviour and states
 
 - Click, Enter or Space on the header opens or closes the panel.
+
+### Motion and effects
+
+- What moves: The chevron turns when an item opens. The panel opens at once, without animation.
+- Less motion: The chevron turns at once.
+- In Figma: Figma shows the states, not the movement.
 
 ### Accessibility
 
@@ -2602,6 +2657,12 @@ Tabs
 - When a button inside a step opens another step, focus moves to the header of that step.
 - A disabled step cannot be opened. It can still get focus, so its message can be read.
 - The step number comes from the order of the steps.
+
+### Motion and effects
+
+- What moves: The chevron turns when a step opens. A loading step shows a turning icon (pattern Busy). The open header keeps its place on screen.
+- Less motion: The chevron turns at once. Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows each status and Open. The loading icon does not turn in Figma.
 
 ### Accessibility
 
@@ -2871,6 +2932,12 @@ Progress, Featured icon
 - Media tile upload opens the file picker on a click, Enter or Space, and takes a dropped file.
 - Tiles in a row get the same height.
 
+### Motion and effects
+
+- What moves: While a file is checked, the status icon turns (pattern Busy).
+- Less motion: Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows Checking; the icon does not turn in Figma.
+
 ### Accessibility
 
 - A native radio or checkbox, named by the file name and described by the meta and the status text.
@@ -3056,6 +3123,12 @@ Input, Command menu, Kbd
 - Enter or a click on a day chooses the date, closes the calendar and moves focus back to the button. Escape closes it and moves focus back to the button. Tab out or a click outside close it too. Inside a Modal, Escape closes only the calendar.
 - The calendar keeps the same height in every view, so the popover does not jump.
 
+### Motion and effects
+
+- What moves: The chevron turns when you switch between days and months.
+- Less motion: The chevron turns at once.
+- In Figma: Figma shows the states, not the movement.
+
 ### Accessibility
 
 - The grid of days is a grid with aria-labelledby pointing to the month title. The month is announced with aria-live.
@@ -3229,6 +3302,12 @@ Radio, Checkbox, Featured icon
 ### Behaviour and states
 
 - The shine moves from left to right. With "reduce motion" it stands still.
+
+### Motion and effects
+
+- What moves: A soft shine moves over the shape (pattern Busy).
+- Less motion: The shine stops; the shape stays.
+- In Figma: Figma shows the shape without the shine.
 
 ### Accessibility
 
@@ -3745,6 +3824,12 @@ Header, Mega menu, Slideout
 - Collapsed: labels are visually hidden and show as a tooltip on hover and focus. A count becomes a dot.
 - Focus stays on the collapse button after a toggle. In DualSidebar the focus moves to the expand button in the rail, and back.
 
+### Motion and effects
+
+- What moves: In the collapsed sidebar, the name of an item fades in next to it on hover and focus.
+- Less motion: Fades in short; with data-motion="none" it appears at once.
+- In Figma: Figma shows the collapsed sidebar; the name appears only in code.
+
 ### Accessibility
 
 - <aside> with two <nav> elements, each with its own label.
@@ -3917,6 +4002,12 @@ Sidebar, Nav item, Header
 - Slides in from the side. Escape, the close button or the backdrop closes it (only when the press starts on the backdrop).
 - The page behind does not scroll while it is open.
 
+### Motion and effects
+
+- What moves: Slides in from the side (pattern Appear).
+- Less motion: Appears at once.
+- In Figma: Figma shows the open panel.
+
 ### Accessibility
 
 - Native <dialog> with showModal: focus goes in and stays in.
@@ -4075,6 +4166,12 @@ Search input, Kbd, Dropdown menu
 - Typing filters by label and keywords, without accents (belgie finds België). Country select also searches by English name and ISO code.
 - Enter chooses, Escape closes without choosing, Tab chooses the highlighted option after a search.
 - If you close without a choice, the previous value comes back in the field.
+
+### Motion and effects
+
+- What moves: The chevron turns when the list opens.
+- Less motion: The chevron turns at once.
+- In Figma: Figma shows the states, not the movement.
 
 ### Accessibility
 
@@ -4268,6 +4365,13 @@ Combobox, Tag, Checkbox
 
 - A click on the card opens the product page. The wishlist and cart buttons sit on top and work on their own.
 - On hover: a shadow and an underlined title. On keyboard focus: a focus ring around the whole card.
+
+### Motion and effects
+
+- Effect props: hoverEffect (shadow, lift, none) and mediaHover (none, zoom, dim). Hover and focus use elevation md.
+- What moves: Hover and focus: the shadow changes (pattern State). lift moves the card up 2px, zoom grows the image a little.
+- Less motion: Shadow, surface, underline and dim stay. Lift and zoom do not move.
+- In Figma: Figma shows State Hover and Focus (the shadow effect). Lift, zoom and dim exist only in code.
 
 ### Accessibility
 
@@ -4693,6 +4797,12 @@ Add to cart, Product card
 - On touch and trackpad you swipe the main image (CSS scroll snap). Counter and thumbnail follow.
 - On the thumbnails arrow left/right, Home and End work.
 
+### Motion and effects
+
+- What moves: Scrolls smoothly to the chosen image.
+- Less motion: Jumps to the image without scrolling.
+- In Figma: Figma shows the states, not the movement.
+
 ### Accessibility
 
 - The counter is announced (aria-live). The current thumbnail has aria-current.
@@ -5040,6 +5150,12 @@ Price, Add to cart, Quantity stepper, Table
 - When the price is ready or not available, the result is read out once. The calculating step is not read out.
 - Unavailable hides the lines and the amounts.
 
+### Motion and effects
+
+- What moves: While the price is calculated, the status icon turns (pattern Busy). Amounts stay in place, so nothing jumps.
+- Less motion: Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows Calculating; the icon does not turn in Figma.
+
 ### Accessibility
 
 - A region named by its title. Use one per page, or give each its own title.
@@ -5124,6 +5240,12 @@ Step list, Cart summary, Tier pricing table, Price
 - A click while the price is calculating waits for the price: give the Button loading, add at the new price, and add nothing when no price comes.
 - Hides while a text field has focus and the visual viewport is clearly smaller than the window, which means the on-screen keyboard is open. Browsers only allow an estimate; test it on real phones.
 - Keeps its own height free at the end of the page, and stays above the home indicator of a phone.
+
+### Motion and effects
+
+- What moves: While the price is calculated, the icon turns (pattern Busy).
+- Less motion: Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows Calculating; the icon does not turn in Figma.
 
 ### Accessibility
 
@@ -5593,6 +5715,12 @@ Input, Checkout options
 ### Behaviour and states
 
 - Filters work straight away. Show the new number of results (Active filters).
+
+### Motion and effects
+
+- What moves: The chevron turns when a group opens.
+- Less motion: The chevron turns at once.
+- In Figma: Figma shows the states, not the movement.
 
 ### Accessibility
 
@@ -7327,6 +7455,13 @@ Featured icon, Icon list, Card
 
 - In a PricingGrid every card has the same height and the button sits at the bottom, so the buttons line up.
 
+### Motion and effects
+
+- Effect props: The featured card uses elevation lg: a shadow, and in Dark a lighter surface.
+- What moves: Nothing moves.
+- Less motion: No change.
+- In Figma: Figma shows Featured with the same elevation.
+
 ### Accessibility
 
 - The name is a heading, the list is a real list.
@@ -7745,6 +7880,12 @@ Copy input
 ### Behaviour and states
 
 - It slides into view on focus and out again when the focus moves on.
+
+### Motion and effects
+
+- What moves: Slides into view when it gets focus.
+- Less motion: Appears at once.
+- In Figma: Figma shows the visible link.
 
 ### Accessibility
 

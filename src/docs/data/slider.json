@@ -96,5 +96,10 @@
   ],
   "open": [
     "Range (two handles) exists in Figma. In React use Range slider."
-  ]
+  ],
+  "motion": {
+    "moves": "The thumb grows a little on hover and focus.",
+    "reduced": "The thumb has its bigger size at once.",
+    "figma": "Figma shows the states, not the movement."
+  }
 }

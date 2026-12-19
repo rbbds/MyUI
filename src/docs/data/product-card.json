@@ -142,5 +142,11 @@
     "Rating",
     "Stock indicator"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "effects": "hoverEffect (shadow, lift, none) and mediaHover (none, zoom, dim). Hover and focus use elevation md.",
+    "moves": "Hover and focus: the shadow changes (pattern State). lift moves the card up 2px, zoom grows the image a little.",
+    "reduced": "Shadow, surface, underline and dim stay. Lift and zoom do not move.",
+    "figma": "Figma shows State Hover and Focus (the shadow effect). Lift, zoom and dim exist only in code."
+  }
 }

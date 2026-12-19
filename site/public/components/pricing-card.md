@@ -38,6 +38,13 @@
 
 - In a PricingGrid every card has the same height and the button sits at the bottom, so the buttons line up.
 
+## Motion and effects
+
+- Effect props: The featured card uses elevation lg: a shadow, and in Dark a lighter surface.
+- What moves: Nothing moves.
+- Less motion: No change.
+- In Figma: Figma shows Featured with the same elevation.
+
 ## Accessibility
 
 - The name is a heading, the list is a real list.

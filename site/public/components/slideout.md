@@ -38,6 +38,12 @@
 - Slides in from the side. Escape, the close button or the backdrop closes it (only when the press starts on the backdrop).
 - The page behind does not scroll while it is open.
 
+## Motion and effects
+
+- What moves: Slides in from the side (pattern Appear).
+- Less motion: Appears at once.
+- In Figma: Figma shows the open panel.
+
 ## Accessibility
 
 - Native <dialog> with showModal: focus goes in and stays in.

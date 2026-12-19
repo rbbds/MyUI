@@ -26,6 +26,12 @@
 
 - It slides into view on focus and out again when the focus moves on.
 
+## Motion and effects
+
+- What moves: Slides into view when it gets focus.
+- Less motion: Appears at once.
+- In Figma: Figma shows the visible link.
+
 ## Accessibility
 
 - Put it first in the page, before the header.

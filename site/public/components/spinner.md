@@ -32,6 +32,12 @@
 
 - Spins all the time. Respects prefers-reduced-motion.
 
+## Motion and effects
+
+- What moves: Turns (pattern Busy).
+- Less motion: Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows one frame of the spinner.
+
 ## Accessibility
 
 - role="status" with a text label, so screen readers announce the loading.

@@ -170,5 +170,10 @@
     "Date range picker",
     "Combobox"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "moves": "The chevron turns when you switch between days and months.",
+    "reduced": "The chevron turns at once.",
+    "figma": "Figma shows the states, not the movement."
+  }
 }

@@ -48,6 +48,13 @@
 - A click on the card opens the product page. The wishlist and cart buttons sit on top and work on their own.
 - On hover: a shadow and an underlined title. On keyboard focus: a focus ring around the whole card.
 
+## Motion and effects
+
+- Effect props: hoverEffect (shadow, lift, none) and mediaHover (none, zoom, dim). Hover and focus use elevation md.
+- What moves: Hover and focus: the shadow changes (pattern State). lift moves the card up 2px, zoom grows the image a little.
+- Less motion: Shadow, surface, underline and dim stay. Lift and zoom do not move.
+- In Figma: Figma shows State Hover and Focus (the shadow effect). Lift, zoom and dim exist only in code.
+
 ## Accessibility
 
 - One tab stop for the card (the title), plus the buttons.

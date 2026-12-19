@@ -46,6 +46,12 @@
 - Media tile upload opens the file picker on a click, Enter or Space, and takes a dropped file.
 - Tiles in a row get the same height.
 
+## Motion and effects
+
+- What moves: While a file is checked, the status icon turns (pattern Busy).
+- Less motion: Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows Checking; the icon does not turn in Figma.
+
 ## Accessibility
 
 - A native radio or checkbox, named by the file name and described by the meta and the status text.

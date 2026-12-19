@@ -182,6 +182,7 @@ for (const d of DOCS) {
   table(section(f, 'Figma properties'), ['Property', 'Values', 'Notes'], d.figmaProps, [0]);
   table(section(f, 'React props'), ['Prop', 'Type', 'Notes'], d.reactProps, [0, 1]);
   list(section(f, 'Behaviour and states'), d.behaviour);
+  if (d.motion) list(section(f, 'Motion and effects'), [d.motion.figma + ' Motion and effects: see Storybook.']);
   list(section(f, 'Accessibility'), d.a11y);
   if (d.content.length) list(section(f, 'Text and content'), d.content);
   doDont(section(f, "Do's and don'ts"), d.do, d.dont);

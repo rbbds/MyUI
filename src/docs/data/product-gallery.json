@@ -74,5 +74,10 @@
   ],
   "open": [
     "Zoom does not exist yet."
-  ]
+  ],
+  "motion": {
+    "moves": "Scrolls smoothly to the chosen image.",
+    "reduced": "Jumps to the image without scrolling.",
+    "figma": "Figma shows the states, not the movement."
+  }
 }

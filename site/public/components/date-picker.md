@@ -55,6 +55,12 @@
 - Enter or a click on a day chooses the date, closes the calendar and moves focus back to the button. Escape closes it and moves focus back to the button. Tab out or a click outside close it too. Inside a Modal, Escape closes only the calendar.
 - The calendar keeps the same height in every view, so the popover does not jump.
 
+## Motion and effects
+
+- What moves: The chevron turns when you switch between days and months.
+- Less motion: The chevron turns at once.
+- In Figma: Figma shows the states, not the movement.
+
 ## Accessibility
 
 - The grid of days is a grid with aria-labelledby pointing to the month title. The month is announced with aria-live.

@@ -46,6 +46,12 @@
 - Enter chooses, Escape closes without choosing, Tab chooses the highlighted option after a search.
 - If you close without a choice, the previous value comes back in the field.
 
+## Motion and effects
+
+- What moves: The chevron turns when the list opens.
+- Less motion: The chevron turns at once.
+- In Figma: Figma shows the states, not the movement.
+
 ## Accessibility
 
 - APG combobox pattern with a listbox popup: role combobox, aria-expanded, aria-controls and aria-activedescendant.

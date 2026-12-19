@@ -78,5 +78,10 @@
     "Checkbox",
     "Button group"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "moves": "The knob slides to the other side (pattern Expand), the track changes color (pattern State).",
+    "reduced": "With data-motion=\"reduced\" or the system setting \"reduce motion\" it does not move; the end state shows at once. The color change stays.",
+    "figma": "Figma shows the states, not the movement."
+  }
 }

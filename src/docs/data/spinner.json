@@ -61,5 +61,10 @@
     "Progress",
     "Button"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "moves": "Turns (pattern Busy).",
+    "reduced": "Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion=\"none\".",
+    "figma": "Figma shows one frame of the spinner."
+  }
 }

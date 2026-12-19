@@ -36,6 +36,12 @@
 - Shows on hover and focus. Hides on leave, blur and Escape. The pointer can move onto the tooltip without hiding it.
 - Opens in the top layer, so a Modal or a table cannot clip it. It moves to the other side when there is no room.
 
+## Motion and effects
+
+- What moves: Fades in and out (pattern Appear).
+- Less motion: Fades in short; with data-motion="none" it appears at once.
+- In Figma: Figma shows the visible tooltip.
+
 ## Accessibility
 
 - role="tooltip", linked to the trigger with aria-describedby.
