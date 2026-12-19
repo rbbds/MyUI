@@ -364,6 +364,10 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #160 | Docs block Motion and effects per component (`docs/content/motion.mjs`) |
 | #161 | Storybook docs: contrast of the Figma link |
 | #162 | Release 1.18.0 |
+| #163–#165 | Figma library guidelines: generator `scripts/docs/build-figma-guidelines.mjs`, `docs/figma-guidelines/`, page parts |
+| #166 | Guides: designing with the Figma agent |
+| #167 | Shader effects: `@rbbds/ui/effects`, `background` on Hero and CTA section |
+| #168 | Release 1.19.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |

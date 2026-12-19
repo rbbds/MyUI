@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.19.0 (19 December 2026)
+
 ### Added
 - **Hero and CTA section**: new prop `background`, a decorative layer behind the content (an image, a gradient or a `ShaderBackground`).
 - **Shader effects**: new entry `@rbbds/ui/effects` with `ShaderBackground` (presets `mesh` and `grain`) and `ShaderImage` (preset `ripple`). WebGL2, no dependencies, about 3.7 kB gzipped, and not part of the main entry. Colors come from the new tokens `--shader-color-1` to `-4` (follow brand and theme; text and links stay at 4.5:1). Always with a fallback: a still gradient without WebGL2 or with `data-motion="none"`, one still frame with reduced motion. Paused off screen and on a hidden tab. Storybook: Effects / Shaders. The guide Motion and effects has a section Shader effects.

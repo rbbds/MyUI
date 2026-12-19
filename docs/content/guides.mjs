@@ -719,6 +719,7 @@ export const figmaChangelog = [
     items: [
       'Library guidelines for the Figma agent: eight files with the rules of MyUI (Library > Manage guidelines). The agent uses them when MyUI is checked in its Libraries menu.',
       'Component descriptions are now all in English (43 were in Dutch, Pagination had none). Descriptions of page parts start with when to use them, so the agent picks the component instead of drawing its own.',
+      'Shader effects (moving backgrounds and an image effect) are new in code, in @rbbds/ui/effects. Hero and CTA section have a background slot in code. Figma shows them without the effect.',
     ],
   },
   {
