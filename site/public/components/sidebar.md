@@ -44,6 +44,12 @@
 - Collapsed: labels are visually hidden and show as a tooltip on hover and focus. A count becomes a dot.
 - Focus stays on the collapse button after a toggle. In DualSidebar the focus moves to the expand button in the rail, and back.
 
+## Motion and effects
+
+- What moves: In the collapsed sidebar, the name of an item fades in next to it on hover and focus.
+- Less motion: Fades in short; with data-motion="none" it appears at once.
+- In Figma: Figma shows the collapsed sidebar; the name appears only in code.
+
 ## Accessibility
 
 - <aside> with two <nav> elements, each with its own label.

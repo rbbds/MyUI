@@ -42,6 +42,12 @@
 - Hides while a text field has focus and the visual viewport is clearly smaller than the window, which means the on-screen keyboard is open. Browsers only allow an estimate; test it on real phones.
 - Keeps its own height free at the end of the page, and stays above the home indicator of a phone.
 
+## Motion and effects
+
+- What moves: While the price is calculated, the icon turns (pattern Busy).
+- Less motion: Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows Calculating; the icon does not turn in Figma.
+
 ## Accessibility
 
 - A region named "Total and action" (labels.region). Use one per page.

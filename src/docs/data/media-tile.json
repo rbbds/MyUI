@@ -164,5 +164,10 @@
   ],
   "open": [
     "On a narrow screen the tiles are one column, with a large preview."
-  ]
+  ],
+  "motion": {
+    "moves": "While a file is checked, the status icon turns (pattern Busy).",
+    "reduced": "Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion=\"none\".",
+    "figma": "Figma shows Checking; the icon does not turn in Figma."
+  }
 }

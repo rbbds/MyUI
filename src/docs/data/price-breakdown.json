@@ -125,5 +125,10 @@
   ],
   "open": [
     "Not built: a compact version for a fixed bar on mobile. That is the Action bar, planned for 1.17.0."
-  ]
+  ],
+  "motion": {
+    "moves": "While the price is calculated, the status icon turns (pattern Busy). Amounts stay in place, so nothing jumps.",
+    "reduced": "Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion=\"none\".",
+    "figma": "Figma shows Calculating; the icon does not turn in Figma."
+  }
 }

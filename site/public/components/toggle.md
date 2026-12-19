@@ -31,6 +31,12 @@
 
 - Switches straight away. Show the result without an extra confirmation.
 
+## Motion and effects
+
+- What moves: The knob slides to the other side (pattern Expand), the track changes color (pattern State).
+- Less motion: With data-motion="reduced" or the system setting "reduce motion" it does not move; the end state shows at once. The color change stays.
+- In Figma: Figma shows the states, not the movement.
+
 ## Accessibility
 
 - Native checkbox with role="switch". Screen readers announce on/off.

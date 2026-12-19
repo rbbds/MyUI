@@ -45,6 +45,12 @@
 - Disabled: lower contrast colors, no hover, cursor not-allowed.
 - Loading: the spinner replaces the leading icon and the label stays. You cannot click the button for a moment, but it keeps focus.
 
+## Motion and effects
+
+- What moves: Colors change on hover and press (pattern State). Loading shows a turning icon (pattern Busy).
+- Less motion: Colors change in a short time. Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows each state and Loading; the icon does not turn in Figma.
+
 ## Accessibility
 
 - Native <button> that works with Enter and Space. No div with onClick.

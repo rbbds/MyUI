@@ -43,6 +43,13 @@
 - With href the whole card is clickable. The link sits on the title and is stretched over the card. An action is then not shown.
 - Hover and focus look the same: one elevation level up (none to sm, sm to md, md to lg; lg stays) and the title is underlined. Focus adds the focus ring. Hover is never the only signal.
 
+## Motion and effects
+
+- Effect props: elevation (none, sm, md, lg). With href: hoverEffect (shadow, lift, none) and mediaHover (none, zoom, dim).
+- What moves: Hover and focus: the shadow changes (pattern State). lift moves the card up 2px, zoom grows the image a little inside its frame.
+- Less motion: Shadow, surface, underline and dim stay. Lift and zoom do not move.
+- In Figma: Figma shows Elevation and State Hover and Focus (the shadow effect). Lift, zoom and dim exist only in code.
+
 ## Accessibility
 
 - One link per clickable card. No separate "Read more" link next to it.

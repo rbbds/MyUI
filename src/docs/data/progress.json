@@ -69,5 +69,10 @@
     "Spinner",
     "File upload"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "moves": "The bar grows to its new value.",
+    "reduced": "The bar shows the new value at once.",
+    "figma": "Figma shows the states, not the movement."
+  }
 }

@@ -135,5 +135,10 @@
   "open": [
     "Loading options asynchronously does not exist yet.",
     "Phone number with a country code (flag + prefix) does not exist yet."
-  ]
+  ],
+  "motion": {
+    "moves": "The chevron turns when the list opens.",
+    "reduced": "The chevron turns at once.",
+    "figma": "Figma shows the states, not the movement."
+  }
 }

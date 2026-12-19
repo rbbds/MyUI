@@ -87,5 +87,10 @@
   ],
   "open": [
     "The position does not adjust at the edge of the screen yet (no collision detection)."
-  ]
+  ],
+  "motion": {
+    "moves": "Fades in and out (pattern Appear).",
+    "reduced": "Fades in short; with data-motion=\"none\" it appears at once.",
+    "figma": "Figma shows the visible tooltip."
+  }
 }

@@ -94,5 +94,10 @@
     "Modal",
     "Header"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "moves": "Slides in from the side (pattern Appear).",
+    "reduced": "Appears at once.",
+    "figma": "Figma shows the open panel."
+  }
 }

@@ -36,6 +36,12 @@
 
 - Filters work straight away. Show the new number of results (Active filters).
 
+## Motion and effects
+
+- What moves: The chevron turns when a group opens.
+- Less motion: The chevron turns at once.
+- In Figma: Figma shows the states, not the movement.
+
 ## Accessibility
 
 - Button with aria-expanded inside a heading. Checkboxes in a fieldset.

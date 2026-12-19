@@ -33,6 +33,12 @@
 - On touch and trackpad you swipe the main image (CSS scroll snap). Counter and thumbnail follow.
 - On the thumbnails arrow left/right, Home and End work.
 
+## Motion and effects
+
+- What moves: Scrolls smoothly to the chosen image.
+- Less motion: Jumps to the image without scrolling.
+- In Figma: Figma shows the states, not the movement.
+
 ## Accessibility
 
 - The counter is announced (aria-live). The current thumbnail has aria-current.

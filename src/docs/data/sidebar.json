@@ -125,5 +125,10 @@
   ],
   "open": [
     "Group headings are not there yet."
-  ]
+  ],
+  "motion": {
+    "moves": "In the collapsed sidebar, the name of an item fades in next to it on hover and focus.",
+    "reduced": "Fades in short; with data-motion=\"none\" it appears at once.",
+    "figma": "Figma shows the collapsed sidebar; the name appears only in code."
+  }
 }

@@ -32,6 +32,12 @@
 
 - The indicator grows with value.
 
+## Motion and effects
+
+- What moves: The bar grows to its new value.
+- Less motion: The bar shows the new value at once.
+- In Figma: Figma shows the states, not the movement.
+
 ## Accessibility
 
 - role="progressbar" with aria-valuenow, aria-valuemin and aria-valuemax, plus a label.

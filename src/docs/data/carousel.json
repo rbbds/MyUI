@@ -131,5 +131,10 @@
   "open": [
     "Only horizontal.",
     "No loop: at the end you go back with the previous button or the first dot."
-  ]
+  ],
+  "motion": {
+    "moves": "Scrolls smoothly to the next slide. The current dot grows wider (pattern Expand).",
+    "reduced": "Jumps to the slide without scrolling. The dot changes at once.",
+    "figma": "Figma shows the states, not the movement."
+  }
 }

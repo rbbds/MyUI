@@ -48,6 +48,12 @@
 - A disabled step cannot be opened. It can still get focus, so its message can be read.
 - The step number comes from the order of the steps.
 
+## Motion and effects
+
+- What moves: The chevron turns when a step opens. A loading step shows a turning icon (pattern Busy). The open header keeps its place on screen.
+- Less motion: The chevron turns at once. Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows each status and Open. The loading icon does not turn in Figma.
+
 ## Accessibility
 
 - An ordered list (<ol>). Give it a name with aria-label or aria-labelledby.

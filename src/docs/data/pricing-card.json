@@ -97,5 +97,11 @@
     "Badge",
     "Tier pricing table"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "effects": "The featured card uses elevation lg: a shadow, and in Dark a lighter surface.",
+    "moves": "Nothing moves.",
+    "reduced": "No change.",
+    "figma": "Figma shows Featured with the same elevation."
+  }
 }

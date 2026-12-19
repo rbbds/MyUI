@@ -162,5 +162,10 @@
   "open": [
     "Sharing the state through the URL is up to the page.",
     "Figma uses the pencil icon for Review; code uses a refresh icon."
-  ]
+  ],
+  "motion": {
+    "moves": "The chevron turns when a step opens. A loading step shows a turning icon (pattern Busy). The open header keeps its place on screen.",
+    "reduced": "The chevron turns at once. Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion=\"none\".",
+    "figma": "Figma shows each status and Open. The loading icon does not turn in Figma."
+  }
 }

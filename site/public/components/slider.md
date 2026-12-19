@@ -35,6 +35,12 @@
 - Pressed: while the user holds the handle (mouse or touch), it grows from 24 to 32 px. Letting go makes it small again.
 - Arrow keys move one step. Home and End jump to min and max.
 
+## Motion and effects
+
+- What moves: The thumb grows a little on hover and focus.
+- Less motion: The thumb has its bigger size at once.
+- In Figma: Figma shows the states, not the movement.
+
 ## Accessibility
 
 - Native <input type="range">.

@@ -90,5 +90,10 @@
   "related": [
     "Tabs"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "moves": "The chevron turns when an item opens. The panel opens at once, without animation.",
+    "reduced": "The chevron turns at once.",
+    "figma": "Figma shows the states, not the movement."
+  }
 }

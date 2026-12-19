@@ -59,5 +59,10 @@
   "related": [
     "Header"
   ],
-  "open": []
+  "open": [],
+  "motion": {
+    "moves": "Slides into view when it gets focus.",
+    "reduced": "Appears at once.",
+    "figma": "Figma shows the visible link."
+  }
 }

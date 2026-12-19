@@ -34,6 +34,12 @@
 
 - Click, Enter or Space on the header opens or closes the panel.
 
+## Motion and effects
+
+- What moves: The chevron turns when an item opens. The panel opens at once, without animation.
+- Less motion: The chevron turns at once.
+- In Figma: Figma shows the states, not the movement.
+
 ## Accessibility
 
 - The header is a <button> inside a heading (h2 to h4) with aria-expanded and aria-controls.

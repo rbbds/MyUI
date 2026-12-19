@@ -47,6 +47,12 @@
 - Slides in one row get the same height.
 - With prefers-reduced-motion the row jumps and does not glide.
 
+## Motion and effects
+
+- What moves: Scrolls smoothly to the next slide. The current dot grows wider (pattern Expand).
+- Less motion: Jumps to the slide without scrolling. The dot changes at once.
+- In Figma: Figma shows the states, not the movement.
+
 ## Accessibility
 
 - The carousel is a section with a name (the title or aria-label) and the role description "carousel". Each slide is a group named "3 of 8".

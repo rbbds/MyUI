@@ -111,5 +111,10 @@
   ],
   "open": [
     "Keyboard detection is an estimate and is not tested on real phones yet."
-  ]
+  ],
+  "motion": {
+    "moves": "While the price is calculated, the icon turns (pattern Busy).",
+    "reduced": "Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion=\"none\".",
+    "figma": "Figma shows Calculating; the icon does not turn in Figma."
+  }
 }

@@ -44,6 +44,12 @@
 - When the price is ready or not available, the result is read out once. The calculating step is not read out.
 - Unavailable hides the lines and the amounts.
 
+## Motion and effects
+
+- What moves: While the price is calculated, the status icon turns (pattern Busy). Amounts stay in place, so nothing jumps.
+- Less motion: Keeps turning with reduced motion, because it shows that something is busy. Stops with data-motion="none".
+- In Figma: Figma shows Calculating; the icon does not turn in Figma.
+
 ## Accessibility
 
 - A region named by its title. Use one per page, or give each its own title.

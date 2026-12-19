@@ -33,6 +33,12 @@
 
 - The shine moves from left to right. With "reduce motion" it stands still.
 
+## Motion and effects
+
+- What moves: A soft shine moves over the shape (pattern Busy).
+- Less motion: The shine stops; the shape stays.
+- In Figma: Figma shows the shape without the shine.
+
 ## Accessibility
 
 - Shapes are aria-hidden.
