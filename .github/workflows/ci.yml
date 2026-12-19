@@ -17,7 +17,7 @@ jobs:
       # Unit tests of template code (state model of the Product configurator)
       - run: npm run test:unit
       # Fails when the generated docs (Storybook, llms.txt on the site, llms-full.txt, components/*.md) differ from docs/content/*.mjs (someone edited the output, or forgot docs:build).
-      - run: npm run docs:build && git diff --exit-code -- src/docs site/public/components site/public/llms.txt site/public/llms-full.txt llms-full.txt
+      - run: npm run docs:build && git diff --exit-code -- src/docs site/public/components site/public/llms.txt site/public/llms-full.txt llms-full.txt docs/figma-guidelines
       # Fails on any token-lint finding (keuze 18b). Writes the job summary and an artifact.
       - run: npm run lint:tokens -- --strict
       # Fails when a component token has no binding in Figma and is not pending (docs/reports/figma-bindings.json, keuze 18b).

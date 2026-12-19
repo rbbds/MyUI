@@ -61,7 +61,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test:unit": "node --test \"src/**/*.test.ts\"",
     "prepublishOnly": "npm run build",
-    "docs:build": "node scripts/docs/build-mdx.mjs && node scripts/docs/build-guides.mjs && node scripts/docs/build-llms.mjs",
+    "docs:build": "node scripts/docs/build-mdx.mjs && node scripts/docs/build-guides.mjs && node scripts/docs/build-llms.mjs && node scripts/docs/build-figma-guidelines.mjs",
     "mcp:build": "node scripts/build-tokens-json.mjs && node scripts/build-mcp-data.mjs",
     "mcp:test": "node scripts/check-mcp-version.mjs && npm run mcp:build && npm --prefix packages/mcp test",
     "docs:figma": "node scripts/docs/build-figma-payload.mjs",
