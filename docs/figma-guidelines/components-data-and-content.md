@@ -371,7 +371,7 @@ Related: Featured icon, Page header, Button group
 
 ## Description list
 
-Data as label and value, like personal details or contract details. In code a <dl> in a section with a heading.
+Data as label and value, like personal details or contract details.
 
 Use for
 - "My details", contract details, a summary before you submit.
