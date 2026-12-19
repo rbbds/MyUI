@@ -4,14 +4,14 @@ Rules per component. Component names are the names in the Assets panel.
 
 ## Button
 
-Starts an action: send a form, confirm a choice or go to the next step. All variants come from one base component (_Button). Change spacing, radius or typography there, and all 75 variants follow.
+Starts an action: send a form, confirm a choice or go to the next step.
 
 Use for
 - For actions that do something on the current page or in the system.
 - Choose Hierarchy by importance, and Size by space and density.
 
 Do not use for
-- Going to another page: use a link. In React, LinkButton is a real link (<a href>) that looks like a button. Hierarchy=Link is the opposite: a button that looks like a link.
+- Going to another page: use a link.
 - Actions you cannot undo, like delete: use Button destructive.
 - On/off settings that stay on: use Toggle.
 
@@ -52,7 +52,7 @@ Related: Button destructive, Button icon, Button group, Toggle
 
 ## Button destructive
 
-Red variant of Button for actions that delete data or that you cannot undo. Same base, properties and states as Button. Only the color tokens are different.
+Red variant of Button for actions that delete data or that you cannot undo.
 
 Use for
 - Delete, withdraw, cancel a subscription or other actions you cannot undo.
@@ -207,7 +207,7 @@ Related: Select, Textarea, Field (React)
 
 ## Select
 
-Choose one option from a list. In code a native <select>, so keyboard, mobile and screen readers work out of the box.
+Choose one option from a list.
 
 Use for
 - One choice from 6 or more options.
@@ -656,7 +656,7 @@ Related: Date picker, Button group
 
 ## Verification code
 
-One-time code (2FA, email check) shown as boxes. In code it is one input, so typing, pasting and SMS autofill all work.
+One-time code (2FA, email check) shown as boxes.
 
 Use for
 - Sign in with a code, confirm an email address or phone number.

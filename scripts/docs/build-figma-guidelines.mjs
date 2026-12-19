@@ -9,6 +9,10 @@ const OUT = 'docs/figma-guidelines';
 const LIMIT = 180_000; // Figma allows 200 kB; keep room.
 // Lines about code (ARIA, keyboard handling, props, tokens) do not help someone who designs a screen.
 const CODE = /aria-|role=|<[a-z]|`|--[a-z]|\b(Enter|Escape|Esc|Tab|Space|Arrow|Home|End)\b|keyboard|screen reader|read out|announce|focus (moves|returns|trap|stays)|\bprops?\b|\bonc[a-z]+|href|React|callback|DOM|label(led)?by|tabindex|native (input|button|element)/i;
+// Sentences for the maintainer of the library or about code: cut them out of a text, keep the rest.
+const MAINTAINER = /base component|variants follow|is the opposite|\(_[A-Z]|Same base|tokens? are|\bIn (code|React)\b|<[a-z]/;
+const clean = (text) => text.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((s) => !MAINTAINER.test(s)).join(' ');
+const cleanAll = (lines) => (lines ?? []).map(clean).filter(Boolean);
 const design = (lines) => (lines ?? []).filter((l) => !CODE.test(l));
 const list = (title, lines) => (lines.length ? `\n${title}\n${lines.map((l) => `- ${l}`).join('\n')}\n` : '');
 
@@ -16,8 +20,8 @@ const component = (d) => {
   const props = d.figmaProps.map(([name, values, note]) => `${name}: ${values}${note ? `. ${note}` : ''}`);
   return `## ${d.name}
 
-${d.summary}
-${list('Use for', d.use)}${list('Do not use for', d.avoid)}${list('Properties', props)}${list('States and behaviour', design(d.behaviour))}${list('Text and content', d.content)}${list('Do', d.do)}${list("Don't", d.dont)}${list('Accessibility', design(d.a11y))}${d.motion ? `\nOnly in code: ${d.motion.figma}\n` : ''}${d.related.length ? `\nRelated: ${d.related.join(', ')}\n` : ''}`;
+${clean(d.summary)}
+${list('Use for', cleanAll(d.use))}${list('Do not use for', cleanAll(d.avoid))}${list('Properties', props)}${list('States and behaviour', design(d.behaviour))}${list('Text and content', cleanAll(d.content))}${list('Do', cleanAll(d.do))}${list("Don't", cleanAll(d.dont))}${list('Accessibility', design(d.a11y))}${d.motion ? `\nOnly in code: ${d.motion.figma}\n` : ''}${d.related.length ? `\nRelated: ${d.related.join(', ')}\n` : ''}`;
 };
 
 const known = new Set(groups.flatMap((g) => g.pages));
@@ -30,7 +34,7 @@ for (const g of groups) {
   files[g.file] = `# MyUI components: ${g.title}\n\nRules per component. Component names are the names in the Assets panel.\n\n${items.map(component).join('\n')}`;
 }
 // The index: how to choose. One line per component.
-files['choosing-components.md'] = `# MyUI: which component to choose\n\nOne line per component. Details are in the components-*.md files.\n\n${groups.map((g) => `## ${g.title}\n\n${docs.filter((d) => g.pages.includes(d.page)).map((d) => `- ${d.name}: ${d.summary}`).join('\n')}`).join('\n\n')}\n`;
+files['choosing-components.md'] = `# MyUI: which component to choose\n\nOne line per component. Details are in the components-*.md files.\n\n${groups.map((g) => `## ${g.title}\n\n${docs.filter((d) => g.pages.includes(d.page)).map((d) => `- ${d.name}: ${clean(d.summary)}`).join('\n')}`).join('\n\n')}\n`;
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });

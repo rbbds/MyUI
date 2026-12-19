@@ -4,12 +4,12 @@ One line per component. Details are in the components-*.md files.
 
 ## Buttons, form inputs and selection controls
 
-- Button: Starts an action: send a form, confirm a choice or go to the next step. All variants come from one base component (_Button). Change spacing, radius or typography there, and all 75 variants follow.
-- Button destructive: Red variant of Button for actions that delete data or that you cannot undo. Same base, properties and states as Button. Only the color tokens are different.
+- Button: Starts an action: send a form, confirm a choice or go to the next step.
+- Button destructive: Red variant of Button for actions that delete data or that you cannot undo.
 - Button icon: Square button with only an icon, for compact actions like close, edit or more options. Has no Link hierarchy.
 - Button group: Row of joined buttons where one is active, like a period choice (Day, Week, Month). Also called a segmented control or toggle button group. Built from Button group items.
 - Input: Single-line text field with a label, hint and error message. Label, hint and error are part of the component, so they are always linked correctly.
-- Select: Choose one option from a list. In code a native <select>, so keyboard, mobile and screen readers work out of the box.
+- Select: Choose one option from a list.
 - Textarea: Multi-line text field for explanations and messages. 128 px high by default, and you can make it taller.
 - Slider: Choose a number in a range by dragging. Useful when exploring matters more than the exact value.
 - Checkbox: Separate on/off choice, or several choices from a list. Indeterminate shows that only some of the items below it are chosen.
@@ -22,7 +22,7 @@ One line per component. Details are in the components-*.md files.
 - Multi-select: Choose more than one option from a list with search. Chosen options show as tags in the field, each with a remove button. The list stays open after a choice, so you can pick several in a row.
 - Range slider: Slider with two handles for a range, like a price from-to. In Figma this is Slider Type=Range.
 - Date range picker: Pick a period: presets on the left, two months side by side, confirm with Apply. On mobile one month, with the presets as a row on top.
-- Verification code: One-time code (2FA, email check) shown as boxes. In code it is one input, so typing, pasting and SMS autofill all work.
+- Verification code: One-time code (2FA, email check) shown as boxes.
 - Password input: Password field with show/hide. For a new password also a strength meter and rules that tick off as you type.
 - Copy input: Value to copy, like an account ID, reference number or API key. After copying it shows "Copied" for 2 seconds.
 
@@ -80,7 +80,7 @@ One line per component. Details are in the components-*.md files.
 - File upload: Drop zone with a real file input, with the files below it. Each file shows its progress and status, and has slots for a preview, your own actions and free content.
 - Media tile: A file to choose from a set, with a preview, the file name, short facts and the result of a check. A Media tile group shows the files in a grid, with a Media tile upload at the end to add one. For example: choose a logo you uploaded before.
 - Metric card: KPI tile for dashboards: label, value and the change since the last period. Optional icon, menu and a link at the bottom.
-- Description list: Data as label and value, like personal details or contract details. In code a <dl> in a section with a heading.
+- Description list: Data as label and value, like personal details or contract details.
 - Chart: Numbers as a picture: a line, an area, bars, stacked columns, a stacked bar, a donut, a pie or progress toward a target. With a description, a legend and a source.
 - Document list: List of documents like invoices, contracts and reports: icon, title as a link, type, size, date and a download button.
 - List: A list of rows, in a card or plain. Each row has leading content, a title, an optional description, trailing content and an optional chevron. For settings, people, files and navigation on mobile.
