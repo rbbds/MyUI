@@ -20,6 +20,7 @@ function FieldLive() {
 import '../../src/styles/index.css';
 import { AddToCart, Skeleton, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing, VariantPicker } from '../../src';
 import { Info } from 'lucide-react';
+import { Text, TextLink } from '../../src/components/Content/Text';
 import { Checkbox, Radio, RadioGroup, Toggle } from '../../src/components/Selection/Checkbox';
 import { List, ListItem } from '../../src/components/Display/List';
 import { StepList, StepListItem } from '../../src/components/Content/StepList';
@@ -238,6 +239,16 @@ const scenarios: Record<string, ReactNode> = {
       <div style={{ width: 360 }}><Input id="both" label="Code" success="Applied." error="Not valid." defaultValue="X" /></div>
       <div style={{ width: 360 }}><Input id="ro" label="Customer number" required readOnly defaultValue="100482" /></div>
       <FieldLive />
+    </div>
+  ),
+  'text': (
+    <div>
+      <Text id="h" variant="h4" as="h2">Delivery address</Text>
+      <Text id="cap" variant="caption-regular">A caption</Text>
+      <Text id="p">Read the <TextLink id="in" href="#terms">terms</TextLink> first.</Text>
+      <TextLink id="sm" href="#forgot" size="small">Forgot your password?</TextLink>
+      <p><TextLink id="ext" href="https://example.com" external>Example</TextLink></p>
+      <LinkProvider component={(p) => <a data-router="yes" {...p} />}><TextLink id="routed" href="/account">Account</TextLink></LinkProvider>
     </div>
   ),
   'shader-hero': <Hero id="hero" titleId="hh" title="Hero title" actions={<button>Hero action</button>} background={<ShaderBackground />} />,

@@ -50,6 +50,7 @@ export * from './components/Portal/SectionHeader';
 export * from './components/Navigation/Footer';
 export * from './components/Navigation/SkipLink';
 export * from './components/Content/CodeBlock';
+export * from './components/Content/Text';
 export * from './components/Marketing/Hero';
 export * from './components/Marketing/FeatureItem';
 export * from './components/Marketing/PricingCard';

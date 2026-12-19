@@ -117,6 +117,7 @@ export const nlNL: CompleteLocale = {
       days: (count) => `${count} ${count === 1 ? 'dag' : 'dagen'}`, dialog: 'Kies een periode',
     },
     input: { help: 'Meer informatie' },
+    textLink: { external: '(opent in een nieuw tabblad)' },
     rangeSlider: { min: 'Minimum', max: 'Maximum' },
     searchInput: { clear: 'Wis zoekopdracht' },
     codeBlock: { copy: 'Code kopiëren', copied: 'Gekopieerd', copiedMessage: 'Code gekopieerd naar het klembord.', region: 'Code' },

@@ -8,6 +8,7 @@ import type { DEFAULT_ADD_TO_CART_LABELS, DEFAULT_PRODUCT_GALLERY_LABELS, DEFAUL
 import type { DEFAULT_PRODUCT_CARD_LABELS } from '../components/Commerce/ProductCard';
 import type { DEFAULT_TIER_PRICING_LABELS } from '../components/Commerce/TierPricing';
 import type { DEFAULT_CAROUSEL_LABELS } from '../components/Content/Carousel';
+import type { DEFAULT_TEXT_LINK_LABELS } from '../components/Content/Text';
 import type { DEFAULT_FILE_UPLOAD_ITEM_LABELS, DEFAULT_FILE_UPLOAD_LABELS, DEFAULT_TABLE_CARD_LABELS } from '../components/Content/Content';
 import type { DEFAULT_AVATAR_GROUP_LABELS, DEFAULT_AVATAR_LABELS, DEFAULT_TAG_LABELS } from '../components/Display/Display';
 import type { DEFAULT_COMBOBOX_LABELS } from '../components/Form/Combobox';
@@ -76,6 +77,7 @@ export interface LabelSets {
   header: typeof DEFAULT_HEADER_LABELS;
   skipLink: typeof DEFAULT_SKIP_LINK_LABELS;
   input: typeof DEFAULT_INPUT_LABELS;
+  textLink: typeof DEFAULT_TEXT_LINK_LABELS;
   metricCard: typeof DEFAULT_METRIC_CARD_LABELS;
   miniCart: typeof DEFAULT_MINI_CART_LABELS;
   modal: typeof DEFAULT_MODAL_LABELS;
