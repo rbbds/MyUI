@@ -4,11 +4,11 @@ export default {
   tokenFiles: ['src/styles/tokens.css', 'src/styles/effects.css', 'src/styles/motion.css'],
 
   // Component CSS: rules 1 to 3 apply here.
-  componentCss: ['src/components', 'src/flags', 'src/docs/brand/Logo.css'],
+  componentCss: ['src/components', 'src/effects', 'src/flags', 'src/docs/brand/Logo.css'],
 
   // Where a token counts as used (rule 4). Storybook docs (src/docs) do not count, except the MyUI logo (same tokens as _Logo in Figma):
   // a token that only a docs page shows is still unused by the library.
-  usageSources: ['src/components', 'src/flags', 'src/styles', 'src/templates', 'src/docs/brand/Logo.css'],
+  usageSources: ['src/components', 'src/effects', 'src/flags', 'src/styles', 'src/templates', 'src/docs/brand/Logo.css'],
 
   // Rule 4 only checks these layers (keuze 18b): primitives, brand and the semantic alias layer may
   // be unused; component tokens must be used in code (and bound in Figma).
@@ -34,7 +34,7 @@ export default {
   // text-*: text styles (Figma text styles). shadow-*, focus-ring*: effect styles.
   // motion-*: motion tokens (src/styles/motion.css).
   // media-hover-*: image hover effects in effects.css (only in code).
-  allowedNonComponent: ['text', 'shadow', 'focus-ring', 'motion', 'media-hover'],
+  allowedNonComponent: ['text', 'shadow', 'focus-ring', 'motion', 'media-hover', 'shader'],
   // A non-component token in one place, with a reason (technical, like pxAllow).
   layerAllow: [
     { selector: '\\.rb-control__input', token: 'font-size-400', reason: 'Inputs below 16 px make iOS zoom in on focus; small inputs keep 16 px on touch screens.' },

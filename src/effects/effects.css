@@ -1,0 +1,7 @@
+/* Shader effects (@rbbds/ui/effects). The fallback is always there: a still gradient from the same tokens. The canvas lies on top of it, below the content. */
+.rb-shader-bg{position:relative;isolation:isolate;background:radial-gradient(45% 55% at 28% 35%,var(--shader-color-2),transparent 70%),radial-gradient(40% 50% at 72% 60%,var(--shader-color-3),transparent 70%),radial-gradient(35% 40% at 55% 45%,var(--shader-color-4),transparent 70%),var(--shader-color-1)}
+.rb-shader-bg__canvas,.rb-shader-image__canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* The content sits above the canvas without a negative z-index, so the canvas never slips behind the fallback. */
+.rb-shader-bg>:not(.rb-shader-bg__canvas){position:relative;z-index:1}
+.rb-shader-image{position:relative;display:block;overflow:hidden}
+.rb-shader-image>img{display:block;width:100%;height:100%;object-fit:cover}
