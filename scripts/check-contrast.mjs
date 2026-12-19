@@ -70,6 +70,8 @@ const PAIRS = [
   ...['color-foreground-primary', 'color-foreground-secondary', 'button-link-foreground-default'].flatMap((fg) => [1, 2, 3, 4].map((n) => [fg, `shader-color-${n}`, TEXT])),
   // Field: the success message on the page and the value of a read-only field, 4.5:1. The success border 3:1.
   ...SURFACES.flatMap((bg) => [['input-foreground-success', bg, TEXT], ['input-foreground-value', `${bg}+input-surface-readonly`, TEXT], ['input-border-success', bg]]),
+  // Text link: link and hover colors on the page, 4.5:1. The underline marks the link, not only the color.
+  ...SURFACES.flatMap((bg) => ['text-link-foreground-default', 'text-link-foreground-hover', 'text-link-focus-color'].map((fg) => [fg, bg, fg === 'text-link-focus-color' ? MIN : TEXT])),
 ];
 
 const { values } = readTokens();

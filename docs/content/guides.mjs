@@ -719,6 +719,8 @@ export const figmaChangelog = [
     items: [
       'Form fields: new state Success (Input, Select, Textarea, Multi-select) and Read-only (Input, Textarea). Password input and Copy input get them through their Input.',
       'Form fields: Orientation on the base of each field (Vertical, Horizontal). Horizontal puts the label to the left, 200px wide. Select the nested base in an instance to change it.',
+      'New component Text: one Style per text style (Display, H1–H5, Paragraph, Small, Caption, Link paragraph, Link small, Code). The text stays when you switch Style. Docs say when to use each style.',
+      'Links: new text style Body/Link/Small and the color base-tokens › color › foreground › link. A link in a sentence: select the words, choose the link style, choose the link color. Example frame on the page Text.',
     ],
   },
   {

@@ -79,6 +79,7 @@ One line per component. Details are in the components-*.md files.
 - Empty state: Shown when a list, search or table has no content. Explains why and what the user can do now.
 - File upload: Drop zone with a real file input, with the files below it. Each file shows its progress and status, and has slots for a preview, your own actions and free content.
 - Media tile: A file to choose from a set, with a preview, the file name, short facts and the result of a check. A Media tile group shows the files in a grid, with a Media tile upload at the end to add one. For example: choose a logo you uploaded before.
+- Text: Loose text in one of the MyUI text styles: headings, body text, captions, code and links. Pick the style by the look; in code, pick the element (h1, h2, p) by the structure of the page.
 - Metric card: KPI tile for dashboards: label, value and the change since the last period. Optional icon, menu and a link at the bottom.
 - Description list: Data as label and value, like personal details or contract details.
 - Chart: Numbers as a picture: a line, an area, bars, stacked columns, a stacked bar, a donut, a pie or progress toward a target. With a description, a legend and a source.

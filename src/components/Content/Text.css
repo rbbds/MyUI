@@ -1,0 +1,38 @@
+.rb-text{margin:0;color:var(--text-foreground-default)}
+.rb-text--display{font-family:var(--text-display-display-font-family);font-size:var(--text-display-display-font-size);line-height:var(--text-display-display-line-height);font-weight:var(--text-display-display-font-weight);color:var(--text-foreground-heading)}
+.rb-text--h1{font-family:var(--text-headings-h1-font-family);font-size:var(--text-headings-h1-font-size);line-height:var(--text-headings-h1-line-height);font-weight:var(--text-headings-h1-font-weight);color:var(--text-foreground-heading)}
+.rb-text--h2{font-family:var(--text-headings-h2-font-family);font-size:var(--text-headings-h2-font-size);line-height:var(--text-headings-h2-line-height);font-weight:var(--text-headings-h2-font-weight);color:var(--text-foreground-heading)}
+.rb-text--h3{font-family:var(--text-headings-h3-font-family);font-size:var(--text-headings-h3-font-size);line-height:var(--text-headings-h3-line-height);font-weight:var(--text-headings-h3-font-weight);color:var(--text-foreground-heading)}
+.rb-text--h4{font-family:var(--text-headings-h4-font-family);font-size:var(--text-headings-h4-font-size);line-height:var(--text-headings-h4-line-height);font-weight:var(--text-headings-h4-font-weight);color:var(--text-foreground-heading)}
+.rb-text--h5{font-family:var(--text-headings-h5-font-family);font-size:var(--text-headings-h5-font-size);line-height:var(--text-headings-h5-line-height);font-weight:var(--text-headings-h5-font-weight);color:var(--text-foreground-heading)}
+.rb-text--paragraph-regular{font-family:var(--text-body-paragraph-font-family);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height);font-weight:var(--text-body-paragraph-font-weight)}
+.rb-text--paragraph-medium{font-family:var(--text-body-paragraph-medium-font-family);font-size:var(--text-body-paragraph-medium-font-size);line-height:var(--text-body-paragraph-medium-line-height);font-weight:var(--text-body-paragraph-medium-font-weight)}
+.rb-text--paragraph-semibold{font-family:var(--text-body-paragraph-semibold-font-family);font-size:var(--text-body-paragraph-semibold-font-size);line-height:var(--text-body-paragraph-semibold-line-height);font-weight:var(--text-body-paragraph-semibold-font-weight)}
+.rb-text--paragraph-bold{font-family:var(--text-body-paragraph-bold-font-family);font-size:var(--text-body-paragraph-bold-font-size);line-height:var(--text-body-paragraph-bold-line-height);font-weight:var(--text-body-paragraph-bold-font-weight)}
+.rb-text--small-regular{font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height);font-weight:var(--text-body-sub-text-font-weight)}
+.rb-text--small-medium{font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
+.rb-text--small-semibold{font-family:var(--text-body-sub-text-semibold-font-family);font-size:var(--text-body-sub-text-semibold-font-size);line-height:var(--text-body-sub-text-semibold-line-height);font-weight:var(--text-body-sub-text-semibold-font-weight)}
+.rb-text--small-bold{font-family:var(--text-body-sub-text-bold-font-family);font-size:var(--text-body-sub-text-bold-font-size);line-height:var(--text-body-sub-text-bold-line-height);font-weight:var(--text-body-sub-text-bold-font-weight)}
+.rb-text--caption-regular{font-family:var(--text-body-description-font-family);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height);font-weight:var(--text-body-description-font-weight);color:var(--text-foreground-secondary)}
+.rb-text--caption-medium{font-family:var(--text-body-description-medium-font-family);font-size:var(--text-body-description-medium-font-size);line-height:var(--text-body-description-medium-line-height);font-weight:var(--text-body-description-medium-font-weight);color:var(--text-foreground-secondary)}
+.rb-text--caption-semibold{font-family:var(--text-body-description-semibold-font-family);font-size:var(--text-body-description-semibold-font-size);line-height:var(--text-body-description-semibold-line-height);font-weight:var(--text-body-description-semibold-font-weight);color:var(--text-foreground-secondary)}
+.rb-text--code{font-family:var(--text-body-code-font-family);font-size:var(--text-body-code-font-size);line-height:var(--text-body-code-line-height);font-weight:var(--text-body-code-font-weight)}
+.rb-text--color-default{color:var(--text-foreground-default)}
+.rb-text--color-secondary{color:var(--text-foreground-secondary)}
+.rb-text--color-tertiary{color:var(--text-foreground-tertiary)}
+.rb-text--color-brand{color:var(--text-foreground-brand)}
+.rb-text--color-success{color:var(--text-foreground-success)}
+.rb-text--color-error{color:var(--text-foreground-error)}
+.rb-text--color-on-brand{color:var(--text-foreground-on-brand)}
+.rb-text--color-inherit{color:inherit}
+.rb-text--align-center{text-align:center}
+.rb-text--align-end{text-align:end}
+.rb-text--truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Text link: inherits the size of the sentence; paragraph and small match the Figma link styles. */
+.rb-textlink{color:var(--text-link-foreground-default);text-decoration:underline;border-radius:var(--text-link-radius);transition:color var(--motion-duration-fast) var(--motion-easing-standard)}
+.rb-textlink:hover{color:var(--text-link-foreground-hover)}
+.rb-textlink:focus-visible{outline:var(--text-link-focus-width) solid var(--text-link-focus-color);outline-offset:var(--text-link-focus-offset)}
+.rb-textlink--paragraph{font-family:var(--text-body-link-font-family);font-size:var(--text-body-link-font-size);line-height:var(--text-body-link-line-height);font-weight:var(--text-body-link-font-weight)}
+.rb-textlink--small{font-family:var(--text-body-sub-text-font-family);font-size:var(--text-body-sub-text-font-size);line-height:var(--text-body-sub-text-line-height);font-weight:var(--text-body-sub-text-font-weight)}
+.rb-textlink__icon{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;margin-inline-start:0.125em}
