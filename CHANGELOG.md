@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.21.0 (20 December 2026)
+
+Patterns and docs. No new props, tokens, components or variants.
+
 ### Added
 - **Pattern: payment methods.** Checkout options shows payment methods with extra costs: the cost and a logo in `aside`, a short explanation in `meta`, and a longer explanation as a link in the content of the chosen option. No new props: Selection card already has these slots. Logos are your own content. Figma: Example / Payment methods. Story: Checkout options / Payment methods with extra costs.
 - **Pattern: nested checkboxes.** A parent checkbox with indented children: checked, indeterminate or unchecked, with the state in your page. No new component. Figma: frame Nested checkboxes in the Checkbox example. Story: Checkbox / Nested checkboxes.

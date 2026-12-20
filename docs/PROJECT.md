@@ -1,6 +1,6 @@
 # MyUI (@rbbds/ui): projectoverzicht
 
-Stand: 19 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
+Stand: 20 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
 
 Eigen white-label design system van Robert Trimp: een Figma-library plus een React-library met Storybook, om te hergebruiken in eigen projecten en voor klanten. Los van PGGM.
 
@@ -90,6 +90,7 @@ Niet nodig: code en tokens. Die staan in de repo en in Figma, en een kopie raakt
 - Gebruik per klant: `npm install @rbbds/ui`, stijl kiezen, kleuren, fonts en logo aanpassen in code. Geen apart merk per klant in Figma nodig.
 - Alles gratis.
 - Templates per stijl (Iris, Forest, Berry) zijn uitgesteld. Robert komt erop terug.
+- White label betekent straight forward (besluit 20 december 2026). Te ingewikkelde componenten bieden we niet aan; die bouwen bedrijven zelf uit de eenvoudige delen. Eerst kijken of een bestaand slot het al kan; dan is het een patroon (story en docs), geen nieuwe prop. De toets staat in de gids Building components, sectie 9. Bestaande componenten worden niet verbouwd.
 
 ### Stack
 
@@ -378,6 +379,9 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #176 | Filter group: color filter |
 | #177 | Test: stable Text focus test |
 | #178 | Release 1.20.0 |
+| #179 | Fix: Footer on tablet widths |
+| #180 | Patterns payment methods, nested checkboxes, dark section; guide Keep it simple |
+| #181 | Release 1.21.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |
