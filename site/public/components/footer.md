@@ -40,7 +40,8 @@
 ## Behaviour and states
 
 - The background and the top line run over the full width. The content stays within the website container (--footer-max-width) and is centered.
-- Columns move below each other when there is no room. Below 600 px there is one column.
+- The logo and tagline sit next to the columns when all columns fit on one row beside them. Otherwise they sit above the columns. Below 600 px there is one column.
+- Without columns: when the row is too narrow, the copyright line moves below the links. The links stay on one line until they are wider than the footer.
 - On mobile the legal links sit above the copyright line.
 - Links use the LinkProvider of your router.
 

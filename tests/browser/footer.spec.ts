@@ -41,6 +41,18 @@ test.describe('Footer and Section header: landmarks, names and headings', () => 
     await expect(footer.getByRole('navigation')).toHaveCount(1);
     await expect(footer.getByRole('navigation', { name: 'Voettekst' }).getByRole('link')).toHaveCount(2);
   });
+  test('on a tablet the columns stay on one row and the links of the small footer stay on one line', async ({ page }) => {
+    for (const width of [640, 768, 834, 900, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/?s=footer-three');
+      const tops = await page.locator('.rb-footer__column').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+      expect(new Set(tops).size, `columns at ${width}px`).toBe(1);
+      await page.goto('/?s=footer-row');
+      const linkTops = await page.locator('.rb-footer__link').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+      expect(new Set(linkTops).size, `links at ${width}px`).toBe(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    }
+  });
   test('a section header names its section and keeps the chosen heading level', async ({ page }) => {
     await page.goto('/?s=section-header');
     const region = page.getByRole('region', { name: 'Recent orders' });
