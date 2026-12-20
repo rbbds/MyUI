@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- **Footer on a tablet.** Between about 800 and 1000px the logo sat next to the columns while the columns did not fit: three columns broke into two plus one. The logo and tagline now stay above the columns until all columns fit on one row beside them. In the footer without columns, one link no longer drops to a second line around 768px: the copyright line moves below the links instead. No new props or tokens.
+
 ## 1.20.0 (20 December 2026)
 
 ### Added

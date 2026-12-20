@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { cx } from '../../utils/cx';
 import { Link } from '../../utils/link';
 import { useLabels } from '../../utils/locale';
@@ -72,7 +72,7 @@ export function Footer({ logo, tagline, columns, links, legalLinks, copyright, h
               {tagline && <p className="rb-footer__tagline">{tagline}</p>}
             </div>
           )}
-          <nav className="rb-footer__columns" aria-label={l.navigation}>
+          <nav className="rb-footer__columns" aria-label={l.navigation} style={{ '--_columns': columns.length } as CSSProperties}>
             {columns.map((c) => (
               <div key={c.title} className="rb-footer__column">
                 <H className="rb-footer__heading">{c.title}</H>
