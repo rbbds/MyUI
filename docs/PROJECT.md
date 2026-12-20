@@ -368,6 +368,16 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #166 | Guides: designing with the Figma agent |
 | #167 | Shader effects: `@rbbds/ui/effects`, `background` on Hero and CTA section |
 | #168 | Release 1.19.0 |
+| #169 | Form fields: success, read-only, label left |
+| #170 | Text and TextLink |
+| #171 | Figma: variant descriptions and Storybook docs links |
+| #172 | Cart item for configured products |
+| #173 | Product card for B2B |
+| #174 | Card and Feature item: align center |
+| #175 | Badge: subtle, outline, solid |
+| #176 | Filter group: color filter |
+| #177 | Test: stable Text focus test |
+| #178 | Release 1.20.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |
