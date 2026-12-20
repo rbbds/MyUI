@@ -10,6 +10,19 @@
 .rb-badge--warning{--_bg:var(--badge-warning-surface);--_bd:var(--badge-warning-border);--_fg:var(--badge-warning-foreground);--_dot:var(--badge-warning-dot)}
 .rb-badge--success{--_bg:var(--badge-success-surface);--_bd:var(--badge-success-border);--_fg:var(--badge-success-foreground);--_dot:var(--badge-success-dot)}
 .rb-badge--info{--_bg:var(--badge-info-surface);--_bd:var(--badge-info-border);--_fg:var(--badge-info-foreground);--_dot:var(--badge-info-dot)}
+/* Style: outline (border in the text color, no fill) and solid (full fill). The subtle look above stays the default. */
+.rb-badge--outline.rb-badge--gray{--_bg:var(--badge-outline-surface);--_bd:var(--badge-gray-outline-border)}
+.rb-badge--outline.rb-badge--brand{--_bg:var(--badge-outline-surface);--_bd:var(--badge-brand-outline-border)}
+.rb-badge--outline.rb-badge--error{--_bg:var(--badge-outline-surface);--_bd:var(--badge-error-outline-border)}
+.rb-badge--outline.rb-badge--warning{--_bg:var(--badge-outline-surface);--_bd:var(--badge-warning-outline-border)}
+.rb-badge--outline.rb-badge--success{--_bg:var(--badge-outline-surface);--_bd:var(--badge-success-outline-border)}
+.rb-badge--outline.rb-badge--info{--_bg:var(--badge-outline-surface);--_bd:var(--badge-info-outline-border)}
+.rb-badge--solid.rb-badge--gray{--_bg:var(--badge-gray-solid-surface);--_bd:var(--badge-gray-solid-surface);--_fg:var(--badge-gray-solid-foreground);--_dot:var(--badge-gray-solid-foreground)}
+.rb-badge--solid.rb-badge--brand{--_bg:var(--badge-brand-solid-surface);--_bd:var(--badge-brand-solid-surface);--_fg:var(--badge-brand-solid-foreground);--_dot:var(--badge-brand-solid-foreground)}
+.rb-badge--solid.rb-badge--error{--_bg:var(--badge-error-solid-surface);--_bd:var(--badge-error-solid-surface);--_fg:var(--badge-error-solid-foreground);--_dot:var(--badge-error-solid-foreground)}
+.rb-badge--solid.rb-badge--warning{--_bg:var(--badge-warning-solid-surface);--_bd:var(--badge-warning-solid-surface);--_fg:var(--badge-warning-solid-foreground);--_dot:var(--badge-warning-solid-foreground)}
+.rb-badge--solid.rb-badge--success{--_bg:var(--badge-success-solid-surface);--_bd:var(--badge-success-solid-surface);--_fg:var(--badge-success-solid-foreground);--_dot:var(--badge-success-solid-foreground)}
+.rb-badge--solid.rb-badge--info{--_bg:var(--badge-info-solid-surface);--_bd:var(--badge-info-solid-surface);--_fg:var(--badge-info-solid-foreground);--_dot:var(--badge-info-solid-foreground)}
 .rb-tag{display:inline-flex;align-items:center;gap:var(--tag-gap);padding:calc(var(--tag-md-padding-vertical) - 1px) calc(var(--tag-md-padding-horizontal) - 1px);border:var(--tag-border-width) solid var(--tag-border);border-radius:var(--tag-radius);background:var(--tag-surface);color:var(--tag-foreground);font-family:var(--text-body-sub-text-medium-font-family);font-size:var(--text-body-sub-text-medium-font-size);line-height:var(--text-body-sub-text-medium-line-height);font-weight:var(--text-body-sub-text-medium-font-weight)}
 .rb-tag--sm{padding:calc(var(--tag-sm-padding-vertical) - 1px) calc(var(--tag-sm-padding-horizontal) - 1px);font-size:var(--text-body-description-medium-font-size);line-height:var(--text-body-description-medium-line-height)}
 .rb-tag--lg{padding:calc(var(--tag-lg-padding-vertical) - 1px) calc(var(--tag-lg-padding-horizontal) - 1px)}

@@ -17,6 +17,7 @@ Do not use for
 Properties
 - Size: sm, md, lg
 - Color: Gray, Brand, Error, Warning, Success, Info
+- Style: Subtle, Outline, Solid. Subtle is the default. Outline for dense lists and tables. Solid for labels on a photo, like on a Product card.
 - Label / Dot / Icon leading / Icon trailing: via _Badge
 
 States and behaviour

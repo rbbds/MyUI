@@ -86,7 +86,7 @@ export const figmaVariants = {
   },
   Radio: { Size: SIZE_SMALL_CONTROL },
   Toggle: { Size: SIZE_SMALL_CONTROL, Pressed: { False: 'Off.', True: 'On. A toggle works at once, without a save button.' } },
-  Badge: { Size: { sm: 'sm: in tables and lists.', md: 'md: the default size.', lg: 'lg: next to a large title.' }, Color: COLOR_STATUS },
+  Badge: { Size: { sm: 'sm: in tables and lists.', md: 'md: the default size.', lg: 'lg: next to a large title.' }, Color: COLOR_STATUS, Style: { Subtle: 'Subtle: the default.', Outline: 'Outline: in dense lists and tables, next to other content.', Solid: 'Solid: on a photo or image, like a label on a Product card.' } },
   Tag: { Size: { sm: 'sm: in tables and dense filters.', md: 'md: the default size.', lg: 'lg: as large filter chips.' } },
   Avatar: {
     Size: { xs: 'xs: in dense lists and tables.', sm: 'sm: in comments and menus.', md: 'md: the default size.', lg: 'lg: in a card or profile header.', xl: 'xl: on a profile page.', '2xl': '2xl: as the main picture of a profile.' },
