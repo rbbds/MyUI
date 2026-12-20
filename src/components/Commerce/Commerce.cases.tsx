@@ -57,6 +57,19 @@ export const ProductCardHover: Story = {
     </div>
   ),
 };
+/** B2B: two labels, a line under the title and a "from" price per piece, excluding VAT. */
+export const ProductCardB2B: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 24, maxWidth: 800 }}>
+      <ProductCard title="Cotton tote bag with your logo" href="#" meta="Northwind Promo" description="Delivered within 10 working days"
+        badge={<><Badge color="brand">Bestseller</Badge><Badge color="success">Eco</Badge></>}
+        price={2.45} pricePrefix="From" priceSuffix="per piece" vat="excl" onAddToCart={() => {}} />
+      <ProductCard title="Ceramic mug with print" href="#" meta="Northwind Promo" description="Delivered within 5 working days"
+        price={0.523} priceDecimals={3} pricePrefix="From" priceSuffix="per piece" vat="excl" onAddToCart={() => {}} />
+    </div>
+  ),
+};
+
 export const ProductCardHorizontal: Story = {
   render: () => <div style={{ maxWidth: 520 }}><ProductCard layout="horizontal" href="#" title={products[3].title} meta={products[3].meta} price={products[3].price} rating={products[3].rating} reviewCount={products[3].reviewCount} image={{ src: products[3].image }} stock="low" /></div>,
 };

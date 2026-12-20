@@ -5,7 +5,7 @@ const f = 'Commerce/';
 export const docs = [
   {
     id: 'product-card', name: 'Product card', page: P, figma: { node: '17033:766', base: '_Product card' }, react: 'ProductCard',
-    stories: { file: f + 'ProductCard.stories', items: ['ProductCards', 'ProductCardHorizontal', 'ProductCardSoldOut', 'ProductCardHover'] },
+    stories: { file: f + 'ProductCard.stories', items: ['ProductCards', 'ProductCardB2B', 'ProductCardHorizontal', 'ProductCardSoldOut', 'ProductCardHover'] },
     summary: 'Product tile for overviews and carousels: image, brand, title, rating, colors, price and an optional button. The whole card is clickable through the title.',
     use: ['Product overviews, search results, "You may also like".'],
     avoid: ['Long descriptions: they belong on the product page.', 'More than one primary action per card.'],
@@ -14,13 +14,18 @@ export const docs = [
       ['Layout', 'Vertical, Horizontal', 'Horizontal for lists and search results.'],
       ['State', 'Default, Hover, Focus, Sold out', 'Hover: elevation md and the title underlined. Focus: the focus ring with the same surface and underline. Sold out: button off, image dimmed, stock status visible.'],
       ['Title, Meta', 'text', ''],
+      ['Description / Show description', 'text / boolean', 'A short line under the title, like a delivery time.'],
+      ['Show badge / Show second badge', 'boolean', 'Two labels stack in the top left corner.'],
       ['Show badge / wishlist / rating / swatches / stock / button', 'boolean', 'Replace the image with an image fill on Media.'],
+      ['Price: Show prefix, Show suffix, Show VAT', 'boolean', 'On the nested _Price (base): "From", "per piece" and "excl. VAT".'],
     ],
     reactProps: [
       ['title, href', 'string', 'Required. The title is the link.'],
       ['image', '{ src, alt? }', 'Leave alt empty if the image adds nothing to the title.'],
-      ['meta, badge', 'ReactNode', 'Badge for example <Badge color="error">Sale</Badge>.'],
+      ['meta, badge', 'ReactNode', 'Badge for example <Badge color="error">Sale</Badge>. Two or more Badges stack.'],
+      ['description', 'ReactNode', 'A short line under the title, like "Delivered within 5 working days".'],
       ['price, compareAt, currency', 'number, number, string', 'compareAt higher than price = sale.'],
+      ['pricePrefix, priceSuffix, vat, priceDecimals', "ReactNode, ReactNode, 'excl' | 'incl', number", 'Passed to Price: "From €2.45 per piece excl. VAT". priceDecimals for unit prices like €0.523.'],
       ['rating, reviewCount', 'number', ''],
       ['swatches', 'string[]', 'CSS colors. The number is read out, the dots are not.'],
       ['stock', "'in-stock' | 'low' | 'out' | 'preorder'", ''],

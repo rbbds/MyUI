@@ -15,12 +15,22 @@ export interface ProductCardProps extends Omit<HTMLAttributes<HTMLElement>, 'tit
   image?: { src: string; alt?: string };
   /** Small line above the title, e.g. the brand. */
   meta?: ReactNode;
+  /** Short line under the title, e.g. "Delivered within 5 working days". */
+  description?: ReactNode;
   price: number;
   compareAt?: number;
   currency?: string;
+  /** Small text before the price, e.g. "From". Passed to Price. */
+  pricePrefix?: ReactNode;
+  /** Small text after the price, e.g. "per piece". Passed to Price. */
+  priceSuffix?: ReactNode;
+  /** Shows "excl. VAT" or "incl. VAT" after the price. Passed to Price. */
+  vat?: 'excl' | 'incl';
+  /** Fixed number of decimals, e.g. 3 for €0.523 per piece. Passed to Price. */
+  priceDecimals?: number;
   rating?: number;
   reviewCount?: number;
-  /** Top-left label, usually a Badge ("Sale", "New"). */
+  /** Top-left label, usually a Badge ("Sale", "New"). Two or more Badges stack. */
   badge?: ReactNode;
   /** Available colors as CSS colors; shown as dots (decorative, the count is announced). */
   swatches?: string[];
@@ -46,7 +56,7 @@ export const DEFAULT_PRODUCT_CARD_LABELS: ProductCardLabels = {
 
 /** Product tile for grids and carousels. */
 export function ProductCard({
-  title, href, image, meta, price, compareAt, currency, rating, reviewCount, badge, swatches, stock,
+  title, href, image, meta, description, price, compareAt, currency, pricePrefix, priceSuffix, vat, priceDecimals, rating, reviewCount, badge, swatches, stock,
   wishlisted, onToggleWishlist, onAddToCart, addToCartLabel, layout = 'vertical', hoverEffect = 'shadow', mediaHover = 'none', labels, className, ...rest
 }: ProductCardProps) {
   const l = useLabels('productCard', DEFAULT_PRODUCT_CARD_LABELS, labels, { addToCart: addToCartLabel });
@@ -71,6 +81,7 @@ export function ProductCard({
       <div className="rb-product-card__body">
         {meta && <p className="rb-product-card__meta">{meta}</p>}
         <h3 className="rb-product-card__title"><Link href={href}>{title}</Link></h3>
+        {description && <p className="rb-product-card__meta rb-product-card__description">{description}</p>}
         {rating !== undefined && <Rating value={rating} count={reviewCount} size="sm" />}
         {shown.length > 0 && (
           <p className="rb-product-card__swatches">
@@ -80,7 +91,7 @@ export function ProductCard({
           </p>
         )}
         <div className="rb-product-card__footer">
-          <Price amount={price} compareAt={compareAt} currency={currency} size="md" />
+          <Price amount={price} compareAt={compareAt} currency={currency} size="md" prefix={pricePrefix} suffix={priceSuffix} vat={vat} decimals={priceDecimals} />
           {stock && stock !== 'in-stock' && <StockIndicator status={stock} />}
         </div>
         {onAddToCart && (

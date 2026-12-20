@@ -40,9 +40,24 @@
       ""
     ],
     [
+      "Description / Show description",
+      "text / boolean",
+      "A short line under the title, like a delivery time."
+    ],
+    [
+      "Show badge / Show second badge",
+      "boolean",
+      "Two labels stack in the top left corner."
+    ],
+    [
       "Show badge / wishlist / rating / swatches / stock / button",
       "boolean",
       "Replace the image with an image fill on Media."
+    ],
+    [
+      "Price: Show prefix, Show suffix, Show VAT",
+      "boolean",
+      "On the nested _Price (base): \"From\", \"per piece\" and \"excl. VAT\"."
     ]
   ],
   "reactProps": [
@@ -59,12 +74,22 @@
     [
       "meta, badge",
       "ReactNode",
-      "Badge for example <Badge color=\"error\">Sale</Badge>."
+      "Badge for example <Badge color=\"error\">Sale</Badge>. Two or more Badges stack."
+    ],
+    [
+      "description",
+      "ReactNode",
+      "A short line under the title, like \"Delivered within 5 working days\"."
     ],
     [
       "price, compareAt, currency",
       "number, number, string",
       "compareAt higher than price = sale."
+    ],
+    [
+      "pricePrefix, priceSuffix, vat, priceDecimals",
+      "ReactNode, ReactNode, 'excl' | 'incl', number",
+      "Passed to Price: \"From €2.45 per piece excl. VAT\". priceDecimals for unit prices like €0.523."
     ],
     [
       "rating, reviewCount",

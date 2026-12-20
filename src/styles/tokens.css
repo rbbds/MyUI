@@ -1440,6 +1440,7 @@
 --price-foreground-compare:var(--color-foreground-tertiary);
 --price-foreground-sale:var(--color-foreground-error);
 --price-gap:var(--spacing-2);
+--product-card-badge-gap:var(--spacing-1);
 --product-card-border:var(--color-border-secondary);
 --product-card-border-width:var(--border-width-containers-default);
 --product-card-foreground-meta:var(--color-foreground-tertiary);
