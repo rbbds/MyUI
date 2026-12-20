@@ -19,6 +19,7 @@ test.describe('Text and TextLink', () => {
 
   test('keyboard focus shows an outline', async ({ page }) => {
     await page.goto('/?s=text');
+    await expect(page.locator('#in')).toBeVisible();
     await page.keyboard.press('Tab');
     await expect(page.locator('#in')).toBeFocused();
     expect(await css(page, '#in', 'outline-style')).toBe('solid');

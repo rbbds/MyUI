@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- Test: the Text focus test waits for the page before it presses Tab, so it no longer fails now and then in CI.
+
 ### Added
 - **Product card for B2B.** New optional props: `description` (a line under the title, like a delivery time), `pricePrefix`, `priceSuffix`, `vat` and `priceDecimals` (passed to Price: "From €2.45 per piece excl. VAT"). Two or more Badges in `badge` now stack. New token `--product-card-badge-gap`. Figma: Description with Show description, a second badge (Show second badge), and an example. Story: Product card / B2B.
 - **Cart item for a configured product.** New optional props: `status` (StockIndicator or Badge under the title), `meta` (one line, like a delivery date), `children` (the specs), `actions` (like Edit, also when `readOnly`) and `priceNote` (like the price per piece). Below 480px the details collapse behind a Details button (`detailsCollapsible`, default true; label `labels.details`, Dutch in `nl-NL`). Without these props the row renders exactly as before. New token `--cart-item-price-gap`. Figma: slots Status, Details and Extra actions, texts Meta and Price note, each with a Show boolean (off by default), and an example of a configured product. Story: Cart item / Configured product.
