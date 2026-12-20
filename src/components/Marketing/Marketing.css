@@ -28,6 +28,8 @@
 .rb-feature__icon{display:inline-flex;flex:none}
 .rb-feature__number{display:inline-grid;place-items:center;flex:none;width:var(--feature-item-number-size);height:var(--feature-item-number-size);border-radius:50%;background:var(--feature-item-number-surface);color:var(--feature-item-number-foreground);font-size:var(--text-body-paragraph-bold-font-size);line-height:var(--text-body-paragraph-bold-line-height);font-weight:var(--text-body-paragraph-bold-font-weight)}
 .rb-feature__text{display:flex;flex-direction:column;gap:var(--feature-item-text-gap);min-width:0}
+.rb-feature--center{align-items:center;text-align:center}
+.rb-feature--center .rb-feature__text{align-items:center}
 .rb-feature__title{margin:0;color:var(--feature-item-foreground-title);font-family:var(--text-headings-h5-font-family);font-size:var(--text-headings-h5-font-size);line-height:var(--text-headings-h5-line-height);font-weight:var(--text-headings-h5-font-weight)}
 .rb-feature__body{color:var(--feature-item-foreground-text);font-size:var(--text-body-paragraph-font-size);line-height:var(--text-body-paragraph-line-height)}
 .rb-feature__body>p{margin:0}

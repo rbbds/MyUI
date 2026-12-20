@@ -17,15 +17,17 @@ export interface FeatureItemProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   layout?: 'vertical' | 'horizontal';
   /** plain: no frame. card: in a card. Default plain. */
   variant?: 'plain' | 'card';
+  /** start (default) or center. Center only works with layout vertical. */
+  align?: 'start' | 'center';
   /** Level of the title. Default 3. */
   headingLevel?: HeadingLevel;
 }
 
 /** One feature or benefit: icon or number, title and a short text. */
-export function FeatureItem({ title, children, icon, number, action, layout = 'vertical', variant = 'plain', headingLevel = 3, className, ...rest }: FeatureItemProps) {
+export function FeatureItem({ title, children, icon, number, action, layout = 'vertical', variant = 'plain', align = 'start', headingLevel = 3, className, ...rest }: FeatureItemProps) {
   const H = `h${headingLevel}` as 'h3';
   return (
-    <div className={cx('rb-feature', `rb-feature--${layout}`, variant === 'card' && 'rb-feature--card', className)} {...rest}>
+    <div className={cx('rb-feature', `rb-feature--${layout}`, variant === 'card' && 'rb-feature--card', align === 'center' && layout === 'vertical' && 'rb-feature--center', className)} {...rest}>
       {number != null ? <span className="rb-feature__number" aria-hidden="true">{number}</span> : icon && <span className="rb-feature__icon">{icon}</span>}
       <div className="rb-feature__text">
         <H className="rb-feature__title">{title}</H>

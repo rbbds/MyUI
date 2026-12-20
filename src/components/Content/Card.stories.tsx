@@ -6,3 +6,4 @@ export const Default = S.Default;
 export const ClickableCard = S.ClickableCard;
 export const Elevation = S.Elevation;
 export const HoverEffects = S.HoverEffects;
+export const Centered = S.Centered;

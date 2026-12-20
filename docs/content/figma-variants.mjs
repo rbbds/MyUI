@@ -110,6 +110,7 @@ export const figmaVariants = {
   Table: { State: { Default: 'Default: rows with data.', Selected: 'Selected: one or more rows chosen for a bulk action.', Loading: 'Loading: rows are loading; the layout stays.', Empty: 'Empty: no rows yet, with an explanation and an action.' } },
   Card: {
     Elevation: { None: 'None: flat, on a colored area or inside another card.', Sm: 'Sm: the default.', Md: 'Md: a card that must stand out a little.', Lg: 'Lg: a card that floats above the rest, like a featured item.' },
+    Align: { Left: 'Left: the default, for text of any length.', Center: 'Center: category or image cards with a short title.' },
   },
   Carousel: {
     Controls: { Below: 'Controls below: the default.', Header: 'Controls in the header: next to a section title.' },
@@ -156,7 +157,7 @@ export const figmaVariants = {
   'Password input': { Strength: { Empty: 'Empty: nothing typed yet.', Weak: 'Weak.', Fair: 'Fair.', Good: 'Good.', Strong: 'Strong.' } },
   'Copy input': { State: { Copied: 'Copied: confirms the copy for a moment.' } },
   Hero: { Layout: { Centered: 'Centered: a short message without a large image.', Split: 'Split: text next to an image or video.' }, Breakpoint: BREAKPOINT },
-  'Feature item': { Layout: { Vertical: 'Vertical: in a grid of three or four.', Horizontal: 'Horizontal: in a list or a grid of two.' }, Style: { Plain: 'Plain: on the page.', Card: 'Card: when the items need to stand apart.' } },
+  'Feature item': { Layout: { Vertical: 'Vertical: in a grid of three or four.', Horizontal: 'Horizontal: in a list or a grid of two.' }, Style: { Plain: 'Plain: on the page.', Card: 'Card: when the items need to stand apart.' }, Align: { Left: 'Left: the default.', Center: 'Center: a row under a centered section header.' } },
   'Pricing card': { Featured: { True: 'Featured: the plan you recommend. One per pricing section.', False: 'A normal plan.' } },
   Testimonial: { Type: { Card: 'Card: several quotes in a grid.', Large: 'Large: one quote that gets the full width.' } },
   Stat: { Align: { Center: 'Center: a row of stats on a marketing page.', Left: 'Left: next to text, or in an app.' } },

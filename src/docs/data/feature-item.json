@@ -27,6 +27,11 @@
       "Icon on top or on the left."
     ],
     [
+      "Align",
+      "Left, Center",
+      "Center only with Layout Vertical, for a row under a centered section header."
+    ],
+    [
       "Style",
       "Plain, Card",
       "Card puts the item in a frame."
@@ -38,6 +43,11 @@
     ]
   ],
   "reactProps": [
+    [
+      "align",
+      "'start' | 'center'",
+      "center only works with layout vertical. Default start."
+    ],
     [
       "title",
       "ReactNode",
