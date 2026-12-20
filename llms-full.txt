@@ -799,11 +799,13 @@ Input, Progress
 ### Behaviour and states
 
 - Clicking the box or the label switches the value. Space when it has focus.
+- Pattern "nested checkboxes" (see Examples): a parent with children below it, indented. The parent is checked when all children are, indeterminate when some are, and unchecked when none are. A click on the parent checks or clears all children. Your page keeps this state; Checkbox only shows it. Figma: copy the frame Nested checkboxes from the example.
 
 ### Accessibility
 
 - Native <input type="checkbox"> inside a <label>.
 - Groups in a <fieldset> with a <legend>.
+- Nested checkboxes: put parent and children in one group with a name (role="group" with aria-label, or a fieldset). Screen readers read the indeterminate parent as "mixed".
 - Without a visible label: add an aria-label (for example in a table row: "Select Robert Trimp").
 
 ### Text and content
@@ -2283,7 +2285,7 @@ Sidebar, Tabs, Breadcrumbs
 2. Table toolbar: search, filters, columns, export.
 3. Table bulk actions: number selected and actions, only when there is a selection.
 4. Header cells: label, sort icon, optional checkbox.
-5. Body cells: text, text + supporting text, avatar, badge or actions.
+5. Body cells: text, text + supporting text, avatar, badge or actions. In React a cell is free content: you can also put a Rating, a Progress bar or a Status indicator in it. In Figma the cell types are fixed.
 
 ### React props
 
@@ -5755,18 +5757,27 @@ Slideout, Cart item, Header
 ### Behaviour and states
 
 - Native radio group: arrow keys switch.
+- Pattern "payment methods" (see Examples): the cost in aside ("Free", "+ 2%") with the logo next to it, a short explanation in meta, and a longer explanation as a link in the content of the chosen option.
 
 ### Accessibility
 
 - The aside is part of the label, so the price is read out.
+- A logo next to the cost is decoration when the title already names the payment method: give it an empty alt or aria-hidden.
+- No info button inside the option: the card is a label, and an explanation people need before they choose must be visible.
 
 ### Text and content
 
 - A concrete time slot: "Tomorrow between 9:00 and 18:00".
+- Say what an extra cost is for in a few words: "2% surcharge for card payments".
+
+### Do
+
+- Show extra costs before the choice, in aside and meta.
 
 ### Don't
 
 - Pre-select a payment method that costs extra.
+- Hide the reason for a cost behind an info icon.
 
 ### Tokens
 
@@ -5778,10 +5789,12 @@ Slideout, Cart item, Header
 | --- | --- | --- |
 | Selection card group: Legend, Show option 1 to 6 | text, boolean | Part of Selection card group. |
 | Selection card: Aside | text | Show the Aside text layer for the price. |
+| Selection card: Show aside media | boolean | A gray placeholder for the logo of a payment method. Replace it with your own logo. |
+| Selection card: Meta, Content | text, slot | Meta for a short explanation, Content for a link on the chosen option. See Example / Payment methods. |
 
 ### Related
 
-Selection card, Address fields
+Selection card, Address fields, Text
 
 ---
 

@@ -50,7 +50,8 @@ For tools and AI assistants: `@rbbds/ui/tokens.json` has all tokens with their v
 ## 4. Style and theme
 
 - Style: set `data-brand="forest"` or `data-brand="berry"` on `<html>`. Iris needs no attribute.
-- Theme: set `data-theme="dark"` on `<html>`, or on any element for a dark section.
+- Theme: set `data-theme="dark"` on `<html>`.
+- A dark section on a light page: set `data-theme="dark"` on the container, for example a \<section\>, and give it a background such as var(`--color-surface-primary`). Every component inside follows: buttons, fields, text. There is no separate button for dark backgrounds. In Figma: set the mode of the theme collection to Dark on the frame.
 - Screen size: nothing to do. Type and spacing follow the screen width through media queries.
 
 ## 5. Routing and Next.js

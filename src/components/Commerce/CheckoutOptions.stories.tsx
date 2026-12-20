@@ -3,3 +3,4 @@ import meta, * as S from './Commerce.cases';
 
 export default { ...meta, title: 'E-commerce/Checkout options' } as typeof meta;
 export const DeliveryAndPayment = S.DeliveryAndPayment;
+export const PaymentMethods = S.PaymentMethods;

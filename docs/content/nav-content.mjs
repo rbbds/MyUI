@@ -204,7 +204,7 @@ export default [
     summary: 'Data in rows and columns in a TableCard with a header, Table toolbar and Table bulk actions. In Figma you add columns through a slot and choose the number of rows with Rows.',
     use: ['Data the user wants to compare, sort or scan.'],
     avoid: ['Layout: use grid or flex.', 'Little data per item: think about a list or Cards.'],
-    anatomy: ['TableCard: title, badge and primary action (optional).', 'Table toolbar: search, filters, columns, export.', 'Table bulk actions: number selected and actions, only when there is a selection.', 'Header cells: label, sort icon, optional checkbox.', 'Body cells: text, text + supporting text, avatar, badge or actions.'],
+    anatomy: ['TableCard: title, badge and primary action (optional).', 'Table toolbar: search, filters, columns, export.', 'Table bulk actions: number selected and actions, only when there is a selection.', 'Header cells: label, sort icon, optional checkbox.', 'Body cells: text, text + supporting text, avatar, badge or actions. In React a cell is free content: you can also put a Rating, a Progress bar or a Status indicator in it. In Figma the cell types are fixed.'],
     figmaProps: [
       ['Table: State', 'Default, Selected, Loading, Empty', ''],
       ['Table: Show action / toolbar / bulk actions / empty state', 'boolean', ''],

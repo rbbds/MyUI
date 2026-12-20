@@ -2,7 +2,16 @@
 
 ## Unreleased
 
+### Added
+- **Pattern: payment methods.** Checkout options shows payment methods with extra costs: the cost and a logo in `aside`, a short explanation in `meta`, and a longer explanation as a link in the content of the chosen option. No new props: Selection card already has these slots. Logos are your own content. Figma: Example / Payment methods. Story: Checkout options / Payment methods with extra costs.
+- **Pattern: nested checkboxes.** A parent checkbox with indented children: checked, indeterminate or unchecked, with the state in your page. No new component. Figma: frame Nested checkboxes in the Checkbox example. Story: Checkbox / Nested checkboxes.
+- **Docs: dark section.** Getting started explains how to make one dark section on a light page with `data-theme="dark"` on the container. Story: Button / On a dark section.
+- **Docs: Table cell content.** The Table docs say that a cell is free content in React (a Rating, a Progress bar, a Status indicator).
+- **Guide Building components: Keep it simple.** Six questions to ask before you add a prop, a Figma property or a variant.
+
 ### Fixed
+- Figma, Selection card: the title had a fixed width of 84px and wrapped when it was longer. It now hugs its text.
+- Figma, Table cell: the Checkbox property works again in Loading and in the Hover variants.
 - **Footer on a tablet.** Between about 800 and 1000px the logo sat next to the columns while the columns did not fit: three columns broke into two plus one. The logo and tagline now stay above the columns until all columns fit on one row beside them. In the footer without columns, one link no longer drops to a second line around 768px: the copyright line moves below the links instead. No new props or tokens.
 
 ## 1.20.0 (20 December 2026)

@@ -21,7 +21,7 @@
 2. Table toolbar: search, filters, columns, export.
 3. Table bulk actions: number selected and actions, only when there is a selection.
 4. Header cells: label, sort icon, optional checkbox.
-5. Body cells: text, text + supporting text, avatar, badge or actions.
+5. Body cells: text, text + supporting text, avatar, badge or actions. In React a cell is free content: you can also put a Rating, a Progress bar or a Status indicator in it. In Figma the cell types are fixed.
 
 ## React props
 
