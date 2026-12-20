@@ -2,8 +2,7 @@
 
 ## Unreleased
 
-### Fixed
-- Test: the Text focus test waits for the page before it presses Tab, so it no longer fails now and then in CI.
+## 1.20.0 (20 December 2026)
 
 ### Added
 - **Product card for B2B.** New optional props: `description` (a line under the title, like a delivery time), `pricePrefix`, `priceSuffix`, `vat` and `priceDecimals` (passed to Price: "From €2.45 per piece excl. VAT"). Two or more Badges in `badge` now stack. New token `--product-card-badge-gap`. Figma: Description with Show description, a second badge (Show second badge), and an example. Story: Product card / B2B.
@@ -17,6 +16,9 @@
 
 ### Changed
 - **Button link** uses the new link colors (`--color-foreground-link`, `--color-foreground-link-hover`). Same values as before, so nothing looks different.
+
+### Fixed
+- Test: the Text focus test waits for the page before it presses Tab, so it no longer fails now and then in CI.
 
 ## 1.19.0 (19 December 2026)
 
