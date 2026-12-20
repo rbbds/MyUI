@@ -728,6 +728,18 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '1.21.0',
+    items: [
+      'Checkout options: new example Payment methods. The cost in Aside, a gray placeholder for the logo (Show aside media), a short explanation in Meta and a link in the Content slot of the chosen option.',
+      'Checkbox: new frame Nested checkboxes in the example. A parent with indented children. Copy the frame and change the labels and the Checked state.',
+      'Selection card: the title hugs its text. It had a fixed width of 84px and wrapped when it was longer.',
+      'Table cell: the Checkbox property works again in Loading and in the Hover variants.',
+      'Rating: removed the properties Show rating star 3, 4 and 5. They were always on. Stars sets the number of stars.',
+      'A dark section on a light page: set the mode of the theme collection to Dark on the frame. There is no separate button for dark backgrounds.',
+      'Guide Building components: new section Keep it simple, with six questions to ask before you add a property or a variant.',
+    ],
+  },
+  {
     version: '1.20.0',
     items: [
       'Form fields: new state Success (Input, Select, Textarea, Multi-select) and Read-only (Input, Textarea). Password input and Copy input get them through their Input.',
