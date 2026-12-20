@@ -263,6 +263,8 @@ const scenarios: Record<string, ReactNode> = {
   'product-card-b2b': (
     <div style={{ width: 280 }}>
       <ProductCardH id="pc" title="Tote bag" href="#" description="Delivered within 10 working days" badge={<><Badge id="b1">One</Badge><Badge id="b2">Two</Badge></>} price={2.45} pricePrefix="From" priceSuffix="per piece" vat="excl" />
+    </div>
+  ),
   'align-center': (
     <div style={{ width: 320 }}>
       <Card id="cc" title="Bags" description="From 50 pieces." align="center" />
