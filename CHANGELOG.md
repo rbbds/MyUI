@@ -12,6 +12,7 @@
 ### Fixed
 - Figma, Selection card: the title had a fixed width of 84px and wrapped when it was longer. It now hugs its text.
 - Figma, Table cell: the Checkbox property works again in Loading and in the Hover variants.
+- Figma, Rating: removed the properties Show rating star 3, 4 and 5. They were always on and did nothing: Stars sets the number of stars.
 - **Footer on a tablet.** Between about 800 and 1000px the logo sat next to the columns while the columns did not fit: three columns broke into two plus one. The logo and tagline now stay above the columns until all columns fit on one row beside them. In the footer without columns, one link no longer drops to a second line around 768px: the copyright line moves below the links instead. No new props or tokens.
 
 ## 1.20.0 (20 December 2026)
