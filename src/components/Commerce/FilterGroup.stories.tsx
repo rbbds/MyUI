@@ -3,3 +3,4 @@ import meta, * as S from './Commerce.cases';
 
 export default { ...meta, title: 'E-commerce/Filter group' } as typeof meta;
 export const Filters = S.Filters;
+export const ColorFilter = S.ColorFilter;

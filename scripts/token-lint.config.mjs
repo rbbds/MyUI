@@ -74,6 +74,7 @@ export default {
     { declValue: 'calc\\(100(vw|dvh) - 32px\\)', px: '^32px$', reason: 'Screen margin: an overlay never touches the edge of a small screen.' },
     { declValue: '- 1px\\)', px: '^1px$', reason: 'Padding minus the 1 px border, so the outer size stays on the 4 px grid.' },
     { selector: '\\.rb-variant__input$', reason: 'Visually hidden native input (1 x 1 px).' },
+    { selector: '\\.rb-filter__swatch-input$', reason: 'Visually hidden native checkbox (1 x 1 px), same as Variant picker.' },
     { selector: '::after$', property: '^(width|height)$', value: '24px', reason: 'Invisible hit area of 24 x 24 px (WCAG 2.5.8 target size).' },
     { selector: '\\.rb-code__input$', property: '^font-size$', value: '16px', reason: 'Inputs below 16 px make iOS zoom in on focus.' },
     { selector: '^\\.rb-close--(xs|sm|md)$', property: '^--_p$', reason: 'Hit area around the close icon (padding with an equal negative margin), keuze 25. In Figma the hover surface sits outside the icon.' },

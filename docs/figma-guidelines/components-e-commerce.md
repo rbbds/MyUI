@@ -588,7 +588,7 @@ Related: Input, Checkout options
 
 ## Filter group
 
-Filter section you can open and close, with checkboxes (with counts) or your own content like a price range. Several below each other form the filter panel.
+Filter section you can open and close, with checkboxes (with counts), color swatches or your own content like a price range. Several below each other form the filter panel.
 
 Use for
 - Filter panel next to or above a product overview.
@@ -597,23 +597,26 @@ Do not use for
 - One filter with two options: use a Toggle.
 
 Properties
-- Type: List, Range. Range uses Slider Type=Range.
+- Type: List, Range, Color. Range uses Slider Type=Range. Color uses Swatch option from Variant picker.
 - State: Open, Closed
 - Title: text
 - Show selected count, Show more: boolean
 
 States and behaviour
 - Filters work straight away. Show the new number of results (Active filters).
+- Color: several colors can be chosen (checkboxes, not radios). A color with no results is disabled, not hidden.
+- Mobile: below 900px put the filter groups in a Slideout behind a "Filters" button with the number of active filters, and a button "Show n results" at the bottom.
 
 Don't
 - Filters that only work after an "Apply" button, without saying so.
 
 Accessibility
+- Color swatches are native checkboxes; the color name is the label, so the color is never the only cue.
 - RangeSlider: two native sliders with their own names ("Minimum price", "Maximum price").
 
 Only in code: Figma shows the states, not the movement.
 
-Related: Active filters, Product grid, Slider, Checkbox
+Related: Active filters, Product grid, Slider, Checkbox, Variant picker, Slideout
 
 ## Active filters
 

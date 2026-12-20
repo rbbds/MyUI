@@ -1417,6 +1417,7 @@
 --filter-panel-padding-bottom:var(--spacing-4);
 --filter-range-gap:var(--spacing-2);
 --filter-row-gap:var(--spacing-2);
+--filter-swatches-gap:var(--spacing-3);
 --filter-trigger-padding-horizontal:var(--spacing-0);
 --filter-trigger-padding-vertical:var(--spacing-4);
 --gallery-counter-foreground:var(--color-foreground-inverted);

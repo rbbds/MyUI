@@ -6,7 +6,7 @@
     "base": "_Filter group"
   },
   "react": "FilterGroup, RangeSlider",
-  "summary": "Filter section you can open and close, with checkboxes (with counts) or your own content like a price range. Several below each other form the filter panel.",
+  "summary": "Filter section you can open and close, with checkboxes (with counts), color swatches or your own content like a price range. Several below each other form the filter panel.",
   "use": [
     "Filter panel next to or above a product overview."
   ],
@@ -15,13 +15,13 @@
   ],
   "anatomy": [
     "Button with the title, the number chosen and a chevron.",
-    "Panel with a Checkbox group (legend hidden, the title names it) and \"Show all n\", or a Range slider."
+    "Panel with a Checkbox group (legend hidden, the title names it) and \"Show all n\", color swatches with their name, or a Range slider."
   ],
   "figmaProps": [
     [
       "Type",
-      "List, Range",
-      "Range uses Slider Type=Range."
+      "List, Range, Color",
+      "Range uses Slider Type=Range. Color uses Swatch option from Variant picker."
     ],
     [
       "State",
@@ -47,8 +47,8 @@
     ],
     [
       "options",
-      "{ value, label, count?, disabled? }[]",
-      ""
+      "{ value, label, count?, disabled?, swatch? }[]",
+      "swatch is a CSS color. When an option has one, the group shows color swatches instead of the list."
     ],
     [
       "value / defaultValue, onValueChange",
@@ -82,10 +82,13 @@
     ]
   ],
   "behaviour": [
-    "Filters work straight away. Show the new number of results (Active filters)."
+    "Filters work straight away. Show the new number of results (Active filters).",
+    "Color: several colors can be chosen (checkboxes, not radios). A color with no results is disabled, not hidden.",
+    "Mobile: below 900px put the filter groups in a Slideout behind a \"Filters\" button with the number of active filters, and a button \"Show n results\" at the bottom."
   ],
   "a11y": [
     "Button with aria-expanded inside a heading. Checkboxes in a fieldset.",
+    "Color swatches are native checkboxes; the color name is the label, so the color is never the only cue.",
     "RangeSlider: two native sliders with their own names (\"Minimum price\", \"Maximum price\")."
   ],
   "content": [],
@@ -96,16 +99,19 @@
   "tokens": [
     "--filter-*",
     "--slider-*",
-    "--checkbox-group-*"
+    "--checkbox-group-*",
+    "--variant-swatch-*"
   ],
   "related": [
     "Active filters",
     "Product grid",
     "Slider",
-    "Checkbox"
+    "Checkbox",
+    "Variant picker",
+    "Slideout"
   ],
   "open": [
-    "Filter panel as a Slideout on mobile (a pattern, not a component yet)."
+    "Filter panel as a Slideout on mobile is a pattern (see Behaviour), not a component yet."
   ],
   "motion": {
     "moves": "The chevron turns when a group opens.",

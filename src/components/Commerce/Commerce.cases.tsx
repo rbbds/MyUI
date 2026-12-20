@@ -426,6 +426,22 @@ export const Filters: Story = {
     );
   },
 };
+const colorOptions = [
+  { value: 'black', label: 'Black', count: 42, swatch: '#1f2937' },
+  { value: 'white', label: 'White', count: 31, swatch: '#ffffff' },
+  { value: 'navy', label: 'Navy', count: 18, swatch: '#1e3a8a' },
+  { value: 'red', label: 'Red', count: 12, swatch: '#b91c1c' },
+  { value: 'green', label: 'Green', count: 9, swatch: '#15803d' },
+  { value: 'natural', label: 'Natural', count: 7, swatch: '#e7dccb' },
+  { value: 'pink', label: 'Pink', count: 0, swatch: '#f9a8d4', disabled: true },
+];
+/** Options with a swatch become color swatches: one checkbox per color, the name below. */
+export const ColorFilter: Story = {
+  render: () => {
+    const [colors, setColors] = useState<string[]>(['navy', 'natural']);
+    return <div style={{ maxWidth: 300 }}><FilterGroup title="Color" options={colorOptions} value={colors} onValueChange={setColors} limit={6} /></div>;
+  },
+};
 export const ActiveFilterTags: Story = {
   render: () => {
     const [f, setF] = useState([{ id: 'b', label: 'Northlight' }, { id: 'c', label: 'Blue' }, { id: 'p', label: '€20 to €150' }]);

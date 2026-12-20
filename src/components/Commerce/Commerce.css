@@ -240,3 +240,14 @@
 .rb-tier-pricing__select:hover{color:var(--button-link-foreground-hover)}
 .rb-tier-pricing__select:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--focus-radius-inline)}
 .rb-tier-pricing__footnote{display:flex;flex-wrap:wrap;column-gap:var(--tier-pricing-gap);margin:0;color:var(--table-foreground-secondary);font-family:var(--text-body-description-font-family);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height)}
+/* Filter group with color swatches: a checkbox per color, the same swatch as Variant picker. */
+.rb-filter__swatches{display:flex;flex-wrap:wrap;gap:var(--filter-swatches-gap);min-width:0;margin:0;padding:0;border:0}
+.rb-filter__swatch{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--variant-named-gap);min-width:calc(var(--variant-swatch-size) + 2 * var(--variant-swatch-ring-offset) + 2 * var(--variant-swatch-ring-width));cursor:pointer}
+.rb-filter__swatch-input{position:absolute;top:0;left:50%;opacity:0;width:1px;height:1px;margin:0}
+.rb-filter__swatch-color{display:block;width:var(--variant-swatch-size);height:var(--variant-swatch-size);border-radius:var(--variant-radius);background:var(--_c);box-shadow:inset 0 0 0 var(--swatch-color-border-width) var(--product-card-swatch-border),0 0 0 var(--variant-swatch-ring-offset) var(--variant-surface)}
+.rb-filter__swatch-input:checked+.rb-filter__swatch-color{box-shadow:inset 0 0 0 var(--swatch-color-border-width) var(--product-card-swatch-border),0 0 0 var(--variant-swatch-ring-offset) var(--variant-surface),0 0 0 calc(var(--variant-swatch-ring-offset) + var(--variant-swatch-ring-width)) var(--variant-border-checked)}
+.rb-filter__swatch-input:focus-visible+.rb-filter__swatch-color{box-shadow:inset 0 0 0 var(--swatch-color-border-width) var(--product-card-swatch-border),var(--focus-ring)}
+.rb-filter__swatch-name{text-align:center;color:var(--variant-foreground-name);font-family:var(--text-body-description-font-family);font-size:var(--text-body-description-font-size);line-height:var(--text-body-description-line-height);font-weight:var(--text-body-description-font-weight)}
+.rb-filter__swatch.is-disabled{cursor:not-allowed}
+.rb-filter__swatch.is-disabled .rb-filter__swatch-color{opacity:.35}
+.rb-filter__swatch.is-disabled .rb-filter__swatch-name{color:var(--variant-foreground-unavailable)}

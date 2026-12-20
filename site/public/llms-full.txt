@@ -5855,7 +5855,7 @@ Input, Checkout options
 
 ## Filter group
 
-> Filter section you can open and close, with checkboxes (with counts) or your own content like a price range. Several below each other form the filter panel.
+> Filter section you can open and close, with checkboxes (with counts), color swatches or your own content like a price range. Several below each other form the filter panel.
 
 - Category: E-commerce
 - React: `FilterGroup`, `RangeSlider`. `import { FilterGroup, RangeSlider } from '@rbbds/ui'`
@@ -5872,14 +5872,14 @@ Input, Checkout options
 ### Anatomy
 
 1. Button with the title, the number chosen and a chevron.
-2. Panel with a Checkbox group (legend hidden, the title names it) and "Show all n", or a Range slider.
+2. Panel with a Checkbox group (legend hidden, the title names it) and "Show all n", color swatches with their name, or a Range slider.
 
 ### React props
 
 | Prop | Type | Notes |
 | --- | --- | --- |
 | title | string |  |
-| options | { value, label, count?, disabled? }[] |  |
+| options | { value, label, count?, disabled?, swatch? }[] | swatch is a CSS color. When an option has one, the group shows color swatches instead of the list. |
 | value / defaultValue, onValueChange | string[] | onChange is deprecated. |
 | limit | number | Default 6. |
 | defaultOpen | boolean |  |
@@ -5890,6 +5890,8 @@ Input, Checkout options
 ### Behaviour and states
 
 - Filters work straight away. Show the new number of results (Active filters).
+- Color: several colors can be chosen (checkboxes, not radios). A color with no results is disabled, not hidden.
+- Mobile: below 900px put the filter groups in a Slideout behind a "Filters" button with the number of active filters, and a button "Show n results" at the bottom.
 
 ### Motion and effects
 
@@ -5900,6 +5902,7 @@ Input, Checkout options
 ### Accessibility
 
 - Button with aria-expanded inside a heading. Checkboxes in a fieldset.
+- Color swatches are native checkboxes; the color name is the label, so the color is never the only cue.
 - RangeSlider: two native sliders with their own names ("Minimum price", "Maximum price").
 
 ### Don't
@@ -5911,19 +5914,20 @@ Input, Checkout options
 - `--filter-*`
 - `--slider-*`
 - `--checkbox-group-*`
+- `--variant-swatch-*`
 
 ### Figma properties
 
 | Property | Values | Notes |
 | --- | --- | --- |
-| Type | List, Range | Range uses Slider Type=Range. |
+| Type | List, Range, Color | Range uses Slider Type=Range. Color uses Swatch option from Variant picker. |
 | State | Open, Closed |  |
 | Title | text |  |
 | Show selected count, Show more | boolean |  |
 
 ### Related
 
-Active filters, Product grid, Slider, Checkbox
+Active filters, Product grid, Slider, Checkbox, Variant picker, Slideout
 
 ---
 
