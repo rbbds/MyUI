@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Heart, Search } from 'lucide-react';
 import { Badge } from '../Display/Display';
-import { Text } from '../Content/Text';
+import { Text, TextLink } from '../Content/Text';
 import { Button, ButtonIcon } from '../Button/Button';
 import { Select } from '../Form/Select';
 import { RangeSlider } from '../Form/RangeSlider';
@@ -397,6 +397,30 @@ export const DeliveryAndPayment: Story = {
           <SelectionCard name="p" value="ideal" checked={p === 'ideal'} onChange={() => setP('ideal')} title="iDEAL" description="Pay straight away with your own bank" />
           <SelectionCard name="p" value="card" checked={p === 'card'} onChange={() => setP('card')} title="Credit card" description="Visa of Mastercard" />
           <SelectionCard name="p" value="later" checked={p === 'later'} onChange={() => setP('later')} title="Pay later" description="Within 14 days" aside="€ 1,00" />
+        </SelectionCardGroup>
+      </div>
+    );
+  },
+};
+/** A neutral stand-in for the logo of a payment method. Use your own logo here: an <img> or an <svg>. */
+const LogoPlaceholder = () => (
+  <svg viewBox="0 0 40 24" aria-hidden="true"><rect width="40" height="24" rx="4" fill="var(--color-surface-tertiary)" /></svg>
+);
+const withLogo = (cost: string) => (
+  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--base-spacing-3)' }}>{cost}<LogoPlaceholder /></span>
+);
+export const PaymentMethods: Story = {
+  name: 'Payment methods with extra costs',
+  render: () => {
+    const [p, setP] = useState('account');
+    return (
+      <div style={{ maxWidth: 520 }}>
+        <SelectionCardGroup legend="Payment method">
+          <SelectionCard name="pm" value="bank" checked={p === 'bank'} onChange={() => setP('bank')} title="Bank transfer" description="Pay straight away with your own bank" aside={withLogo('Free')} />
+          <SelectionCard name="pm" value="card" checked={p === 'card'} onChange={() => setP('card')} title="Credit card" description="All major cards" meta="2% surcharge for card payments" aside={withLogo('+ 2%')} />
+          <SelectionCard name="pm" value="account" checked={p === 'account'} onChange={() => setP('account')} title="Pay on account" description="Invoice, pay within 30 days" meta="For business customers" aside={withLogo('+ €1.00')}>
+            {p === 'account' ? <TextLink href="#pay-on-account" size="small">How pay on account works</TextLink> : null}
+          </SelectionCard>
         </SelectionCardGroup>
       </div>
     );

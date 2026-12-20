@@ -335,6 +335,9 @@ Properties
 - State: Default, Hover, Focus, Disabled
 - Show text / Label / Show hint / Hint text: via _Checkbox
 
+States and behaviour
+- Pattern "nested checkboxes" (see Examples): a parent with children below it, indented. The parent is checked when all children are, indeterminate when some are, and unchecked when none are. A click on the parent checks or clears all children. Your page keeps this state; Checkbox only shows it. Figma: copy the frame Nested checkboxes from the example.
+
 Text and content
 - Label as a statement: "Send me updates by email."
 

@@ -59,6 +59,17 @@ export const Destructive: Story = {
   ),
 };
 
+/** A dark section on a light page: set data-theme="dark" on the container. Every component inside follows. */
+export const OnDarkSection: Story = {
+  name: 'On a dark section',
+  render: () => (
+    <section data-theme="dark" aria-label="Dark section" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--base-spacing-3)', padding: 'var(--base-spacing-8)', background: 'var(--color-surface-primary)', borderRadius: 'var(--base-radius-containers-md)' }}>
+      <Button>Get started</Button>
+      <Button hierarchy="secondary">Read the docs</Button>
+      <Button hierarchy="tertiary">Contact us</Button>
+    </section>
+  ),
+};
 export const WithIcons: Story = { args: { iconLeading: <Plus aria-hidden />, children: 'New project' } };
 export const TrailingIcon: Story = { args: { iconTrailing: <ArrowRight aria-hidden />, children: 'Next', hierarchy: 'secondary' } };
 export const Loading: Story = { args: { loading: true, children: 'Saving…' } };

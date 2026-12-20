@@ -63,3 +63,14 @@ Rules for anyone who adds or changes a component in the Figma file. They keep sp
 - Give a slot a Show property that is off by default, and a gap token. Look at Card first: slot Content with Show content.
 - Buttons, links and fields never go inside a label. A component whose whole surface is a label (Selection card) gets a separate slot outside the label for that content.
 - Business rules stay in the page. A component gives the slots; which option is recommended or not ideal is decided by the page. Show the whole flow as a pattern story.
+
+## 9. Keep it simple
+
+MyUI is white label: every component must be easy to understand and to restyle. A complex component for one use case does not belong in the library. A company builds that itself, from the simple parts. Ask these questions before you add a prop, a Figma property or a variant.
+
+- Can a slot that already exists do it? Then write a pattern story and a docs line, and change nothing in the component.
+- Is it needed in at least two unrelated situations, not for one client?
+- No numbered booleans (Show item 3, Show item 4). A free list is a slot.
+- Do not copy the API of another library just to match it.
+- More than 12 props in React or more than 8 properties in Figma on one component: explain why in the pull request.
+- A new variant axis multiplies the variants. Add one only when designers choose it often.

@@ -19,7 +19,7 @@
     "Table toolbar: search, filters, columns, export.",
     "Table bulk actions: number selected and actions, only when there is a selection.",
     "Header cells: label, sort icon, optional checkbox.",
-    "Body cells: text, text + supporting text, avatar, badge or actions."
+    "Body cells: text, text + supporting text, avatar, badge or actions. In React a cell is free content: you can also put a Rating, a Progress bar or a Status indicator in it. In Figma the cell types are fixed."
   ],
   "figmaProps": [
     [

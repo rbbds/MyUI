@@ -131,7 +131,8 @@ export const guides = [
         heading: '4. Style and theme',
         bullets: [
           'Style: set data-brand="forest" or data-brand="berry" on <html>. Iris needs no attribute.',
-          'Theme: set data-theme="dark" on <html>, or on any element for a dark section.',
+          'Theme: set data-theme="dark" on <html>.',
+          'A dark section on a light page: set data-theme="dark" on the container, for example a <section>, and give it a background such as var(--color-surface-primary). Every component inside follows: buttons, fields, text. There is no separate button for dark backgrounds. In Figma: set the mode of the theme collection to Dark on the frame.',
           'Screen size: nothing to do. Type and spacing follow the screen width through media queries.',
         ],
       },
@@ -364,6 +365,18 @@ export const guides = [
           'Give a slot a Show property that is off by default, and a gap token. Look at Card first: slot Content with Show content.',
           'Buttons, links and fields never go inside a label. A component whose whole surface is a label (Selection card) gets a separate slot outside the label for that content.',
           'Business rules stay in the page. A component gives the slots; which option is recommended or not ideal is decided by the page. Show the whole flow as a pattern story.',
+        ],
+      },
+      {
+        heading: '9. Keep it simple',
+        paragraphs: ['MyUI is white label: every component must be easy to understand and to restyle. A complex component for one use case does not belong in the library. A company builds that itself, from the simple parts. Ask these questions before you add a prop, a Figma property or a variant.'],
+        bullets: [
+          'Can a slot that already exists do it? Then write a pattern story and a docs line, and change nothing in the component.',
+          'Is it needed in at least two unrelated situations, not for one client?',
+          'No numbered booleans (Show item 3, Show item 4). A free list is a slot.',
+          'Do not copy the API of another library just to match it.',
+          'More than 12 props in React or more than 8 properties in Figma on one component: explain why in the pull request.',
+          'A new variant axis multiplies the variants. Add one only when designers choose it often.',
         ],
       },
     ],

@@ -9,3 +9,4 @@ export const Loading = S.Loading;
 export const Disabled = S.Disabled;
 export const TrailingIcon = S.TrailingIcon;
 export const AsLink = S.AsLink;
+export const OnDarkSection = S.OnDarkSection;

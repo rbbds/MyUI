@@ -75,11 +75,13 @@
     ]
   ],
   "behaviour": [
-    "Clicking the box or the label switches the value. Space when it has focus."
+    "Clicking the box or the label switches the value. Space when it has focus.",
+    "Pattern \"nested checkboxes\" (see Examples): a parent with children below it, indented. The parent is checked when all children are, indeterminate when some are, and unchecked when none are. A click on the parent checks or clears all children. Your page keeps this state; Checkbox only shows it. Figma: copy the frame Nested checkboxes from the example."
   ],
   "a11y": [
     "Native <input type=\"checkbox\"> inside a <label>.",
     "Groups in a <fieldset> with a <legend>.",
+    "Nested checkboxes: put parent and children in one group with a name (role=\"group\" with aria-label, or a fieldset). Screen readers read the indeterminate parent as \"mixed\".",
     "Without a visible label: add an aria-label (for example in a table row: \"Select Robert Trimp\")."
   ],
   "content": [
