@@ -15,7 +15,11 @@ This file is for AI assistants and tools. It says how MyUI is built and how to u
 - Language: built-in texts are English and formats are en-US. Wrap the app in `<LocaleProvider locale="nl-NL" labels={{ cartSummary: { total: 'Totaal' } }} texts={{ 'cartSummary.title': 'Overzicht' }}>` to set the locale (Intl formats) and the texts for every component. `labels` is keyed by component (camelCase, see the `LabelSets` type), `texts` by `component.prop` (see `DEFAULT_TEXT_LABELS`). A `locale` or `labels` prop on a component wins. Dutch is included: `import { nlNL } from '@rbbds/ui/locales/nl-NL'` and `<LocaleProvider locale={nlNL}>`.
 - Shader effects: `import { ShaderBackground, ShaderImage } from '@rbbds/ui/effects'`. Decoration only, with a still fallback. `<Hero background={<ShaderBackground />} />` and `<CtaSection background={...} />` take one as a layer behind the content. Do not put a shader on a control.
 - Next.js App Router: every file in the package starts with `'use client'`, so you can import components in a server component without a wrapper.
-- Built-in labels are English. Every text a user sees or hears is a prop: a single prop such as `closeLabel`, or a `labels` prop with the English defaults in an exported `DEFAULT_<COMPONENT>_LABELS` object, for example `<CartButton labels={{ count: (n) => `${n} artikelen` }} />`. Dates and amounts have a `locale` prop. CI fails on fixed text in component JSX (`npm run check:strings`).
+- Built-in labels are English. Every text a user sees or hears is a prop: usually in the `labels` prop, with the English defaults in an exported `DEFAULT_<COMPONENT>_LABELS` object, for example `<CartButton labels={{ count: (n) => `${n} artikelen` }} />`. Dates and amounts have a `locale` prop. CI fails on fixed text in component JSX (`npm run check:strings`).
+
+## Update a project from 1.x to 2.0
+
+Your training data may know the old names. In 2.0 they are gone: `onChange` with a value is `onValueChange`, texts such as `closeLabel` are in `labels={{ close }}`, and `action` is `actions` on most components. Read `node_modules/@rbbds/ui/MIGRATION-2.0.md` (also https://github.com/rbbds/MyUI/blob/main/MIGRATION-2.0.md) before you change anything. It lists every old and new name, and the components that keep a similar name. `SearchInput`, `PasswordInput` and `Slider` still have `onChange`, but it now gets the native event.
 
 ## Rules for generated code
 
@@ -2063,11 +2067,9 @@ Button group, Nav item
 | --- | --- | --- |
 | items | { label, href? }[] | The last item is the current page. |
 | homeHref | string | Shows the home icon. |
-| homeLabel | string | Screen reader name of the home link. Default 'Home'. |
 | back | { href, label? } | Back link before the trail. Default label 'Back'. |
 | label | string | Default 'Breadcrumb'. aria-label also works. |
-| labels | { home, back } |  |
-| backLabel | string | Text of the back link when back.label is not set. Default 'Back'. |
+| labels | { home, back } | home: screen reader name of the home link, default 'Home'. back: text of the back link when back.label is not set, default 'Back'. |
 
 ### Behaviour and states
 
@@ -2137,11 +2139,8 @@ Nav item
 | --- | --- | --- |
 | page / pageCount | number |  |
 | onPageChange | (page) => void |  |
-| previousLabel / nextLabel | string | Default 'Previous' and 'Next'. |
-| pageStatus | (page, pageCount) => string | Text below 600px. Default 'Page 3 of 10'. |
-| pageLabel | (page) => string | Screen reader name per number. Default 'Page 3'. |
 | label | string | Name of the navigation. Default 'Pagination'. aria-label also works. |
-| labels | { previous, next, pageStatus, page } |  |
+| labels | { previous, next, pageStatus(page, pageCount), page(page) } | Default 'Previous' and 'Next'. pageStatus: text below 600px, default 'Page 3 of 10'. page: screen reader name per number, default 'Page 3'. |
 
 ### Behaviour and states
 
@@ -2405,7 +2404,6 @@ Pagination, Checkbox, Badge, Avatar
 | media / meta / description / actions | ReactNode | Actions stay clickable when href is set. |
 | headingLevel | 2 \| 3 \| 4 | Default 3. |
 | elevation | 'none' \| 'sm' \| 'md' \| 'lg' | Default sm. none: flat with a border. md: hover or a floating card. lg: highlighted. |
-| elevated | boolean | Deprecated: use elevation="lg". Removed in 2.0.0. |
 | hoverEffect | 'shadow' \| 'lift' \| 'none' | With href. Default shadow: one level up. lift also moves up 2px. none: only the underline. Only in code: lift. |
 | mediaHover | 'none' \| 'zoom' \| 'dim' | With href and media. Default none. Only in code. Zoom stops with reduced motion. |
 | children | ReactNode | Extra content. |
@@ -2851,7 +2849,7 @@ Featured icon, Table, Button
 | FileUploadItem status | 'uploading' \| 'processing' \| 'complete' \| 'warning' \| 'unknown' \| 'error' | warning: a check found something, the file can still be used. unknown: the check could not decide. |
 | FileUploadItem statusText | ReactNode | One line with an icon under the file: the result of a check. Give it with warning and unknown; with complete it replaces the progress bar. |
 | FileUpload onFiles | (files: File[]) => void |  |
-| FileUpload hint / actionLabel / dropLabel |  |  |
+| FileUpload hint | ReactNode | For example the file types and the maximum size. |
 | FileUpload accept / multiple / disabled | native |  |
 | FileUpload children | ReactNode | Slot for the files: FileUploadItem elements. They become a named list below the drop zone. |
 | FileUploadItem name / size / progress / error / onRemove |  | onRemove also works when the file is complete. |
@@ -4297,7 +4295,7 @@ Search input, Kbd, Dropdown menu
 | value / defaultValue | string \| null |  |
 | onValueChange | (value, option) => void | null when the field is cleared. |
 | label, hint, error, required, size, disabled, name |  | Same as Input. name adds a hidden input for forms. |
-| placeholder / emptyText / toggleLabel | string | You can change the texts for other languages. |
+| placeholder / emptyText | string | You can change the texts for other languages. |
 | CountrySelect: countries / preferred | string[] | ISO codes. preferred goes at the top, for example ['NL', 'BE', 'DE']. |
 | CountrySelect: locale / preferredLabel / allLabel / hideFlags | string / string / string / boolean | Default 'en-US', Popular, All countries. |
 | Flag: code, size, title | string / 'sm' \| 'md' \| 'lg' \| 'xl' / string | Without a title the flag is decorative. Import from @rbbds/ui/flags. |
@@ -4502,7 +4500,7 @@ Combobox, Tag, Checkbox
 | swatches | string[] | CSS colors. The number is read out, the dots are not. |
 | stock | 'in-stock' \| 'low' \| 'out' \| 'preorder' |  |
 | wishlisted, onToggleWishlist | boolean, () => void | Button with aria-pressed. |
-| onAddToCart, addToCartLabel | () => void, string | Shows the button. |
+| onAddToCart | () => void | Shows the button. |
 | layout | 'vertical' \| 'horizontal' |  |
 | hoverEffect | 'shadow' \| 'lift' \| 'none' | Default shadow: elevation md and the title underlined. lift also moves up 2px. Only in code: lift. |
 | mediaHover | 'none' \| 'zoom' \| 'dim' | Default none. Only in code. Zoom stops with reduced motion. |
@@ -5624,7 +5622,7 @@ Promo code, Cart item
 | onApply | (code) => string \| void \| Promise | Return an error message, or nothing when it works. |
 | applied | string \| null |  |
 | onRemove | () => void |  |
-| label, buttonLabel | string |  |
+| label | string |  |
 | labels | { empty, remove(code) } | Defaults in DEFAULT_PROMO_CODE_LABELS. |
 
 ### Behaviour and states
@@ -6588,9 +6586,8 @@ Metric card, Table, Card, Progress
 | color | StatusColor | Default brand. |
 | title, children, icon, actions | ReactNode |  |
 | onClose | () => void | Shows the close button. |
-| labels | { close, region } |  |
+| labels | { close, region } | region: the name when role is 'region'. Default 'Message'. |
 | role | 'status' \| 'alert' \| 'region' | status for a banner that shows up after an action. Leave it out if the banner is there when the page loads. |
-| regionLabel | string | Name when role is 'region'. Default 'Message'. |
 
 ### Behaviour and states
 
@@ -7035,7 +7032,7 @@ Stepper, Status indicator
 | Prop | Type | Notes |
 | --- | --- | --- |
 | NotificationMenu count, onMarkAllRead, footer, empty, children |  | Button plus panel. |
-| NotificationButton count, label, countLabel |  | Name: "Notifications, 3 unread". |
+| NotificationButton count, label, labels |  | Name: "Notifications, 3 unread". |
 | NotificationItem title, children, time, unread, avatar, href / onClick |  | Mark as read in onClick. |
 | labels (NotificationPanel) | { emptyTitle, emptyText } | Defaults in DEFAULT_NOTIFICATION_PANEL_LABELS. |
 

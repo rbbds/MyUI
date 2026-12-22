@@ -641,7 +641,16 @@ export const guides = [
         bullets: [
           'React: a removed or renamed prop, component, export or CSS custom property, or a changed default that changes how a page looks or works.',
           'Figma: a renamed or removed component, variant or property. Instances can lose their overrides after such a change.',
-          'Before a breaking change, the old name stays for at least one minor version and is marked as deprecated in the changelog.',
+          'Before a breaking change, the old name stays for at least one minor version and is marked as deprecated in the changelog. A major version comes with a migration guide.',
+        ],
+      },
+      {
+        heading: 'Update from 1.x to 2.0',
+        paragraphs: ['Version 2.0 removes the old names of props that were deprecated in 1.x. The look, the tokens and the Figma components stay the same. In Figma you do not have to change anything.'],
+        bullets: [
+          'The list of old and new names is in MIGRATION-2.0.md, in the npm package and on GitHub.',
+          'Do you build with AI? Give your assistant this prompt: "Update this project to @rbbds/ui 2.0.0. Read node_modules/@rbbds/ui/MIGRATION-2.0.md first, change every old name, run the type check and list what you are not sure about."',
+          'Check one thing by hand: onChange on SearchInput, PasswordInput and Slider now gets the native event, not the value.',
         ],
       },
       {

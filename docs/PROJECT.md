@@ -264,7 +264,7 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 - `npm run typecheck` en `npm run build-storybook` moeten slagen.
 - `npm run test:browser`: Playwright in Chromium en WebKit voor gedrag dat axe niet ziet (Escape in panelen, focus, schermlezernamen). Scenario's staan in `tests/harness/main.tsx`, tests in `tests/browser/`.
 - Review van 12 november 2026 met alle bevindingen en de volgorde van oplossen: `claude/MyUI-review-2026-11-12.md` in het Claude Project.
-- Vaste checks in elke PR: `npx tsc --noEmit -p .`, `npm run build`, `npm run lint:tokens -- --strict`, `npm run check:strings`, `npm run check:contrast`, `npm run report:figma-bindings -- --strict`, `npm run docs:build` (CI faalt als `src/docs` daarna verschilt), Playwright (64 tests), `npm run check:a11y`. De token-lint controleert naast px ook z-index, duren en radius in % (`rawAllow`).
+- Vaste checks in elke PR: `npx tsc --noEmit -p .`, `npm run build`, `npm run lint:tokens -- --strict`, `npm run check:strings`, `npm run check:docs-props`, `npm run check:contrast`, `npm run report:figma-bindings -- --strict`, `npm run docs:build` (CI faalt als `src/docs` daarna verschilt), Playwright (64 tests), `npm run check:a11y`. De token-lint controleert naast px ook z-index, duren en radius in % (`rawAllow`).
 - Visuele regressie: Storybook van main en van de branch bouwen en vergelijken met `node scripts/compare-stories.mjs <oud> <nieuw>`.
 - Laatste stand (17 november): axe op alle 163 stories in Light en Dark, Iris, Forest en Berry (978 runs): 0 fouten. Schermlezers (VoiceOver, NVDA) zijn nog niet met de hand getest.
 - Onafhankelijke controle van 17 november: `claude/MyUI-controle-2026-11-17.md` in het Claude Project.

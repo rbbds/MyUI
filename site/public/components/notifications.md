@@ -25,7 +25,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | NotificationMenu count, onMarkAllRead, footer, empty, children |  | Button plus panel. |
-| NotificationButton count, label, countLabel |  | Name: "Notifications, 3 unread". |
+| NotificationButton count, label, labels |  | Name: "Notifications, 3 unread". |
 | NotificationItem title, children, time, unread, avatar, href / onClick |  | Mark as read in onClick. |
 | labels (NotificationPanel) | { emptyTitle, emptyText } | Defaults in DEFAULT_NOTIFICATION_PANEL_LABELS. |
 

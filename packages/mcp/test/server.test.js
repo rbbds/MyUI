@@ -23,6 +23,7 @@ test('get_rules returns llms.txt', async () => {
   const t = await call('get_rules');
   assert.match(t, /Rules for generated code/);
   assert.match(t, /npm install @rbbds\/ui/);
+  assert.match(t, /MIGRATION-2\.0\.md/);
 });
 
 test('list_components groups by category and can filter', async () => {

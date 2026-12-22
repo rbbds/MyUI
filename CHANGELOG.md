@@ -15,8 +15,11 @@ Next version: 2.0.0. It removes the old names that are deprecated since 1.x. `MI
 
 ### Added
 - **`MIGRATION-2.0.md`** in the npm package: every old and new name, and a prompt for an AI assistant.
+- **Update from 1.x to 2.0** in the guide Versioning, in `llms.txt` and in `get_rules` of the MCP server, so AI tools with old knowledge find the new names.
+- **Check for the docs** (`npm run check:docs-props`, in CI): every prop in the docs must exist in the types.
 
 ### Fixed
+- **Docs:** the props tables of 9 components still named single text props that are now in `labels`.
 - **Quantity stepper:** your own `onBlur` and `onKeyDown` run next to the built-in ones. Before, they replaced them and a typed number was not used.
 
 ## 1.21.0 (20 December 2026)

@@ -28,7 +28,7 @@ Check the docs of your tool for where this file lives. You need Node.js 18 or ne
 
 | Tool | What it does |
 | --- | --- |
-| `get_rules` | How to use MyUI in code: install, imports, rules, token layers, other names for components. |
+| `get_rules` | How to use MyUI in code: install, imports, rules, updating from 1.x, token layers, other names for components. |
 | `list_components` | All components with their React names and a summary, per category. |
 | `search_components` | Finds the component for a need or a name from another library ("segmented control", "drawer"). |
 | `get_component` | The full docs of one component: import, when to use it, props, behaviour, accessibility, tokens. |

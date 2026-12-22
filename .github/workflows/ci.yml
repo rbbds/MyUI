@@ -28,6 +28,7 @@ jobs:
       - run: npm run check:brand
       # Fails on fixed user-facing text in component JSX: every text must be a prop.
       - run: npm run check:strings
+      - run: npm run check:docs-props
       - uses: actions/upload-artifact@v6
         if: always()
         with:

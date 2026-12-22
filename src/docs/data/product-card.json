@@ -112,8 +112,8 @@
       "Button with aria-pressed."
     ],
     [
-      "onAddToCart, addToCartLabel",
-      "() => void, string",
+      "onAddToCart",
+      "() => void",
       "Shows the button."
     ],
     [

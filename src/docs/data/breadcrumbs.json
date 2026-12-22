@@ -54,11 +54,6 @@
       "Shows the home icon."
     ],
     [
-      "homeLabel",
-      "string",
-      "Screen reader name of the home link. Default 'Home'."
-    ],
-    [
       "back",
       "{ href, label? }",
       "Back link before the trail. Default label 'Back'."
@@ -71,12 +66,7 @@
     [
       "labels",
       "{ home, back }",
-      ""
-    ],
-    [
-      "backLabel",
-      "string",
-      "Text of the back link when back.label is not set. Default 'Back'."
+      "home: screen reader name of the home link, default 'Home'. back: text of the back link when back.label is not set, default 'Back'."
     ]
   ],
   "behaviour": [

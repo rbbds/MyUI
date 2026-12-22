@@ -34,7 +34,7 @@
       "Button plus panel."
     ],
     [
-      "NotificationButton count, label, countLabel",
+      "NotificationButton count, label, labels",
       "",
       "Name: \"Notifications, 3 unread\"."
     ],

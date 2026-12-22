@@ -29,9 +29,8 @@
 | color | StatusColor | Default brand. |
 | title, children, icon, actions | ReactNode |  |
 | onClose | () => void | Shows the close button. |
-| labels | { close, region } |  |
+| labels | { close, region } | region: the name when role is 'region'. Default 'Message'. |
 | role | 'status' \| 'alert' \| 'region' | status for a banner that shows up after an action. Leave it out if the banner is there when the page loads. |
-| regionLabel | string | Name when role is 'region'. Default 'Message'. |
 
 ## Behaviour and states
 

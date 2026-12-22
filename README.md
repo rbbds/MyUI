@@ -7,7 +7,7 @@ White label React component library and design tokens. Built from the Figma file
 - Icons: [Lucide](https://lucide.dev) (`lucide-react`)
 - Storybook 10 with Theme (Light, Dark) and Brand (Iris, Forest, Berry) toolbar toggles and the a11y addon
 
-**Storybook:** https://www.myui.nl/docs/ (start at Getting started) · **Changes:** [CHANGELOG.md](CHANGELOG.md) · **npm:** [@rbbds/ui](https://www.npmjs.com/package/@rbbds/ui)
+**Storybook:** https://www.myui.nl/docs/ (start at Getting started) · **Changes:** [CHANGELOG.md](CHANGELOG.md) · **Update from 1.x:** [MIGRATION-2.0.md](MIGRATION-2.0.md) · **npm:** [@rbbds/ui](https://www.npmjs.com/package/@rbbds/ui)
 
 ## Getting started
 

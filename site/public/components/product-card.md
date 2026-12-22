@@ -39,7 +39,7 @@
 | swatches | string[] | CSS colors. The number is read out, the dots are not. |
 | stock | 'in-stock' \| 'low' \| 'out' \| 'preorder' |  |
 | wishlisted, onToggleWishlist | boolean, () => void | Button with aria-pressed. |
-| onAddToCart, addToCartLabel | () => void, string | Shows the button. |
+| onAddToCart | () => void | Shows the button. |
 | layout | 'vertical' \| 'horizontal' |  |
 | hoverEffect | 'shadow' \| 'lift' \| 'none' | Default shadow: elevation md and the title underlined. lift also moves up 2px. Only in code: lift. |
 | mediaHover | 'none' \| 'zoom' \| 'dim' | Default none. Only in code. Zoom stops with reduced motion. |
