@@ -707,7 +707,9 @@ Input
 | --- | --- | --- |
 | label | ReactNode | Required. |
 | min / max / step | number |  |
-| value / defaultValue / onChange | number |  |
+| value / defaultValue | number |  |
+| onValueChange | (value: number) => void | The new value. |
+| onChange | (event) => void | The native change event, like Input. |
 | formatValue | (v) => string | For example "€650". Also becomes the aria-valuetext. |
 | showValue | boolean |  |
 
@@ -3153,11 +3155,12 @@ Section header, Page header, Button, Code block, Price
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| label | ReactNode | Required. Visually hidden unless showLabel. |
+| label | ReactNode | Required. Visually hidden unless hideLabel is false. |
 | hideLabel | boolean | Default true: the label is visually hidden. showLabel is deprecated. |
-| value / defaultValue / onChange | string | onChange gets the string, not the event. |
+| value / defaultValue | string |  |
 | shortcut | ReactNode | Only the hint. The app handles the shortcut itself. |
-| onValueChange | (value: string) => void | onChange with the value is deprecated; in 2.0.0 onChange gets the native event. |
+| onValueChange | (value: string) => void | The new text. Also called when the field is cleared with the button or Escape. |
+| onChange | (event) => void | The native change event, only when the user types. Use onValueChange if you need every change. |
 | labels | { clear } | Default 'Clear search'. clearLabel is deprecated. |
 | size | 'sm' \| 'md' \| 'lg' |  |
 
@@ -7349,7 +7352,7 @@ Input
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| value / defaultValue, onValueChange | string | onChange with the value is deprecated; in 2.0.0 onChange gets the native event. |
+| value / defaultValue, onValueChange | string | onValueChange gets the text, onChange the native change event. |
 | showStrength | boolean | Shows the meter and rules. Sets autocomplete new-password. |
 | requirements | { label, test }[] | Default: 12 characters, upper and lower case letter, digit or symbol. |
 | labels | { show, hide, empty, weak, fair, good, strong, met, notMet } | Names of the toggle button and strength texts. showLabel and hideLabelText are deprecated. Defaults in DEFAULT_PASSWORD_INPUT_LABELS. Translate the rules with passwordRequirements(labels). |

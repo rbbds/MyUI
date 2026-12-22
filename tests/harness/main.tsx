@@ -11,7 +11,7 @@ import { SectionHeader as SH2 } from '../../src/components/Portal/SectionHeader'
 import { MetricCard } from '../../src/components/Portal/MetricCard';
 import { ProductGallery } from '../../src/components/Commerce/Product';
 import { FilterGroup as FilterGroupH } from '../../src/components/Commerce/Filters';
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type ChangeEvent, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 function FieldLive() {
@@ -21,6 +21,8 @@ function FieldLive() {
 import '../../src/styles/index.css';
 import { AddToCart, Skeleton, Alert, Badge, Breadcrumbs, Button, ButtonGroup, ButtonIcon, Calendar, Card, Carousel, CartButton, Chart, CartItem, CartSummary, Combobox, CommandMenu, MultiSelect, DatePicker, DateRangePicker, DropdownMenu, DualSidebar, FileUpload, FileUploadItem, Footer, Header, Input, LinkProvider, LocaleProvider, MobileNav, Modal, NavItem, NavItem as NavItemLink, Pagination, Popover, Price, QuantityStepper, SearchInput, SectionHeader, SelectionCard, SelectionCardGroup, Spinner, Table, TableBulkActions, TableCard, Tabs, TierPricingTable, Toast, ToastRegion, Tooltip, useTierPricing, VariantPicker } from '../../src';
 import { Info } from 'lucide-react';
+import { Slider } from '../../src/components/Form/Slider';
+import { PasswordInput } from '../../src/components/Portal/PasswordInput';
 import { ProductCard as ProductCardH } from '../../src/components/Commerce/ProductCard';
 import { Text, TextLink } from '../../src/components/Content/Text';
 import { Checkbox, Radio, RadioGroup, Toggle } from '../../src/components/Selection/Checkbox';
@@ -355,6 +357,7 @@ const scenarios: Record<string, ReactNode> = {
   'combobox-form': <ComboboxForm />,
   labels: <CartButton count={3} labels={{ count: (n) => `${n} artikelen` }} label="Winkelwagen" />,
   api: <ApiScenario />,
+  'native-onchange': <NativeOnChangeScenario />,
   'components-7b': <Scenario7b />,
   'a11y-7c': <Scenario7c />,
   'mega-menu': <Header logo={<a href="#">Logo</a>} links={megaLinks} search={<SearchInput label="Search" size="sm" />} actions={<Button hierarchy="secondary">After</Button>} />,
@@ -434,6 +437,27 @@ function DropdownKeys() {
 
 const name = new URLSearchParams(location.search).get('s') ?? '';
 createRoot(document.getElementById('root')!).render(<div className="rb-root" style={{ padding: 24 }}>{scenarios[name] ?? <p>Unknown scenario</p>}</div>);
+
+/* 2.0.0: onChange is the native event, onValueChange the value. Uncontrolled and controlled. */
+function NativeOnChangeScenario() {
+  const [log, setLog] = useState<string[]>([]);
+  const [text, setText] = useState('');
+  const [n, setN] = useState(10);
+  const [pw, setPw] = useState('');
+  const event = (name: string) => (e: ChangeEvent<HTMLInputElement>) => { const v = e.target.value; setLog((l) => [...l, `${name}:event:${e.type}:${v}`]); };
+  const val = (name: string) => (v: string | number) => setLog((l) => [...l, `${name}:value:${v}`]);
+  return (
+    <div style={{ display: 'grid', gap: 16, maxWidth: 480 }}>
+      <SearchInput label="Search own" onChange={event('search')} onValueChange={val('search')} />
+      <Slider label="Slider own" defaultValue={50} onChange={event('slider')} onValueChange={val('slider')} />
+      <PasswordInput label="Password own" onChange={event('password')} onValueChange={val('password')} />
+      <SearchInput label="Search set" value={text} onChange={(e) => setText(e.target.value)} />
+      <Slider label="Slider set" value={n} onChange={(e) => setN(Number(e.target.value))} />
+      <PasswordInput label="Password set" value={pw} onChange={(e) => setPw(e.target.value)} />
+      <output data-testid="log">{log.join(' ')}</output>
+    </div>
+  );
+}
 
 /* PR 7a: new props, deprecated props that still work, uncontrolled state. */
 function ApiScenario() {

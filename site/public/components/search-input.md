@@ -27,11 +27,12 @@
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| label | ReactNode | Required. Visually hidden unless showLabel. |
+| label | ReactNode | Required. Visually hidden unless hideLabel is false. |
 | hideLabel | boolean | Default true: the label is visually hidden. showLabel is deprecated. |
-| value / defaultValue / onChange | string | onChange gets the string, not the event. |
+| value / defaultValue | string |  |
 | shortcut | ReactNode | Only the hint. The app handles the shortcut itself. |
-| onValueChange | (value: string) => void | onChange with the value is deprecated; in 2.0.0 onChange gets the native event. |
+| onValueChange | (value: string) => void | The new text. Also called when the field is cleared with the button or Escape. |
+| onChange | (event) => void | The native change event, only when the user types. Use onValueChange if you need every change. |
 | labels | { clear } | Default 'Clear search'. clearLabel is deprecated. |
 | size | 'sm' \| 'md' \| 'lg' |  |
 

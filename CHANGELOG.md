@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+Next version: 2.0.0. It removes the old names that are deprecated since 1.x. `MIGRATION-2.0.md` in the package lists every old and new name.
+
+### Breaking
+- **SearchInput, PasswordInput and Slider:** `onChange` gets the native change event, like Input. It used to get the value. Use `onValueChange` for the value. The clear button and Escape in SearchInput only call `onValueChange`.
+
+### Added
+- **`MIGRATION-2.0.md`** in the npm package: every old and new name, and a prompt for an AI assistant.
+
 ## 1.21.0 (20 December 2026)
 
 Patterns and docs. No new props, tokens, components or variants.

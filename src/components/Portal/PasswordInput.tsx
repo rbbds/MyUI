@@ -24,13 +24,11 @@ export const passwordRequirements = (labels: Partial<PasswordRequirementLabels> 
 };
 export const defaultPasswordRequirements: PasswordRequirement[] = passwordRequirements();
 
-export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'value' | 'defaultValue' | 'onChange'>, FieldBaseProps {
+export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'value' | 'defaultValue'>, FieldBaseProps {
   value?: string;
   defaultValue?: string;
   /** Called with the new text. */
   onValueChange?: (value: string) => void;
-  /** @deprecated Use onValueChange. In 2.0.0 onChange gets the native change event, like Input. */
-  onChange?: (value: string) => void;
   /** New password: show strength and requirements. Leave off for login. */
   showStrength?: boolean;
   requirements?: PasswordRequirement[];
@@ -64,7 +62,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
   const requirementLabels = useLabels('passwordRequirement', DEFAULT_PASSWORD_REQUIREMENT_LABELS);
   const requirements = requirementsProp ?? passwordRequirements(requirementLabels);
   const l = useLabels('passwordInput', DEFAULT_PASSWORD_INPUT_LABELS, labels, { show: showLabel, hide: hideLabelText });
-  const [v, setValue] = useControlled(value, defaultValue, (x) => { onValueChange?.(x); onChange?.(x); });
+  const [v, setValue] = useControlled(value, defaultValue, onValueChange);
   const [visible, setVisible] = useState(false);
   const met = requirements.map((r) => r.test(v));
   const count = met.filter(Boolean).length;
@@ -77,7 +75,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(fu
             <input ref={ref} id={fieldId} type={visible ? 'text' : 'password'} className="rb-control__input" value={v} disabled={disabled} required={required}
               autoComplete={autoComplete ?? (showStrength ? 'new-password' : 'current-password')} spellCheck={false}
               aria-invalid={invalid || undefined} aria-describedby={[describedBy, showStrength && `${fieldId}-req`].filter(Boolean).join(' ') || undefined}
-              onChange={(e) => setValue(e.target.value)} {...rest} />
+              onChange={(e) => { setValue(e.target.value); onChange?.(e); }} {...rest} />
             <button type="button" className="rb-password__toggle" aria-label={visible ? l.hide : l.show} disabled={disabled} onClick={() => setVisible((x) => !x)}>
               {visible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
             </button>
