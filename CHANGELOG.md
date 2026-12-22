@@ -20,6 +20,8 @@ Next version: 2.0.0. It removes the old names that are deprecated since 1.x. `MI
 
 ### Fixed
 - **Docs:** the props tables of 9 components still named single text props that are now in `labels`.
+- **Docs in Figma:** all 102 Docs frames and the guides on the How to use page have the same text as Storybook again. Step list, Media tile, Price breakdown and Action bar now have a Docs frame too.
+- **Price breakdown docs:** an outdated note about the Action bar is gone.
 - **Quantity stepper:** your own `onBlur` and `onKeyDown` run next to the built-in ones. Before, they replaced them and a typed number was not used.
 
 ## 1.21.0 (20 December 2026)

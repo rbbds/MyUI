@@ -87,4 +87,4 @@
 
 ## Related
 
-Step list, Cart summary, Tier pricing table, Price
+Step list, Action bar, Cart summary, Tier pricing table, Price
