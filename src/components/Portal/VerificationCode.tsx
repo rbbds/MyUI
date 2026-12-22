@@ -10,8 +10,6 @@ export interface VerificationCodeProps extends Omit<FieldBaseProps, 'size'> {
   defaultValue?: string;
   /** Called with the digits typed so far. */
   onValueChange?: (value: string) => void;
-  /** @deprecated Use onValueChange. Removed in 2.0.0. */
-  onChange?: (value: string) => void;
   /** Called when all digits are filled. */
   onComplete?: (value: string) => void;
   disabled?: boolean;
@@ -27,8 +25,8 @@ export interface VerificationCodeProps extends Omit<FieldBaseProps, 'size'> {
  * One-time code (2FA, e-mail check). One real input with autocomplete="one-time-code",
  * shown as boxes. Typing, pasting and SMS autofill all work.
  */
-export function VerificationCode({ label, hideLabel, hint, error, success, orientation, required, length = 6, value, defaultValue = '', onValueChange, onChange, onComplete, disabled, id, name, autoFocus, grouped, className }: VerificationCodeProps) {
-  const [v, setValue] = useControlled(value, defaultValue, (x) => { onValueChange?.(x); onChange?.(x); });
+export function VerificationCode({ label, hideLabel, hint, error, success, orientation, required, length = 6, value, defaultValue = '', onValueChange, onComplete, disabled, id, name, autoFocus, grouped, className }: VerificationCodeProps) {
+  const [v, setValue] = useControlled(value, defaultValue, onValueChange);
   const [focused, setFocused] = useState(false);
   const split = (grouped ?? length === 6) && length % 2 === 0 ? length / 2 : 0;
   const box = (i: number) => (

@@ -364,7 +364,7 @@ Button, Tooltip, Dropdown menu
 | options | { value, label, icon?, disabled? }[] | disabled on an option disables only that option. |
 | disabled | boolean | Disables all options. |
 | value / defaultValue | string | Leave value out to let the group keep its own state. |
-| onValueChange | (value) => void | onChange is deprecated (removed in 2.0.0). |
+| onValueChange | (value) => void |  |
 | label | string | Name of the group, for example "Period". aria-label also works. |
 
 ### Behaviour and states
@@ -1986,7 +1986,7 @@ Button destructive, Featured icon, Alert
 | --- | --- | --- |
 | items | { id, label, icon?, count?, content }[] |  |
 | variant | 'underline' \| 'pill' | type is deprecated. |
-| value / defaultValue / onValueChange | string | onChange is deprecated. |
+| value / defaultValue / onValueChange | string |  |
 | label | string | Name of the tab list. aria-label also works. |
 
 ### Behaviour and states
@@ -3241,7 +3241,7 @@ Input, Command menu, Kbd
 | --- | --- | --- |
 | label, hint, error, required, size |  | Same as Input. |
 | value / defaultValue | Date \| null |  |
-| onValueChange | (date: Date \| null, { reason }) => void | reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled). onChange is deprecated. |
+| onValueChange | (date: Date \| null, { reason }) => void | reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled). |
 | hideFormat | boolean | Hides "Format: MM/DD/YYYY" after the hint. Only when the format is clear from the page. |
 | labels | { calendar, format, invalid, unavailable } | Name of the calendar button (default 'Choose a date'), the format hint and the built-in error messages. calendarLabel is deprecated. |
 | min / max | Date | Days, months and years outside the range are disabled. |
@@ -4295,7 +4295,7 @@ Search input, Kbd, Dropdown menu
 | --- | --- | --- |
 | options | ComboboxOption[] | { value, label, icon?, group?, keywords?, disabled? } |
 | value / defaultValue | string \| null |  |
-| onValueChange | (value, option) => void | onChange is deprecated (removed in 2.0.0). |
+| onValueChange | (value, option) => void | null when the field is cleared. |
 | label, hint, error, required, size, disabled, name |  | Same as Input. name adds a hidden input for forms. |
 | placeholder / emptyText / toggleLabel | string | You can change the texts for other languages. |
 | CountrySelect: countries / preferred | string[] | ISO codes. preferred goes at the top, for example ['NL', 'BE', 'DE']. |
@@ -4797,7 +4797,7 @@ Product card
 | Prop | Type | Notes |
 | --- | --- | --- |
 | value / defaultValue | number |  |
-| onValueChange | (value: number) => void | onChange is deprecated. |
+| onValueChange | (value: number) => void |  |
 | min, max | number | Default 1 and 99. Give a higher max for bulk orders; the field grows with it. |
 | step | number | Order unit, default 1. − and + go per step. A typed number is rounded up to the next step. |
 | hint | ReactNode | Line below the stepper, for example "Add 20 more for €0.48 each". You fill it yourself: the stepper knows no prices. |
@@ -5017,7 +5017,7 @@ Variant picker, Add to cart
 | variant | 'color' \| 'size' | type is deprecated. |
 | options | { value, label, color?, unavailable?, reason? }[] | reason: why it is not available, shown as text. |
 | showNames | boolean | Color only: the name below each swatch and the reason below one that is not available. Without names, the reasons go in one line below the options. |
-| value / defaultValue, onValueChange |  | onChange is deprecated. |
+| value / defaultValue, onValueChange |  |  |
 | hideLabel | boolean | Hides the label visually, for example in a step whose title already names the group. Screen readers still get it. An aside stays visible. |
 | aside | ReactNode |  |
 | error | string |  |
@@ -5827,7 +5827,7 @@ Selection card, Address fields, Text
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| value, onChange | Partial<Address> | { postcode, houseNumber, addition, street, city } |
+| value / defaultValue, onValueChange | Partial<Address> | { postcode, houseNumber, addition, street, city } |
 | section | 'shipping' \| 'billing' | For autocomplete. |
 | errors | Partial<Record<keyof Address, string>> | For example from the server. |
 | labels | { postcode, houseNumber, addition, additionHint, street, city, postcodeInvalid } | Defaults in DEFAULT_ADDRESS_FIELDS_LABELS. |
@@ -5896,7 +5896,7 @@ Input, Checkout options
 | --- | --- | --- |
 | title | string |  |
 | options | { value, label, count?, disabled?, swatch? }[] | swatch is a CSS color. When an option has one, the group shows color swatches instead of the list. |
-| value / defaultValue, onValueChange | string[] | onChange is deprecated. |
+| value / defaultValue, onValueChange | string[] |  |
 | limit | number | Default 6. |
 | defaultOpen | boolean |  |
 | headingLevel | 2 \| 3 \| 4 | Default 3, below an h2 "Filters". |
@@ -6028,7 +6028,7 @@ Filter group, Product grid
 | label, hideLabel, hint |  |  |
 | min, max, step | number |  |
 | value / defaultValue | [number, number] |  |
-| onValueChange | ([lo, hi]) => void | onChange is deprecated. |
+| onValueChange | ([lo, hi]) => void |  |
 | formatValue | (v) => string | For example formatMoney. |
 | labels | { min, max } | Names of the handles. minLabel and maxLabel are deprecated. |
 
@@ -6660,7 +6660,7 @@ Alert, Toast
 | Prop | Type | Notes |
 | --- | --- | --- |
 | value / defaultValue | { start: Date \| null; end: Date \| null } |  |
-| onValueChange | (range) => void | Only on Apply. onChange is deprecated. |
+| onValueChange | (range) => void | Only on Apply. |
 | presets | DateRangePreset[] \| false | Default defaultDateRangePresets(). |
 | min, max, disabled, locale |  |  |
 | label, hint, error, required | FieldBaseProps |  |
@@ -7291,7 +7291,7 @@ Stepper, Progress
 | Prop | Type | Notes |
 | --- | --- | --- |
 | length | number | Default 6. |
-| value / defaultValue, onChange | string | Digits only. |
+| value / defaultValue, onValueChange | string | Digits only. |
 | onComplete | (value) => void | When all boxes are filled. |
 | grouped | boolean | Two groups with a dash. Default true for length 6. Visual only. |
 | label, hint, error, disabled, autoFocus |  |  |

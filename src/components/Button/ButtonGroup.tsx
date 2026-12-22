@@ -20,16 +20,14 @@ export type ButtonGroupProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange' |
     onValueChange?: (value: string) => void;
     /** Disables all options. Use disabled on an option for one. */
     disabled?: boolean;
-    /** @deprecated Use onValueChange. Removed in 2.0.0. */
-    onChange?: (value: string) => void;
   };
 
 /** Segmented control. Each item is a toggle button (aria-pressed). Name it with `label`, e.g. "Period". */
 export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
-  { options, value: valueProp, defaultValue, onValueChange, onChange, disabled, label, 'aria-label': ariaLabel, className, ...rest },
+  { options, value: valueProp, defaultValue, onValueChange, disabled, label, 'aria-label': ariaLabel, className, ...rest },
   ref,
 ) {
-  const [value, setValue] = useControlled(valueProp, defaultValue ?? options[0]?.value ?? '', (v) => { onValueChange?.(v); onChange?.(v); });
+  const [value, setValue] = useControlled(valueProp, defaultValue ?? options[0]?.value ?? '', onValueChange);
   return (
     <div ref={ref} role="group" aria-label={label ?? ariaLabel} className={cx('rb-button-group', className)} {...rest}>
       {options.map((o) => (

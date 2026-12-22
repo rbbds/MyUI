@@ -27,8 +27,6 @@ export interface FilterGroupProps {
   defaultValue?: string[];
   /** Called with the new selection. */
   onValueChange?: (value: string[]) => void;
-  /** @deprecated Use onValueChange. Removed in 2.0.0. */
-  onChange?: (value: string[]) => void;
   /** Show this many options; the rest behind "Show more". */
   limit?: number;
   defaultOpen?: boolean;
@@ -41,14 +39,14 @@ export interface FilterGroupProps {
 }
 
 /** Collapsible filter section with a checkbox list (or custom content). Stack several in a filter panel. */
-export function FilterGroup({ title, options = [], value: valueProp, defaultValue = [], onValueChange, onChange, limit = 6, defaultOpen = true, headingLevel = 3, children, labels, className }: FilterGroupProps) {
+export function FilterGroup({ title, options = [], value: valueProp, defaultValue = [], onValueChange, limit = 6, defaultOpen = true, headingLevel = 3, children, labels, className }: FilterGroupProps) {
   const l = useLabels('filterGroup', DEFAULT_FILTER_GROUP_LABELS, labels);
   const H = `h${headingLevel}` as 'h3';
   const [open, setOpen] = useState(defaultOpen);
   const [all, setAll] = useState(false);
   const id = useId();
   const shown = all ? options : options.slice(0, limit);
-  const [value, setValue] = useControlled(valueProp, defaultValue, (v) => { onValueChange?.(v); onChange?.(v); });
+  const [value, setValue] = useControlled(valueProp, defaultValue, onValueChange);
   const toggle = (v: string) => setValue(value.includes(v) ? value.filter((x) => x !== v) : [...value, v]);
   return (
     <div className={cx('rb-filter', className)}>

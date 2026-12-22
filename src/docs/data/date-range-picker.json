@@ -49,7 +49,7 @@
     [
       "onValueChange",
       "(range) => void",
-      "Only on Apply. onChange is deprecated."
+      "Only on Apply."
     ],
     [
       "presets",

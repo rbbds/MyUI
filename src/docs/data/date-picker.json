@@ -63,7 +63,7 @@
     [
       "onValueChange",
       "(date: Date | null, { reason }) => void",
-      "reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled). onChange is deprecated."
+      "reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled)."
     ],
     [
       "hideFormat",

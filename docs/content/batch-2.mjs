@@ -57,7 +57,7 @@ export default [
     reactProps: [
       ['label, hint, error, required, size', '', 'Same as Input.'],
       ['value / defaultValue', 'Date | null', ''],
-      ['onValueChange', "(date: Date | null, { reason }) => void", "reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled). onChange is deprecated."],
+      ['onValueChange', "(date: Date | null, { reason }) => void", "reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled)."],
       ['hideFormat', 'boolean', 'Hides "Format: MM/DD/YYYY" after the hint. Only when the format is clear from the page.'],
       ['labels', '{ calendar, format, invalid, unavailable }', "Name of the calendar button (default 'Choose a date'), the format hint and the built-in error messages. calendarLabel is deprecated."],
       ['min / max', 'Date', 'Days, months and years outside the range are disabled.'],
@@ -482,7 +482,7 @@ export default [
     reactProps: [
       ['options', 'ComboboxOption[]', '{ value, label, icon?, group?, keywords?, disabled? }'],
       ['value / defaultValue', 'string | null', ''],
-      ['onValueChange', '(value, option) => void', 'onChange is deprecated (removed in 2.0.0).'],
+      ['onValueChange', '(value, option) => void', 'null when the field is cleared.'],
       ['label, hint, error, required, size, disabled, name', '', 'Same as Input. name adds a hidden input for forms.'],
       ['placeholder / emptyText / toggleLabel', 'string', 'You can change the texts for other languages.'],
       ['CountrySelect: countries / preferred', 'string[]', "ISO codes. preferred goes at the top, for example ['NL', 'BE', 'DE']."],

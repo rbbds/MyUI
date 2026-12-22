@@ -59,7 +59,7 @@
     [
       "onValueChange",
       "(value, option) => void",
-      "onChange is deprecated (removed in 2.0.0)."
+      "null when the field is cleared."
     ],
     [
       "label, hint, error, required, size, disabled, name",

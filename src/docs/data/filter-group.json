@@ -53,7 +53,7 @@
     [
       "value / defaultValue, onValueChange",
       "string[]",
-      "onChange is deprecated."
+      ""
     ],
     [
       "limit",

@@ -358,6 +358,7 @@ const scenarios: Record<string, ReactNode> = {
   labels: <CartButton count={3} labels={{ count: (n) => `${n} artikelen` }} label="Winkelwagen" />,
   api: <ApiScenario />,
   'native-onchange': <NativeOnChangeScenario />,
+  'old-onchange': <QuantityStepper label="Quantity" defaultValue={2} {...({ onChange: () => undefined } as object)} />,
   'components-7b': <Scenario7b />,
   'a11y-7c': <Scenario7c />,
   'mega-menu': <Header logo={<a href="#">Logo</a>} links={megaLinks} search={<SearchInput label="Search" size="sm" />} actions={<Button hierarchy="secondary">After</Button>} />,

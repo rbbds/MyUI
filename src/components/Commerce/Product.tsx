@@ -141,8 +141,6 @@ export interface VariantPickerProps {
   defaultValue?: string;
   /** Called with the chosen value. */
   onValueChange?: (value: string) => void;
-  /** @deprecated Use onValueChange. Removed in 2.0.0. */
-  onChange?: (value: string) => void;
   name?: string;
   /** Link or button next to the label, e.g. "Size guide". */
   aside?: ReactNode;
@@ -156,10 +154,10 @@ export interface VariantPickerProps {
 }
 
 /** Color swatches or size chips. A native radio group, so arrow keys and screen readers work out of the box. */
-export function VariantPicker({ label, variant, type: typeProp, options, value, defaultValue, onValueChange, onChange, name, aside, error, showNames = false, hideLabel = false, labels, className }: VariantPickerProps) {
+export function VariantPicker({ label, variant, type: typeProp, options, value, defaultValue, onValueChange, name, aside, error, showNames = false, hideLabel = false, labels, className }: VariantPickerProps) {
   const type = variant ?? typeProp ?? 'size';
   const l = useLabels('variantPicker', DEFAULT_VARIANT_PICKER_LABELS, labels);
-  const [v, setValue] = useControlled<string | undefined>(value, defaultValue, (x) => { if (x === undefined) return; onValueChange?.(x); onChange?.(x); });
+  const [v, setValue] = useControlled<string | undefined>(value, defaultValue, (x) => { if (x === undefined) return; onValueChange?.(x); });
   const auto = useId();
   const locale = useLocale();
   const current = options.find((o) => o.value === v);

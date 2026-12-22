@@ -28,7 +28,7 @@
 | label, hideLabel, hint |  |  |
 | min, max, step | number |  |
 | value / defaultValue | [number, number] |  |
-| onValueChange | ([lo, hi]) => void | onChange is deprecated. |
+| onValueChange | ([lo, hi]) => void |  |
 | formatValue | (v) => string | For example formatMoney. |
 | labels | { min, max } | Names of the handles. minLabel and maxLabel are deprecated. |
 

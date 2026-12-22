@@ -29,20 +29,23 @@ Use `onValueChange` when in doubt. The clear button and Escape in SearchInput on
 
 The arguments stay the same.
 
+Plain JavaScript gives no error. ButtonGroup, Tabs and RangeSlider pass unknown props to the element, so an old `onChange` there does nothing or gets an event instead of the value. Search for every name in this table.
+
 | Component | Old | New |
 | --- | --- | --- |
-| AddressFields | `onChange` | onValueChange |
-| ButtonGroup | `onChange` | onValueChange |
-| Calendar | `onChange` | onValueChange |
-| Combobox | `onChange` | onValueChange |
-| DatePicker | `onChange` | onValueChange |
-| DateRangePicker | `onChange` | onValueChange |
-| FilterGroup | `onChange` | onValueChange |
-| QuantityStepper | `onChange` | onValueChange |
-| RangeSlider | `onChange` | onValueChange |
-| Tabs | `onChange` | onValueChange |
-| VariantPicker | `onChange` | onValueChange |
-| VerificationCode | `onChange` | onValueChange |
+| AddressFields | `onChange` | `onValueChange` |
+| ButtonGroup | `onChange` | `onValueChange` |
+| Calendar | `onChange` | `onValueChange` |
+| Combobox | `onChange` | `onValueChange` |
+| CountrySelect (`@rbbds/ui/flags`) | `onChange` | `onValueChange` |
+| DatePicker | `onChange` | `onValueChange` |
+| DateRangePicker | `onChange` | `onValueChange` |
+| FilterGroup | `onChange` | `onValueChange` |
+| QuantityStepper | `onChange` | `onValueChange` |
+| RangeSlider | `onChange` | `onValueChange` |
+| Tabs | `onChange` | `onValueChange` |
+| VariantPicker | `onChange` | `onValueChange` |
+| VerificationCode | `onChange` | `onValueChange` |
 
 ## Single texts are now in labels
 

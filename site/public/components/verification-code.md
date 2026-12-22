@@ -26,7 +26,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | length | number | Default 6. |
-| value / defaultValue, onChange | string | Digits only. |
+| value / defaultValue, onValueChange | string | Digits only. |
 | onComplete | (value) => void | When all boxes are filled. |
 | grouped | boolean | Two groups with a dash. Default true for length 6. Visual only. |
 | label, hint, error, disabled, autoFocus |  |  |

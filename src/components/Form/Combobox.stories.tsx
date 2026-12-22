@@ -38,7 +38,7 @@ export const CountrySelectControlled: Story = {
   name: 'Country select: controlled',
   render: () => {
     const [v, setV] = useState<string | null>('NL');
-    return <div style={{ display: 'grid', gap: 12 }}><CountrySelect {...country} value={v} onChange={setV} /><span>Chosen: {v ?? '–'}</span></div>;
+    return <div style={{ display: 'grid', gap: 12 }}><CountrySelect {...country} value={v} onValueChange={setV} /><span>Chosen: {v ?? '–'}</span></div>;
   },
 };
 export const FlagSizes: Story = {

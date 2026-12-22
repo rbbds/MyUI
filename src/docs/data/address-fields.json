@@ -27,7 +27,7 @@
   ],
   "reactProps": [
     [
-      "value, onChange",
+      "value / defaultValue, onValueChange",
       "Partial<Address>",
       "{ postcode, houseNumber, addition, street, city }"
     ],

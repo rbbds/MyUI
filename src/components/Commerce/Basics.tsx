@@ -117,8 +117,6 @@ export interface QuantityStepperProps extends Omit<InputHTMLAttributes<HTMLInput
   /** Accessible name, e.g. "Quantity Wool sweater". */
   label?: string;
   labels?: Partial<QuantityStepperLabels>;
-  /** @deprecated Use onValueChange. Removed in 2.0.0. */
-  onChange?: (value: number) => void;
   /** @deprecated Use labels.decrease. Removed in 2.0.0. */
   decreaseLabel?: string;
   /** @deprecated Use labels.increase. Removed in 2.0.0. */
@@ -147,14 +145,14 @@ export const DEFAULT_QUANTITY_STEPPER_LABELS: QuantityStepperLabels = {
 
 /** Number field with − and + buttons. Typing works too; a number outside min, max or step is corrected and explained. */
 export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps>(function QuantityStepper(
-  { value, defaultValue = 1, onValueChange, onChange, min = 1, max = 99, step = 1, hint, size = 'md', label: labelProp, labels, decreaseLabel, increaseLabel, disabled, className, id, 'aria-describedby': describedBy, ...rest },
+  { value, defaultValue = 1, onValueChange, min = 1, max = 99, step = 1, hint, size = 'md', label: labelProp, labels, decreaseLabel, increaseLabel, disabled, className, id, 'aria-describedby': describedBy, ...rest },
   ref,
 ) {
   const label = useText('quantityStepper.label', labelProp);
   const l = useLabels('quantityStepper', DEFAULT_QUANTITY_STEPPER_LABELS, labels, { decrease: decreaseLabel, increase: increaseLabel });
   const [draft, setDraft] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-  const [v, setValue] = useControlled(value, defaultValue, (n) => { onValueChange?.(n); onChange?.(n); });
+  const [v, setValue] = useControlled(value, defaultValue, onValueChange);
   const autoId = useId();
   const inputId = id ?? autoId;
   // Valid numbers are multiples of the step: the limits move inward to the nearest one.
@@ -196,10 +194,11 @@ export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps
           step={s > 1 ? s : undefined}
           value={draft ?? v}
           disabled={disabled}
-          onChange={(e) => { setDraft(e.target.value); setMessage(null); }}
           onBlur={commit}
           onKeyDown={(e) => { if (e.key === 'Enter') commit(); }}
           {...rest}
+          /* After rest: an old onChange in plain JavaScript must not replace typing. */
+          onChange={(e) => { setDraft(e.target.value); setMessage(null); }}
         />
         <button type="button" className="rb-qty__btn" aria-label={s > 1 ? l.increaseBy(s) : l.increase} aria-controls={inputId} disabled={disabled} aria-disabled={v >= hi || undefined} onClick={() => { if (v < hi) press(Math.floor(v / s) * s + s); }}>
           <Plus aria-hidden="true" />

@@ -29,7 +29,7 @@
 | options | { value, label, icon?, disabled? }[] | disabled on an option disables only that option. |
 | disabled | boolean | Disables all options. |
 | value / defaultValue | string | Leave value out to let the group keep its own state. |
-| onValueChange | (value) => void | onChange is deprecated (removed in 2.0.0). |
+| onValueChange | (value) => void |  |
 | label | string | Name of the group, for example "Period". aria-label also works. |
 
 ## Behaviour and states

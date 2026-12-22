@@ -27,7 +27,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | value / defaultValue | number |  |
-| onValueChange | (value: number) => void | onChange is deprecated. |
+| onValueChange | (value: number) => void |  |
 | min, max | number | Default 1 and 99. Give a higher max for bulk orders; the field grows with it. |
 | step | number | Order unit, default 1. − and + go per step. A typed number is rounded up to the next step. |
 | hint | ReactNode | Line below the stepper, for example "Add 20 more for €0.48 each". You fill it yourself: the stepper knows no prices. |

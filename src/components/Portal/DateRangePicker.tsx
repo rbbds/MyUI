@@ -52,8 +52,6 @@ export interface DateRangePickerProps extends FieldBaseProps {
   defaultValue?: DateRange;
   /** Called on Apply with the chosen range. */
   onValueChange?: (range: DateRange) => void;
-  /** @deprecated Use onValueChange. Removed in 2.0.0. */
-  onChange?: (range: DateRange) => void;
   presets?: DateRangePreset[] | false;
   min?: Date;
   max?: Date;
@@ -72,14 +70,14 @@ const days = (r: DateRange) => (r.start && r.end ? Math.round((day(r.end).getTim
 
 /** Pick a period: quick picks, two months side by side, confirm with Apply. */
 export function DateRangePicker({
-  label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = { start: null, end: null }, onValueChange, onChange,
+  label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = { start: null, end: null }, onValueChange,
   presets: presetsProp, min, max, disabled, id, placeholder: placeholderProp, locale: localeProp,
   dialogLabel, labels, className,
 }: DateRangePickerProps) {
   const locale = useLocale(localeProp);
   const placeholder = useText('dateRangePicker.placeholder', placeholderProp);
   const l = useLabels('dateRangePicker', DEFAULT_DATE_RANGE_PICKER_LABELS, labels, { dialog: dialogLabel });
-  const [range, setRange] = useControlled<DateRange>(value, defaultValue, (r) => { onValueChange?.(r); onChange?.(r); });
+  const [range, setRange] = useControlled<DateRange>(value, defaultValue, onValueChange);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<DateRange>(range);
   const [hover, setHover] = useState<Date | null>(null);

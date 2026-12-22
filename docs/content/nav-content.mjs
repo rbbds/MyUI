@@ -91,7 +91,7 @@ export default [
       ['_Tab: State', 'Default, Hover, Focus, Active', ''],
       ['_Tab: Label / Icon leading / Leading icon / Show count / Count', 'via _Tab', ''],
     ],
-    reactProps: [['items', '{ id, label, icon?, count?, content }[]', ''], ['variant', "'underline' | 'pill'", 'type is deprecated.'], ['value / defaultValue / onValueChange', 'string', 'onChange is deprecated.'], ['label', 'string', 'Name of the tab list. aria-label also works.']],
+    reactProps: [['items', '{ id, label, icon?, count?, content }[]', ''], ['variant', "'underline' | 'pill'", 'type is deprecated.'], ['value / defaultValue / onValueChange', 'string', ''], ['label', 'string', 'Name of the tab list. aria-label also works.']],
     behaviour: ['Arrow left/right switches the tab and makes it active straight away. Home and End go to the first and last tab.'],
     a11y: ['role="tablist", "tab" and "tabpanel" with aria-selected and aria-controls.', 'Only the active tab is in the tab order.'],
     content: ['One or two words per tab.'],
