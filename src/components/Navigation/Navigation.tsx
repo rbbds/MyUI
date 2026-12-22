@@ -20,16 +20,14 @@ export type TabsProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defau
     value?: string;
     /** Called with the id of the chosen tab. */
     onValueChange?: (id: string) => void;
-    /** @deprecated Use onValueChange. Removed in 2.0.0. */
-    onChange?: (id: string) => void;
   };
 /** WAI-ARIA tabs with roving tabindex and arrow-key navigation. Name the tab list with `label`. */
 export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
-  { items, variant, type, defaultValue, value, onValueChange, onChange, label, 'aria-label': ariaLabel, className, ...rest },
+  { items, variant, type, defaultValue, value, onValueChange, label, 'aria-label': ariaLabel, className, ...rest },
   ref,
 ) {
   const look = variant ?? type ?? 'underline';
-  const [wanted, select] = useControlled(value, defaultValue ?? items[0]?.id, (id) => { if (id === undefined) return; onValueChange?.(id); onChange?.(id); });
+  const [wanted, select] = useControlled(value, defaultValue ?? items[0]?.id, (id) => { if (id === undefined) return; onValueChange?.(id); });
   /* An unknown value falls back to the first tab, so the tab list always has one tab stop. */
   const current = items.some((t) => t.id === wanted) ? wanted : items[0]?.id;
   const base = useId();

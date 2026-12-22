@@ -25,8 +25,6 @@ export interface RangeSliderProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   formatValue?: (v: number) => string;
   disabled?: boolean;
   labels?: Partial<RangeSliderLabels>;
-  /** @deprecated Use onValueChange. Removed in 2.0.0. */
-  onChange?: (value: [number, number]) => void;
   /** @deprecated Use labels.min. Removed in 2.0.0. */
   minLabel?: string;
   /** @deprecated Use labels.max. Removed in 2.0.0. */
@@ -34,9 +32,9 @@ export interface RangeSliderProps extends Omit<HTMLAttributes<HTMLDivElement>, '
 }
 
 /** Slider with two handles (from/to), e.g. a price range. Two native range inputs, so keyboard and screen readers work. */
-export const RangeSlider = forwardRef<HTMLDivElement, RangeSliderProps>(function RangeSlider({ label, hideLabel, hint, min = 0, max = 100, step = 1, value, defaultValue, onValueChange, onChange, formatValue = String, labels, minLabel, maxLabel, disabled, className, ...rest }, ref) {
+export const RangeSlider = forwardRef<HTMLDivElement, RangeSliderProps>(function RangeSlider({ label, hideLabel, hint, min = 0, max = 100, step = 1, value, defaultValue, onValueChange, formatValue = String, labels, minLabel, maxLabel, disabled, className, ...rest }, ref) {
   const l = useLabels('rangeSlider', DEFAULT_RANGE_SLIDER_LABELS, labels, { min: minLabel, max: maxLabel });
-  const [[lo, hi], set] = useControlled<[number, number]>(value, defaultValue ?? [min, max], (v) => { onValueChange?.(v); onChange?.(v); });
+  const [[lo, hi], set] = useControlled<[number, number]>(value, defaultValue ?? [min, max], onValueChange);
   const id = useId();
   const pct = (n: number) => ((n - min) / (max - min)) * 100;
   return (

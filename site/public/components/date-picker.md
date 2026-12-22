@@ -30,7 +30,7 @@
 | --- | --- | --- |
 | label, hint, error, required, size |  | Same as Input. |
 | value / defaultValue | Date \| null |  |
-| onValueChange | (date: Date \| null, { reason }) => void | reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled). onChange is deprecated. |
+| onValueChange | (date: Date \| null, { reason }) => void | reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled). |
 | hideFormat | boolean | Hides "Format: MM/DD/YYYY" after the hint. Only when the format is clear from the page. |
 | labels | { calendar, format, invalid, unavailable } | Name of the calendar button (default 'Choose a date'), the format hint and the built-in error messages. calendarLabel is deprecated. |
 | min / max | Date | Days, months and years outside the range are disabled. |

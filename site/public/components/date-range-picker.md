@@ -25,7 +25,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | value / defaultValue | { start: Date \| null; end: Date \| null } |  |
-| onValueChange | (range) => void | Only on Apply. onChange is deprecated. |
+| onValueChange | (range) => void | Only on Apply. |
 | presets | DateRangePreset[] \| false | Default defaultDateRangePresets(). |
 | min, max, disabled, locale |  |  |
 | label, hint, error, required | FieldBaseProps |  |

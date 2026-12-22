@@ -29,7 +29,7 @@
 | --- | --- | --- |
 | items | { id, label, icon?, count?, content }[] |  |
 | variant | 'underline' \| 'pill' | type is deprecated. |
-| value / defaultValue / onValueChange | string | onChange is deprecated. |
+| value / defaultValue / onValueChange | string |  |
 | label | string | Name of the tab list. aria-label also works. |
 
 ## Behaviour and states

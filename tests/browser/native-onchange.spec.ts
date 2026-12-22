@@ -41,3 +41,11 @@ test('Search input: Escape and the clear button call onValueChange, not onChange
   await expect(search).toBeFocused();
   await expect(page.getByTestId('log')).toHaveText('search:value:a search:event:change:a search:value: search:value:b search:event:change:b search:value:');
 });
+
+test('an old onChange in plain JavaScript does not block typing in Quantity stepper', async ({ page }) => {
+  await page.goto('/?s=old-onchange');
+  const field = page.getByRole('spinbutton', { name: 'Quantity' });
+  await field.fill('7');
+  await field.press('Enter');
+  await expect(field).toHaveValue('7');
+});

@@ -95,7 +95,7 @@ export const docs = [
     use: ['Sign in with a code, confirm an email address or phone number.'], avoid: ['Other numbers (postcode, card number): use Input.'],
     anatomy: ['Label.', 'Boxes (Code digit: Empty, Filled, Focus, Error, Disabled). With 6 characters: two groups of 3 with a dash between them.', 'Hint or error message.', '"Send a new code".'],
     figmaProps: [['State', 'Empty, Typing, Filled, Error, Disabled', ''], ['Label / Hint / Show resend', '', '']],
-    reactProps: [['length', 'number', 'Default 6.'], ['value / defaultValue, onChange', 'string', 'Digits only.'], ['onComplete', '(value) => void', 'When all boxes are filled.'], ['grouped', 'boolean', 'Two groups with a dash. Default true for length 6. Visual only.'], ['label, hint, error, disabled, autoFocus', '', '']],
+    reactProps: [['length', 'number', 'Default 6.'], ['value / defaultValue, onValueChange', 'string', 'Digits only.'], ['onComplete', '(value) => void', 'When all boxes are filled.'], ['grouped', 'boolean', 'Two groups with a dash. Default true for length 6. Visual only.'], ['label, hint, error, disabled, autoFocus', '', '']],
     behaviour: ['Anything that is not a digit is ignored. Pasting the whole code works.'],
     a11y: ['One input with autocomplete="one-time-code" and inputmode="numeric". The boxes are aria-hidden.'],
     content: ['Say where the code was sent and how long it is valid.'], dont: ['Six separate inputs: that breaks pasting and screen readers.'],

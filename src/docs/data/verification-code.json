@@ -30,7 +30,7 @@
       "Default 6."
     ],
     [
-      "value / defaultValue, onChange",
+      "value / defaultValue, onValueChange",
       "string",
       "Digits only."
     ],

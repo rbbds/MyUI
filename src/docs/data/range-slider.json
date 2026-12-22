@@ -60,7 +60,7 @@
     [
       "onValueChange",
       "([lo, hi]) => void",
-      "onChange is deprecated."
+      ""
     ],
     [
       "formatValue",

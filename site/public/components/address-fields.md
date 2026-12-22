@@ -24,7 +24,7 @@
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| value, onChange | Partial<Address> | { postcode, houseNumber, addition, street, city } |
+| value / defaultValue, onValueChange | Partial<Address> | { postcode, houseNumber, addition, street, city } |
 | section | 'shipping' \| 'billing' | For autocomplete. |
 | errors | Partial<Record<keyof Address, string>> | For example from the server. |
 | labels | { postcode, houseNumber, addition, additionHint, street, city, postcodeInvalid } | Defaults in DEFAULT_ADDRESS_FIELDS_LABELS. |

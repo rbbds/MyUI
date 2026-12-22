@@ -56,7 +56,7 @@
     [
       "onValueChange",
       "(value: number) => void",
-      "onChange is deprecated."
+      ""
     ],
     [
       "min, max",

@@ -25,7 +25,7 @@
 | --- | --- | --- |
 | title | string |  |
 | options | { value, label, count?, disabled?, swatch? }[] | swatch is a CSS color. When an option has one, the group shows color swatches instead of the list. |
-| value / defaultValue, onValueChange | string[] | onChange is deprecated. |
+| value / defaultValue, onValueChange | string[] |  |
 | limit | number | Default 6. |
 | defaultOpen | boolean |  |
 | headingLevel | 2 \| 3 \| 4 | Default 3, below an h2 "Filters". |

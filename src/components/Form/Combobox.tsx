@@ -25,8 +25,6 @@ export interface ComboboxProps extends FieldBaseProps {
   defaultValue?: string | null;
   /** Called with the chosen value and option, or null when the field is cleared. */
   onValueChange?: (value: string | null, option: ComboboxOption | null) => void;
-  /** @deprecated Use onValueChange. Removed in 2.0.0. */
-  onChange?: (value: string | null, option: ComboboxOption | null) => void;
   placeholder?: string;
   disabled?: boolean;
   name?: string;
@@ -57,11 +55,11 @@ const norm = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').to
  * Select with search and a visual per option (APG "combobox with listbox popup").
  * Use it when a native select is not enough: long lists that need filtering, or options that need a flag or avatar.
  */
-export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox({ label, hideLabel, hint, error, success, orientation, required, size = 'md', options, value, defaultValue = null, onValueChange, onChange, placeholder: placeholderProp, disabled, name, id, emptyText: emptyTextProp, toggleLabel, labels, className }, ref) {
+export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox({ label, hideLabel, hint, error, success, orientation, required, size = 'md', options, value, defaultValue = null, onValueChange, placeholder: placeholderProp, disabled, name, id, emptyText: emptyTextProp, toggleLabel, labels, className }, ref) {
   const placeholder = useText('combobox.placeholder', placeholderProp);
   const emptyText = useText('combobox.emptyText', emptyTextProp);
   const l = useLabels('combobox', DEFAULT_COMBOBOX_LABELS, labels, { toggle: toggleLabel });
-  const [selectedValue, setSelectedValue] = useControlled<string | null>(value, defaultValue, (v) => { const o = options.find((x) => x.value === v) ?? null; onValueChange?.(v, o); onChange?.(v, o); });
+  const [selectedValue, setSelectedValue] = useControlled<string | null>(value, defaultValue, (v) => { const o = options.find((x) => x.value === v) ?? null; onValueChange?.(v, o); });
   const selected = options.find((o) => o.value === selectedValue) ?? null;
   const [text, setText] = useState(selected?.label ?? '');
   const [query, setQuery] = useState<string | null>(null);
@@ -103,7 +101,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     setActive(i < 0 ? 0 : i);
     setOpen(true);
   };
-  /* Closing with an empty field clears the value (onChange gets null). Escape keeps the old value. */
+  /* Closing with an empty field clears the value (onValueChange gets null). Escape keeps the old value. */
   const close = (commitEmpty = true) => {
     if (commitEmpty && query === '' && selectedValue !== null) { setSelectedValue(null); }
     setOpen(false);
