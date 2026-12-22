@@ -51,6 +51,12 @@ Plain JavaScript gives no error. ButtonGroup, Tabs and RangeSlider pass unknown 
 
 Put all texts of one component in one object: `closeLabel="Close"` is now `labels={{ close: 'Close' }}`. A text that was a function stays a function.
 
+Take care with these:
+
+- **Tag and DocumentItem:** the old prop was a text, the new label is a function. `removeLabel="Remove filter"` is now `labels={{ remove: () => 'Remove filter' }}`. A plain text here breaks the page.
+- **Chart** keeps `minLabel`, `maxLabel` and `valueLabel`. **NavItem** keeps `countLabel`.
+- Plain JavaScript gives no error for an old name: the English default text comes back. Check the texts for screen readers too.
+
 | Component | Old | New |
 | --- | --- | --- |
 | Alert | `closeLabel` | `labels={{ close }}` |
@@ -70,7 +76,7 @@ Put all texts of one component in one object: `closeLabel="Close"` is now `label
 | CopyInput | `copyLabel` | `labels={{ copy }}` |
 | DatePicker | `calendarLabel` | `labels={{ calendar }}` |
 | DateRangePicker | `dialogLabel` | `labels={{ dialog }}` |
-| DocumentItem | `downloadLabel` | `labels={{ download }}` |
+| DocumentItem | `downloadLabel` | `labels={{ download }}`, now a function: `(title) => string` |
 | DocumentItem | `unreadLabel` | `labels={{ unread }}` |
 | DualSidebar | `collapseLabel` | `labels={{ collapse }}` |
 | DualSidebar | `railFooterLabel` | `labels={{ railFooter }}` |
@@ -105,7 +111,7 @@ Put all texts of one component in one object: `closeLabel="Close"` is now `label
 | Stepper | `statusLabels` | `labels={{ complete, current, upcoming }}` |
 | TableBulkActions | `clearLabel` | `labels={{ clear }}` |
 | TableBulkActions | `countLabel` | `labels={{ count }}` |
-| Tag | `removeLabel` | `labels={{ remove }}` |
+| Tag | `removeLabel` | `labels={{ remove }}`, now a function: `(label) => string` |
 
 ## Other names
 

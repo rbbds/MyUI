@@ -32,10 +32,6 @@ export interface HeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'children
   /** Name of the navigation. Default "Main menu". */
   label?: string;
   labels?: Partial<HeaderLabels>;
-  /** @deprecated Use labels.menu. Removed in 2.0.0. */
-  menuLabel?: string;
-  /** @deprecated Use labels.menuTitle. Removed in 2.0.0. */
-  menuTitle?: ReactNode;
 }
 export interface HeaderLabels {
   /** Name of the navigation. */
@@ -53,8 +49,8 @@ const menuHasCurrent = (m?: MegaMenuData) => Boolean(m?.columns.some((c) => c.li
  * Top bar. Links with a `menu` open a Mega menu on click (disclosure: a button with aria-expanded and plain links).
  * Below 900px the links and the search move into a Slideout behind a menu button. A press on a link in it closes the menu.
  */
-export function Header({ logo, links = [], search, actions, label, labels, menuLabel, menuTitle, className, ...rest }: HeaderProps) {
-  const l = useLabels('header', DEFAULT_HEADER_LABELS, labels, { label: label, menu: menuLabel, menuTitle });
+export function Header({ logo, links = [], search, actions, label, labels, className, ...rest }: HeaderProps) {
+  const l = useLabels('header', DEFAULT_HEADER_LABELS, labels, { label });
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<number | null>(null);
   const nav = useRef<HTMLElement>(null);
@@ -156,12 +152,6 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   /** Show only icons. Use with onCollapsedChange to show the collapse button. */
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
-  /** @deprecated Use labels.footer. Removed in 2.0.0. */
-  footerLabel?: string;
-  /** @deprecated Use labels.collapse. Removed in 2.0.0. */
-  collapseLabel?: string;
-  /** @deprecated Use labels.expand. Removed in 2.0.0. */
-  expandLabel?: string;
 }
 export interface SidebarLabels {
   /** Name of the main navigation. */
@@ -180,8 +170,8 @@ const asList = (nodes: ReactNode) => (
 );
 
 /** App sidebar: logo, search, main navigation, footer navigation and user. Can collapse to icons only. */
-export function Sidebar({ logo, logoCollapsed, search, searchCollapsed, children, footer, user, userCollapsed, label, labels, footerLabel, collapsed = false, onCollapsedChange, collapseLabel, expandLabel, className, ...rest }: SidebarProps) {
-  const l = useLabels('sidebar', DEFAULT_SIDEBAR_LABELS, labels, { label: label, footer: footerLabel, collapse: collapseLabel, expand: expandLabel });
+export function Sidebar({ logo, logoCollapsed, search, searchCollapsed, children, footer, user, userCollapsed, label, labels, collapsed = false, onCollapsedChange, className, ...rest }: SidebarProps) {
+  const l = useLabels('sidebar', DEFAULT_SIDEBAR_LABELS, labels, { label });
   const navId = useId();
   const toggle = onCollapsedChange && (
     <ButtonIcon hierarchy="tertiary" size="sm" icon={<PanelLeft />} aria-label={collapsed ? l.expand : l.collapse} aria-expanded={!collapsed} aria-controls={navId} onClick={() => onCollapsedChange(!collapsed)} className="rb-sidebar__toggle" />
@@ -225,12 +215,6 @@ export interface DualSidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'chi
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
   labels?: Partial<DualSidebarLabels>;
-  /** @deprecated Use labels.rail. Removed in 2.0.0. */
-  railLabel?: string;
-  /** @deprecated Use labels.railFooter. Removed in 2.0.0. */
-  railFooterLabel?: string;
-  /** @deprecated Use labels.collapse. Removed in 2.0.0. */
-  collapseLabel?: string;
 }
 export interface DualSidebarLabels {
   /** Name of the navigation in the rail. */
@@ -244,8 +228,8 @@ export interface DualSidebarLabels {
 export const DEFAULT_DUAL_SIDEBAR_LABELS: DualSidebarLabels = { rail: 'Sections', railFooter: 'More', collapse: 'Collapse panel', expand: 'Expand panel' };
 
 /** Sidebar with two levels: a rail with the main sections and a panel with the pages of the chosen section. */
-export function DualSidebar({ logo, rail, railFooter, avatar, title, children, user, collapsed = false, onCollapsedChange, labels, railLabel, railFooterLabel, collapseLabel, className, ...rest }: DualSidebarProps) {
-  const l = useLabels('dualSidebar', DEFAULT_DUAL_SIDEBAR_LABELS, labels, { rail: railLabel, railFooter: railFooterLabel, collapse: collapseLabel });
+export function DualSidebar({ logo, rail, railFooter, avatar, title, children, user, collapsed = false, onCollapsedChange, labels, className, ...rest }: DualSidebarProps) {
+  const l = useLabels('dualSidebar', DEFAULT_DUAL_SIDEBAR_LABELS, labels);
   const titleId = useId();
   const panelId = useId();
   const expandRef = useRef<HTMLButtonElement>(null);

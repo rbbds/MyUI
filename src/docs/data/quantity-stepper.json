@@ -81,7 +81,7 @@
     [
       "labels",
       "{ decrease, increase, decreaseBy(step), increaseBy(step), minimum(min), maximum(max), stepped(value, step) }",
-      "decreaseLabel and increaseLabel are deprecated."
+      ""
     ],
     [
       "size, disabled",

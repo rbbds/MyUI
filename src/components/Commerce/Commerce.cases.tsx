@@ -443,7 +443,7 @@ export const Filters: Story = {
       <div style={{ maxWidth: 300 }}>
         <FilterGroup title="Brand" options={brandOptions} value={brands} onValueChange={setBrands} limit={5} />
         <FilterGroup title="Price">
-          <RangeSlider label="Price" hideLabel min={0} max={250} step={5} value={price} onValueChange={setPrice} formatValue={(v) => formatMoney(v)} minLabel="Minimum price" maxLabel="Maximum price" />
+          <RangeSlider label="Price" hideLabel min={0} max={250} step={5} value={price} onValueChange={setPrice} formatValue={(v) => formatMoney(v)} labels={{ min: 'Minimum price', max: 'Maximum price' }} />
         </FilterGroup>
         <FilterGroup title="Availability" defaultOpen={false} options={[{ value: 'stock', label: 'In stock', count: 182 }, { value: 'sale', label: 'On sale', count: 23 }]} />
       </div>
@@ -473,7 +473,7 @@ export const ActiveFilterTags: Story = {
   },
 };
 export const PriceRange: Story = {
-  render: () => <div style={{ maxWidth: 360 }}><RangeSlider label="Price" min={0} max={250} step={5} defaultValue={[25, 175]} formatValue={(v) => formatMoney(v)} hint="Drag both handles or use the arrow keys." minLabel="Minimum price" maxLabel="Maximum price" /></div>,
+  render: () => <div style={{ maxWidth: 360 }}><RangeSlider label="Price" min={0} max={250} step={5} defaultValue={[25, 175]} formatValue={(v) => formatMoney(v)} hint="Drag both handles or use the arrow keys." labels={{ min: 'Minimum price', max: 'Maximum price' }} /></div>,
 };
 
 /* ---------- Example pages ---------- */
@@ -498,7 +498,7 @@ export const ProductListingPage: Story = {
             <aside aria-labelledby="flt-h">
               <h2 id="flt-h" className="rb-visually-hidden">Filters</h2>
               <FilterGroup title="Brand" options={brandOptions} value={brands} onValueChange={setBrands} limit={5} />
-              <FilterGroup title="Price"><RangeSlider label="Price" hideLabel min={0} max={250} step={5} defaultValue={[0, 250]} formatValue={(v) => formatMoney(v)} minLabel="Minimum price" maxLabel="Maximum price" /></FilterGroup>
+              <FilterGroup title="Price"><RangeSlider label="Price" hideLabel min={0} max={250} step={5} defaultValue={[0, 250]} formatValue={(v) => formatMoney(v)} labels={{ min: 'Minimum price', max: 'Maximum price' }} /></FilterGroup>
             </aside>
             <div style={{ display: 'grid', gap: 24, alignContent: 'start' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 16, flexWrap: 'wrap' }}>

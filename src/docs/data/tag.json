@@ -51,7 +51,7 @@
     [
       "labels",
       "{ remove(label) }",
-      "Name of the close button. Defaults in DEFAULT_TAG_LABELS. removeLabel is deprecated."
+      "Name of the close button. Defaults in DEFAULT_TAG_LABELS."
     ]
   ],
   "behaviour": [

@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | value | string | Required. |
 | label, hint |  |  |
-| labels | { copy, copied, copiedMessage } | The single props are deprecated. |
+| labels | { copy, copied, copiedMessage } |  |
 
 ## Behaviour and states
 

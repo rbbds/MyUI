@@ -26,8 +26,6 @@ export interface SlideoutProps extends Omit<DialogHTMLAttributes<HTMLDialogEleme
   /** Level of the title. Default 2: a dialog is its own context. */
   headingLevel?: HeadingLevel;
   labels?: Partial<SlideoutLabels>;
-  /** @deprecated Use labels.close. Removed in 2.0.0. */
-  closeLabel?: string;
   /** Element that gets focus when the slideout opens. Default: the close button. */
   initialFocus?: RefObject<HTMLElement | null>;
 }
@@ -36,8 +34,8 @@ export interface SlideoutProps extends Omit<DialogHTMLAttributes<HTMLDialogEleme
  * Side panel on a native <dialog> (showModal): focus moves in and stays in,
  * Escape and the backdrop close it, and focus returns to the trigger. The page behind does not scroll.
  */
-export const Slideout = forwardRef<HTMLDialogElement, SlideoutProps>(function Slideout({ open, onClose, title, description, children, footer, size = 'md', side = 'right', headingLevel = 2, labels, closeLabel, initialFocus, className, ...rest }, ref) {
-  const l = useLabels('slideout', DEFAULT_SLIDEOUT_LABELS, labels, { close: closeLabel });
+export const Slideout = forwardRef<HTMLDialogElement, SlideoutProps>(function Slideout({ open, onClose, title, description, children, footer, size = 'md', side = 'right', headingLevel = 2, labels, initialFocus, className, ...rest }, ref) {
+  const l = useLabels('slideout', DEFAULT_SLIDEOUT_LABELS, labels);
   const H = `h${headingLevel}` as 'h2';
   const dialog = useModalDialog({ open, onClose, initialFocus });
   const dialogRef = useMemo(() => mergeRefs(dialog.ref, ref), [dialog.ref, ref]);

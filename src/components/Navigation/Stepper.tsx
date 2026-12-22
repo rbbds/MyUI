@@ -34,13 +34,11 @@ export interface StepperProps extends HTMLAttributes<HTMLElement> {
   /** Name of the navigation. Default "Progress". */
   label?: string;
   labels?: Partial<StepperLabels>;
-  /** @deprecated Use labels.complete, labels.current and labels.upcoming. Removed in 2.0.0. */
-  statusLabels?: { complete: string; current: string; upcoming: string };
 }
 
 /** Progress through a multi-step flow. Renders <nav> with an ordered list. */
-export const Stepper = forwardRef<HTMLElement, StepperProps>(function Stepper({ steps, current, orientation = 'horizontal', label, labels, statusLabels, 'aria-label': ariaLabel, className, ...rest }, ref) {
-  const l = useLabels('stepper', DEFAULT_STEPPER_LABELS, labels, { ...statusLabels, label: label ?? ariaLabel });
+export const Stepper = forwardRef<HTMLElement, StepperProps>(function Stepper({ steps, current, orientation = 'horizontal', label, labels, 'aria-label': ariaLabel, className, ...rest }, ref) {
+  const l = useLabels('stepper', DEFAULT_STEPPER_LABELS, labels, { label: label ?? ariaLabel });
   return (
     <nav ref={ref} aria-label={l.label} className={className} {...rest}>
       <ol className={cx('rb-stepper', `rb-stepper--${orientation}`)}>

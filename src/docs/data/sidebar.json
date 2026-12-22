@@ -73,7 +73,7 @@
     [
       "labels",
       "{ footer, collapse, expand }",
-      "Default \"More\", \"Collapse sidebar\", \"Expand sidebar\". The single props are deprecated."
+      "Default \"More\", \"Collapse sidebar\", \"Expand sidebar\"."
     ],
     [
       "label",

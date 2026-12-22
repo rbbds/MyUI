@@ -29,7 +29,7 @@
 | meta | ReactNode | "PDF · 240 kB · Oct 12, 2026". |
 | unread | boolean |  |
 | downloadHref | string | Download link next to the title. |
-| labels | { download(title), unread } | downloadLabel and unreadLabel are deprecated. |
+| labels | { download(title), unread } |  |
 | icon | ReactNode |  |
 
 ## Behaviour and states

@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | onRemove | () => void | Shows the close button. |
 | size / dot |  |  |
-| labels | { remove(label) } | Name of the close button. Defaults in DEFAULT_TAG_LABELS. removeLabel is deprecated. |
+| labels | { remove(label) } | Name of the close button. Defaults in DEFAULT_TAG_LABELS. |
 
 ## Behaviour and states
 

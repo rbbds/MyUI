@@ -33,7 +33,7 @@
 | children / footer | NavItem[] | Each item goes in an <li>. |
 | user / userCollapsed | ReactNode | Usually SidebarUser (avatar, name, email, action). |
 | collapsed / onCollapsedChange | boolean / (v) => void | Shows the collapse button when onCollapsedChange is set. |
-| labels | { footer, collapse, expand } | Default "More", "Collapse sidebar", "Expand sidebar". The single props are deprecated. |
+| labels | { footer, collapse, expand } | Default "More", "Collapse sidebar", "Expand sidebar". |
 | label | string | Name of the main navigation. Default "Main menu". |
 | DualSidebar: rail, railFooter, title, avatar | ReactNode | rail holds NavItems for sections. title is the panel heading. |
 | DualSidebar: labels | { rail, railFooter, collapse, expand } | When collapsed, the rail shows an expand button below the logo. |

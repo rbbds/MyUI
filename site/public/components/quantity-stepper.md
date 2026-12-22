@@ -32,7 +32,7 @@
 | step | number | Order unit, default 1. − and + go per step. A typed number is rounded up to the next step. |
 | hint | ReactNode | Line below the stepper, for example "Add 20 more for €0.48 each". You fill it yourself: the stepper knows no prices. |
 | label | string | Accessible name, for example "Quantity Wool sweater". |
-| labels | { decrease, increase, decreaseBy(step), increaseBy(step), minimum(min), maximum(max), stepped(value, step) } | decreaseLabel and increaseLabel are deprecated. |
+| labels | { decrease, increase, decreaseBy(step), increaseBy(step), minimum(min), maximum(max), stepped(value, step) } |  |
 | size, disabled |  |  |
 
 ## Behaviour and states

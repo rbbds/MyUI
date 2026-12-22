@@ -477,8 +477,8 @@ function ApiScenario() {
       <p data-testid="last">{last}</p>
       <Tabs label="Sections" variant="pill" items={[{ id: 'a', label: 'A', content: 'Panel A' }, { id: 'b', label: 'B', content: 'Panel B' }]} />
       <Pagination page={2} pageCount={5} onPageChange={() => undefined} labels={{ previous: 'Vorige', next: 'Volgende' }} label="Paginering" />
-      <Alert title="Old prop" onClose={() => undefined} closeLabel="Sluiten" />
-      <SearchInput label="Zoeken" clearLabel="Wissen" defaultValue="abc" />
+      <Alert title="Own text" onClose={() => undefined} labels={{ close: 'Sluiten' }} />
+      <SearchInput label="Zoeken" labels={{ clear: 'Wissen' }} defaultValue="abc" />
       <Card title="Card with link" href="#card" actions={<Button size="sm" onClick={() => setLast('card action')}>Action</Button>} />
     </div>
   );

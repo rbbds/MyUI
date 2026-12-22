@@ -25,19 +25,17 @@ export interface SearchInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   /** Shortcut hint shown while the field is empty, e.g. "⌘K". The shortcut itself is up to the app. */
   shortcut?: ReactNode;
   labels?: Partial<SearchInputLabels>;
-  /** @deprecated Use labels.clear. Removed in 2.0.0. */
-  clearLabel?: string;
 }
 
 /** Search field with clear button. Wrap it in <form role="search"> or a region with role="search". */
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(function SearchInput(
-  { label, hideLabel = true, size = 'md', value, defaultValue = '', onValueChange, onChange, shortcut, labels, clearLabel, placeholder: placeholderProp, disabled, className, id, onKeyDown, ...rest },
+  { label, hideLabel = true, size = 'md', value, defaultValue = '', onValueChange, onChange, shortcut, labels, placeholder: placeholderProp, disabled, className, id, onKeyDown, ...rest },
   ref,
 ) {
   const placeholder = useText('searchInput.placeholder', placeholderProp);
   const inner = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => inner.current as HTMLInputElement);
-  const l = useLabels('searchInput', DEFAULT_SEARCH_INPUT_LABELS, labels, { clear: clearLabel });
+  const l = useLabels('searchInput', DEFAULT_SEARCH_INPUT_LABELS, labels);
   const [current, set] = useControlled(value, defaultValue, onValueChange);
 
   return (

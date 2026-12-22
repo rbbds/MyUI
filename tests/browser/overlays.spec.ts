@@ -248,7 +248,7 @@ test('Labels: a component speaks the language you pass', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Winkelwagen, 3 artikelen' })).toBeVisible();
 });
 
-test('API (PR 7a): label, labels, uncontrolled state and deprecated props', async ({ page }) => {
+test('API (PR 7a): label, labels and uncontrolled state', async ({ page }) => {
   await page.goto('/?s=api');
   await expect(page.getByRole('group', { name: 'Period' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Week' })).toHaveAttribute('aria-pressed', 'true');

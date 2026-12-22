@@ -32,10 +32,6 @@ export interface PasswordInputProps extends Omit<InputHTMLAttributes<HTMLInputEl
   /** New password: show strength and requirements. Leave off for login. */
   showStrength?: boolean;
   requirements?: PasswordRequirement[];
-  /** @deprecated Use labels.show. Removed in 2.0.0. */
-  showLabel?: string;
-  /** @deprecated Use labels.hide. Removed in 2.0.0. */
-  hideLabelText?: string;
   /** Strength texts and the screen reader text per requirement. */
   labels?: Partial<PasswordInputLabels>;
 }
@@ -55,13 +51,13 @@ const KEYS = ['empty', 'weak', 'fair', 'good', 'strong'] as const;
 
 /** Password field with show/hide. With showStrength: strength meter and requirement list for a new password. */
 export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(function PasswordInput(
-  { label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = '', onValueChange, onChange, showStrength, requirements: requirementsProp, showLabel, hideLabelText, labels, disabled, id, className, autoComplete, ...rest },
+  { label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = '', onValueChange, onChange, showStrength, requirements: requirementsProp, labels, disabled, id, className, autoComplete, ...rest },
   ref,
 ) {
   /* The default rules follow the language of the LocaleProvider. */
   const requirementLabels = useLabels('passwordRequirement', DEFAULT_PASSWORD_REQUIREMENT_LABELS);
   const requirements = requirementsProp ?? passwordRequirements(requirementLabels);
-  const l = useLabels('passwordInput', DEFAULT_PASSWORD_INPUT_LABELS, labels, { show: showLabel, hide: hideLabelText });
+  const l = useLabels('passwordInput', DEFAULT_PASSWORD_INPUT_LABELS, labels);
   const [v, setValue] = useControlled(value, defaultValue, onValueChange);
   const [visible, setVisible] = useState(false);
   const met = requirements.map((r) => r.test(v));

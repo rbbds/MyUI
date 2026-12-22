@@ -117,10 +117,6 @@ export interface QuantityStepperProps extends Omit<InputHTMLAttributes<HTMLInput
   /** Accessible name, e.g. "Quantity Wool sweater". */
   label?: string;
   labels?: Partial<QuantityStepperLabels>;
-  /** @deprecated Use labels.decrease. Removed in 2.0.0. */
-  decreaseLabel?: string;
-  /** @deprecated Use labels.increase. Removed in 2.0.0. */
-  increaseLabel?: string;
 }
 export interface QuantityStepperLabels {
   decrease: string;
@@ -145,11 +141,11 @@ export const DEFAULT_QUANTITY_STEPPER_LABELS: QuantityStepperLabels = {
 
 /** Number field with − and + buttons. Typing works too; a number outside min, max or step is corrected and explained. */
 export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps>(function QuantityStepper(
-  { value, defaultValue = 1, onValueChange, onBlur, onKeyDown, min = 1, max = 99, step = 1, hint, size = 'md', label: labelProp, labels, decreaseLabel, increaseLabel, disabled, className, id, 'aria-describedby': describedBy, ...rest },
+  { value, defaultValue = 1, onValueChange, onBlur, onKeyDown, min = 1, max = 99, step = 1, hint, size = 'md', label: labelProp, labels, disabled, className, id, 'aria-describedby': describedBy, ...rest },
   ref,
 ) {
   const label = useText('quantityStepper.label', labelProp);
-  const l = useLabels('quantityStepper', DEFAULT_QUANTITY_STEPPER_LABELS, labels, { decrease: decreaseLabel, increase: increaseLabel });
+  const l = useLabels('quantityStepper', DEFAULT_QUANTITY_STEPPER_LABELS, labels);
   const [draft, setDraft] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [v, setValue] = useControlled(value, defaultValue, onValueChange);

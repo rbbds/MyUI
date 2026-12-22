@@ -31,7 +31,7 @@
 | search | ReactNode | Usually a SearchInput (size sm). Right side on desktop, top of the mobile menu. |
 | actions | ReactNode |  |
 | label | string | Name of the navigation. Default 'Main menu'. |
-| labels | { menu, menuTitle } | Default 'Open menu', 'Menu'. menuLabel and menuTitle are deprecated. |
+| labels | { menu, menuTitle } | Default 'Open menu', 'Menu'. |
 
 ## Behaviour and states
 

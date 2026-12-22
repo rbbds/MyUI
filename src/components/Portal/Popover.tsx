@@ -17,8 +17,6 @@ export interface PopoverProps {
   /** Show the close button. Escape and clicking outside always close. */
   closable?: boolean;
   labels?: Partial<PopoverLabels>;
-  /** @deprecated Use labels.close. Removed in 2.0.0. */
-  closeLabel?: string;
   align?: 'start' | 'end';
   /** Show an arrow that points to the middle of the trigger. The panel shifts so the arrow lines up. */
   arrow?: boolean;
@@ -37,8 +35,8 @@ export const DEFAULT_POPOVER_LABELS: PopoverLabels = { close: 'Close' };
  * Non-modal panel next to a button with an explanation or a small form.
  * For actions only use DropdownMenu; for one sentence use Tooltip.
  */
-export function Popover({ trigger, title, children, actions, closable = true, labels, closeLabel, align = 'start', arrow = false, open: openProp, defaultOpen = false, onOpenChange, className }: PopoverProps) {
-  const l = useLabels('popover', DEFAULT_POPOVER_LABELS, labels, { close: closeLabel });
+export function Popover({ trigger, title, children, actions, closable = true, labels, align = 'start', arrow = false, open: openProp, defaultOpen = false, onOpenChange, className }: PopoverProps) {
+  const l = useLabels('popover', DEFAULT_POPOVER_LABELS, labels);
   const [open, set] = useControlled(openProp, defaultOpen, onOpenChange);
   const root = useRef<HTMLSpanElement>(null);
   const panel = useRef<HTMLDivElement>(null);

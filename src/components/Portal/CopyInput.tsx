@@ -9,12 +9,6 @@ import './Portal2.css';
 export interface CopyInputProps extends FieldBaseProps {
   value: string;
   labels?: Partial<CopyInputLabels>;
-  /** @deprecated Use labels.copy. Removed in 2.0.0. */
-  copyLabel?: string;
-  /** @deprecated Use labels.copied. Removed in 2.0.0. */
-  copiedLabel?: string;
-  /** @deprecated Use labels.copiedMessage. Removed in 2.0.0. */
-  copiedMessage?: string;
   id?: string;
   className?: string;
 }
@@ -28,8 +22,8 @@ export interface CopyInputLabels {
 export const DEFAULT_COPY_INPUT_LABELS: CopyInputLabels = { copy: 'Copy', copied: 'Copied', copiedMessage: 'Copied to the clipboard.' };
 
 /** Read-only value with a copy button, e.g. an account ID or an API key. */
-export function CopyInput({ label, hideLabel, hint, error, success, orientation, size = 'md', value, labels, copyLabel, copiedLabel, copiedMessage, id, className }: CopyInputProps) {
-  const l = useLabels('copyInput', DEFAULT_COPY_INPUT_LABELS, labels, { copy: copyLabel, copied: copiedLabel, copiedMessage });
+export function CopyInput({ label, hideLabel, hint, error, success, orientation, size = 'md', value, labels, id, className }: CopyInputProps) {
+  const l = useLabels('copyInput', DEFAULT_COPY_INPUT_LABELS, labels);
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const input = useRef<HTMLInputElement>(null);

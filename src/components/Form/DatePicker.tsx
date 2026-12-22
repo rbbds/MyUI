@@ -85,13 +85,7 @@ export interface CalendarProps {
   /** Move keyboard focus into the grid on mount (used by DatePicker). */
   autoFocus?: boolean;
   labels?: Partial<CalendarLabels>;
-  /** @deprecated Use labels.previous. Removed in 2.0.0. */
-  previousLabel?: string;
-  /** @deprecated Use labels.next. Removed in 2.0.0. */
-  nextLabel?: string;
   /** Accessible label of the view switch button. Receives the view that opens on click. */
-  /** @deprecated Use labels.switchView. Removed in 2.0.0. */
-  switchViewLabel?: (next: CalendarView) => string;
   /** Range mode (used by DateRangePicker): start and end of the selected range. */
   rangeStart?: Date | null;
   rangeEnd?: Date | null;
@@ -123,11 +117,11 @@ export function Calendar({
   value, onValueChange, defaultMonth, min, max, disablePast, disableFuture, shouldDisableDate,
   views = ['year', 'day'], openTo, showDaysOutsideCurrentMonth = false, fixedWeekNumber,
   yearsPerRow = 3, yearsOrder = 'asc', locale: localeProp, weekStartsOn = 1, autoFocus,
-  labels, previousLabel, nextLabel, switchViewLabel,
+  labels,
   rangeStart, rangeEnd, onDayHover, month: monthProp, onMonthChange, hidePrevious, hideNext, className,
 }: CalendarProps) {
   const locale = useLocale(localeProp);
-  const l = useLabels('calendar', DEFAULT_CALENDAR_LABELS, labels, { previous: previousLabel, next: nextLabel, switchView: switchViewLabel });
+  const l = useLabels('calendar', DEFAULT_CALENDAR_LABELS, labels);
   const choose = (d: Date) => onValueChange?.(d);
   const today = startOfDay(new Date());
   const lo = startOfDay(new Date(Math.max((min ?? DEFAULT_MIN).getTime(), disablePast ? today.getTime() : -Infinity)));
@@ -382,8 +376,6 @@ export interface DatePickerProps extends FieldBaseProps {
   hideFormat?: boolean;
   /** Texts: names, the format hint and the built-in error messages. */
   labels?: Partial<DatePickerLabels>;
-  /** @deprecated Use labels.calendar. Removed in 2.0.0. */
-  calendarLabel?: string;
   /** Extra Calendar options (views, openTo, disablePast, shouldDisableDate, …). */
   calendarProps?: Omit<CalendarProps, 'value' | 'onValueChange' | 'min' | 'max' | 'autoFocus'>;
   className?: string;
@@ -408,9 +400,9 @@ export const DEFAULT_DATE_PICKER_LABELS: DatePickerLabels = {
 };
 
 /** Text input (date in the order of the locale) with a calendar popover. Typing always works; the calendar is an extra. */
-export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function DatePicker({ label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = null, onValueChange, min, max, disabled, name, id, locale: localeProp, placeholder, hideFormat, labels, calendarLabel, calendarProps, className }, ref) {
+export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function DatePicker({ label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = null, onValueChange, min, max, disabled, name, id, locale: localeProp, placeholder, hideFormat, labels, calendarProps, className }, ref) {
   const locale = useLocale(localeProp);
-  const l = useLabels('datePicker', DEFAULT_DATE_PICKER_LABELS, labels, { calendar: calendarLabel });
+  const l = useLabels('datePicker', DEFAULT_DATE_PICKER_LABELS, labels);
   const [date, commit] = useControlled<Date | null>(value, defaultValue);
   const [text, setText] = useState(date ? formatDate(date, locale) : '');
   const [problem, setProblem] = useState<'invalid' | 'unavailable' | null>(null);
