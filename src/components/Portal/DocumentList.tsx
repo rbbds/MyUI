@@ -11,8 +11,6 @@ export interface DocumentListProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
   title?: ReactNode;
   /** E.g. <Button hierarchy="link" size="sm">All documents</Button>. */
   actions?: ReactNode;
-  /** @deprecated Use actions. Removed in 2.0.0. */
-  action?: ReactNode;
   /** 2 by default: a page section below the h1. */
   headingLevel?: HeadingLevel;
   /** DocumentItem elements. Paging is not part of the list: put Pagination or a "Load more" button below it. */
@@ -20,13 +18,12 @@ export interface DocumentListProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 }
 
 /** List of documents such as invoices, contracts and reports. */
-export function DocumentList({ title, actions, action, headingLevel = 2, className, children, ...rest }: DocumentListProps) {
+export function DocumentList({ title, actions, headingLevel = 2, className, children, ...rest }: DocumentListProps) {
   const id = useId();
   const H = `h${headingLevel}` as 'h2';
-  const act = actions ?? action;
   return (
     <section aria-labelledby={title ? id : undefined} className={cx('rb-doclist', className)} {...rest}>
-      {(title || act) && <div className="rb-doclist__header">{title && <H id={id} className="rb-doclist__title">{title}</H>}{act}</div>}
+      {(title || actions) && <div className="rb-doclist__header">{title && <H id={id} className="rb-doclist__title">{title}</H>}{actions}</div>}
       <ul className="rb-doclist__items">{children}</ul>
     </section>
   );

@@ -24,10 +24,10 @@
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| title, description, actions | ReactNode | action is deprecated. |
+| title, description, actions | ReactNode |  |
 | headingLevel | 2 \| 3 \| 4 | Default 2: a page section. |
 | plain | boolean | Without the card border, for example in a Modal. |
-| DescriptionItem label, children, actions | ReactNode | children is the value. action is deprecated. |
+| DescriptionItem label, children, actions | ReactNode | children is the value. |
 
 ## Behaviour and states
 

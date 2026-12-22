@@ -51,7 +51,7 @@
     [
       "title, children, icon, actions",
       "ReactNode",
-      "action is deprecated."
+      ""
     ],
     [
       "onClose",

@@ -109,6 +109,8 @@ Put all texts of one component in one object: `closeLabel="Close"` is now `label
 
 ## Other names
 
+Only change the components in this table. FeatureItem, PricingCard and BottomNavigation keep `action`. DropdownMenu, Popover and FilterGroup keep `defaultOpen`. Input, Button and MediaTile keep `type`. PasswordInput has its own `showLabel`: see the table with texts.
+
 | Component | Old | New |
 | --- | --- | --- |
 | Accordion | `defaultOpen` | `defaultValue` |

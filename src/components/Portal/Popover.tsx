@@ -1,4 +1,4 @@
-import { cloneElement, useEffect, useId, useRef, useState, type MouseEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
+import { cloneElement, useEffect, useId, useRef, useState, type MouseEvent, type ReactElement, type ReactNode } from 'react';
 import { usePanelDismiss, usePlacement } from '../../utils/panel';
 import { X } from 'lucide-react';
 import { ButtonIcon } from '../Button/Button';
@@ -6,14 +6,6 @@ import { cx } from '../../utils/cx';
 import { useLabels } from '../../utils/locale';
 import { useControlled } from '../../utils/useControlled';
 import './Portal2.css';
-
-/**
- * Close on Escape, on a click outside `root` and when the focus leaves `root`.
- * @deprecated Will be removed in 2.0.0. The components use the shared panel layer (src/utils/panel.ts).
- */
-export function useDismiss(open: boolean, root: RefObject<HTMLElement | null>, close: () => void) {
-  usePanelDismiss({ open, root, onDismiss: () => close() });
-}
 
 export interface PopoverProps {
   /** The trigger, usually a Button or ButtonIcon. Receives aria-expanded, aria-controls and onClick. */

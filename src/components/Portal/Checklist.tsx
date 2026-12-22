@@ -50,8 +50,6 @@ export interface ChecklistItemProps {
   /** Shown for the current step, e.g. <Button hierarchy="link" size="sm">Check now</Button>. */
   actions?: ReactNode;
   labels?: Partial<ChecklistItemLabels>;
-  /** @deprecated Use actions. Removed in 2.0.0. */
-  action?: ReactNode;
   /** @deprecated Use labels.done. Removed in 2.0.0. */
   doneLabel?: string;
 }
@@ -61,7 +59,7 @@ export interface ChecklistItemLabels {
 }
 export const DEFAULT_CHECKLIST_ITEM_LABELS: ChecklistItemLabels = { done: 'Done' };
 
-export function ChecklistItem({ title, status, description, actions, action, labels, doneLabel }: ChecklistItemProps) {
+export function ChecklistItem({ title, status, description, actions, labels, doneLabel }: ChecklistItemProps) {
   const l = useLabels('checklistItem', DEFAULT_CHECKLIST_ITEM_LABELS, labels, { done: doneLabel });
   return (
     <li className={cx('rb-checklist__item', `rb-checklist__item--${status}`)} aria-current={status === 'current' ? 'step' : undefined}>
@@ -69,7 +67,7 @@ export function ChecklistItem({ title, status, description, actions, action, lab
       <div className="rb-checklist__text">
         <p className="rb-checklist__item-title">{title}{status === 'done' && <span className="rb-visually-hidden">, {l.done}</span>}</p>
         {status === 'current' && description && <p className="rb-checklist__description">{description}</p>}
-        {status === 'current' && (actions ?? action)}
+        {status === 'current' && actions}
       </div>
     </li>
   );

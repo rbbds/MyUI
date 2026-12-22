@@ -28,7 +28,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | items | { id, label, icon?, count?, content }[] |  |
-| variant | 'underline' \| 'pill' | type is deprecated. |
+| variant | 'underline' \| 'pill' |  |
 | value / defaultValue / onValueChange | string |  |
 | label | string | Name of the tab list. aria-label also works. |
 

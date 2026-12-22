@@ -21,9 +21,4 @@ test.describe('Card elevation', () => {
     await page.evaluate(() => { document.documentElement.setAttribute('data-motion', 'none'); document.documentElement.setAttribute('data-theme', 'dark'); });
     await expect.poll(async () => Promise.all(['sm', 'md', 'lg'].map(async (k) => overlayAlpha(await shadow(page, 'c-' + k)))), { timeout: 5000 }).toEqual([0.05, 0.08, 0.1]);
   });
-
-  test('elevated still works and equals lg', async ({ page }) => {
-    await page.goto('/?s=card-elevation');
-    expect(await shadow(page, 'c-old')).toBe(await shadow(page, 'c-lg'));
-  });
 });

@@ -78,7 +78,7 @@
     [
       "label",
       "string",
-      "Name of the main navigation. Default \"Main menu\". navLabel is deprecated."
+      "Name of the main navigation. Default \"Main menu\"."
     ],
     [
       "DualSidebar: rail, railFooter, title, avatar",

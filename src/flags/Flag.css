@@ -3,6 +3,6 @@
 .rb-flag svg,.rb-flag__placeholder{display:block;width:100%;height:100%}
 .rb-flag__placeholder{background:var(--flag-surface-placeholder)}
 .rb-flag--sm,.rb-flag--md,.rb-flag--lg{width:var(--flag-width)}
-/* xl has no size mode in Figma; deprecated, removed in 2.0.0 */
+/* xl has no size mode in Figma */
 .rb-flag--xl{--_flag-w:32px;width:var(--_flag-w)}
 .rb-control__icon .rb-flag svg{width:100%;height:100%}

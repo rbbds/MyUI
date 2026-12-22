@@ -52,7 +52,7 @@
     [
       "variant",
       "'underline' | 'pill'",
-      "type is deprecated."
+      ""
     ],
     [
       "value / defaultValue / onValueChange",

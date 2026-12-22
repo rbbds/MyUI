@@ -24,7 +24,7 @@
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| DocumentList title, actions, headingLevel |  | headingLevel default 2. action is deprecated. |
+| DocumentList title, actions, headingLevel |  | headingLevel default 2. |
 | DocumentItem title, href | string | Required. The title is the link. |
 | meta | ReactNode | "PDF · 240 kB · Oct 12, 2026". |
 | unread | boolean |  |

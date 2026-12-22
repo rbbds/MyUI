@@ -54,7 +54,7 @@
     [
       "value / defaultValue / onValueChange",
       "string[]",
-      "Ids of the open items. defaultOpen is deprecated."
+      "Ids of the open items."
     ],
     [
       "headingLevel",

@@ -28,7 +28,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | label | ReactNode | Required. Visually hidden unless hideLabel is false. |
-| hideLabel | boolean | Default true: the label is visually hidden. showLabel is deprecated. |
+| hideLabel | boolean | Default true: the label is visually hidden. |
 | value / defaultValue | string |  |
 | shortcut | ReactNode | Only the hint. The app handles the shortcut itself. |
 | onValueChange | (value: string) => void | The new text. Also called when the field is cleared with the button or Escape. |

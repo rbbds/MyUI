@@ -79,7 +79,7 @@ export const DataTable: StoryObj<typeof Table> = {
 };
 export const FAQ: StoryObj<typeof Accordion> = {
   decorators: [(S) => <div style={{ maxWidth: 640 }}><S /></div>],
-  render: () => <Accordion defaultOpen={['a']} items={[
+  render: () => <Accordion defaultValue={['a']} items={[
     { id: 'a', title: 'How long does it take to set up my account?', content: 'Usually a few minutes. You get an email as soon as it is ready.' },
     { id: 'b', title: 'Can I change my plan later?', content: 'Yes, as long as the status is "In progress".' },
     { id: 'c', title: 'Who can I call with questions?', content: 'Call us on working days between 9 AM and 5 PM.' },
