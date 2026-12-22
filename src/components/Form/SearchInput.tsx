@@ -12,7 +12,7 @@ export interface SearchInputLabels {
 }
 export const DEFAULT_SEARCH_INPUT_LABELS: SearchInputLabels = { clear: 'Clear search' };
 
-export interface SearchInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'value' | 'defaultValue' | 'onChange'> {
+export interface SearchInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'value' | 'defaultValue'> {
   /** Accessible label. Visually hidden by default (`hideLabel` is true). */
   label: ReactNode;
   /** Hide the label visually. Default true: a search field usually explains itself. Set false to show it, like Field. */
@@ -20,15 +20,13 @@ export interface SearchInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   size?: 'sm' | 'md' | 'lg';
   value?: string;
   defaultValue?: string;
-  /** Called with the new text. */
+  /** Called with the new text, also when the field is cleared with the button or Escape (onChange is not). */
   onValueChange?: (value: string) => void;
   /** Shortcut hint shown while the field is empty, e.g. "⌘K". The shortcut itself is up to the app. */
   shortcut?: ReactNode;
   labels?: Partial<SearchInputLabels>;
   /** @deprecated Use hideLabel={false}. Removed in 2.0.0. */
   showLabel?: boolean;
-  /** @deprecated Use onValueChange. In 2.0.0 onChange gets the native change event, like Input. */
-  onChange?: (value: string) => void;
   /** @deprecated Use labels.clear. Removed in 2.0.0. */
   clearLabel?: string;
 }
@@ -42,7 +40,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
   const inner = useRef<HTMLInputElement>(null);
   useImperativeHandle(ref, () => inner.current as HTMLInputElement);
   const l = useLabels('searchInput', DEFAULT_SEARCH_INPUT_LABELS, labels, { clear: clearLabel });
-  const [current, set] = useControlled(value, defaultValue, (v) => { onValueChange?.(v); onChange?.(v); });
+  const [current, set] = useControlled(value, defaultValue, onValueChange);
   const hidden = hideLabel ?? (showLabel === undefined ? true : !showLabel);
 
   return (
@@ -58,7 +56,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
             placeholder={placeholder}
             value={current}
             disabled={disabled}
-            onChange={(e) => set(e.target.value)}
+            onChange={(e) => { set(e.target.value); onChange?.(e); }}
             onKeyDown={(e) => { if (e.key === 'Escape' && current) { e.preventDefault(); set(''); } onKeyDown?.(e); }}
             {...rest}
           />

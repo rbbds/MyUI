@@ -26,7 +26,9 @@
 | --- | --- | --- |
 | label | ReactNode | Required. |
 | min / max / step | number |  |
-| value / defaultValue / onChange | number |  |
+| value / defaultValue | number |  |
+| onValueChange | (value: number) => void | The new value. |
+| onChange | (event) => void | The native change event, like Input. |
 | formatValue | (v) => string | For example "€650". Also becomes the aria-valuetext. |
 | showValue | boolean |  |
 

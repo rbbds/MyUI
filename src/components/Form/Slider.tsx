@@ -3,7 +3,7 @@ import { cx } from '../../utils/cx';
 import { useControlled } from '../../utils/useControlled';
 import { Field } from './Field';
 
-export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'defaultValue' | 'onChange'> {
+export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'defaultValue'> {
   label: ReactNode;
   hideLabel?: boolean;
   hint?: ReactNode;
@@ -15,8 +15,6 @@ export interface SliderProps extends Omit<InputHTMLAttributes<HTMLInputElement>,
   step?: number;
   /** Called with the new value. */
   onValueChange?: (value: number) => void;
-  /** @deprecated Use onValueChange. In 2.0.0 onChange gets the native change event, like Input. */
-  onChange?: (value: number) => void;
   /** Formats the visible value and aria-valuetext, e.g. v => `€ ${v}`. */
   formatValue?: (value: number) => string;
   showValue?: boolean;
@@ -28,7 +26,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   ref,
 ) {
   const middle = min + Math.round((max - min) / 2 / step) * step;
-  const [current, setValue] = useControlled(value, defaultValue ?? middle, (v) => { onValueChange?.(v); onChange?.(v); });
+  const [current, setValue] = useControlled(value, defaultValue ?? middle, onValueChange);
   const pct = ((current - min) / (max - min)) * 100;
   return (
     <Field id={id} label={label} hideLabel={hideLabel} hint={hint} disabled={disabled} className={cx('rb-slider', className)}>
@@ -47,7 +45,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
             disabled={disabled}
             aria-describedby={describedBy}
             aria-valuetext={formatValue(current)}
-            onChange={(e) => setValue(Number(e.target.value))}
+            onChange={(e) => { setValue(Number(e.target.value)); onChange?.(e); }}
             {...rest}
           />
           {showValue && <output htmlFor={id} className="rb-slider__value">{formatValue(current)}</output>}

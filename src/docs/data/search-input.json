@@ -47,7 +47,7 @@
     [
       "label",
       "ReactNode",
-      "Required. Visually hidden unless showLabel."
+      "Required. Visually hidden unless hideLabel is false."
     ],
     [
       "hideLabel",
@@ -55,9 +55,9 @@
       "Default true: the label is visually hidden. showLabel is deprecated."
     ],
     [
-      "value / defaultValue / onChange",
+      "value / defaultValue",
       "string",
-      "onChange gets the string, not the event."
+      ""
     ],
     [
       "shortcut",
@@ -67,7 +67,12 @@
     [
       "onValueChange",
       "(value: string) => void",
-      "onChange with the value is deprecated; in 2.0.0 onChange gets the native event."
+      "The new text. Also called when the field is cleared with the button or Escape."
+    ],
+    [
+      "onChange",
+      "(event) => void",
+      "The native change event, only when the user types. Use onValueChange if you need every change."
     ],
     [
       "labels",

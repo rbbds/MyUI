@@ -174,7 +174,7 @@ export const guides = [
       {
         heading: '8. Props that work the same everywhere',
         bullets: [
-          'value, defaultValue and onValueChange: leave value out and the component keeps its own state from defaultValue. onValueChange gets the value. onChange on Input, Select, Textarea and Checkbox gets the native event.',
+          'value, defaultValue and onValueChange: leave value out and the component keeps its own state from defaultValue. onValueChange gets the value. onChange on Input, Select, Textarea, Checkbox, SearchInput, PasswordInput and Slider gets the native event.',
           'Open state: open, defaultOpen and onOpenChange (DropdownMenu, Popover). Modal and Slideout are always controlled.',
           'label: the accessible name of the component itself (Tabs, ButtonGroup, Pagination, Breadcrumbs, Stepper, BottomNavigation, Header, Sidebar). aria-label also works.',
           'locale: the format of dates, numbers and amounts, for example locale="nl-NL". Default: the LocaleProvider, else en-US.',

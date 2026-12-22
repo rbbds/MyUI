@@ -28,6 +28,7 @@
     "skills",
     "LICENSE",
     "CHANGELOG.md",
+    "MIGRATION-2.0.md",
     "llms.txt",
     "llms-full.txt"
   ],
