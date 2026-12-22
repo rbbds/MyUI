@@ -61,7 +61,7 @@
     [
       "labels",
       "{ close, region }",
-      "closeLabel and regionLabel are deprecated."
+      ""
     ],
     [
       "role",

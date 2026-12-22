@@ -30,7 +30,7 @@
 | current | number | Index (from 0) of the current step. |
 | orientation | 'horizontal' \| 'vertical' \| 'compact' | Horizontal becomes compact below 600px. |
 | label | string | Name of the navigation. Default 'Progress'. |
-| labels | { complete, current, upcoming } | Screen reader text per status. Default 'completed', 'current step', 'to do'. statusLabels is deprecated. |
+| labels | { complete, current, upcoming } | Screen reader text per status. Default 'completed', 'current step', 'to do'. |
 
 ## Behaviour and states
 

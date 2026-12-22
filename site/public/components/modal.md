@@ -33,7 +33,7 @@
 | icon | ReactNode | Featured icon. |
 | footer | ReactNode | Buttons. |
 | size | 'sm' \| 'md' \| 'lg' |  |
-| labels | { close } | Default 'Close'. closeLabel is deprecated. |
+| labels | { close } | Default 'Close'. |
 | headingLevel | 2 \| 3 \| 4 | Default 2: a dialog is its own context. |
 | className, ref, ...rest |  | Go to the <dialog>. |
 | initialFocus | RefObject<HTMLElement> | Element that gets focus when the modal opens, e.g. the first field. Default: the close button. |

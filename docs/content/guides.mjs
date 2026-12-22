@@ -178,7 +178,7 @@ export const guides = [
           'Open state: open, defaultOpen and onOpenChange (DropdownMenu, Popover). Modal and Slideout are always controlled.',
           'label: the accessible name of the component itself (Tabs, ButtonGroup, Pagination, Breadcrumbs, Stepper, BottomNavigation, Header, Sidebar). aria-label also works.',
           'locale: the format of dates, numbers and amounts, for example locale="nl-NL". Default: the LocaleProvider, else en-US.',
-          'labels: all built-in texts in one object. The older single text props (closeLabel, clearLabel, …) still work but are deprecated.',
+          'labels: all built-in texts in one object. For example labels={{ close: "Close window" }}.',
           'variant: the look (Tabs underline or pill, VariantPicker color or size). type is only the HTML type (Button) or the kind of input (SelectionCard radio or checkbox).',
           'actions: the slot for buttons or links (Alert, Banner, Card, CartSummary, DescriptionList, DocumentList, EmptyState, Popover).',
           'headingLevel: 2, 3 or 4. Default 2 for page sections (DescriptionList, DocumentList, Checklist, SettingsSection) and dialogs (Modal, Slideout); 3 for parts inside a section (Card, EmptyState, Accordion, FilterGroup).',

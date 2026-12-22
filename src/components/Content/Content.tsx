@@ -202,15 +202,11 @@ export interface FileUploadProps extends Omit<InputHTMLAttributes<HTMLInputEleme
   /** Slot for the files below the drop zone: FileUploadItem elements. They become a list. */
   children?: ReactNode;
   labels?: Partial<FileUploadLabels>;
-  /** @deprecated Use labels.action. Removed in 2.0.0. */
-  actionLabel?: string;
-  /** @deprecated Use labels.drop. Removed in 2.0.0. */
-  dropLabel?: string;
 }
 const FileListContext = createContext(false);
 /** Drop zone backed by a real file input: click, keyboard and drag-and-drop. With children: the files below it, as a list. */
-export function FileUpload({ onFiles, hint, children, labels, actionLabel, dropLabel, disabled, className, ...rest }: FileUploadProps) {
-  const l = useLabels('fileUpload', DEFAULT_FILE_UPLOAD_LABELS, labels, { action: actionLabel, drop: dropLabel });
+export function FileUpload({ onFiles, hint, children, labels, disabled, className, ...rest }: FileUploadProps) {
+  const l = useLabels('fileUpload', DEFAULT_FILE_UPLOAD_LABELS, labels);
   const [active, setActive] = useState(false);
   const hintId = useId();
   const onDrop = (e: DragEvent) => { e.preventDefault(); setActive(false); if (!disabled) onFiles(Array.from(e.dataTransfer.files)); };

@@ -59,8 +59,6 @@ export interface DateRangePickerProps extends FieldBaseProps {
   id?: string;
   placeholder?: string;
   locale?: string;
-  /** @deprecated Use labels.dialog. Removed in 2.0.0. */
-  dialogLabel?: string;
   labels?: Partial<DateRangePickerLabels>;
   className?: string;
 }
@@ -72,11 +70,11 @@ const days = (r: DateRange) => (r.start && r.end ? Math.round((day(r.end).getTim
 export function DateRangePicker({
   label, hideLabel, hint, error, success, orientation, required, size = 'md', value, defaultValue = { start: null, end: null }, onValueChange,
   presets: presetsProp, min, max, disabled, id, placeholder: placeholderProp, locale: localeProp,
-  dialogLabel, labels, className,
+  labels, className,
 }: DateRangePickerProps) {
   const locale = useLocale(localeProp);
   const placeholder = useText('dateRangePicker.placeholder', placeholderProp);
-  const l = useLabels('dateRangePicker', DEFAULT_DATE_RANGE_PICKER_LABELS, labels, { dialog: dialogLabel });
+  const l = useLabels('dateRangePicker', DEFAULT_DATE_RANGE_PICKER_LABELS, labels);
   const [range, setRange] = useControlled<DateRange>(value, defaultValue, onValueChange);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<DateRange>(range);

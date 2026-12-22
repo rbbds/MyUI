@@ -41,10 +41,6 @@ export interface DocumentItemProps {
   /** Download link. Leave out when href already downloads. */
   downloadHref?: string;
   labels?: Partial<DocumentItemLabels>;
-  /** @deprecated Use labels.download. Removed in 2.0.0. */
-  downloadLabel?: string;
-  /** @deprecated Use labels.unread. Removed in 2.0.0. */
-  unreadLabel?: string;
 }
 export interface DocumentItemLabels {
   /** Name of the download link. */
@@ -54,8 +50,8 @@ export interface DocumentItemLabels {
 }
 export const DEFAULT_DOCUMENT_ITEM_LABELS: DocumentItemLabels = { download: (title) => `Download ${title}`, unread: 'New' };
 
-export function DocumentItem({ title, href, meta, unread, icon, downloadHref, labels, downloadLabel, unreadLabel }: DocumentItemProps) {
-  const l = useLabels('documentItem', DEFAULT_DOCUMENT_ITEM_LABELS, labels, { download: downloadLabel === undefined ? undefined : () => downloadLabel, unread: unreadLabel });
+export function DocumentItem({ title, href, meta, unread, icon, downloadHref, labels }: DocumentItemProps) {
+  const l = useLabels('documentItem', DEFAULT_DOCUMENT_ITEM_LABELS, labels);
   return (
     <li className={cx('rb-doc', unread && 'rb-doc--unread')}>
       {icon ?? <FeaturedIcon size="sm" color="gray" icon={<FileText />} />}

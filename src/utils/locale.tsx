@@ -92,10 +92,10 @@ export function useLocale(locale?: string): string {
   return locale ?? ctx?.locale ?? DEFAULT_LOCALE;
 }
 
-/** The texts of a component: English defaults, then the provider, then `labels`, then the older single text props. */
-export function useLabels<K extends keyof LabelSets>(key: K, defaults: LabelSets[K], labels?: Partial<LabelSets[K]>, legacy?: Partial<LabelSets[K]>): LabelSets[K] {
+/** The texts of a component: English defaults, then the provider, then `labels`, then texts that are a prop of their own, such as `label`. */
+export function useLabels<K extends keyof LabelSets>(key: K, defaults: LabelSets[K], labels?: Partial<LabelSets[K]>, own?: Partial<LabelSets[K]>): LabelSets[K] {
   const ctx = useContext(LocaleContext);
-  return mergeLabels(mergeLabels(defaults as object, ctx?.labels?.[key] as object | undefined), labels as object | undefined, legacy as object | undefined) as LabelSets[K];
+  return mergeLabels(mergeLabels(defaults as object, ctx?.labels?.[key] as object | undefined), labels as object | undefined, own as object | undefined) as LabelSets[K];
 }
 
 /** A single text prop: the value of the prop, else the provider, else the English default. */

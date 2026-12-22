@@ -79,7 +79,7 @@
     [
       "labels",
       "{ previous, next, pageStatus, page }",
-      "The single props are deprecated."
+      ""
     ]
   ],
   "behaviour": [

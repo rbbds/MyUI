@@ -30,7 +30,7 @@
 | value / defaultValue | [number, number] |  |
 | onValueChange | ([lo, hi]) => void |  |
 | formatValue | (v) => string | For example formatMoney. |
-| labels | { min, max } | Names of the handles. minLabel and maxLabel are deprecated. |
+| labels | { min, max } | Names of the handles. |
 
 ## Behaviour and states
 

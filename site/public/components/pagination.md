@@ -30,7 +30,7 @@
 | pageStatus | (page, pageCount) => string | Text below 600px. Default 'Page 3 of 10'. |
 | pageLabel | (page) => string | Screen reader name per number. Default 'Page 3'. |
 | label | string | Name of the navigation. Default 'Pagination'. aria-label also works. |
-| labels | { previous, next, pageStatus, page } | The single props are deprecated. |
+| labels | { previous, next, pageStatus, page } |  |
 
 ## Behaviour and states
 

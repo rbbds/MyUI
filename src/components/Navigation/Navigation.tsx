@@ -87,16 +87,12 @@ export interface BreadcrumbsProps extends HTMLAttributes<HTMLElement> {
   /** Name of the navigation landmark. Default "Breadcrumb". */
   label?: string;
   labels?: Partial<BreadcrumbsLabels>;
-  /** @deprecated Use labels.home. Removed in 2.0.0. */
-  homeLabel?: string;
-  /** @deprecated Use labels.back. Removed in 2.0.0. */
-  backLabel?: string;
 }
 export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Breadcrumbs(
-  { items, homeHref, back, label, labels, homeLabel, backLabel, 'aria-label': ariaLabel, className, ...rest },
+  { items, homeHref, back, label, labels, 'aria-label': ariaLabel, className, ...rest },
   ref,
 ) {
-  const l = useLabels('breadcrumbs', DEFAULT_BREADCRUMBS_LABELS, labels, { home: homeLabel, back: backLabel, label: label ?? ariaLabel });
+  const l = useLabels('breadcrumbs', DEFAULT_BREADCRUMBS_LABELS, labels, { label: label ?? ariaLabel });
   const Sep = () => <span className="rb-breadcrumbs__sep" aria-hidden="true"><ChevronRight /></span>;
   return (
     <nav ref={ref} className={cx('rb-breadcrumbs', className)} aria-label={l.label} {...rest}>
@@ -136,14 +132,6 @@ export interface PaginationProps extends HTMLAttributes<HTMLElement> {
   /** Name of the navigation landmark. Default "Pagination". */
   label?: string;
   labels?: Partial<PaginationLabels>;
-  /** @deprecated Use labels.previous. Removed in 2.0.0. */
-  previousLabel?: string;
-  /** @deprecated Use labels.next. Removed in 2.0.0. */
-  nextLabel?: string;
-  /** @deprecated Use labels.pageStatus. Removed in 2.0.0. */
-  pageStatus?: (page: number, pageCount: number) => string;
-  /** @deprecated Use labels.page. Removed in 2.0.0. */
-  pageLabel?: (page: number) => string;
 }
 function range(page: number, count: number): Array<number | '…'> {
   if (count <= 7) return Array.from({ length: count }, (_, i) => i + 1);
@@ -152,10 +140,10 @@ function range(page: number, count: number): Array<number | '…'> {
   return [1, '…', page - 1, page, page + 1, '…', count];
 }
 export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
-  { page, pageCount, onPageChange, label, labels, previousLabel, nextLabel, pageStatus, pageLabel, 'aria-label': ariaLabel, className, ...rest },
+  { page, pageCount, onPageChange, label, labels, 'aria-label': ariaLabel, className, ...rest },
   ref,
 ) {
-  const l = useLabels('pagination', DEFAULT_PAGINATION_LABELS, labels, { label: label ?? ariaLabel, previous: previousLabel, next: nextLabel, pageStatus, page: pageLabel });
+  const l = useLabels('pagination', DEFAULT_PAGINATION_LABELS, labels, { label: label ?? ariaLabel });
   return (
     <nav ref={ref} className={cx('rb-pagination', className)} aria-label={l.label} {...rest}>
       <Button hierarchy="secondary" size="sm" iconLeading={<ArrowLeft aria-hidden />} aria-disabled={page <= 1 || undefined} onClick={() => { if (page > 1) onPageChange(page - 1); }}>{l.previous}</Button>

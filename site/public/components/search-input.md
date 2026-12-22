@@ -33,7 +33,7 @@
 | shortcut | ReactNode | Only the hint. The app handles the shortcut itself. |
 | onValueChange | (value: string) => void | The new text. Also called when the field is cleared with the button or Escape. |
 | onChange | (event) => void | The native change event, only when the user types. Use onValueChange if you need every change. |
-| labels | { clear } | Default 'Clear search'. clearLabel is deprecated. |
+| labels | { clear } | Default 'Clear search'. |
 | size | 'sm' \| 'md' \| 'lg' |  |
 
 ## Behaviour and states

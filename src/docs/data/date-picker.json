@@ -73,7 +73,7 @@
     [
       "labels",
       "{ calendar, format, invalid, unavailable }",
-      "Name of the calendar button (default 'Choose a date'), the format hint and the built-in error messages. calendarLabel is deprecated."
+      "Name of the calendar button (default 'Choose a date'), the format hint and the built-in error messages."
     ],
     [
       "min / max",

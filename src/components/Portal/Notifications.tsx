@@ -13,8 +13,6 @@ export interface NotificationButtonProps extends ButtonHTMLAttributes<HTMLButton
   /** Name of the button. Default "Notifications". */
   label?: string;
   labels?: Partial<NotificationButtonLabels>;
-  /** @deprecated Use labels.count. Removed in 2.0.0. */
-  countLabel?: (n: number) => string;
 }
 export interface NotificationButtonLabels {
   /** Screen reader text for the count. */
@@ -24,10 +22,10 @@ export const DEFAULT_NOTIFICATION_BUTTON_LABELS: NotificationButtonLabels = { co
 
 /** Bell button for the header. Accessible name includes the count: "Notifications, 3 unread". */
 export const NotificationButton = forwardRef<HTMLButtonElement, NotificationButtonProps>(function NotificationButton(
-  { count = 0, label: labelProp, labels, countLabel, className, ...rest }, ref,
+  { count = 0, label: labelProp, labels, className, ...rest }, ref,
 ) {
   const label = useText('notificationButton.label', labelProp);
-  const l = useLabels('notificationButton', DEFAULT_NOTIFICATION_BUTTON_LABELS, labels, { count: countLabel });
+  const l = useLabels('notificationButton', DEFAULT_NOTIFICATION_BUTTON_LABELS, labels);
   return (
     <ButtonIcon ref={ref} hierarchy="tertiary" size="md" className={cx('rb-notif-button', className)} aria-label={count > 0 ? `${label}, ${l.count(count)}` : label} {...rest}
       icon={<><Bell aria-hidden="true" />{count > 0 && <span className="rb-notif-button__count" aria-hidden="true">{count > 99 ? '99+' : count}</span>}</>} />
@@ -46,8 +44,6 @@ export interface NotificationItemProps {
   href?: string;
   onClick?: () => void;
   labels?: Partial<NotificationItemLabels>;
-  /** @deprecated Use labels.unread. Removed in 2.0.0. */
-  unreadLabel?: string;
 }
 export interface NotificationItemLabels {
   /** Screen reader text before an unread title. */
@@ -55,8 +51,8 @@ export interface NotificationItemLabels {
 }
 export const DEFAULT_NOTIFICATION_ITEM_LABELS: NotificationItemLabels = { unread: 'Unread' };
 
-export function NotificationItem({ title, children, time, dateTime, unread, avatar, href, onClick, labels, unreadLabel }: NotificationItemProps) {
-  const l = useLabels('notificationItem', DEFAULT_NOTIFICATION_ITEM_LABELS, labels, { unread: unreadLabel });
+export function NotificationItem({ title, children, time, dateTime, unread, avatar, href, onClick, labels }: NotificationItemProps) {
+  const l = useLabels('notificationItem', DEFAULT_NOTIFICATION_ITEM_LABELS, labels);
   const inner = (
     <>
       {avatar}
@@ -78,8 +74,6 @@ export function NotificationItem({ title, children, time, dateTime, unread, avat
 export interface NotificationPanelProps {
   title?: ReactNode;
   onMarkAllRead?: () => void;
-  /** @deprecated Use labels.markAll. Removed in 2.0.0. */
-  markAllLabel?: string;
   /** Footer link or button, e.g. "View all notifications". */
   footer?: ReactNode;
   /** Shown when there are no NotificationItems. */
@@ -94,9 +88,9 @@ export interface NotificationPanelLabels { emptyTitle: string; emptyText: string
 export const DEFAULT_NOTIFICATION_PANEL_LABELS: NotificationPanelLabels = { emptyTitle: 'No new notifications', emptyText: 'You are all caught up.', markAll: 'Mark all as read' };
 
 /** Panel with notifications. Use it in NotificationMenu or on its own page. */
-export function NotificationPanel({ title: titleProp, onMarkAllRead, markAllLabel, footer, empty, labels, children, id, className }: NotificationPanelProps) {
+export function NotificationPanel({ title: titleProp, onMarkAllRead, footer, empty, labels, children, id, className }: NotificationPanelProps) {
   const title = useText('notificationPanel.title', titleProp);
-  const l = useLabels('notificationPanel', DEFAULT_NOTIFICATION_PANEL_LABELS, labels, { markAll: markAllLabel });
+  const l = useLabels('notificationPanel', DEFAULT_NOTIFICATION_PANEL_LABELS, labels);
   const titleId = useId();
   const has = Array.isArray(children) ? children.length > 0 : Boolean(children);
   return (

@@ -166,14 +166,12 @@ export interface PromoCodeProps {
   label?: string;
   className?: string;
   labels?: Partial<PromoCodeLabels>;
-  /** @deprecated Use labels.apply. Removed in 2.0.0. */
-  buttonLabel?: string;
 }
 
 /** Discount code field. After applying, the code is shown as a removable Tag. */
-export function PromoCode({ onApply, applied, onRemove, label: labelProp, buttonLabel, labels, className }: PromoCodeProps) {
+export function PromoCode({ onApply, applied, onRemove, label: labelProp, labels, className }: PromoCodeProps) {
   const label = useText('promoCode.label', labelProp);
-  const l = useLabels('promoCode', DEFAULT_PROMO_CODE_LABELS, labels, { apply: buttonLabel });
+  const l = useLabels('promoCode', DEFAULT_PROMO_CODE_LABELS, labels);
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);

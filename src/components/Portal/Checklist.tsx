@@ -14,8 +14,6 @@ export interface ChecklistProps extends Omit<HTMLAttributes<HTMLElement>, 'title
   /** 2 by default: a page section below the h1. */
   headingLevel?: HeadingLevel;
   labels?: Partial<ChecklistLabels>;
-  /** @deprecated Use labels.progress. Removed in 2.0.0. */
-  progressLabel?: (done: number, total: number) => string;
   children: ReactNode;
 }
 
@@ -26,8 +24,8 @@ export interface ChecklistLabels {
 export const DEFAULT_CHECKLIST_LABELS: ChecklistLabels = { progress: (d, t) => `${d} of ${t} steps done` };
 
 /** Onboarding progress: title, progress and steps. Hide it when everything is done. */
-export function Checklist({ title, done, total, labels, progressLabel, headingLevel = 2, className, children, ...rest }: ChecklistProps) {
-  const l = useLabels('checklist', DEFAULT_CHECKLIST_LABELS, labels, { progress: progressLabel });
+export function Checklist({ title, done, total, labels, headingLevel = 2, className, children, ...rest }: ChecklistProps) {
+  const l = useLabels('checklist', DEFAULT_CHECKLIST_LABELS, labels);
   const id = useId();
   const H = `h${headingLevel}` as 'h2';
   return (
@@ -50,8 +48,6 @@ export interface ChecklistItemProps {
   /** Shown for the current step, e.g. <Button hierarchy="link" size="sm">Check now</Button>. */
   actions?: ReactNode;
   labels?: Partial<ChecklistItemLabels>;
-  /** @deprecated Use labels.done. Removed in 2.0.0. */
-  doneLabel?: string;
 }
 export interface ChecklistItemLabels {
   /** Screen reader text after a done step. */
@@ -59,8 +55,8 @@ export interface ChecklistItemLabels {
 }
 export const DEFAULT_CHECKLIST_ITEM_LABELS: ChecklistItemLabels = { done: 'Done' };
 
-export function ChecklistItem({ title, status, description, actions, labels, doneLabel }: ChecklistItemProps) {
-  const l = useLabels('checklistItem', DEFAULT_CHECKLIST_ITEM_LABELS, labels, { done: doneLabel });
+export function ChecklistItem({ title, status, description, actions, labels }: ChecklistItemProps) {
+  const l = useLabels('checklistItem', DEFAULT_CHECKLIST_ITEM_LABELS, labels);
   return (
     <li className={cx('rb-checklist__item', `rb-checklist__item--${status}`)} aria-current={status === 'current' ? 'step' : undefined}>
       {status === 'done' ? <CircleCheck aria-hidden="true" className="rb-checklist__icon" /> : <Circle aria-hidden="true" className="rb-checklist__icon" />}

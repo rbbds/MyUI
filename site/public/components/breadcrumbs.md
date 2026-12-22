@@ -31,7 +31,7 @@
 | homeLabel | string | Screen reader name of the home link. Default 'Home'. |
 | back | { href, label? } | Back link before the trail. Default label 'Back'. |
 | label | string | Default 'Breadcrumb'. aria-label also works. |
-| labels | { home, back } | homeLabel and backLabel are deprecated. |
+| labels | { home, back } |  |
 | backLabel | string | Text of the back link when back.label is not set. Default 'Back'. |
 
 ## Behaviour and states

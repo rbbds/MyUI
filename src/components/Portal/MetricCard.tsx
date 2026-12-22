@@ -27,8 +27,6 @@ export interface MetricCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 't
   sparkline?: number[];
   /** Screen reader words for the trend. */
   labels?: Partial<Record<MetricTrend, string>>;
-  /** @deprecated Use labels. Removed in 2.0.0. */
-  trendLabels?: Record<MetricTrend, string>;
 }
 
 const ICON = { up: ArrowUp, down: ArrowDown, neutral: Minus };
@@ -48,8 +46,8 @@ function Sparkline({ values }: { values: number[] }) {
   );
 }
 
-export function MetricCard({ label, value, delta, trend = 'neutral', meta, icon, menu, footer, sparkline, labels, trendLabels, className, ...rest }: MetricCardProps) {
-  const l = useLabels('metricCard', DEFAULT_METRIC_CARD_LABELS, labels, trendLabels);
+export function MetricCard({ label, value, delta, trend = 'neutral', meta, icon, menu, footer, sparkline, labels, className, ...rest }: MetricCardProps) {
+  const l = useLabels('metricCard', DEFAULT_METRIC_CARD_LABELS, labels);
   const labelId = useId();
   const Icon = ICON[trend];
   return (

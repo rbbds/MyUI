@@ -29,10 +29,6 @@ export interface TableBulkActionsProps extends HTMLAttributes<HTMLDivElement> {
   /** Actions for the selection, e.g. Export and a destructive Delete. */
   actions?: ReactNode;
   labels?: Partial<TableBulkActionsLabels>;
-  /** @deprecated Use labels.count. Removed in 2.0.0. */
-  countLabel?: (count: number) => string;
-  /** @deprecated Use labels.clear. Removed in 2.0.0. */
-  clearLabel?: string;
 }
 export interface TableBulkActionsLabels {
   count: (count: number) => string;
@@ -44,8 +40,8 @@ export const DEFAULT_TABLE_BULK_ACTIONS_LABELS: TableBulkActionsLabels = { count
  * Selection bar below the TableToolbar. Clear the selection when search or filters change,
  * so no one acts on rows they cannot see.
  */
-export function TableBulkActions({ count, onClear, actions, labels, countLabel, clearLabel, className, ...rest }: TableBulkActionsProps) {
-  const l = useLabels('tableBulkActions', DEFAULT_TABLE_BULK_ACTIONS_LABELS, labels, { count: countLabel, clear: clearLabel });
+export function TableBulkActions({ count, onClear, actions, labels, className, ...rest }: TableBulkActionsProps) {
+  const l = useLabels('tableBulkActions', DEFAULT_TABLE_BULK_ACTIONS_LABELS, labels);
   /* M11: the live region is always there, so the first change ("1 selected") is read out too */
   const status = <p className="rb-visually-hidden" role="status">{count > 0 ? l.count(count) : ''}</p>;
   if (count < 1) return status;

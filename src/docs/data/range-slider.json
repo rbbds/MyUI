@@ -70,7 +70,7 @@
     [
       "labels",
       "{ min, max }",
-      "Names of the handles. minLabel and maxLabel are deprecated."
+      "Names of the handles."
     ]
   ],
   "behaviour": [

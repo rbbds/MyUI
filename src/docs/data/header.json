@@ -76,7 +76,7 @@
     [
       "labels",
       "{ menu, menuTitle }",
-      "Default 'Open menu', 'Menu'. menuLabel and menuTitle are deprecated."
+      "Default 'Open menu', 'Menu'."
     ]
   ],
   "behaviour": [

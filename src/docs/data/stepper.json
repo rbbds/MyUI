@@ -61,7 +61,7 @@
     [
       "labels",
       "{ complete, current, upcoming }",
-      "Screen reader text per status. Default 'completed', 'current step', 'to do'. statusLabels is deprecated."
+      "Screen reader text per status. Default 'completed', 'current step', 'to do'."
     ]
   ],
   "behaviour": [

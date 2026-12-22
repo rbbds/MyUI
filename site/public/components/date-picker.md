@@ -32,7 +32,7 @@
 | value / defaultValue | Date \| null |  |
 | onValueChange | (date: Date \| null, { reason }) => void | reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled). |
 | hideFormat | boolean | Hides "Format: MM/DD/YYYY" after the hint. Only when the format is clear from the page. |
-| labels | { calendar, format, invalid, unavailable } | Name of the calendar button (default 'Choose a date'), the format hint and the built-in error messages. calendarLabel is deprecated. |
+| labels | { calendar, format, invalid, unavailable } | Name of the calendar button (default 'Choose a date'), the format hint and the built-in error messages. |
 | min / max | Date | Days, months and years outside the range are disabled. |
 | locale | string | Default 'en-US'. Sets the order of the typed date (mm/dd/yyyy), the placeholder and the month and day names. Use for example 'nl-NL' for dd-mm-yyyy. |
 | calendarProps | CalendarProps | Everything below is passed to the calendar in the popover. |

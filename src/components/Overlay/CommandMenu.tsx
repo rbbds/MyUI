@@ -31,8 +31,6 @@ export interface CommandMenuProps extends Omit<DialogHTMLAttributes<HTMLDialogEl
   emptyText?: string;
   /** Show the keyboard hints footer. */
   showHints?: boolean;
-  /** @deprecated Use labels.navigate, labels.select and labels.close. Removed in 2.0.0. */
-  hintLabels?: { navigate: string; select: string; close: string };
   /** Names of the search field and the result list, the key cap and the result count that screen readers hear. */
   labels?: Partial<CommandMenuLabels>;
 }
@@ -57,11 +55,11 @@ const safeId = (id: string) => id.replace(/[^\w-]/g, '_');
  * Keyboard-first search over pages and actions. Combobox (input) + listbox (results);
  * arrow keys move aria-activedescendant, Enter runs the item, Escape closes.
  */
-export const CommandMenu = forwardRef<HTMLDialogElement, CommandMenuProps>(function CommandMenu({ open, onClose, items, label: labelProp, placeholder: placeholderProp, emptyText: emptyTextProp, showHints = true, hintLabels, labels, className, ...rest }, ref) {
+export const CommandMenu = forwardRef<HTMLDialogElement, CommandMenuProps>(function CommandMenu({ open, onClose, items, label: labelProp, placeholder: placeholderProp, emptyText: emptyTextProp, showHints = true, labels, className, ...rest }, ref) {
   const placeholder = useText('commandMenu.placeholder', placeholderProp);
   const label = useText('commandMenu.label', labelProp);
   const emptyText = useText('commandMenu.emptyText', emptyTextProp);
-  const l = useLabels('commandMenu', DEFAULT_COMMAND_MENU_LABELS, labels, hintLabels);
+  const l = useLabels('commandMenu', DEFAULT_COMMAND_MENU_LABELS, labels);
   const list = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);

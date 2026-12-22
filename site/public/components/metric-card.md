@@ -35,7 +35,7 @@
 | meta | ReactNode | Context for the change. |
 | icon / menu / footer | ReactNode |  |
 | sparkline | number[] | Recent values, oldest first. Two or more. |
-| labels | { up, down, neutral } | Screen reader words for the trend. trendLabels is deprecated. |
+| labels | { up, down, neutral } | Screen reader words for the trend. |
 
 ## Behaviour and states
 

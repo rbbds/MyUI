@@ -7,6 +7,7 @@ Next version: 2.0.0. It removes the old names that are deprecated since 1.x. `MI
 ### Breaking
 - **SearchInput, PasswordInput and Slider:** `onChange` gets the native change event, like Input. It used to get the value. Use `onValueChange` for the value. The clear button and Escape in SearchInput only call `onValueChange`.
 - **`onChange` with a value is removed.** Use `onValueChange` on ButtonGroup, Tabs, Combobox, CountrySelect, Calendar, DatePicker, DateRangePicker, VerificationCode, QuantityStepper, RangeSlider, VariantPicker, FilterGroup and AddressFields. The arguments stay the same.
+- **The single text props are removed.** Use `labels` for `closeLabel`, `clearLabel`, `hintLabels`, `statusLabels`, `trendLabels`, `pageStatus`, `menuTitle` and the others: 53 props in total, all in `MIGRATION-2.0.md`. On Tag (`remove`) and DocumentItem (`download`) the label is a function, not a text.
 - **Other old names are removed.** `action` is `actions` on Card, CartSummary, ChecklistItem, DescriptionList, DescriptionItem, DocumentList, Banner, MegaMenuFeatured and SidebarUser. `type` is `variant` on Tabs and VariantPicker. `navLabel` is `label` on Header and Sidebar. Card `elevated` is `elevation="lg"`, Accordion `defaultOpen` is `defaultValue`, SearchInput `showLabel` is `hideLabel={false}`. `icon` on the links of Header is removed: it was not shown. The hook `useDismiss` is removed.
 
 ### Changed

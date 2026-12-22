@@ -38,8 +38,6 @@ export interface ProductCardProps extends Omit<HTMLAttributes<HTMLElement>, 'tit
   wishlisted?: boolean;
   onToggleWishlist?: () => void;
   onAddToCart?: () => void;
-  /** @deprecated Use labels.addToCart. Removed in 2.0.0. */
-  addToCartLabel?: string;
   layout?: 'vertical' | 'horizontal';
   /** Hover and focus. shadow (default): lifts to elevation md. lift: the same, and it moves up a little. none: only the underline of the title. */
   hoverEffect?: CardHoverEffect;
@@ -57,9 +55,9 @@ export const DEFAULT_PRODUCT_CARD_LABELS: ProductCardLabels = {
 /** Product tile for grids and carousels. */
 export function ProductCard({
   title, href, image, meta, description, price, compareAt, currency, pricePrefix, priceSuffix, vat, priceDecimals, rating, reviewCount, badge, swatches, stock,
-  wishlisted, onToggleWishlist, onAddToCart, addToCartLabel, layout = 'vertical', hoverEffect = 'shadow', mediaHover = 'none', labels, className, ...rest
+  wishlisted, onToggleWishlist, onAddToCart, layout = 'vertical', hoverEffect = 'shadow', mediaHover = 'none', labels, className, ...rest
 }: ProductCardProps) {
-  const l = useLabels('productCard', DEFAULT_PRODUCT_CARD_LABELS, labels, { addToCart: addToCartLabel });
+  const l = useLabels('productCard', DEFAULT_PRODUCT_CARD_LABELS, labels);
   const shown = swatches?.slice(0, 4) ?? [];
   return (
     <article className={cx('rb-product-card', `rb-product-card--${layout}`, 'rb-product-card--hover-' + hoverEffect, mediaHover !== 'none' && 'rb-product-card--media-' + mediaHover, stock === 'out' && 'rb-product-card--out', className)} {...rest}>

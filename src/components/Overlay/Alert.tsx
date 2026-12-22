@@ -29,15 +29,13 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   actions?: ReactNode;
   onClose?: () => void;
   labels?: Partial<AlertLabels>;
-  /** @deprecated Use labels.close. Removed in 2.0.0. */
-  closeLabel?: string;
   /** Use 'alert' only when the alert appears dynamically for an error or warning. */
   role?: 'alert' | 'status' | 'region';
 }
 
 /** Inline message tied to page content. Do not auto-dismiss. */
-export function Alert({ color = 'info', title, children, icon, actions, onClose, labels, closeLabel, className, role, ...rest }: AlertProps) {
-  const l = useLabels('alert', DEFAULT_ALERT_LABELS, labels, { close: closeLabel });
+export function Alert({ color = 'info', title, children, icon, actions, onClose, labels, className, role, ...rest }: AlertProps) {
+  const l = useLabels('alert', DEFAULT_ALERT_LABELS, labels);
   return (
     <div className={cx('rb-alert', `rb-alert--${color}`, className)} role={role} {...rest}>
       <span className="rb-alert__icon" aria-hidden="true">{icon ?? ICONS[color]}</span>

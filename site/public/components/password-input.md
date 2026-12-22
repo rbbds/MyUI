@@ -24,7 +24,7 @@
 | value / defaultValue, onValueChange | string | onValueChange gets the text, onChange the native change event. |
 | showStrength | boolean | Shows the meter and rules. Sets autocomplete new-password. |
 | requirements | { label, test }[] | Default: 12 characters, upper and lower case letter, digit or symbol. |
-| labels | { show, hide, empty, weak, fair, good, strong, met, notMet } | Names of the toggle button and strength texts. showLabel and hideLabelText are deprecated. Defaults in DEFAULT_PASSWORD_INPUT_LABELS. Translate the rules with passwordRequirements(labels). |
+| labels | { show, hide, empty, weak, fair, good, strong, met, notMet } | Names of the toggle button and strength texts. Defaults in DEFAULT_PASSWORD_INPUT_LABELS. Translate the rules with passwordRequirements(labels). |
 
 ## Behaviour and states
 

@@ -27,8 +27,6 @@ export interface ModalProps extends Omit<DialogHTMLAttributes<HTMLDialogElement>
   /** Level of the title. Default 2: a dialog is its own context. */
   headingLevel?: HeadingLevel;
   labels?: Partial<ModalLabels>;
-  /** @deprecated Use labels.close. Removed in 2.0.0. */
-  closeLabel?: string;
   /** Element that gets focus when the modal opens, e.g. the first field of a form. Default: the close button. */
   initialFocus?: RefObject<HTMLElement | null>;
 }
@@ -38,8 +36,8 @@ export interface ModalProps extends Omit<DialogHTMLAttributes<HTMLDialogElement>
  * The backdrop closes it (only when the press starts there), the page behind does not scroll,
  * and onClose also runs when a <form method="dialog"> inside closes it.
  */
-export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal({ open, onClose, title, description, icon, children, footer, size = 'md', headingLevel = 2, labels, closeLabel, initialFocus, className, ...rest }, ref) {
-  const l = useLabels('modal', DEFAULT_MODAL_LABELS, labels, { close: closeLabel });
+export const Modal = forwardRef<HTMLDialogElement, ModalProps>(function Modal({ open, onClose, title, description, icon, children, footer, size = 'md', headingLevel = 2, labels, initialFocus, className, ...rest }, ref) {
+  const l = useLabels('modal', DEFAULT_MODAL_LABELS, labels);
   const H = `h${headingLevel}` as 'h2';
   const dialog = useModalDialog({ open, onClose, initialFocus });
   const dialogRef = useMemo(() => mergeRefs(dialog.ref, ref), [dialog.ref, ref]);

@@ -36,20 +36,18 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
   dot?: boolean;
   /** Renders a close button. Its accessible name comes from labels.remove ("Remove {label}"). */
   onRemove?: () => void;
-  /** @deprecated Use labels.remove. Removed in 2.0.0. */
-  removeLabel?: string;
   labels?: Partial<TagLabels>;
 }
 export interface TagLabels { remove: (label: string) => string }
 export const DEFAULT_TAG_LABELS: TagLabels = { remove: (label) => `Remove ${label}`.trim() };
-export function Tag({ size = 'md', dot, onRemove, removeLabel, labels, className, children, ...rest }: TagProps) {
+export function Tag({ size = 'md', dot, onRemove, labels, className, children, ...rest }: TagProps) {
   const l = useLabels('tag', DEFAULT_TAG_LABELS, labels);
   return (
     <span className={cx('rb-tag', `rb-tag--${size}`, className)} {...rest}>
       {dot && <span className="rb-tag__dot" aria-hidden="true" />}
       {children}
       {onRemove && (
-        <CloseButton size="xs" className="rb-tag__close" onClick={onRemove} aria-label={removeLabel ?? l.remove(typeof children === 'string' ? children : '')} />
+        <CloseButton size="xs" className="rb-tag__close" onClick={onRemove} aria-label={l.remove(typeof children === 'string' ? children : '')} />
       )}
     </span>
   );

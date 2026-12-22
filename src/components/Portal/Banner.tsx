@@ -29,17 +29,13 @@ export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   actions?: ReactNode;
   onClose?: () => void;
   labels?: Partial<BannerLabels>;
-  /** @deprecated Use labels.close. Removed in 2.0.0. */
-  closeLabel?: string;
-  /** @deprecated Use labels.region. Removed in 2.0.0. */
-  regionLabel?: string;
   /** 'status' for a banner that appears after an action; omit for a banner present on page load. */
   role?: 'status' | 'alert' | 'region';
 }
 
 /** Page-wide message above the content (maintenance, incomplete data, new feature). Inside content, use Alert. */
-export function Banner({ color = 'brand', title, children, icon, actions, onClose, labels, closeLabel, regionLabel, className, role, ...rest }: BannerProps) {
-  const l = useLabels('banner', DEFAULT_BANNER_LABELS, labels, { close: closeLabel, region: regionLabel });
+export function Banner({ color = 'brand', title, children, icon, actions, onClose, labels, className, role, ...rest }: BannerProps) {
+  const l = useLabels('banner', DEFAULT_BANNER_LABELS, labels);
   return (
     <div className={cx('rb-banner', `rb-banner--${color}`, className)} role={role} aria-label={role === 'region' ? l.region : undefined} {...rest}>
       <span className="rb-banner__icon" aria-hidden="true">{icon ?? ICONS[color]}</span>

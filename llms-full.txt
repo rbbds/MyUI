@@ -1109,7 +1109,7 @@ Tag, Alert
 | --- | --- | --- |
 | onRemove | () => void | Shows the close button. |
 | size / dot |  |  |
-| labels | { remove(label) } | Name of the close button. Defaults in DEFAULT_TAG_LABELS. removeLabel is deprecated. |
+| labels | { remove(label) } | Name of the close button. Defaults in DEFAULT_TAG_LABELS. |
 
 ### Behaviour and states
 
@@ -1903,7 +1903,7 @@ Button icon, Select
 | icon | ReactNode | Featured icon. |
 | footer | ReactNode | Buttons. |
 | size | 'sm' \| 'md' \| 'lg' |  |
-| labels | { close } | Default 'Close'. closeLabel is deprecated. |
+| labels | { close } | Default 'Close'. |
 | headingLevel | 2 \| 3 \| 4 | Default 2: a dialog is its own context. |
 | className, ref, ...rest |  | Go to the <dialog>. |
 | initialFocus | RefObject<HTMLElement> | Element that gets focus when the modal opens, e.g. the first field. Default: the close button. |
@@ -2066,7 +2066,7 @@ Button group, Nav item
 | homeLabel | string | Screen reader name of the home link. Default 'Home'. |
 | back | { href, label? } | Back link before the trail. Default label 'Back'. |
 | label | string | Default 'Breadcrumb'. aria-label also works. |
-| labels | { home, back } | homeLabel and backLabel are deprecated. |
+| labels | { home, back } |  |
 | backLabel | string | Text of the back link when back.label is not set. Default 'Back'. |
 
 ### Behaviour and states
@@ -2141,7 +2141,7 @@ Nav item
 | pageStatus | (page, pageCount) => string | Text below 600px. Default 'Page 3 of 10'. |
 | pageLabel | (page) => string | Screen reader name per number. Default 'Page 3'. |
 | label | string | Name of the navigation. Default 'Pagination'. aria-label also works. |
-| labels | { previous, next, pageStatus, page } | The single props are deprecated. |
+| labels | { previous, next, pageStatus, page } |  |
 
 ### Behaviour and states
 
@@ -3161,7 +3161,7 @@ Section header, Page header, Button, Code block, Price
 | shortcut | ReactNode | Only the hint. The app handles the shortcut itself. |
 | onValueChange | (value: string) => void | The new text. Also called when the field is cleared with the button or Escape. |
 | onChange | (event) => void | The native change event, only when the user types. Use onValueChange if you need every change. |
-| labels | { clear } | Default 'Clear search'. clearLabel is deprecated. |
+| labels | { clear } | Default 'Clear search'. |
 | size | 'sm' \| 'md' \| 'lg' |  |
 
 ### Behaviour and states
@@ -3243,7 +3243,7 @@ Input, Command menu, Kbd
 | value / defaultValue | Date \| null |  |
 | onValueChange | (date: Date \| null, { reason }) => void | reason: 'valid', 'empty', 'invalid' (not a date) or 'unavailable' (outside min/max or disabled). |
 | hideFormat | boolean | Hides "Format: MM/DD/YYYY" after the hint. Only when the format is clear from the page. |
-| labels | { calendar, format, invalid, unavailable } | Name of the calendar button (default 'Choose a date'), the format hint and the built-in error messages. calendarLabel is deprecated. |
+| labels | { calendar, format, invalid, unavailable } | Name of the calendar button (default 'Choose a date'), the format hint and the built-in error messages. |
 | min / max | Date | Days, months and years outside the range are disabled. |
 | locale | string | Default 'en-US'. Sets the order of the typed date (mm/dd/yyyy), the placeholder and the month and day names. Use for example 'nl-NL' for dd-mm-yyyy. |
 | calendarProps | CalendarProps | Everything below is passed to the calendar in the popover. |
@@ -3648,7 +3648,7 @@ Tag, Alert, Toast, Modal, Slideout, Button icon
 | current | number | Index (from 0) of the current step. |
 | orientation | 'horizontal' \| 'vertical' \| 'compact' | Horizontal becomes compact below 600px. |
 | label | string | Name of the navigation. Default 'Progress'. |
-| labels | { complete, current, upcoming } | Screen reader text per status. Default 'completed', 'current step', 'to do'. statusLabels is deprecated. |
+| labels | { complete, current, upcoming } | Screen reader text per status. Default 'completed', 'current step', 'to do'. |
 
 ### Behaviour and states
 
@@ -3725,7 +3725,7 @@ Progress, Tabs
 | search | ReactNode | Usually a SearchInput (size sm). Right side on desktop, top of the mobile menu. |
 | actions | ReactNode |  |
 | label | string | Name of the navigation. Default 'Main menu'. |
-| labels | { menu, menuTitle } | Default 'Open menu', 'Menu'. menuLabel and menuTitle are deprecated. |
+| labels | { menu, menuTitle } | Default 'Open menu', 'Menu'. |
 
 ### Behaviour and states
 
@@ -3956,7 +3956,7 @@ Header, Mega menu, Slideout
 | children / footer | NavItem[] | Each item goes in an <li>. |
 | user / userCollapsed | ReactNode | Usually SidebarUser (avatar, name, email, action). |
 | collapsed / onCollapsedChange | boolean / (v) => void | Shows the collapse button when onCollapsedChange is set. |
-| labels | { footer, collapse, expand } | Default "More", "Collapse sidebar", "Expand sidebar". The single props are deprecated. |
+| labels | { footer, collapse, expand } | Default "More", "Collapse sidebar", "Expand sidebar". |
 | label | string | Name of the main navigation. Default "Main menu". |
 | DualSidebar: rail, railFooter, title, avatar | ReactNode | rail holds NavItems for sections. title is the panel heading. |
 | DualSidebar: labels | { rail, railFooter, collapse, expand } | When collapsed, the rail shows an expand button below the logo. |
@@ -4802,7 +4802,7 @@ Product card
 | step | number | Order unit, default 1. − and + go per step. A typed number is rounded up to the next step. |
 | hint | ReactNode | Line below the stepper, for example "Add 20 more for €0.48 each". You fill it yourself: the stepper knows no prices. |
 | label | string | Accessible name, for example "Quantity Wool sweater". |
-| labels | { decrease, increase, decreaseBy(step), increaseBy(step), minimum(min), maximum(max), stepped(value, step) } | decreaseLabel and increaseLabel are deprecated. |
+| labels | { decrease, increase, decreaseBy(step), increaseBy(step), minimum(min), maximum(max), stepped(value, step) } |  |
 | size, disabled |  |  |
 
 ### Behaviour and states
@@ -6030,7 +6030,7 @@ Filter group, Product grid
 | value / defaultValue | [number, number] |  |
 | onValueChange | ([lo, hi]) => void |  |
 | formatValue | (v) => string | For example formatMoney. |
-| labels | { min, max } | Names of the handles. minLabel and maxLabel are deprecated. |
+| labels | { min, max } | Names of the handles. |
 
 ### Behaviour and states
 
@@ -6096,7 +6096,7 @@ Slider, Filter group
 | meta | ReactNode | Context for the change. |
 | icon / menu / footer | ReactNode |  |
 | sparkline | number[] | Recent values, oldest first. Two or more. |
-| labels | { up, down, neutral } | Screen reader words for the trend. trendLabels is deprecated. |
+| labels | { up, down, neutral } | Screen reader words for the trend. |
 
 ### Behaviour and states
 
@@ -6588,7 +6588,7 @@ Metric card, Table, Card, Progress
 | color | StatusColor | Default brand. |
 | title, children, icon, actions | ReactNode |  |
 | onClose | () => void | Shows the close button. |
-| labels | { close, region } | closeLabel and regionLabel are deprecated. |
+| labels | { close, region } |  |
 | role | 'status' \| 'alert' \| 'region' | status for a banner that shows up after an action. Leave it out if the banner is there when the page loads. |
 | regionLabel | string | Name when role is 'region'. Default 'Message'. |
 
@@ -6806,7 +6806,7 @@ Badge, Table
 | meta | ReactNode | "PDF · 240 kB · Oct 12, 2026". |
 | unread | boolean |  |
 | downloadHref | string | Download link next to the title. |
-| labels | { download(title), unread } | downloadLabel and unreadLabel are deprecated. |
+| labels | { download(title), unread } |  |
 | icon | ReactNode |  |
 
 ### Behaviour and states
@@ -7234,8 +7234,8 @@ Toggle, Description list
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| Checklist title, done, total, labels.progress |  | progressLabel is deprecated. headingLevel default 2. |
-| ChecklistItem title, status, description, actions, labels.done |  | status: 'done' \| 'current' \| 'open'. doneLabel is deprecated. |
+| Checklist title, done, total, labels.progress |  |  headingLevel default 2. |
+| ChecklistItem title, status, description, actions, labels.done |  | status: 'done' \| 'current' \| 'open'. |
 
 ### Accessibility
 
@@ -7355,7 +7355,7 @@ Input
 | value / defaultValue, onValueChange | string | onValueChange gets the text, onChange the native change event. |
 | showStrength | boolean | Shows the meter and rules. Sets autocomplete new-password. |
 | requirements | { label, test }[] | Default: 12 characters, upper and lower case letter, digit or symbol. |
-| labels | { show, hide, empty, weak, fair, good, strong, met, notMet } | Names of the toggle button and strength texts. showLabel and hideLabelText are deprecated. Defaults in DEFAULT_PASSWORD_INPUT_LABELS. Translate the rules with passwordRequirements(labels). |
+| labels | { show, hide, empty, weak, fair, good, strong, met, notMet } | Names of the toggle button and strength texts. Defaults in DEFAULT_PASSWORD_INPUT_LABELS. Translate the rules with passwordRequirements(labels). |
 
 ### Behaviour and states
 
@@ -7421,7 +7421,7 @@ Input
 | --- | --- | --- |
 | value | string | Required. |
 | label, hint |  |  |
-| labels | { copy, copied, copiedMessage } | The single props are deprecated. |
+| labels | { copy, copied, copiedMessage } |  |
 
 ### Behaviour and states
 
