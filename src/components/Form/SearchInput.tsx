@@ -25,15 +25,13 @@ export interface SearchInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   /** Shortcut hint shown while the field is empty, e.g. "⌘K". The shortcut itself is up to the app. */
   shortcut?: ReactNode;
   labels?: Partial<SearchInputLabels>;
-  /** @deprecated Use hideLabel={false}. Removed in 2.0.0. */
-  showLabel?: boolean;
   /** @deprecated Use labels.clear. Removed in 2.0.0. */
   clearLabel?: string;
 }
 
 /** Search field with clear button. Wrap it in <form role="search"> or a region with role="search". */
 export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(function SearchInput(
-  { label, hideLabel, showLabel, size = 'md', value, defaultValue = '', onValueChange, onChange, shortcut, labels, clearLabel, placeholder: placeholderProp, disabled, className, id, onKeyDown, ...rest },
+  { label, hideLabel = true, size = 'md', value, defaultValue = '', onValueChange, onChange, shortcut, labels, clearLabel, placeholder: placeholderProp, disabled, className, id, onKeyDown, ...rest },
   ref,
 ) {
   const placeholder = useText('searchInput.placeholder', placeholderProp);
@@ -41,10 +39,9 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
   useImperativeHandle(ref, () => inner.current as HTMLInputElement);
   const l = useLabels('searchInput', DEFAULT_SEARCH_INPUT_LABELS, labels, { clear: clearLabel });
   const [current, set] = useControlled(value, defaultValue, onValueChange);
-  const hidden = hideLabel ?? (showLabel === undefined ? true : !showLabel);
 
   return (
-    <Field id={id} label={label} hideLabel={hidden} disabled={disabled} className={className}>
+    <Field id={id} label={label} hideLabel={hideLabel} disabled={disabled} className={className}>
       {({ id: fieldId }) => (
         <div className={cx('rb-control', 'rb-control--search', `rb-control--${size}`, disabled && 'rb-control--disabled')}>
           <span className="rb-control__icon" aria-hidden="true"><Search /></span>

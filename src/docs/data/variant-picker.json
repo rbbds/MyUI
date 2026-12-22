@@ -75,7 +75,7 @@
     [
       "variant",
       "'color' | 'size'",
-      "type is deprecated."
+      ""
     ],
     [
       "options",

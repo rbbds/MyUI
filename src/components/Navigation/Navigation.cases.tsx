@@ -16,7 +16,7 @@ const meta: Meta<typeof Tabs> = {
       { id: 'settings', label: 'Settings', content: 'Settings content' },
     ],
   },
-  argTypes: { type: { control: 'inline-radio', options: ['underline', 'pill'] } },
+  argTypes: { variant: { control: 'inline-radio', options: ['underline', 'pill'] } },
 };
 export default meta;
 type Story = StoryObj<typeof Tabs>;

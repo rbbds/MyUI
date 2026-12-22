@@ -99,12 +99,8 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   description?: ReactNode;
   /** Buttons or links at the bottom. They stay clickable when the card has an href. */
   actions?: ReactNode;
-  /** @deprecated Use actions. Removed in 2.0.0. */
-  action?: ReactNode;
   /** How far the card lifts off the page: none (flat, border only), sm (default), md (hover or floating), lg (highlighted). In Dark the surface gets lighter with each level. */
   elevation?: CardElevation;
-  /** @deprecated Use elevation="lg". Removed in 2.0.0. */
-  elevated?: boolean;
   /** Hover and focus of a clickable card (with href). Default shadow. */
   hoverEffect?: CardHoverEffect;
   /** Hover and focus of the media of a clickable card (with href). Default none. Stops with reduced motion. */
@@ -114,12 +110,10 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   /** Level of the title. Default 3. */
   headingLevel?: HeadingLevel;
 }
-export function Card({ media, meta, title, href, description, actions, action, elevation, elevated, hoverEffect = 'shadow', mediaHover = 'none', align = 'start', headingLevel = 3, className, children, ...rest }: CardProps) {
-  const level = elevation ?? (elevated ? 'lg' : 'sm');
+export function Card({ media, meta, title, href, description, actions, elevation = 'sm', hoverEffect = 'shadow', mediaHover = 'none', align = 'start', headingLevel = 3, className, children, ...rest }: CardProps) {
   const H = `h${headingLevel}` as 'h3';
-  const act = actions ?? action;
   return (
-    <article className={cx('rb-card', level !== 'sm' && 'rb-card--elevation-' + level, href && 'rb-card--link', href && 'rb-card--hover-' + hoverEffect, href && !!media && mediaHover !== 'none' && 'rb-card--media-' + mediaHover, align === 'center' && 'rb-card--center', className)} {...rest}>
+    <article className={cx('rb-card', elevation !== 'sm' && 'rb-card--elevation-' + elevation, href && 'rb-card--link', href && 'rb-card--hover-' + hoverEffect, href && !!media && mediaHover !== 'none' && 'rb-card--media-' + mediaHover, align === 'center' && 'rb-card--center', className)} {...rest}>
       {media && href && mediaHover !== 'none' ? <div className="rb-card__media-frame">{media}</div> : media}
       <div className="rb-card__body">
         <div className="rb-card__text">
@@ -128,7 +122,7 @@ export function Card({ media, meta, title, href, description, actions, action, e
           {description && <p className="rb-card__description">{description}</p>}
         </div>
         {children && <div className="rb-card__content">{children}</div>}
-        {act && (href ? <div className="rb-card__actions">{act}</div> : act)}
+        {actions && (href ? <div className="rb-card__actions">{actions}</div> : actions)}
       </div>
     </article>
   );
@@ -143,13 +137,11 @@ export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, 'de
   value?: string[];
   defaultValue?: string[];
   onValueChange?: (open: string[]) => void;
-  /** @deprecated Use defaultValue. Removed in 2.0.0. */
-  defaultOpen?: string[];
   /** Level of the item headings. Default 3. */
   headingLevel?: HeadingLevel;
 }
-export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion({ items, allowMultiple = true, value, defaultValue, onValueChange, defaultOpen, headingLevel = 3, className, ...rest }, ref) {
-  const [open, setOpen] = useControlled(value, defaultValue ?? defaultOpen ?? [], onValueChange);
+export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion({ items, allowMultiple = true, value, defaultValue, onValueChange, headingLevel = 3, className, ...rest }, ref) {
+  const [open, setOpen] = useControlled(value, defaultValue ?? [], onValueChange);
   const base = useId();
   const H = `h${headingLevel}` as 'h3';
   const toggle = (id: string) => setOpen(open.includes(id) ? open.filter((x) => x !== id) : allowMultiple ? [...open, id] : [id]);

@@ -28,7 +28,7 @@
 | subtotal, total | number |  |
 | lines | { label, amount, note? }[] | A negative amount = discount. note for example "Free". |
 | totalNote | ReactNode |  |
-| promo, actions | ReactNode | action is deprecated. |
+| promo, actions | ReactNode |  |
 | children | ReactNode | Items for the order summary. |
 | labels | { subtotal, total } | Defaults in DEFAULT_CART_SUMMARY_LABELS. |
 

@@ -56,7 +56,7 @@
     [
       "links",
       "{ label, href?, current?, menu? }[]",
-      "menu: { columns, featured? } opens a Mega menu; the item becomes a button. icon is deprecated (the mobile menu uses Mobile nav)."
+      "menu: { columns, featured? } opens a Mega menu; the item becomes a button."
     ],
     [
       "search",
@@ -71,7 +71,7 @@
     [
       "label",
       "string",
-      "Name of the navigation. Default 'Main menu'. navLabel is deprecated."
+      "Name of the navigation. Default 'Main menu'."
     ],
     [
       "labels",

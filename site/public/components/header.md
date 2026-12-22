@@ -27,10 +27,10 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | logo | ReactNode | Usually a link to home. |
-| links | { label, href?, current?, menu? }[] | menu: { columns, featured? } opens a Mega menu; the item becomes a button. icon is deprecated (the mobile menu uses Mobile nav). |
+| links | { label, href?, current?, menu? }[] | menu: { columns, featured? } opens a Mega menu; the item becomes a button. |
 | search | ReactNode | Usually a SearchInput (size sm). Right side on desktop, top of the mobile menu. |
 | actions | ReactNode |  |
-| label | string | Name of the navigation. Default 'Main menu'. navLabel is deprecated. |
+| label | string | Name of the navigation. Default 'Main menu'. |
 | labels | { menu, menuTitle } | Default 'Open menu', 'Menu'. menuLabel and menuTitle are deprecated. |
 
 ## Behaviour and states

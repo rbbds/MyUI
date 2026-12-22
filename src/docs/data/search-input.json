@@ -52,7 +52,7 @@
     [
       "hideLabel",
       "boolean",
-      "Default true: the label is visually hidden. showLabel is deprecated."
+      "Default true: the label is visually hidden."
     ],
     [
       "value / defaultValue",

@@ -29,8 +29,6 @@ export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   actions?: ReactNode;
   onClose?: () => void;
   labels?: Partial<BannerLabels>;
-  /** @deprecated Use actions. Removed in 2.0.0. */
-  action?: ReactNode;
   /** @deprecated Use labels.close. Removed in 2.0.0. */
   closeLabel?: string;
   /** @deprecated Use labels.region. Removed in 2.0.0. */
@@ -40,9 +38,8 @@ export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
 }
 
 /** Page-wide message above the content (maintenance, incomplete data, new feature). Inside content, use Alert. */
-export function Banner({ color = 'brand', title, children, icon, actions, action, onClose, labels, closeLabel, regionLabel, className, role, ...rest }: BannerProps) {
+export function Banner({ color = 'brand', title, children, icon, actions, onClose, labels, closeLabel, regionLabel, className, role, ...rest }: BannerProps) {
   const l = useLabels('banner', DEFAULT_BANNER_LABELS, labels, { close: closeLabel, region: regionLabel });
-  const act = actions ?? action;
   return (
     <div className={cx('rb-banner', `rb-banner--${color}`, className)} role={role} aria-label={role === 'region' ? l.region : undefined} {...rest}>
       <span className="rb-banner__icon" aria-hidden="true">{icon ?? ICONS[color]}</span>
@@ -50,7 +47,7 @@ export function Banner({ color = 'brand', title, children, icon, actions, action
         <p className="rb-banner__text">
           {title && <strong className="rb-banner__title">{title}</strong>} {children}
         </p>
-        {act && <div className="rb-banner__action">{act}</div>}
+        {actions && <div className="rb-banner__action">{actions}</div>}
       </div>
       {onClose && <ButtonIcon hierarchy="tertiary" size="sm" className="rb-banner__close" icon={<X aria-hidden="true" />} onClick={onClose} aria-label={l.close} />}
     </div>

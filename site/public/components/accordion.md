@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | items | { id, title, content }[] |  |
 | allowMultiple | boolean | Default true. |
-| value / defaultValue / onValueChange | string[] | Ids of the open items. defaultOpen is deprecated. |
+| value / defaultValue / onValueChange | string[] | Ids of the open items. |
 | headingLevel | 2 \| 3 \| 4 | Default 3. Choose what fits the page. |
 | className, ref, ...rest |  |  |
 

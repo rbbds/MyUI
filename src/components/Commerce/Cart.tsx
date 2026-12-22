@@ -119,8 +119,6 @@ export interface CartSummaryProps extends Omit<HTMLAttributes<HTMLElement>, 'tit
   promo?: ReactNode;
   /** Primary action, e.g. <Button fullWidth>Checkout</Button>. */
   actions?: ReactNode;
-  /** @deprecated Use actions. Removed in 2.0.0. */
-  action?: ReactNode;
   /** Slot above the rows, e.g. read-only CartItems in checkout (order summary). */
   children?: ReactNode;
   currency?: string;
@@ -130,7 +128,7 @@ export interface CartSummaryProps extends Omit<HTMLAttributes<HTMLElement>, 'tit
 }
 
 /** Totals block for cart and checkout. Use children for the order summary in checkout. */
-export function CartSummary({ title: titleProp, subtotal, lines = [], total, totalNote: totalNoteProp, promo, actions, action, children, currency = 'EUR', locale: localeProp, labels, className, ...rest }: CartSummaryProps) {
+export function CartSummary({ title: titleProp, subtotal, lines = [], total, totalNote: totalNoteProp, promo, actions, children, currency = 'EUR', locale: localeProp, labels, className, ...rest }: CartSummaryProps) {
   const locale = useLocale(localeProp);
   const totalNote = useText('cartSummary.totalNote', totalNoteProp);
   const title = useText('cartSummary.title', titleProp);
@@ -152,7 +150,7 @@ export function CartSummary({ title: titleProp, subtotal, lines = [], total, tot
       </dl>
       {totalNote && <p className="rb-cart-summary__note">{totalNote}</p>}
       {promo}
-      {actions ?? action}
+      {actions}
     </section>
   );
 }

@@ -49,7 +49,7 @@
     [
       "title, description, actions",
       "ReactNode",
-      "action is deprecated."
+      ""
     ],
     [
       "headingLevel",
@@ -64,7 +64,7 @@
     [
       "DescriptionItem label, children, actions",
       "ReactNode",
-      "children is the value. action is deprecated."
+      "children is the value."
     ]
   ],
   "behaviour": [

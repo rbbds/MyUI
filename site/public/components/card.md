@@ -31,7 +31,7 @@
 | align | 'start' \| 'center' | center centers the text and actions. Default start. |
 | title | ReactNode | Required. |
 | href | string | Makes the whole card clickable through the title link. |
-| media / meta / description / actions | ReactNode | Actions stay clickable when href is set. action is deprecated. |
+| media / meta / description / actions | ReactNode | Actions stay clickable when href is set. |
 | headingLevel | 2 \| 3 \| 4 | Default 3. |
 | elevation | 'none' \| 'sm' \| 'md' \| 'lg' | Default sm. none: flat with a border. md: hover or a floating card. lg: highlighted. |
 | elevated | boolean | Deprecated: use elevation="lg". Removed in 2.0.0. |

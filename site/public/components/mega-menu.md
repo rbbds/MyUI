@@ -26,7 +26,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | columns | { heading, links: { label, href, description?, icon?, current? }[] }[] |  |
-| featured | ReactNode | Usually <MegaMenuFeatured title media actions>. action is deprecated (removed in 2.0.0). |
+| featured | ReactNode | Usually <MegaMenuFeatured title media actions>. |
 | MegaMenuLink | component | One link, for a custom panel. |
 
 ## Behaviour and states

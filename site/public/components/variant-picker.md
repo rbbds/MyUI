@@ -26,7 +26,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | label | string |  |
-| variant | 'color' \| 'size' | type is deprecated. |
+| variant | 'color' \| 'size' |  |
 | options | { value, label, color?, unavailable?, reason? }[] | reason: why it is not available, shown as text. |
 | showNames | boolean | Color only: the name below each swatch and the reason below one that is not available. Without names, the reasons go in one line below the options. |
 | value / defaultValue, onValueChange |  |  |

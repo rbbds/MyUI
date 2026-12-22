@@ -17,8 +17,6 @@ export interface HeaderLink {
   /** Link of the item. Leave out for an item that only opens its menu. */
   href?: string;
   current?: boolean;
-  /** @deprecated Not shown since the mobile menu uses MobileNav (PR 8). Removed in 2.0.0. */
-  icon?: ReactNode;
   /** Opens a Mega menu on desktop and an accordion row in the mobile menu. The item becomes a button. */
   menu?: MegaMenuData;
 }
@@ -34,8 +32,6 @@ export interface HeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'children
   /** Name of the navigation. Default "Main menu". */
   label?: string;
   labels?: Partial<HeaderLabels>;
-  /** @deprecated Use label. Removed in 2.0.0. */
-  navLabel?: string;
   /** @deprecated Use labels.menu. Removed in 2.0.0. */
   menuLabel?: string;
   /** @deprecated Use labels.menuTitle. Removed in 2.0.0. */
@@ -57,8 +53,8 @@ const menuHasCurrent = (m?: MegaMenuData) => Boolean(m?.columns.some((c) => c.li
  * Top bar. Links with a `menu` open a Mega menu on click (disclosure: a button with aria-expanded and plain links).
  * Below 900px the links and the search move into a Slideout behind a menu button. A press on a link in it closes the menu.
  */
-export function Header({ logo, links = [], search, actions, label, labels, navLabel, menuLabel, menuTitle, className, ...rest }: HeaderProps) {
-  const l = useLabels('header', DEFAULT_HEADER_LABELS, labels, { label: label ?? navLabel, menu: menuLabel, menuTitle });
+export function Header({ logo, links = [], search, actions, label, labels, menuLabel, menuTitle, className, ...rest }: HeaderProps) {
+  const l = useLabels('header', DEFAULT_HEADER_LABELS, labels, { label: label, menu: menuLabel, menuTitle });
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<number | null>(null);
   const nav = useRef<HTMLElement>(null);
@@ -160,8 +156,6 @@ export interface SidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'childre
   /** Show only icons. Use with onCollapsedChange to show the collapse button. */
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
-  /** @deprecated Use label. Removed in 2.0.0. */
-  navLabel?: string;
   /** @deprecated Use labels.footer. Removed in 2.0.0. */
   footerLabel?: string;
   /** @deprecated Use labels.collapse. Removed in 2.0.0. */
@@ -186,8 +180,8 @@ const asList = (nodes: ReactNode) => (
 );
 
 /** App sidebar: logo, search, main navigation, footer navigation and user. Can collapse to icons only. */
-export function Sidebar({ logo, logoCollapsed, search, searchCollapsed, children, footer, user, userCollapsed, label, labels, navLabel, footerLabel, collapsed = false, onCollapsedChange, collapseLabel, expandLabel, className, ...rest }: SidebarProps) {
-  const l = useLabels('sidebar', DEFAULT_SIDEBAR_LABELS, labels, { label: label ?? navLabel, footer: footerLabel, collapse: collapseLabel, expand: expandLabel });
+export function Sidebar({ logo, logoCollapsed, search, searchCollapsed, children, footer, user, userCollapsed, label, labels, footerLabel, collapsed = false, onCollapsedChange, collapseLabel, expandLabel, className, ...rest }: SidebarProps) {
+  const l = useLabels('sidebar', DEFAULT_SIDEBAR_LABELS, labels, { label: label, footer: footerLabel, collapse: collapseLabel, expand: expandLabel });
   const navId = useId();
   const toggle = onCollapsedChange && (
     <ButtonIcon hierarchy="tertiary" size="sm" icon={<PanelLeft />} aria-label={collapsed ? l.expand : l.collapse} aria-expanded={!collapsed} aria-controls={navId} onClick={() => onCollapsedChange(!collapsed)} className="rb-sidebar__toggle" />
@@ -299,11 +293,9 @@ export interface SidebarUserProps {
   email?: ReactNode;
   /** E.g. a ButtonIcon to log out. */
   actions?: ReactNode;
-  /** @deprecated Use actions. Removed in 2.0.0. */
-  action?: ReactNode;
 }
 
-export function SidebarUser({ avatar, name, email, actions, action }: SidebarUserProps) {
+export function SidebarUser({ avatar, name, email, actions }: SidebarUserProps) {
   const id = useId();
   return (
     <div className="rb-sidebar__user" role="group" aria-labelledby={id}>
@@ -312,7 +304,7 @@ export function SidebarUser({ avatar, name, email, actions, action }: SidebarUse
         <span id={id} className="rb-sidebar__user-name">{name}</span>
         {email && <span className="rb-sidebar__user-email">{email}</span>}
       </span>
-      {actions ?? action}
+      {actions}
     </div>
   );
 }

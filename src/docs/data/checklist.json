@@ -35,7 +35,7 @@
     [
       "ChecklistItem title, status, description, actions, labels.done",
       "",
-      "status: 'done' | 'current' | 'open'. action and doneLabel are deprecated."
+      "status: 'done' | 'current' | 'open'. doneLabel is deprecated."
     ]
   ],
   "behaviour": [],

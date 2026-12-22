@@ -27,7 +27,7 @@
 | Prop | Type | Notes |
 | --- | --- | --- |
 | color | StatusColor | Default brand. |
-| title, children, icon, actions | ReactNode | action is deprecated. |
+| title, children, icon, actions | ReactNode |  |
 | onClose | () => void | Shows the close button. |
 | labels | { close, region } | closeLabel and regionLabel are deprecated. |
 | role | 'status' \| 'alert' \| 'region' | status for a banner that shows up after an action. Leave it out if the banner is there when the page loads. |
