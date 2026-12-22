@@ -28,11 +28,9 @@
 | --- | --- | --- |
 | items | { label, href? }[] | The last item is the current page. |
 | homeHref | string | Shows the home icon. |
-| homeLabel | string | Screen reader name of the home link. Default 'Home'. |
 | back | { href, label? } | Back link before the trail. Default label 'Back'. |
 | label | string | Default 'Breadcrumb'. aria-label also works. |
-| labels | { home, back } |  |
-| backLabel | string | Text of the back link when back.label is not set. Default 'Back'. |
+| labels | { home, back } | home: screen reader name of the home link, default 'Home'. back: text of the back link when back.label is not set, default 'Back'. |
 
 ## Behaviour and states
 

@@ -67,7 +67,7 @@
       "Same as Input. name adds a hidden input for forms."
     ],
     [
-      "placeholder / emptyText / toggleLabel",
+      "placeholder / emptyText",
       "string",
       "You can change the texts for other languages."
     ],

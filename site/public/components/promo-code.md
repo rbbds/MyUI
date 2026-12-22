@@ -26,7 +26,7 @@
 | onApply | (code) => string \| void \| Promise | Return an error message, or nothing when it works. |
 | applied | string \| null |  |
 | onRemove | () => void |  |
-| label, buttonLabel | string |  |
+| label | string |  |
 | labels | { empty, remove(code) } | Defaults in DEFAULT_PROMO_CODE_LABELS. |
 
 ## Behaviour and states

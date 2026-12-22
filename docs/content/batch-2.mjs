@@ -484,7 +484,7 @@ export default [
       ['value / defaultValue', 'string | null', ''],
       ['onValueChange', '(value, option) => void', 'null when the field is cleared.'],
       ['label, hint, error, required, size, disabled, name', '', 'Same as Input. name adds a hidden input for forms.'],
-      ['placeholder / emptyText / toggleLabel', 'string', 'You can change the texts for other languages.'],
+      ['placeholder / emptyText', 'string', 'You can change the texts for other languages.'],
       ['CountrySelect: countries / preferred', 'string[]', "ISO codes. preferred goes at the top, for example ['NL', 'BE', 'DE']."],
       ['CountrySelect: locale / preferredLabel / allLabel / hideFlags', "string / string / string / boolean", "Default 'en-US', Popular, All countries."],
       ['Flag: code, size, title', "string / 'sm' | 'md' | 'lg' | 'xl' / string", 'Without a title the flag is decorative. Import from @rbbds/ui/flags.'],

@@ -26,11 +26,8 @@
 | --- | --- | --- |
 | page / pageCount | number |  |
 | onPageChange | (page) => void |  |
-| previousLabel / nextLabel | string | Default 'Previous' and 'Next'. |
-| pageStatus | (page, pageCount) => string | Text below 600px. Default 'Page 3 of 10'. |
-| pageLabel | (page) => string | Screen reader name per number. Default 'Page 3'. |
 | label | string | Name of the navigation. Default 'Pagination'. aria-label also works. |
-| labels | { previous, next, pageStatus, page } |  |
+| labels | { previous, next, pageStatus(page, pageCount), page(page) } | Default 'Previous' and 'Next'. pageStatus: text below 600px, default 'Page 3 of 10'. page: screen reader name per number, default 'Page 3'. |
 
 ## Behaviour and states
 

@@ -81,11 +81,6 @@
       "Default sm. none: flat with a border. md: hover or a floating card. lg: highlighted."
     ],
     [
-      "elevated",
-      "boolean",
-      "Deprecated: use elevation=\"lg\". Removed in 2.0.0."
-    ],
-    [
       "hoverEffect",
       "'shadow' | 'lift' | 'none'",
       "With href. Default shadow: one level up. lift also moves up 2px. none: only the underline. Only in code: lift."

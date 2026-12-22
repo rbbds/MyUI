@@ -118,7 +118,7 @@ export const docs = [
     avoid: ['Messages for a form or a block: use Alert.', 'Confirmation after an action: use Toast.'],
     anatomy: ['Icon.', 'Title (bold, optional) and text.', 'Action (link, optional).', 'Close button (optional).'],
     figmaProps: [['Color', 'Brand, Gray, Info, Warning, Error, Success', ''], ['Breakpoint', 'Desktop, Mobile', 'Bind to breakpoint/banner (Apply variable).'], ['Title / Text', 'text', ''], ['Show title / Show action / Closable', 'boolean', '']],
-    reactProps: [['color', 'StatusColor', 'Default brand.'], ['title, children, icon, actions', 'ReactNode', ''], ['onClose', '() => void', 'Shows the close button.'], ['labels', '{ close, region }', ''], ['role', "'status' | 'alert' | 'region'", 'status for a banner that shows up after an action. Leave it out if the banner is there when the page loads.'], ['regionLabel', 'string', 'Name when role is \'region\'. Default \'Message\'.']],
+    reactProps: [['color', 'StatusColor', 'Default brand.'], ['title, children, icon, actions', 'ReactNode', ''], ['onClose', '() => void', 'Shows the close button.'], ['labels', '{ close, region }', "region: the name when role is 'region'. Default 'Message'."], ['role', "'status' | 'alert' | 'region'", 'status for a banner that shows up after an action. Leave it out if the banner is there when the page loads.'], ],
     behaviour: ['Stays until the user closes it or the problem is solved.', 'On mobile the action goes below the text.'],
     a11y: ['Color is not the only signal: icon and text too.', 'Close button with a clear name, like "Close message".'],
     content: ['The title says what is going on, the text says what to do.'],

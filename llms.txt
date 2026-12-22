@@ -14,7 +14,11 @@ This file is for AI assistants and tools. It says how MyUI is built and how to u
 - Language: built-in texts are English and formats are en-US. Wrap the app in `<LocaleProvider locale="nl-NL" labels={{ cartSummary: { total: 'Totaal' } }} texts={{ 'cartSummary.title': 'Overzicht' }}>` to set the locale (Intl formats) and the texts for every component. `labels` is keyed by component (camelCase, see the `LabelSets` type), `texts` by `component.prop` (see `DEFAULT_TEXT_LABELS`). A `locale` or `labels` prop on a component wins. Dutch is included: `import { nlNL } from '@rbbds/ui/locales/nl-NL'` and `<LocaleProvider locale={nlNL}>`.
 - Shader effects: `import { ShaderBackground, ShaderImage } from '@rbbds/ui/effects'`. Decoration only, with a still fallback. `<Hero background={<ShaderBackground />} />` and `<CtaSection background={...} />` take one as a layer behind the content. Do not put a shader on a control.
 - Next.js App Router: every file in the package starts with `'use client'`, so you can import components in a server component without a wrapper.
-- Built-in labels are English. Every text a user sees or hears is a prop: a single prop such as `closeLabel`, or a `labels` prop with the English defaults in an exported `DEFAULT_<COMPONENT>_LABELS` object, for example `<CartButton labels={{ count: (n) => `${n} artikelen` }} />`. Dates and amounts have a `locale` prop. CI fails on fixed text in component JSX (`npm run check:strings`).
+- Built-in labels are English. Every text a user sees or hears is a prop: usually in the `labels` prop, with the English defaults in an exported `DEFAULT_<COMPONENT>_LABELS` object, for example `<CartButton labels={{ count: (n) => `${n} artikelen` }} />`. Dates and amounts have a `locale` prop. CI fails on fixed text in component JSX (`npm run check:strings`).
+
+## Update a project from 1.x to 2.0
+
+Your training data may know the old names. In 2.0 they are gone: `onChange` with a value is `onValueChange`, texts such as `closeLabel` are in `labels={{ close }}`, and `action` is `actions` on most components. Read `node_modules/@rbbds/ui/MIGRATION-2.0.md` (also https://github.com/rbbds/MyUI/blob/main/MIGRATION-2.0.md) before you change anything. It lists every old and new name, and the components that keep a similar name. `SearchInput`, `PasswordInput` and `Slider` still have `onChange`, but it now gets the native event.
 
 ## Rules for generated code
 
