@@ -76,3 +76,15 @@ test.describe('Quantity stepper: step, messages and hint', () => {
     await expect(nl.getByRole('button', { name: '12 meer' })).toBeVisible();
   });
 });
+
+test('own onBlur and onKeyDown run next to the built-in ones: a typed number is still used', async ({ page }) => {
+  await page.goto('/?s=quantity-handlers');
+  const field = page.getByRole('spinbutton', { name: 'Quantity' });
+  await field.fill('7');
+  await field.press('Enter');
+  await expect(page.getByTestId('log')).toHaveText('value:7 enter');
+  await field.fill('500');
+  await field.blur();
+  await expect(field).toHaveValue('99');
+  await expect(page.getByTestId('log')).toHaveText('value:7 enter value:99 blur');
+});

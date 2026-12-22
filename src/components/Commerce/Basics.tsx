@@ -145,7 +145,7 @@ export const DEFAULT_QUANTITY_STEPPER_LABELS: QuantityStepperLabels = {
 
 /** Number field with − and + buttons. Typing works too; a number outside min, max or step is corrected and explained. */
 export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps>(function QuantityStepper(
-  { value, defaultValue = 1, onValueChange, min = 1, max = 99, step = 1, hint, size = 'md', label: labelProp, labels, decreaseLabel, increaseLabel, disabled, className, id, 'aria-describedby': describedBy, ...rest },
+  { value, defaultValue = 1, onValueChange, onBlur, onKeyDown, min = 1, max = 99, step = 1, hint, size = 'md', label: labelProp, labels, decreaseLabel, increaseLabel, disabled, className, id, 'aria-describedby': describedBy, ...rest },
   ref,
 ) {
   const label = useText('quantityStepper.label', labelProp);
@@ -194,8 +194,8 @@ export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps
           step={s > 1 ? s : undefined}
           value={draft ?? v}
           disabled={disabled}
-          onBlur={commit}
-          onKeyDown={(e) => { if (e.key === 'Enter') commit(); }}
+          onBlur={(e) => { commit(); onBlur?.(e); }}
+          onKeyDown={(e) => { if (e.key === 'Enter') commit(); onKeyDown?.(e); }}
           {...rest}
           /* After rest: an old onChange in plain JavaScript must not replace typing. */
           onChange={(e) => { setDraft(e.target.value); setMessage(null); }}

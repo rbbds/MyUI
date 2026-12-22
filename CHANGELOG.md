@@ -11,6 +11,9 @@ Next version: 2.0.0. It removes the old names that are deprecated since 1.x. `MI
 ### Added
 - **`MIGRATION-2.0.md`** in the npm package: every old and new name, and a prompt for an AI assistant.
 
+### Fixed
+- **Quantity stepper:** your own `onBlur` and `onKeyDown` run next to the built-in ones. Before, they replaced them and a typed number was not used.
+
 ## 1.21.0 (20 December 2026)
 
 Patterns and docs. No new props, tokens, components or variants.

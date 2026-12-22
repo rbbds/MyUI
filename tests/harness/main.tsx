@@ -358,6 +358,7 @@ const scenarios: Record<string, ReactNode> = {
   labels: <CartButton count={3} labels={{ count: (n) => `${n} artikelen` }} label="Winkelwagen" />,
   api: <ApiScenario />,
   'native-onchange': <NativeOnChangeScenario />,
+  'quantity-handlers': <QuantityHandlers />,
   'old-onchange': <QuantityStepper label="Quantity" defaultValue={2} {...({ onChange: () => undefined } as object)} />,
   'components-7b': <Scenario7b />,
   'a11y-7c': <Scenario7c />,
@@ -438,6 +439,13 @@ function DropdownKeys() {
 
 const name = new URLSearchParams(location.search).get('s') ?? '';
 createRoot(document.getElementById('root')!).render(<div className="rb-root" style={{ padding: 24 }}>{scenarios[name] ?? <p>Unknown scenario</p>}</div>);
+
+/* Own onBlur and onKeyDown next to the built-in ones. */
+function QuantityHandlers() {
+  const [log, setLog] = useState<string[]>([]);
+  const add = (x: string) => setLog((l) => [...l, x]);
+  return <><QuantityStepper label="Quantity" defaultValue={2} onValueChange={(v) => add(`value:${v}`)} onBlur={() => add('blur')} onKeyDown={(e) => { if (e.key === 'Enter') add('enter'); }} /><output data-testid="log">{log.join(' ')}</output></>;
+}
 
 /* 2.0.0: onChange is the native event, onValueChange the value. Uncontrolled and controlled. */
 function NativeOnChangeScenario() {
