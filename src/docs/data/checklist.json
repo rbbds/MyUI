@@ -30,7 +30,7 @@
     [
       "Checklist title, done, total, labels.progress",
       "",
-      " headingLevel default 2."
+      "headingLevel default 2."
     ],
     [
       "ChecklistItem title, status, description, actions, labels.done",

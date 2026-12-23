@@ -177,8 +177,7 @@ export const docs = [
     content: ['Detail for indicative: the choices the price is based on, in a few words.', 'Detail for unavailable: what happens next, like "Request a quote. We calculate the price for you within one working day."'],
     do: ['Show it from the first step, with the indicative status and its assumptions.', 'Keep the same lines while calculating, so people see what changes.'],
     dont: ['Hide the price until every step is done.', 'Show a final price while choices that change it are still open.'],
-    tokens: ['--price-breakdown-*'], related: ['Step list', 'Cart summary', 'Tier pricing table', 'Price'],
-    open: ['Not built: a compact version for a fixed bar on mobile. That is the Action bar, planned for 1.17.0.'],
+    tokens: ['--price-breakdown-*'], related: ['Step list', 'Action bar', 'Cart summary', 'Tier pricing table', 'Price'], open: [],
   },
   {
     id: 'action-bar', name: 'Action bar', page: P, figma: { node: '17743:124', base: '_Action bar' }, react: 'ActionBar',

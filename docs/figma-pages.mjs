@@ -16,4 +16,5 @@ export const FIGMA_PAGES = {
   'Product card': '17030:120', 'Product grid': '17030:121', 'Price': '17030:122', 'Rating': '17030:123', 'Quantity stepper': '17030:124', 'Stock indicator': '17030:125', 'Product gallery': '17030:126', 'Variant picker': '17030:127', 'Add to cart': '17030:128', 'Tier pricing table': '17502:2', 'Cart item': '17030:129', 'Cart summary': '17030:130', 'Promo code': '17030:131', 'Mini cart': '17030:132', 'Checkout options': '17030:133', 'Address fields': '17030:134', 'Filter group': '17030:135', 'Active filters': '17030:136',
   'Range slider': '17017:1130',
   'Mega menu': '17222:2', 'Mobile nav': '17222:2',
+  'Step list': '17714:3', 'Media tile': '17725:36', 'Price breakdown': '17739:25', 'Action bar': '17743:16',
 };

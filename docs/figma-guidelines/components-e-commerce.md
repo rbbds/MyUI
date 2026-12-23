@@ -381,7 +381,7 @@ Accessibility
 
 Only in code: Figma shows Calculating; the icon does not turn in Figma.
 
-Related: Step list, Cart summary, Tier pricing table, Price
+Related: Step list, Action bar, Cart summary, Tier pricing table, Price
 
 ## Action bar
 

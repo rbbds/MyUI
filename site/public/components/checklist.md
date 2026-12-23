@@ -23,7 +23,7 @@
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| Checklist title, done, total, labels.progress |  |  headingLevel default 2. |
+| Checklist title, done, total, labels.progress |  | headingLevel default 2. |
 | ChecklistItem title, status, description, actions, labels.done |  | status: 'done' \| 'current' \| 'open'. |
 
 ## Accessibility

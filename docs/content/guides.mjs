@@ -184,7 +184,7 @@ export const guides = [
           'headingLevel: 2, 3 or 4. Default 2 for page sections (DescriptionList, DocumentList, Checklist, SettingsSection) and dialogs (Modal, Slideout); 3 for parts inside a section (Card, EmptyState, Accordion, FilterGroup).',
           'size: default md. Checkbox, Radio and Toggle default to sm, the size next to body text. AvatarGroup defaults to sm.',
           'className, ref and other HTML attributes go to the root element. Form components forward ref to the input.',
-          'Deprecated props keep working until 2.0.0. Your editor shows them crossed out.',
+          'A prop that will be removed is first marked as deprecated: your editor shows it crossed out. It is removed in the next major version.',
         ],
       },
       {

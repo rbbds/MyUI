@@ -86,7 +86,7 @@ export const docs = [
     use: ['Complete your account, first steps in a portal.'], avoid: ['A process in a fixed order on one page: use Stepper.'],
     anatomy: ['Title and progress.', 'Steps (slot) with Checklist item: icon, title, explanation and action.'],
     figmaProps: [['Checklist item: State', 'Done, Current, Open', ''], ['Title / Progress text', 'text', ''], ['Items', 'slot', '']],
-    reactProps: [['Checklist title, done, total, labels.progress', '', ' headingLevel default 2.'], ['ChecklistItem title, status, description, actions, labels.done', '', "status: 'done' | 'current' | 'open'."]],
+    reactProps: [['Checklist title, done, total, labels.progress', '', 'headingLevel default 2.'], ['ChecklistItem title, status, description, actions, labels.done', '', "status: 'done' | 'current' | 'open'."]],
     a11y: ['Ordered list. The current step has aria-current="step". Done is read out.'],
     do: ['Hide the checklist when everything is done.'], tokens: ['--checklist-*'], related: ['Stepper', 'Progress'] }),
   d({ id: 'verification-code', name: 'Verification code', page: 'Form inputs', figma: { node: '17075:246', base: '_Verification code' }, react: 'VerificationCode',

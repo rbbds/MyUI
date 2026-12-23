@@ -5341,7 +5341,7 @@ Price, Add to cart, Quantity stepper, Table
 
 ### Related
 
-Step list, Cart summary, Tier pricing table, Price
+Step list, Action bar, Cart summary, Tier pricing table, Price
 
 ---
 
@@ -7231,7 +7231,7 @@ Toggle, Description list
 
 | Prop | Type | Notes |
 | --- | --- | --- |
-| Checklist title, done, total, labels.progress |  |  headingLevel default 2. |
+| Checklist title, done, total, labels.progress |  | headingLevel default 2. |
 | ChecklistItem title, status, description, actions, labels.done |  | status: 'done' \| 'current' \| 'open'. |
 
 ### Accessibility
