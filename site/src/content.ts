@@ -80,12 +80,12 @@ export const WHY = {
   title: 'Build the product. Not the buttons.',
   text: 'Most teams build the same components again for every client. MyUI gives you one base that takes on any brand.',
   items: [
-    { icon: 'code', title: 'Free and open source', text: '80+ components in Figma and in React with TypeScript, with an MIT license. Use them in any project, also for clients.' },
+    { icon: 'code', title: 'Free and open source', text: '100+ components in Figma and in React with TypeScript, with an MIT license. Use them in any project, also for clients.' },
     { icon: 'palette', title: 'One brand layer', text: 'Change colors, fonts, corner radius and border width in one place. Every component follows.' },
     { icon: 'figma', title: 'Figma and code match', text: 'The same components, the same names and the same tokens. What you design is what you build.' },
     { icon: 'accessibility', title: 'Accessible from the start', text: 'Keyboard use, focus and screen reader names are built in. Every component is checked with axe, in light and in dark.' },
     { icon: 'moon', title: 'Light and dark', text: 'Every style has a dark mode. You switch with one attribute. Try the switch at the top of this page.' },
-    { icon: 'sparkles', title: 'Ready for AI tools', text: 'MyUI comes with llms.txt, tokens.json and a brand skill, so your AI tool knows the components and the tokens.' },
+    { icon: 'sparkles', title: 'Ready for AI tools', text: 'MyUI comes with an MCP server, llms.txt, tokens.json and a brand skill, so your AI tool knows the components and the tokens.' },
   ],
 };
 
@@ -195,7 +195,7 @@ export const PRICING = {
     },
     {
       id: 'react', name: 'React library', price: 0, period: 'Free, forever', text: 'Open source with an MIT license.',
-      features: ['80+ components in React and TypeScript', 'Iris, Forest and Berry, in light and dark', 'Storybook with docs for every component', 'Brand builder and brand skill', 'Updates through npm'],
+      features: ['100+ components in React and TypeScript', 'Iris, Forest and Berry, in light and dark', 'Storybook with docs for every component', 'Brand builder and brand skill', 'Updates through npm'],
       action: 'Install from npm', href: LINKS.npm, featured: true,
     },
   ],
@@ -217,6 +217,7 @@ export const FAQ = {
     { id: 'dark', q: 'Does it have a dark mode?', a: 'Yes. Every style has a light and a dark theme. You switch with one attribute, for the whole page or for one section.' },
     { id: 'stack', q: 'What do I need to use the React library?', a: 'React 18 or newer. The components are written in TypeScript and styled with CSS variables. There is no CSS-in-JS and you do not need Tailwind. It also works with the Next.js App Router.' },
     { id: 'a11y', q: 'Is MyUI accessible?', a: 'Accessibility is part of every component: keyboard use, focus, screen reader names and contrast. We test every component with axe, in light and dark and in all three styles. A test can not find everything, so always check your own pages too.' },
+    { id: 'update-2', q: 'How do I update to version 2?', a: 'Run npm install @rbbds/ui@2. Version 2 only removes old names of props that were deprecated in version 1. The look and the tokens stay the same, and in Figma you do not have to change anything. Do you build with AI? Give your assistant this prompt: "Update this project to @rbbds/ui 2.0.0. Read node_modules/@rbbds/ui/MIGRATION-2.0.md first, change every old name, run the type check and list what you are not sure about."' },
     { id: 'feedback', q: 'How can I share my feedback?', a: 'We would love to hear how you use MyUI. Share it in GitHub Discussions, in the category Testimonials. With your permission, we show your words on this site. Found a bug? Report it on GitHub.' },
     { id: 'sponsor', q: 'Can I support MyUI?', a: 'Yes, and thank you. MyUI is free and open source. If it saves you time, you can sponsor the work on GitHub Sponsors, once or every month. It is a thank you: sponsors do not get extra features or support.' },
     { id: 'support', q: 'Do I get support and updates?', a: 'Updates arrive when they are ready, and the changelog shows what changed. There is no personal support. Did you find a bug? Report it on GitHub.' },

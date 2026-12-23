@@ -737,6 +737,15 @@ export const guides = [
 // Figma changelog: shown on the page "📝 Changelog" in the Figma file. Newest first.
 export const figmaChangelog = [
   {
+    version: '2.0.0',
+    items: [
+      'You do not have to change anything in your Figma files. Components, variants, properties, variables and styles are the same as in 1.21.0.',
+      'The number is new because the React package removes old names of props. Figma and React always have the same version number.',
+      'Docs frames: every component page has the same text as Storybook again. Step list, Media tile, Price breakdown and Action bar now have a Docs frame too.',
+      'How to use: new section Design with the Figma agent in For designers, and Update from 1.x to 2.0 in Versioning.',
+    ],
+  },
+  {
     version: '1.21.0',
     items: [
       'Checkout options: new example Payment methods. The cost in Aside, a gray placeholder for the logo (Show aside media), a short explanation in Meta and a link in the Content slot of the chosen option.',

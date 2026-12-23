@@ -5,7 +5,7 @@ const meta: Meta<typeof StatGroup> = { title: 'Marketing/Stat', component: StatG
 export default meta;
 type Story = StoryObj<typeof StatGroup>;
 
-const stats = [['80+', 'Components'], ['3', 'Styles'], ['2', 'Themes'], ['€0', 'For the React library']];
+const stats = [['100+', 'Components'], ['3', 'Styles'], ['2', 'Themes'], ['€0', 'For the React library']];
 
 /** Four numbers in a row. */
 export const Group: Story = { render: () => <StatGroup aria-label="In numbers">{stats.map(([v, l]) => <Stat key={l} value={v} label={l} />)}</StatGroup> };

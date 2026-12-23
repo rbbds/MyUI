@@ -1,6 +1,6 @@
 # MyUI (@rbbds/ui): projectoverzicht
 
-Stand: 20 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
+Stand: 23 december 2026. Werk dit bestand bij in elke PR die architectuur, conventies of open punten verandert. Een kopie staat in het Claude Project "MyUI · white label design system".
 
 Eigen white-label design system van Robert Trimp: een Figma-library plus een React-library met Storybook, om te hergebruiken in eigen projecten en voor klanten. Los van PGGM.
 
@@ -382,6 +382,13 @@ Storybook-pagina waar je een stijl kiest, een huisstijlkleur, fonts en logo invu
 | #179 | Fix: Footer on tablet widths |
 | #180 | Patterns payment methods, nested checkboxes, dark section; guide Keep it simple |
 | #181 | Release 1.21.0 |
+| #188 | 2.0.0: SearchInput, PasswordInput, Slider `onChange` is the native event |
+| #189 | 2.0.0: remove `onChange` with a value; fix Quantity stepper |
+| #190 | 2.0.0: remove the other old names and `useDismiss` |
+| #191 | 2.0.0: remove the single text props, use `labels` |
+| #192 | Migration guide, `check:docs-props` in CI |
+| #193 | Docs: sync with Figma |
+| #194 | Release 2.0.0 |
 | #43–#44 | Release 1.1.0, Figma-bestandsnaam in de docs |
 | #45–#46 | L5: zichtbare actieve optie in Button group en Pagination, release 1.2.0 |
 | #47–#49 | Base tokens voor spacing en radius, scopes alleen op base tokens, release 1.3.0 |

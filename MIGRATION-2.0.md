@@ -1,12 +1,20 @@
 # Update to MyUI 2.0.0
 
-Version 2.0.0 removes the old names that were deprecated in 1.x. The look, the tokens and the Figma components stay the same.
+Version 2.0.0 removes the old names that were deprecated in 1.x. The look, the tokens and the Figma components are the same as in 1.21.0.
+
+```bash
+npm install @rbbds/ui@2
+```
+
+`npm update` does not do this: it stays on 1.x.
+
+Are you on 1.20 or older? You also get the changes of the versions in between. Read those in `CHANGELOG.md`. For example, a small Footer looks different on tablet widths since 1.21.0.
 
 ## Let your AI assistant do it
 
 Install the new version, then give your assistant this prompt:
 
-> Update this project to @rbbds/ui 2.0.0. Read node_modules/@rbbds/ui/MIGRATION-2.0.md first. Find every MyUI component that uses an old name from the tables and change it to the new name. Also check props that are passed with a spread, such as {...props}. Do the section "Check this first" by hand, file by file. Run the type check. At the end, list every file you changed and everything you are not sure about.
+> Update this project to @rbbds/ui 2.0.0. Read node_modules/@rbbds/ui/MIGRATION-2.0.md first. Find every MyUI component that uses an old name from the tables and change it to the new name. Also check props that are passed with a spread, such as {...props}. Do the section "Check this first" by hand, file by file. Run the type check. If there are no old names, change nothing and say so. At the end, list every file you changed and everything you are not sure about.
 
 ## Check this first: onChange on three fields
 
