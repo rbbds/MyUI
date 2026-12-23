@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 (23 December 2026)
 
-Next version: 2.0.0. It removes the old names that are deprecated since 1.x. `MIGRATION-2.0.md` in the package lists every old and new name.
+Removes the old names that were deprecated in 1.x. The look, the tokens and the Figma components stay the same. `MIGRATION-2.0.md` in the package lists every old and new name.
 
 ### Breaking
 - **SearchInput, PasswordInput and Slider:** `onChange` gets the native change event, like Input. It used to get the value. Use `onValueChange` for the value. The clear button and Escape in SearchInput only call `onValueChange`.
